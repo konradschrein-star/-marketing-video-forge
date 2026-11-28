@@ -1,0 +1,45 @@
+{
+  "format_id": "fmt_marketing-video-forge",
+  "version": "0.1.0",
+  "display_name": "Marketing & Launch Video Forge",
+  "owner": "Konrad Schreiner",
+  "repo": "https://github.com/konradschrein-star/-marketing-video-forge",
+  "subformats": [
+    {
+      "id": "syndicate-drama",
+      "engine": "omni-1.2 + ffmpeg + whisper-speech-cut",
+      "aspect": "9:16 (1080x1920 letterboxed 16:9 cinema)",
+      "fingerprint": "Crime-drama dialogue sketches, character bibles, chapter cards, 10ms speech silence cuts, drop on reveal."
+    },
+    {
+      "id": "aura-meme",
+      "engine": "omni-1.2 + ffmpeg + spectral-flux-drop",
+      "aspect": "1:1 (1080x1080)",
+      "fingerprint": "4-act deadpan comedy archetype, physics break, 0.4s silent micro-pause, 650Hz low-pass opens on beat into 9-shot montage, diegetic brand."
+    },
+    {
+      "id": "motion-product-drop",
+      "engine": "hyperframes + KitMotion (everestchris) + brand-tokens",
+      "aspect": "1:1 (1080x1080) or 16:9 (1920x1080)",
+      "fingerprint": "Apple/Linear/ElevenLabs kinetic UI motion graphics: live price slash reels, real Claude Code/Codex terminal skins, animated cursors, studio queues, benchmark bars, receipts."
+    },
+    {
+      "id": "cinema-3d-launch",
+      "engine": "hyperframes + three.js + librosa-beat-sync",
+      "aspect": "1:1 (1080x1080)",
+      "fingerprint": "Pure 3D WebGL architectural hardware & brand crest sculpture with orbiting cinema monoliths and 2,304-tile mosaic storm."
+    }
+  ],
+  "l0_invariants": {
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": 30,
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.0,
+    "faststart": true,
+    "brand_palette_strict": true,
+    "contact_sheet_required": true
+  }
+}

@@ -1,0 +1,1456 @@
+{
+  "source": "https://www.everestchris.com/components",
+  "count": 69,
+  "errors": [],
+  "components": [
+    {
+      "slug": "agent-chat-thread",
+      "title": "Agent chat thread",
+      "description": "You text your agent in a messaging app; typing dots; it replies with a done card",
+      "page_url": "https://www.everestchris.com/components/agent-chat-thread",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/agent-chat-thread.zip?v=68fc49fdd995",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/agent-chat-thread.html.txt?v=0bf93863e173",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1121189,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "07-agent-chat-thread",
+        "name": "07-agent-chat-thread",
+        "createdAt": "2026-10-15T16:59:44.580Z"
+      }
+    },
+    {
+      "slug": "agent-notification",
+      "title": "Agent notification",
+      "description": "Lock-screen / Mac notification from a personal agent, then push-in",
+      "page_url": "https://www.everestchris.com/components/agent-notification",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/agent-notification.zip?v=94fe31f75e91",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/agent-notification.html.txt?v=9280e4dd4ba8",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1121311,
+      "files_count": 131,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "06-agent-notification",
+        "name": "06-agent-notification",
+        "createdAt": "2026-10-15T16:59:42.723Z"
+      }
+    },
+    {
+      "slug": "air-quote-pop",
+      "title": "Air-quote pop",
+      "description": "A sarcastic quoted claim beside the speaker: &quot;AGI&quot;, &quot;up to 10x faster&quot;, &quot;PhD-level&quot;",
+      "page_url": "https://www.everestchris.com/components/air-quote-pop",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/air-quote-pop.zip?v=3d99f4e2dd55",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/air-quote-pop.html.txt?v=3a9a9515bd7c",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 16773231,
+      "files_count": 159,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "55-air-quote-pop",
+        "name": "55-air-quote-pop",
+        "createdAt": "2026-10-16T08:27:12.802Z"
+      }
+    },
+    {
+      "slug": "api-price-tag",
+      "title": "API price tag",
+      "description": "$ in / $ out per 1M tokens with the old price struck through",
+      "page_url": "https://www.everestchris.com/components/api-price-tag",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/api-price-tag.zip?v=3c06565e0f81",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/api-price-tag.html.txt?v=46efb0ae1a60",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1110965,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "49-api-price-tag",
+        "name": "49-api-price-tag",
+        "createdAt": "2026-10-15T16:59:56.911Z"
+      }
+    },
+    {
+      "slug": "approval-gate",
+      "title": "Approval gate",
+      "description": "Agent pauses at a permission prompt; approve, it continues",
+      "page_url": "https://www.everestchris.com/components/approval-gate",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/approval-gate.zip?v=cb36f4bf39a8",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/approval-gate.html.txt?v=2b9c984def84",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1117846,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "12-approval-gate",
+        "name": "12-approval-gate",
+        "createdAt": "2026-10-15T16:59:44.549Z"
+      }
+    },
+    {
+      "slug": "artifact-panel",
+      "title": "Artifact panel",
+      "description": "Chat on the left; the built thing slides out on the right and comes alive",
+      "page_url": "https://www.everestchris.com/components/artifact-panel",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/artifact-panel.zip?v=d9018229e935",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/artifact-panel.html.txt?v=e4481b007962",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1401362,
+      "files_count": 136,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "10-artifact-panel",
+        "name": "10-artifact-panel",
+        "createdAt": "2026-10-15T16:59:44.579Z"
+      }
+    },
+    {
+      "slug": "background-agent",
+      "title": "Background agent",
+      "description": "The laptop lid closes, the cloud task card keeps progressing, and a done notification arrives",
+      "page_url": "https://www.everestchris.com/components/background-agent",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/background-agent.zip?v=c97388362cb5",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/background-agent.html.txt?v=602a46f1eaee",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1125138,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "25-background-agent",
+        "name": "25-background-agent",
+        "createdAt": "2026-10-15T16:59:49.571Z"
+      }
+    },
+    {
+      "slug": "before-after",
+      "title": "Before and after",
+      "description": "A long manual checklist of steps and tools collapses into a single prompt bar",
+      "page_url": "https://www.everestchris.com/components/before-after",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/before-after.zip?v=a49ba5372391",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/before-after.html.txt?v=c1a683e499d6",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1126725,
+      "files_count": 131,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "01-chat-prompt",
+        "name": "01-chat-prompt",
+        "createdAt": "2026-10-15T16:59:42.745Z"
+      }
+    },
+    {
+      "slug": "benchmark-bars",
+      "title": "Benchmark bars",
+      "description": "3-5 models bars grow with logos at the base; the winner takes the accent",
+      "page_url": "https://www.everestchris.com/components/benchmark-bars",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/benchmark-bars.zip?v=e7732fcd2ab1",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/benchmark-bars.html.txt?v=253b42f1165c",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1108943,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "31-benchmark-bars",
+        "name": "31-benchmark-bars",
+        "createdAt": "2026-10-15T16:59:51.108Z"
+      }
+    },
+    {
+      "slug": "best-model-for",
+      "title": "Best model for",
+      "description": "A clean recommendation table: task rows, with the recommended model chip landing in each row",
+      "page_url": "https://www.everestchris.com/components/best-model-for",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/best-model-for.zip?v=38251e2d69f2",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/best-model-for.html.txt?v=24da8e2a2f70",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1112873,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "43-best-model-for",
+        "name": "43-best-model-for",
+        "createdAt": "2026-10-15T16:59:55.304Z"
+      }
+    },
+    {
+      "slug": "blog-highlight",
+      "title": "Blog highlight",
+      "description": "Official post or system card scrolls; one sentence highlights",
+      "page_url": "https://www.everestchris.com/components/blog-highlight",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/blog-highlight.zip?v=201db630bcdb",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/blog-highlight.html.txt?v=cc3fc69561d0",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1125280,
+      "files_count": 135,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "45-blog-highlight",
+        "name": "45-blog-highlight",
+        "createdAt": "2026-10-15T16:59:55.411Z"
+      }
+    },
+    {
+      "slug": "blurred-backdrop-insert",
+      "title": "Blurred-backdrop insert",
+      "description": "An AI product clip or screenshot centred over a blurred, darkened copy of your own footage",
+      "page_url": "https://www.everestchris.com/components/blurred-backdrop-insert",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/blurred-backdrop-insert.zip?v=64cef8f03df9",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/blurred-backdrop-insert.html.txt?v=2d9b78059d8d",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 39224357,
+      "files_count": 161,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "61-blurred-backdrop-insert",
+        "name": "61-blurred-backdrop-insert",
+        "createdAt": "2026-10-16T08:30:41.787Z"
+      }
+    },
+    {
+      "slug": "browser-agent",
+      "title": "Browser agent",
+      "description": "Agent cursor clicks through a website; step chips stack",
+      "page_url": "https://www.everestchris.com/components/browser-agent",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/browser-agent.zip?v=0ea8db709312",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/browser-agent.html.txt?v=64f4edc2318a",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1124096,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "08-browser-agent",
+        "name": "08-browser-agent",
+        "createdAt": "2026-10-15T16:59:44.543Z"
+      }
+    },
+    {
+      "slug": "build-gallery",
+      "title": "Build gallery",
+      "description": "A clean grid or reel of real things people built with a model, each with its creator handle and the model&#x27;s mark",
+      "page_url": "https://www.everestchris.com/components/build-gallery",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/build-gallery.zip?v=b13919c9eec7",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/build-gallery.html.txt?v=2aea593338cd",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1127506,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "20-build-gallery",
+        "name": "20-build-gallery",
+        "createdAt": "2026-10-15T16:59:47.950Z"
+      }
+    },
+    {
+      "slug": "build-timer",
+      "title": "Build timer",
+      "description": "The output builds up in stages while an elapsed timer runs, ending on a quiet &#x27;1 prompt \u00b7 16 min&#x27; stamp",
+      "page_url": "https://www.everestchris.com/components/build-timer",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/build-timer.zip?v=f8b5bf2ead9b",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/build-timer.html.txt?v=f711e386b1cf",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1118292,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "17-build-timer",
+        "name": "17-build-timer",
+        "createdAt": "2026-10-15T16:59:46.752Z"
+      }
+    },
+    {
+      "slug": "chat-prompt",
+      "title": "Chat prompt",
+      "description": "Prompt types into the real chat window, sends, reply streams in",
+      "page_url": "https://www.everestchris.com/components/chat-prompt",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/chat-prompt.zip?v=9039909016b0",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/chat-prompt.html.txt?v=dc7fc113509f",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1115505,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "01-chat-prompt",
+        "name": "01-chat-prompt",
+        "createdAt": "2026-10-15T16:59:42.745Z"
+      }
+    },
+    {
+      "slug": "coding-app",
+      "title": "Coding app",
+      "description": "Desktop agent app: thread list, active task streaming, status chips go running to done",
+      "page_url": "https://www.everestchris.com/components/coding-app",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/coding-app.zip?v=b13cdfd4ab82",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/coding-app.html.txt?v=46c0bb91bcb8",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1118828,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "05-coding-app",
+        "name": "05-coding-app",
+        "createdAt": "2026-10-15T16:59:42.713Z"
+      }
+    },
+    {
+      "slug": "composer-bar",
+      "title": "Composer bar",
+      "description": "Only the input box floating on the stage: prompt types, attachment chips drop in, send pulses",
+      "page_url": "https://www.everestchris.com/components/composer-bar",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/composer-bar.zip?v=7f8ca6c846ad",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/composer-bar.html.txt?v=828fe848d36e",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1111835,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "02-composer-bar",
+        "name": "02-composer-bar",
+        "createdAt": "2026-10-15T16:59:42.719Z"
+      }
+    },
+    {
+      "slug": "computer-use",
+      "title": "Computer use",
+      "description": "Agent cursor with a badge opens and drives a real desktop app",
+      "page_url": "https://www.everestchris.com/components/computer-use",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/computer-use.zip?v=446c3af66f16",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/computer-use.html.txt?v=58ca42f4c40b",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 19445970,
+      "files_count": 208,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "28-computer-use",
+        "name": "28-computer-use",
+        "createdAt": "2026-10-15T16:59:50.044Z"
+      }
+    },
+    {
+      "slug": "connector-hub",
+      "title": "Connector hub",
+      "description": "The agent&#x27;s real Connectors settings: Gmail, Slack, Notion, GitHub and Calendar switch on one by one and show connected",
+      "page_url": "https://www.everestchris.com/components/connector-hub",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/connector-hub.zip?v=bd54ce213c7e",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/connector-hub.html.txt?v=bffe6fe9e468",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1117326,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "24-connector-hub",
+        "name": "24-connector-hub",
+        "createdAt": "2026-10-15T16:59:49.175Z"
+      }
+    },
+    {
+      "slug": "context-window",
+      "title": "Context window",
+      "description": "A container fills with documents up to the model limit",
+      "page_url": "https://www.everestchris.com/components/context-window",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/context-window.zip?v=def84f5e5f8e",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/context-window.html.txt?v=5c0264fa93b2",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1113138,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "36-context-window",
+        "name": "36-context-window",
+        "createdAt": "2026-10-15T16:59:52.382Z"
+      }
+    },
+    {
+      "slug": "diff-card",
+      "title": "Diff card",
+      "description": "Files changed, green/red lines, +312 -48 count up, merged badge",
+      "page_url": "https://www.everestchris.com/components/diff-card",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/diff-card.zip?v=6d5e7aadf963",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/diff-card.html.txt?v=27900b588b53",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1177460,
+      "files_count": 132,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "09-diff-card",
+        "name": "09-diff-card",
+        "createdAt": "2026-10-15T16:59:44.605Z"
+      }
+    },
+    {
+      "slug": "document-excerpt",
+      "title": "Document excerpt",
+      "description": "A system card, research paper or PDF page: the rest dims, one line highlights, slow push-in",
+      "page_url": "https://www.everestchris.com/components/document-excerpt",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/document-excerpt.zip?v=9e3ec0d886f6",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/document-excerpt.html.txt?v=cf15861b00ca",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 7787018,
+      "files_count": 133,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "69-document-excerpt",
+        "name": "69-document-excerpt",
+        "createdAt": "2026-10-16T08:30:41.805Z"
+      }
+    },
+    {
+      "slug": "email-card",
+      "title": "Email card",
+      "description": "An email (From / Subject / body) with the key line highlighted: a launch announcement, an agent&#x27;s drafted reply",
+      "page_url": "https://www.everestchris.com/components/email-card",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/email-card.zip?v=a7fead96a35f",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/email-card.html.txt?v=7fedee7f0417",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 7789163,
+      "files_count": 134,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "72-email-card",
+        "name": "72-email-card",
+        "createdAt": "2026-10-16T08:30:41.837Z"
+      }
+    },
+    {
+      "slug": "face-pip",
+      "title": "Face PiP",
+      "description": "Rounded presenter inset that keeps the face on screen while a full-frame AI graphic (a ChatGPT screen) plays",
+      "page_url": "https://www.everestchris.com/components/face-pip",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/face-pip.zip?v=9eaba87e088c",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/face-pip.html.txt?v=ee0d355d2760",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 13401444,
+      "files_count": 149,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "60-face-pip",
+        "name": "60-face-pip",
+        "createdAt": "2026-10-16T08:28:54.317Z"
+      }
+    },
+    {
+      "slug": "fail-marker",
+      "title": "Fail marker",
+      "description": "Honest failure call-out on the output: strike, ring or red error line",
+      "page_url": "https://www.everestchris.com/components/fail-marker",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/fail-marker.zip?v=9e10d97a87ba",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/fail-marker.html.txt?v=a632021831fe",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1115937,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "19-fail-marker",
+        "name": "19-fail-marker",
+        "createdAt": "2026-10-15T16:59:47.987Z"
+      }
+    },
+    {
+      "slug": "floating-screenshot",
+      "title": "Floating screenshot",
+      "description": "A screenshot of an AI product on the stage with a soft shadow and a source chip",
+      "page_url": "https://www.everestchris.com/components/floating-screenshot",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/floating-screenshot.zip?v=18d96d387485",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/floating-screenshot.html.txt?v=dc51c706a53b",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 7853931,
+      "files_count": 141,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "71-floating-screenshot",
+        "name": "71-floating-screenshot",
+        "createdAt": "2026-10-16T08:30:41.927Z"
+      }
+    },
+    {
+      "slug": "framed-broll",
+      "title": "Framed B-roll",
+      "description": "A third-party AI clip (official launch footage, a screen recording of Claude Code) in a clean frame with a source line on the stage",
+      "page_url": "https://www.everestchris.com/components/framed-broll",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/framed-broll.zip?v=6e0b2ce1cd4b",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/framed-broll.html.txt?v=80a6accb02a2",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 7796059,
+      "files_count": 133,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "59-framed-broll",
+        "name": "59-framed-broll",
+        "createdAt": "2026-10-16T08:28:52.802Z"
+      }
+    },
+    {
+      "slug": "handle-credit",
+      "title": "Handle credit",
+      "description": "Crediting whoever built the demo on screen: an X handle, a GitHub repo, a YouTube channel",
+      "page_url": "https://www.everestchris.com/components/handle-credit",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/handle-credit.zip?v=976775bc794b",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/handle-credit.html.txt?v=4a865d39e74f",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 13360647,
+      "files_count": 176,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "57-handle-credit",
+        "name": "57-handle-credit",
+        "createdAt": "2026-10-16T08:28:49.581Z"
+      }
+    },
+    {
+      "slug": "handoff-chain",
+      "title": "Handoff chain",
+      "description": "A task passing between real surfaces: you ask your personal agent, it opens the job in the coding agent, and the result comes back to you (the actual chat, task and notification surfaces, not boxes and arrows)",
+      "page_url": "https://www.everestchris.com/components/handoff-chain",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/handoff-chain.zip?v=52643667bb8c",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/handoff-chain.html.txt?v=fac7e9589657",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1138146,
+      "files_count": 131,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "23-handoff-chain",
+        "name": "23-handoff-chain",
+        "createdAt": "2026-10-15T16:59:48.972Z"
+      }
+    },
+    {
+      "slug": "inbox-triage",
+      "title": "Inbox triage",
+      "description": "Inbox sorts itself; Reply/Skip/Urgent chips land; drafted reply slides out",
+      "page_url": "https://www.everestchris.com/components/inbox-triage",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/inbox-triage.zip?v=1dd595807198",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/inbox-triage.html.txt?v=cf1e97c0abc1",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1116500,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "27-inbox-triage",
+        "name": "27-inbox-triage",
+        "createdAt": "2026-10-15T16:59:49.573Z"
+      }
+    },
+    {
+      "slug": "keyword-pills",
+      "title": "Keyword pills",
+      "description": "One to three floating keyword pills near the speaker&#x27;s gesture, e.g. &quot;Agents&quot;, &quot;MCP&quot;, &quot;Context window&quot;",
+      "page_url": "https://www.everestchris.com/components/keyword-pills",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/keyword-pills.zip?v=1fc5f161747f",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/keyword-pills.html.txt?v=1b32d4d173d3",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 36176716,
+      "files_count": 158,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "53-keyword-pills",
+        "name": "53-keyword-pills",
+        "createdAt": "2026-10-16T08:27:12.870Z"
+      }
+    },
+    {
+      "slug": "launch-post",
+      "title": "Launch post",
+      "description": "The real X launch post recreated with its media playing",
+      "page_url": "https://www.everestchris.com/components/launch-post",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/launch-post.zip?v=1a36b02818a5",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/launch-post.html.txt?v=8d09f089c640",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1118461,
+      "files_count": 131,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "46-launch-post",
+        "name": "46-launch-post",
+        "createdAt": "2026-10-15T16:59:55.528Z"
+      }
+    },
+    {
+      "slug": "leaderboard-climb",
+      "title": "Leaderboard climb",
+      "description": "The new model slides into #1 and the rest shift down",
+      "page_url": "https://www.everestchris.com/components/leaderboard-climb",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/leaderboard-climb.zip?v=05a47b131e22",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/leaderboard-climb.html.txt?v=f94338b8ee9c",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1237002,
+      "files_count": 147,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "38-leaderboard-climb",
+        "name": "38-leaderboard-climb",
+        "createdAt": "2026-10-15T16:59:53.159Z"
+      }
+    },
+    {
+      "slug": "limit-reached",
+      "title": "Limit reached",
+      "description": "The usage bar hits the cap and the product&#x27;s real limit banner slides in with a reset countdown",
+      "page_url": "https://www.everestchris.com/components/limit-reached",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/limit-reached.zip?v=bec541534aa9",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/limit-reached.html.txt?v=7938b58f4a77",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 8025721,
+      "files_count": 142,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "90-limit-reached",
+        "name": "90-limit-reached",
+        "createdAt": "2026-10-16T08:30:42.274Z"
+      }
+    },
+    {
+      "slug": "live-deploy",
+      "title": "Live deploy",
+      "description": "Local preview, URL types in, live site opens, link copies",
+      "page_url": "https://www.everestchris.com/components/live-deploy",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/live-deploy.zip?v=864f98901d78",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/live-deploy.html.txt?v=71bd1c108b5e",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1171421,
+      "files_count": 132,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "21-live-deploy",
+        "name": "21-live-deploy",
+        "createdAt": "2026-10-15T16:59:48.034Z"
+      }
+    },
+    {
+      "slug": "memory-bank",
+      "title": "Memory bank",
+      "description": "The real memory surface: facts from a chat get saved into the memory list, then recalled in a new chat",
+      "page_url": "https://www.everestchris.com/components/memory-bank",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/memory-bank.zip?v=f96b05cbf8e5",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/memory-bank.html.txt?v=6db2f6345448",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1119035,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "30-memory-bank",
+        "name": "30-memory-bank",
+        "createdAt": "2026-10-15T16:59:50.675Z"
+      }
+    },
+    {
+      "slug": "model-card",
+      "title": "Model card",
+      "description": "Spec card: name, context, price in/out, date, availability chips",
+      "page_url": "https://www.everestchris.com/components/model-card",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/model-card.zip?v=030bff0d6b06",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/model-card.html.txt?v=f0cb8c98673f",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1112131,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "35-model-card",
+        "name": "35-model-card",
+        "createdAt": "2026-10-15T16:59:52.346Z"
+      }
+    },
+    {
+      "slug": "model-family",
+      "title": "Model family",
+      "description": "A lab&#x27;s model lineup as one clean spec picker: tiers side by side with speed, price and intelligence; one is marked recommended",
+      "page_url": "https://www.everestchris.com/components/model-family",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/model-family.zip?v=4eb208211ee8",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/model-family.html.txt?v=0caf636919ad",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1112979,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "33-model-family",
+        "name": "33-model-family",
+        "createdAt": "2026-10-15T16:59:51.602Z"
+      }
+    },
+    {
+      "slug": "model-lockup",
+      "title": "Model lockup",
+      "description": "Lab mark, model name, version number ticks into place",
+      "page_url": "https://www.everestchris.com/components/model-lockup",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/model-lockup.zip?v=35b9c800e0df",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/model-lockup.html.txt?v=79bd1763789e",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1110646,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "44-model-lockup",
+        "name": "44-model-lockup",
+        "createdAt": "2026-10-15T16:59:55.297Z"
+      }
+    },
+    {
+      "slug": "model-picker",
+      "title": "Model picker",
+      "description": "Model/effort dropdown opens, cursor picks, it locks in",
+      "page_url": "https://www.everestchris.com/components/model-picker",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/model-picker.zip?v=0bbee242a5ee",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/model-picker.html.txt?v=7e3ca71545a9",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1113004,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "03-model-picker",
+        "name": "03-model-picker",
+        "createdAt": "2026-10-15T16:59:42.742Z"
+      }
+    },
+    {
+      "slug": "name-lower-third",
+      "title": "Name lower third",
+      "description": "Speaker/guest name and role over A-roll; a tasteful line, pill or accent bar that slides in and settles. AI context: the guest is an AI researcher; the name is a placeholder, e.g. &quot;Your Name \u00b7 Research Scientist, Agents&quot;",
+      "page_url": "https://www.everestchris.com/components/name-lower-third",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/name-lower-third.zip?v=88244c106ae4",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/name-lower-third.html.txt?v=2accaad52c02",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 13424759,
+      "files_count": 149,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "51-name-lower-third",
+        "name": "51-name-lower-third",
+        "createdAt": "2026-10-16T08:27:12.807Z"
+      }
+    },
+    {
+      "slug": "output-faceoff",
+      "title": "Output face-off",
+      "description": "Two results side by side under their wordmarks; the winner ticks, the loser dims",
+      "page_url": "https://www.everestchris.com/components/output-faceoff",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/output-faceoff.zip?v=b6cf04567176",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/output-faceoff.html.txt?v=5a8ce6730f8e",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1134368,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "40-output-faceoff",
+        "name": "40-output-faceoff",
+        "createdAt": "2026-10-15T16:59:53.861Z"
+      }
+    },
+    {
+      "slug": "own-video-card",
+      "title": "Own-video card",
+      "description": "Your past AI video as a YouTube watch-page card: &quot;remember when I tested GPT-6\u2026&quot;",
+      "page_url": "https://www.everestchris.com/components/own-video-card",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/own-video-card.zip?v=739f22069d4c",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/own-video-card.html.txt?v=bfe7e38baf21",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 9275351,
+      "files_count": 149,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "65-own-video-card",
+        "name": "65-own-video-card",
+        "createdAt": "2026-10-16T08:30:41.882Z"
+      }
+    },
+    {
+      "slug": "phone-recording-frame",
+      "title": "Phone recording frame",
+      "description": "A vertical phone capture of an AI app (ChatGPT voice, Grok, Gemini Live) centred in a bezel with clean sides",
+      "page_url": "https://www.everestchris.com/components/phone-recording-frame",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/phone-recording-frame.zip?v=f97d1b8e638c",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/phone-recording-frame.html.txt?v=1225c5d7ff30",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 7791163,
+      "files_count": 133,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "63-phone-recording-frame",
+        "name": "63-phone-recording-frame",
+        "createdAt": "2026-10-16T08:30:41.864Z"
+      }
+    },
+    {
+      "slug": "plan-cards",
+      "title": "Plan cards",
+      "description": "Subscription tiers; the one you need lifts",
+      "page_url": "https://www.everestchris.com/components/plan-cards",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/plan-cards.zip?v=92a693124ddb",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/plan-cards.html.txt?v=3849d70d16a2",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1109647,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "48-plan-cards",
+        "name": "48-plan-cards",
+        "createdAt": "2026-10-15T16:59:55.821Z"
+      }
+    },
+    {
+      "slug": "point-counter",
+      "title": "Point counter",
+      "description": "Corner badge counting through &quot;4 reasons Claude Code beat Codex this week&quot;",
+      "page_url": "https://www.everestchris.com/components/point-counter",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/point-counter.zip?v=eb572a092695",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/point-counter.html.txt?v=5c0203020550",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 16763604,
+      "files_count": 149,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "54-point-counter",
+        "name": "54-point-counter",
+        "createdAt": "2026-10-16T08:27:12.840Z"
+      }
+    },
+    {
+      "slug": "post-card",
+      "title": "Post card",
+      "description": "A real-style launch or reaction post with the key phrase highlighted and optional media",
+      "page_url": "https://www.everestchris.com/components/post-card",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/post-card.zip?v=382a58287e52",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/post-card.html.txt?v=a94608cd6d5b",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 7793963,
+      "files_count": 134,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "67-post-card",
+        "name": "67-post-card",
+        "createdAt": "2026-10-16T08:30:41.702Z"
+      }
+    },
+    {
+      "slug": "prompt-reveal",
+      "title": "Prompt reveal",
+      "description": "The full prompt, big and readable; key phrases light up as read",
+      "page_url": "https://www.everestchris.com/components/prompt-reveal",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/prompt-reveal.zip?v=24ea5f99ad10",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/prompt-reveal.html.txt?v=b800f58ff33a",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1114073,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "16-prompt-reveal",
+        "name": "16-prompt-reveal",
+        "createdAt": "2026-10-15T16:59:46.700Z"
+      }
+    },
+    {
+      "slug": "prompt-to-result",
+      "title": "Prompt to result",
+      "description": "Prompt card, arrow, the output under the product wordmark",
+      "page_url": "https://www.everestchris.com/components/prompt-to-result",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/prompt-to-result.zip?v=09a5dd14563f",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/prompt-to-result.html.txt?v=aba4601dc668",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1126270,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "15-prompt-to-result",
+        "name": "15-prompt-to-result",
+        "createdAt": "2026-10-15T16:59:46.511Z"
+      }
+    },
+    {
+      "slug": "rollout-chips",
+      "title": "Rollout chips",
+      "description": "Who gets it: tiers, regions, platforms light up",
+      "page_url": "https://www.everestchris.com/components/rollout-chips",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/rollout-chips.zip?v=f56a143f1bcd",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/rollout-chips.html.txt?v=2b3f07b44345",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1115219,
+      "files_count": 132,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "47-rollout-chips",
+        "name": "47-rollout-chips",
+        "createdAt": "2026-10-15T16:59:55.785Z"
+      }
+    },
+    {
+      "slug": "run-receipt",
+      "title": "Run receipt",
+      "description": "A receipt prints for one task: tokens, minutes, tool calls, total cost",
+      "page_url": "https://www.everestchris.com/components/run-receipt",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/run-receipt.zip?v=86b80da596d4",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/run-receipt.html.txt?v=4bae5220d28a",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1111251,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "50-run-receipt",
+        "name": "50-run-receipt",
+        "createdAt": "2026-10-15T16:59:56.934Z"
+      }
+    },
+    {
+      "slug": "same-prompt-race",
+      "title": "Same prompt race",
+      "description": "One prompt into two real app windows; timers run; finish order lands",
+      "page_url": "https://www.everestchris.com/components/same-prompt-race",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/same-prompt-race.zip?v=0f75058a9de8",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/same-prompt-race.html.txt?v=8f25bdf34414",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1121500,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "39-same-prompt-race",
+        "name": "39-same-prompt-race",
+        "createdAt": "2026-10-15T16:59:53.800Z"
+      }
+    },
+    {
+      "slug": "scheduled-run",
+      "title": "Scheduled run",
+      "description": "Week strip with recurring task pills firing on time",
+      "page_url": "https://www.everestchris.com/components/scheduled-run",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/scheduled-run.zip?v=98f4d0f906e0",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/scheduled-run.html.txt?v=4ebda531e4e7",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1111963,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "26-scheduled-run",
+        "name": "26-scheduled-run",
+        "createdAt": "2026-10-15T16:59:49.568Z"
+      }
+    },
+    {
+      "slug": "score-jump",
+      "title": "Score jump",
+      "description": "Old score, arrow, new score, delta counts up",
+      "page_url": "https://www.everestchris.com/components/score-jump",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/score-jump.zip?v=c6ad5d5fab54",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/score-jump.html.txt?v=d90dba32ed7a",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1111035,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "32-score-jump",
+        "name": "32-score-jump",
+        "createdAt": "2026-10-15T16:59:51.135Z"
+      }
+    },
+    {
+      "slug": "screen-zoom",
+      "title": "Screen zoom",
+      "description": "A screen recording of an AI tool with a smooth punch-in to one area and a ring on the target (the model picker, a tool call)",
+      "page_url": "https://www.everestchris.com/components/screen-zoom",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/screen-zoom.zip?v=25c67d984f01",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/screen-zoom.html.txt?v=e5d5c87051f9",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 7793331,
+      "files_count": 133,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "64-screen-zoom",
+        "name": "64-screen-zoom",
+        "createdAt": "2026-10-16T08:30:41.791Z"
+      }
+    },
+    {
+      "slug": "self-check-loop",
+      "title": "Self-check loop",
+      "description": "Agent screenshots its work, rings the bug, fixes it, ticks it",
+      "page_url": "https://www.everestchris.com/components/self-check-loop",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/self-check-loop.zip?v=859fa5cf80d7",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/self-check-loop.html.txt?v=a625d7bb08dc",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1122906,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "18-self-check-loop",
+        "name": "18-self-check-loop",
+        "createdAt": "2026-10-15T16:59:46.792Z"
+      }
+    },
+    {
+      "slug": "skill-install",
+      "title": "Skill install",
+      "description": "A SKILL.md card drops into the agent skills folder; a new ability lights up",
+      "page_url": "https://www.everestchris.com/components/skill-install",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/skill-install.zip?v=6659220401b4",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/skill-install.html.txt?v=6b3dce716c44",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1114808,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "29-skill-install",
+        "name": "29-skill-install",
+        "createdAt": "2026-10-15T16:59:50.625Z"
+      }
+    },
+    {
+      "slug": "source-tag",
+      "title": "Source tag",
+      "description": "Small corner credit for third-party AI footage, e.g. &quot;SOURCE: @OpenAI&quot; with the real favicon/mark",
+      "page_url": "https://www.everestchris.com/components/source-tag",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/source-tag.zip?v=fd50a6f7529b",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/source-tag.html.txt?v=df61dd990b32",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 29447353,
+      "files_count": 159,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "52-source-tag",
+        "name": "52-source-tag",
+        "createdAt": "2026-10-16T08:27:12.780Z"
+      }
+    },
+    {
+      "slug": "sourced-answer",
+      "title": "Sourced answer",
+      "description": "Answer builds line by line while numbered source chips pop in",
+      "page_url": "https://www.everestchris.com/components/sourced-answer",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/sourced-answer.zip?v=88a538211ed1",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/sourced-answer.html.txt?v=c431080d37b2",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1118071,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "11-sourced-answer",
+        "name": "11-sourced-answer",
+        "createdAt": "2026-10-15T16:59:44.557Z"
+      }
+    },
+    {
+      "slug": "spec-compare",
+      "title": "Spec compare",
+      "description": "Columns of price, context, speed, best-for with ticks",
+      "page_url": "https://www.everestchris.com/components/spec-compare",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/spec-compare.zip?v=75bd3611420b",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/spec-compare.html.txt?v=2e53af6e70b3",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1110789,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "41-spec-compare",
+        "name": "41-spec-compare",
+        "createdAt": "2026-10-15T16:59:53.930Z"
+      }
+    },
+    {
+      "slug": "split-screen",
+      "title": "Split screen",
+      "description": "Two clips side by side with a divider and labels: ChatGPT vs Claude running the same demo; then vs now",
+      "page_url": "https://www.everestchris.com/components/split-screen",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/split-screen.zip?v=7722cd358304",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/split-screen.html.txt?v=0a4c03062273",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 7830637,
+      "files_count": 135,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "62-split-screen",
+        "name": "62-split-screen",
+        "createdAt": "2026-10-16T08:30:41.813Z"
+      }
+    },
+    {
+      "slug": "subagent-fanout",
+      "title": "Sub-agent fan-out",
+      "description": "The coordinator agent&#x27;s live task list: parallel sub-agents appear as rows, each streams its status and ticks done, then a merged summary lands (a real product surface, not a node diagram)",
+      "page_url": "https://www.everestchris.com/components/subagent-fanout",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/subagent-fanout.zip?v=84d3f38d279b",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/subagent-fanout.html.txt?v=c1f8d5e96fca",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1118548,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "22-subagent-fanout",
+        "name": "22-subagent-fanout",
+        "createdAt": "2026-10-15T16:59:48.402Z"
+      }
+    },
+    {
+      "slug": "terminal-run",
+      "title": "Terminal run",
+      "description": "Agent CLI: task typed, Read/Edit/Bash tool calls tick by, diff summary, done line",
+      "page_url": "https://www.everestchris.com/components/terminal-run",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/terminal-run.zip?v=dae6e8b419d1",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/terminal-run.html.txt?v=3299155c57ea",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1115228,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "04-terminal-run",
+        "name": "04-terminal-run",
+        "createdAt": "2026-10-15T16:59:42.757Z"
+      }
+    },
+    {
+      "slug": "timestamp-chip",
+      "title": "Timestamp chip",
+      "description": "Date / relative-time context for a clip or launch, e.g. &quot;Sep 29, 2026 \u00b7 DevDay&quot;, &quot;3 days ago&quot;",
+      "page_url": "https://www.everestchris.com/components/timestamp-chip",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/timestamp-chip.zip?v=9709df140c50",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/timestamp-chip.html.txt?v=e46b30940c07",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 16753299,
+      "files_count": 149,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "56-timestamp-chip",
+        "name": "56-timestamp-chip",
+        "createdAt": "2026-10-16T08:27:12.841Z"
+      }
+    },
+    {
+      "slug": "token-counter",
+      "title": "Token counter",
+      "description": "A sentence splits into token chips while a counter climbs",
+      "page_url": "https://www.everestchris.com/components/token-counter",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/token-counter.zip?v=d4be1a07866a",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/token-counter.html.txt?v=83085d4db2fc",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1115681,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "37-token-counter",
+        "name": "37-token-counter",
+        "createdAt": "2026-10-15T16:59:52.828Z"
+      }
+    },
+    {
+      "slug": "usage-meter",
+      "title": "Usage meter",
+      "description": "The real usage panel: 5-hour and weekly bars fill to a percent",
+      "page_url": "https://www.everestchris.com/components/usage-meter",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/usage-meter.zip?v=7c26a3b0c63d",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/usage-meter.html.txt?v=a1db1f2fb9e5",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1111465,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "13-usage-meter",
+        "name": "13-usage-meter",
+        "createdAt": "2026-10-15T16:59:46.374Z"
+      }
+    },
+    {
+      "slug": "version-timeline",
+      "title": "Version timeline",
+      "description": "Model versions on a dated line, each with its key number",
+      "page_url": "https://www.everestchris.com/components/version-timeline",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/version-timeline.zip?v=3a782f2aacda",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/version-timeline.html.txt?v=5cfbc8544b1c",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1111887,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "34-version-timeline",
+        "name": "34-version-timeline",
+        "createdAt": "2026-10-15T16:59:52.277Z"
+      }
+    },
+    {
+      "slug": "voice-call",
+      "title": "Voice call",
+      "description": "Call screen with your agent: live waveform and captions of what it is doing",
+      "page_url": "https://www.everestchris.com/components/voice-call",
+      "zip_url": "https://ai-component-library-dun.vercel.app/projects/voice-call.zip?v=584f2cddf39a",
+      "code_url": "https://ai-component-library-dun.vercel.app/code/voice-call.html.txt?v=edd79c338d8b",
+      "variants": [
+        "0"
+      ],
+      "size_bytes": 1113496,
+      "files_count": 130,
+      "has_index": true,
+      "has_claude_md": false,
+      "has_readme": false,
+      "meta": {
+        "id": "14-voice-call",
+        "name": "14-voice-call",
+        "createdAt": "2026-10-15T16:59:46.391Z"
+      }
+    }
+  ]
+}

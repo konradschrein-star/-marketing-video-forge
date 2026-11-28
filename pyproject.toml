@@ -1,0 +1,22 @@
+[project]
+name = "marketing-video-forge"
+version = "0.1.0"
+description = "Standalone multi-style marketing & launch video forge (Content Forge V2 Format Symbiosis)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "librosa>=0.11.0",
+    "numpy>=1.26.0",
+    "pillow>=10.0.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+cfv2 = [
+    # Pin by git tag when syncing directly with Content Forge V2 hub (ADR-001 §2.10)
+    # "cf-genome @ git+ssh://git@github.com/konradschrein-star/content-forge-v2.git@cf-genome-v1.0.0#subdirectory=libs/cf-genome",
+]
+
+[tool.marketing_video_forge]
+format_id = "fmt_marketing-video-forge"
+subformats = ["syndicate-drama", "aura-meme", "motion-product-drop", "cinema-3d-launch"]

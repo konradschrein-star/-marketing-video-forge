@@ -1,0 +1,22 @@
+# Large media, renders, and caches
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.zip
+*.jpg
+*.jpeg
+*.png
+!brands/**/*.svg
+!components/everestchris/shared/logos/*.svg
+campaigns/**/out/
+campaigns/**/qa/
+campaigns/**/assets/
+campaigns/**/builds/
+node_modules/
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
