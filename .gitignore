@@ -1,3 +1,8 @@
+# Secrets & local env
+.env
+.env.*
+secrets/
+
 # Large media, renders, and caches
 *.mp4
 *.mov

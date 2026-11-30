@@ -42,6 +42,8 @@
     "brand_palette_strict": true,
     "contact_sheet_required": true,
     "attention_first_max_words_per_beat": 6,
-    "hook_clarity_under_1_5s": true
+    "hook_clarity_under_1_5s": true,
+    "text_contrast_scrim_required": true,
+    "max_cut_rate_safe_phrasing": true
   }
 }

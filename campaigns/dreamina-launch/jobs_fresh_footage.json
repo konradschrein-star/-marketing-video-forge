@@ -1,0 +1,50 @@
+[
+  {
+    "name": "v2_obsidian_ocean_horizon",
+    "kind": "video",
+    "model": "veo-3.1-lite",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "prompt": "Ultra-minimalist dark aerial glide over a calm black obsidian arctic ocean at twilight, subtle cool slate-blue horizon mist, slow hypnotic forward drone push. Clean dark negative space in center frame for crisp white typography. Photoreal digital cinema, anamorphic lens, zero neon, zero clutter, no text, no logos, no watermark."
+  },
+  {
+    "name": "v2_brushed_steel_monolith",
+    "kind": "video",
+    "model": "veo-3.1-lite",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "prompt": "Slow cinematic dolly around a monumental matte-black obsidian and brushed steel server monolith in a dark architectural gallery, subtle cool slate-blue rim light reflecting along sharp chamfered edges, atmospheric low fog. Photoreal, Apple hardware commercial lighting, zero neon, no text, no logos, no watermark."
+  },
+  {
+    "name": "v4_bleak_invoice_shredder",
+    "kind": "video",
+    "model": "veo-3.1-lite",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "prompt": "Moody slow-motion dark cinematography of heavy paper invoices and dollar bills swirling upward into dark smoke inside a dimly lit brutalist concrete room, desaturated cold charcoal shadows, dramatic overhead shaft of pale light. Photoreal 35mm cinema, zero neon, no readable text, no logos, no watermark."
+  },
+  {
+    "name": "v4_obsidian_vault_unlock",
+    "kind": "video",
+    "model": "veo-3.1-lite",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "prompt": "Slow-motion close-up of massive machined titanium vault gears rotating smoothly inside a pitch-black minimalist bunker, crisp white specular edge highlights and subtle cool slate-blue reflection on dark brushed metal. Photoreal cinema, rich contrast, zero neon, no text, no logos, no watermark."
+  },
+  {
+    "name": "v4_stealth_cockpit_night",
+    "kind": "video",
+    "model": "veo-3.1-lite",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "prompt": "Cinematic over-the-shoulder slow-motion shot from inside a dark matte-black stealth jet cockpit flying above a smooth layer of twilight clouds, subtle cool slate-blue instrument glow, calm unstoppable power. Photoreal cinema, clean dark composition, zero neon, no text, no logos, no watermark."
+  },
+  {
+    "name": "v4_quiet_penthouse_rain",
+    "kind": "video",
+    "model": "veo-3.1-lite",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "prompt": "Humble superior dark luxury cinematography: silhouette of a sleek minimalist obsidian desk with a single dark laptop facing floor-to-ceiling rain-streaked glass overlooking a misty midnight skyline in deep charcoal and cool slate-blue tones. Slow push-in, calm power, photoreal 35mm film, zero neon, no text, no logos, no watermark."
+  }
+]
