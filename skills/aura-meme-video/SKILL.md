@@ -30,7 +30,8 @@ Canonical playbook from `marketing-video-forge/subformats/aura-meme/` (proven on
 
 ## 3. Audio & Speech-Cutting Rules (`subformats/aura-meme/scripts/master.py`)
 
+- **MANDATORY Neural Vocal Isolation (`tools/isolate_vocals.py`):** Always run Demucs `htdemucs` vocal stem isolation on every Omni 1.2 dialogue clip BEFORE mixing so zero hallucinated Omni background music ever clashes with the `650 Hz` low-pass bed or drop track. Mute all montage clips (`audio_db=None`).
 - **Pre-Drop Music Bed:** Muffled through a `650 Hz` Butterworth low-pass filter and ducked under dialogue so voices stay crisp and tension builds subconsciously.
 - **Post-Drop Loudness Balance:** Full-range music sits at `DROP_DB = -5.0 dB` relative to raw peak (~`7 dB` above dialogue — punchy without blowing out ears).
-- **Tight 10 ms Vocal Cutting:** Reuse `tools/analyze_speech_cuts.py` with `GAP_SPLIT_S = 0.38 s`, `25 ms` raised-cosine fades on every dialogue slice, leveled loudness, and `PUNCH_ZOOM = 1.10` on intra-shot jump cuts.
+- **Natural Speech & Reaction Timing:** Use `tools/analyze_speech_cuts.py` with `25 ms` raised-cosine fades, leveled loudness, and always keep `0.15 s` head breath + enough post-punchline reaction tail so gags and physics breaks land cleanly before cutting (never chop off the final syllable or reaction).
 - **Visual QA Gate:** Before finalizing, verify every clip with `tools/audit_clips.py` (regenerate any shot where the physics break didn't visibly happen, e.g. missing levitation shadow gap, or where square cropping clipped the sign).

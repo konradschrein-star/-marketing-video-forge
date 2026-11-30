@@ -40,16 +40,20 @@ Every generated `8 s` Omni 1.2 clip MUST obey this contract (see `subformats/syn
 All scripts live in `C:\Projekte\marketing-video-forge\subformats\syndicate-drama\scripts\` and `tools/`:
 
 1. **Generate clips:** Author `build_jobs.py` → submit serially via `vps1_runner.py` (or `tools/generate_footage.py`).
-2. **Audit every clip (`tools/audit_clips.py` + `qa_and_cut.py`):**
+2. **MANDATORY Neural Vocal Isolation (`tools/isolate_vocals.py`) — NEVER SKIP:**
+   - **Never trust `"Strictly NO background music"` in an Omni prompt alone** — Omni 1.2 routinely leaks loud harmonic background music (up to `-2 dB` relative to dialogue!) that collides horribly with our soundtrack.
+   - Run `python tools/isolate_vocals.py --in-dir clips/ --out-dir clips_vocals_only/` (`htdemucs --two-stems=vocals`) on EVERY talking clip so 100% of hallucinated Omni background music is stripped before mixing.
+   - Mute ALL B-roll inserts (`use_clip_audio=False`) so zero B-roll synth/music leaks into the master mix.
+3. **Audit every clip (`tools/audit_clips.py` + `qa_and_cut.py`):**
    - Check luma (`YMIN/YMAX`) for blank/black renders.
    - Run Whisper transcription to verify spoken line accuracy and cut around mispronounced brand words or hallucinated logos.
    - Build the `10 ms` vocal-band speech cut map (`tools/analyze_speech_cuts.py` → `clips/speech_cut_map.json`).
-3. **Tight Dialogue Editing (`master_ads.py` + `master_6_videos.py`):**
-   - Automatically remove internal vocal silences longer than `GAP_SPLIT_S = 0.58 s`.
-   - Apply `PUNCH_ZOOM = 1.12` on alternating intra-shot slices so jump cuts read cleanly as a second camera angle.
-   - Speed up silent establishing / insert B-roll with frame blending (`tmix=frames=3,setpts=PTS/speed,fps=30`).
-   - Sidechain-duck the music bed under dialogue, then open full-range right on the Boss's reveal line.
-   - Burn crisp subtitles (spelling brand names accurately even if Omni slurs pronunciation) and append the branded end card.
-4. **L0 Verification (`tools/verify_delivery.py`):**
+4. **Natural Dramatic Editing — NEVER CUT SCENES EARLY (`remaster_clean.py` + `master_6_videos.py`):**
+   - **Keep single dramatic deliveries unbroken** (`is_contiguous` unbroken shots instead of aggressively jump-cutting every `0.58 s` dramatic pause!). Only split inside a shot when removing an explicitly dropped line/logo.
+   - Add natural **`head_pad = 0.15–0.18 s`** before the first word and generous **`tail_hold = 1.10–2.40 s`** AFTER the last word so the actor's cold glare, espresso-cup click, glove-tighten, squirt gag, or walkout lands cleanly before the cut.
+   - Speed up silent establishing / insert B-roll moderately (`2.0x` frame-blended `tmix=frames=3,setpts=PTS/speed,fps=30`, `1.6–2.0 s` duration) so establishing shots breathe instead of flashing past.
+   - Sidechain-duck the single clean soundtrack (`-12 dB`) under isolated vocals, then open full-range right on the Boss's reveal line.
+   - Display per-phrase synced burned-in subtitles cleanly inside each unbroken shot and append the branded end card (`2.8 s`).
+5. **L0 Verification (`tools/verify_delivery.py`):**
    - Verify `-14 LUFS`, `+faststart`, codec, and visually inspect the contact sheet before delivery.
    - Flag any copyrighted reference music tracks for clearance/swap before paid posting.
