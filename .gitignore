@@ -10,10 +10,10 @@
 *.png
 !brands/**/*.svg
 !components/everestchris/shared/logos/*.svg
-campaigns/**/out/
-campaigns/**/qa/
+campaigns/**/out*/
+campaigns/**/qa*/
 campaigns/**/assets/
-campaigns/**/builds/
+campaigns/**/builds*/
 node_modules/
 __pycache__/
 .venv/
