@@ -1,0 +1,286 @@
+[
+  {
+    "name": "t1_00_ext_trattoria",
+    "ad": 1,
+    "line": "",
+    "prompt": "Continuous unbroken 35mm anamorphic crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a quiet cobblestone street at night in gentle snowfall, warm amber light glowing through the tall frosted windows of an old trattoria. Slow cinematic tracking shot as a sleek black vintage sedan glides to a stop in the snow outside the trattoria, warm headlights slicing through snowflakes, no people speaking. Audio design: subtle natural room foley ONLY, no dialogue. Strictly NO background music, NO musical score.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t1_01_nephew_invoice",
+    "ad": 1,
+    "line": "Uncle, big news. Forty thousand dollars. Thirty videos. Agency quality.",
+    "subtitle_lines": [
+      "Uncle, big news.",
+      "$40,000. Thirty videos.",
+      "Agency quality."
+    ],
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a candlelit mahogany back room of an old trattoria at night, dark leather booth, crisp white tablecloth, snow falling softly past a fogged window, warm tungsten key light and deep filmic shadows. Medium two-shot across the white tablecloth: the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat sits calmly holding a tiny porcelain espresso cup while the nephew, a nervous 25-year-old slim man with slicked-back dark hair and a thin mustache, in a dark burgundy tailored blazer over an open-collar black shirt stands proudly beside the booth sliding a thick paper invoice onto the table. The nephew begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Uncle, big news. Forty thousand dollars. Thirty videos. Agency quality.\" Right after the final word, the boss slowly lowers his espresso cup onto the saucer with a sharp porcelain click and locks an ice-cold stare onto him, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t1_02_boss_forty",
+    "ad": 1,
+    "line": "Forty thousand dollars. For thirty videos. You are breaking my heart.",
+    "subtitle_lines": [
+      "$40,000.",
+      "For thirty videos.",
+      "You are breaking my heart."
+    ],
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a candlelit mahogany back room of an old trattoria at night, dark leather booth, crisp white tablecloth, snow falling softly past a fogged window, warm tungsten key light and deep filmic shadows. Tight cinematic close-up on the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat seated in the leather booth, warm candlelight on half his face, deep shadows on the other; the enforcer, a broad-shouldered 38-year-old bald man with a short dark beard and stoic expression, in a tailored black wool overcoat and black leather gloves stands motionless in soft focus behind him. The boss begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Forty thousand dollars. For thirty videos. You are breaking my heart.\" Right after the final word, the enforcer behind him slowly pulls his black leather glove tighter with an audible leather creak while the boss stays completely still, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t1_03_boss_tubeapi",
+    "ad": 1,
+    "line": "We use Tube A-P-I. One endpoint. Every model. Pennies a clip.",
+    "subtitle_lines": [
+      "We use TubeAPI.io.",
+      "One endpoint. Every model.",
+      "Pennies a clip."
+    ],
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a candlelit mahogany back room of an old trattoria at night, dark leather booth, crisp white tablecloth, snow falling softly past a fogged window, warm tungsten key light and deep filmic shadows. the enforcer, a broad-shouldered 38-year-old bald man with a short dark beard and stoic expression, in a tailored black wool overcoat and black leather gloves sets a slim unbranded matte-black laptop with a plain logo-free lid onto the white tablecloth and opens it; cool steel-blue screen light softly illuminates the face of the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat. The boss begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"We use Tube A-P-I. One endpoint. Every model. Pennies a clip.\" Right after the final word, the boss rotates the glowing laptop smoothly with two fingers toward the nephew with a calm, unbothered nod, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t1_04_broll_laptop_cash",
+    "ad": 1,
+    "line": "",
+    "prompt": "Continuous unbroken 35mm anamorphic crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a candlelit mahogany back room of an old trattoria at night, dark leather booth, crisp white tablecloth, snow falling softly past a fogged window, warm tungsten key light and deep filmic shadows. Slow smooth macro dolly-in on a slim unbranded matte-black laptop with a plain lid glowing with cool steel-blue light on a white tablecloth beside a tiny espresso cup and neat banded stacks of hundred-dollar bills, candle flames gently flickering, no people speaking. Audio design: subtle natural room foley ONLY, no dialogue. Strictly NO background music, NO musical score.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t1_05_nephew_contract",
+    "ad": 1,
+    "line": "Pennies? Uncle, I signed a twelve month retainer.",
+    "subtitle_lines": [
+      "Pennies?",
+      "Uncle, I signed a twelve-month retainer."
+    ],
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a candlelit mahogany back room of an old trattoria at night, dark leather booth, crisp white tablecloth, snow falling softly past a fogged window, warm tungsten key light and deep filmic shadows. Close-up on the nephew, a nervous 25-year-old slim man with slicked-back dark hair and a thin mustache, in a dark burgundy tailored blazer over an open-collar black shirt, his pale face lit from below by the cool steel-blue glow of a laptop screen, eyes wide with sudden dread. The nephew begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Pennies? Uncle, I signed a twelve month retainer.\" Right after the final word, he swallows hard, blinks rapidly, and slowly tugs at his shirt collar with two trembling fingers, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t1_06_boss_exit",
+    "ad": 1,
+    "line": "Cancel it. The family runs on Tube A-P-I now.",
+    "subtitle_lines": [
+      "Cancel it.",
+      "The family runs on TubeAPI.io now."
+    ],
+    "prompt": "Continuous unbroken 35mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a candlelit mahogany back room of an old trattoria at night, dark leather booth, crisp white tablecloth, snow falling softly past a fogged window, warm tungsten key light and deep filmic shadows. the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat rises smoothly from the booth, buttons his black cashmere overcoat, while the enforcer, a broad-shouldered 38-year-old bald man with a short dark beard and stoic expression, in a tailored black wool overcoat and black leather gloves opens the heavy wooden door to the snowy street. The boss begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Cancel it. The family runs on Tube A-P-I now.\" Right after the final word, the boss adjusts his collar and walks calmly out into the falling snow while the enforcer follows and closes the door behind them, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t2_00_broll_monitors",
+    "ad": 2,
+    "line": "",
+    "prompt": "Continuous unbroken 35mm anamorphic crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dim wood-paneled back office at night, a wall of twelve glowing steel-blue monitors in the background playing different YouTube video channels, a vintage brass desk lamp, warm mahogany and deep obsidian shadows. Slow wide tracking shot across a wall of twelve crisp steel-blue glowing monitors playing cinematic footage in dark unison inside a mahogany syndicate office, a vintage brass lamp glowing on a heavy desk, no people speaking. Audio design: subtle natural room foley ONLY, no dialogue. Strictly NO background music, NO musical score.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t2_01_book_hundred",
+    "ad": 2,
+    "line": "One hundred channels uploaded overnight. Twelve languages. Zero late edits.",
+    "subtitle_lines": [
+      "100 channels uploaded overnight.",
+      "Twelve languages.",
+      "Zero late edits."
+    ],
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dim wood-paneled back office at night, a wall of twelve glowing steel-blue monitors in the background playing different YouTube video channels, a vintage brass desk lamp, warm mahogany and deep obsidian shadows. Medium shot in front of the glowing monitor wall: the bookkeeper, a sharp 58-year-old woman with silver-streaked dark hair pulled into a tight bun, dark tortoiseshell glasses, wearing a tailored charcoal turtleneck under a dark blazer stands beside the mahogany desk closing a black leather ledger as the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat listens quietly from his leather chair. The bookkeeper begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"One hundred channels uploaded overnight. Twelve languages. Zero late edits.\" Right after the final word, she rests her hand firmly on the leather ledger and glances sharply over her glasses toward the nephew, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t2_02_nephew_actors",
+    "ad": 2,
+    "line": "Wait, Uncle. How many editors and voice actors do we even have?",
+    "subtitle_lines": [
+      "Wait, Uncle.",
+      "How many editors and voice actors",
+      "do we even have?"
+    ],
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dim wood-paneled back office at night, a wall of twelve glowing steel-blue monitors in the background playing different YouTube video channels, a vintage brass desk lamp, warm mahogany and deep obsidian shadows. Close-up on the nephew, a nervous 25-year-old slim man with slicked-back dark hair and a thin mustache, in a dark burgundy tailored blazer over an open-collar black shirt standing in the dim office, looking left and right in genuine confusion at the empty chairs and glowing monitor wall behind him. The nephew begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Wait, Uncle. How many editors and voice actors do we even have?\" Right after the final word, he cranes his neck peering toward the empty hallway door looking for a crew that does not exist, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t2_03_boss_zero",
+    "ad": 2,
+    "line": "Zero. One endpoint. Tube A-P-I. Every video. Every voice.",
+    "subtitle_lines": [
+      "Zero.",
+      "One endpoint. TubeAPI.io.",
+      "Every video. Every voice."
+    ],
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dim wood-paneled back office at night, a wall of twelve glowing steel-blue monitors in the background playing different YouTube video channels, a vintage brass desk lamp, warm mahogany and deep obsidian shadows. Tight cinematic close-up on the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat seated in the leather chair, warm brass desk lamp on one side and cool steel-blue monitor light on the other, completely serene. The boss begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Zero. One endpoint. Tube A-P-I. Every video. Every voice.\" Right after the final word, he calmly taps a single key on a matte-black laptop in front of him and leans back into the shadow, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t2_04_book_phone",
+    "ad": 2,
+    "line": "Boss. Channel forty-seven says he needs a weekend off.",
+    "subtitle_lines": [
+      "Boss.",
+      "Channel 47 says he needs a weekend off."
+    ],
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dim wood-paneled back office at night, a wall of twelve glowing steel-blue monitors in the background playing different YouTube video channels, a vintage brass desk lamp, warm mahogany and deep obsidian shadows. Medium close-up on the bookkeeper, a sharp 58-year-old woman with silver-streaked dark hair pulled into a tight bun, dark tortoiseshell glasses, wearing a tailored charcoal turtleneck under a dark blazer holding a heavy black vintage rotary telephone receiver to her ear beside the monitor wall, completely deadpan. The bookkeeper begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Boss. Channel forty-seven says he needs a weekend off.\" Right after the final word, she covers the mouthpiece with one hand and looks steadily across the room toward the boss waiting for his order, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t2_05_boss_apicall",
+    "ad": 2,
+    "line": "Channel forty-seven is an A-P-I call. Bruno.",
+    "subtitle_lines": [
+      "Channel 47 is an API call.",
+      "Bruno."
+    ],
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dim wood-paneled back office at night, a wall of twelve glowing steel-blue monitors in the background playing different YouTube video channels, a vintage brass desk lamp, warm mahogany and deep obsidian shadows. Medium two-shot: the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat sits calmly in the foreground while the enforcer, a broad-shouldered 38-year-old bald man with a short dark beard and stoic expression, in a tailored black wool overcoat and black leather gloves stands beside the wall of glowing steel-blue monitors behind him. The boss begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Channel forty-seven is an A-P-I call. Bruno.\" Right after the final word, the enforcer reaches calmly behind one glowing monitor and yanks the thick power cord out so that single screen snaps to black, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t2_06_book_nevermind",
+    "ad": 2,
+    "line": "Never mind. He says he loves weekends.",
+    "subtitle_lines": [
+      "Never mind.",
+      "He says he loves weekends."
+    ],
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dim wood-paneled back office at night, a wall of twelve glowing steel-blue monitors in the background playing different YouTube video channels, a vintage brass desk lamp, warm mahogany and deep obsidian shadows. Tight close-up on the bookkeeper, a sharp 58-year-old woman with silver-streaked dark hair pulled into a tight bun, dark tortoiseshell glasses, wearing a tailored charcoal turtleneck under a dark blazer holding the black rotary telephone receiver to her ear with one dark monitor clearly visible behind her shoulder. The bookkeeper begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Never mind. He says he loves weekends.\" Right after the final word, she sets the rotary receiver gently back into the cradle with a crisp click and returns calmly to writing in her ledger, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t3_00_ext_warehouse",
+    "ad": 3,
+    "line": "",
+    "prompt": "Continuous unbroken 35mm anamorphic crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. the wet cobblestone courtyard outside a massive dark brick warehouse at night in light rain, a single silver-blue streetlamp reflecting off puddles. Low cinematic push-in as a sleek dark SUV pulls up outside the steel warehouse door, headlights cutting through the misty rain, no people speaking. Audio design: subtle natural room foley ONLY, no dialogue. Strictly NO background music, NO musical score.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t3_01_guru_barge",
+    "ad": 3,
+    "line": "Where are the cameras? Where are the fifty editors? Where is the studio?",
+    "subtitle_lines": [
+      "Where are the cameras?",
+      "Where are the fifty editors?",
+      "Where is the studio?"
+    ],
+    "prompt": "Continuous unbroken 35mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a vast dark concrete warehouse at night, shafts of cold silver-blue moonlight through high industrial windows, a single unbranded matte-black laptop with a plain logo-free lid glowing softly on a steel crate in the center, neatly banded stacks of hundred-dollar bills in the shadows. the rival video agency founder, a flashy 34-year-old man with slicked-back dark hair in an expensive cream suit and tinted designer sunglasses, holding a folding reflector strides aggressively through the tall steel warehouse door looking wildly around the vast empty concrete floor in disbelief. The rival video agency founder begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Where are the cameras? Where are the fifty editors? Where is the studio?\" Right after the final word, he stops dead in his tracks staring down at the single glowing matte-black laptop sitting alone on a steel crate, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t3_02_broll_crate_laptop",
+    "ad": 3,
+    "line": "",
+    "prompt": "Continuous unbroken 35mm anamorphic crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a vast dark concrete warehouse at night, shafts of cold silver-blue moonlight through high industrial windows, a single unbranded matte-black laptop with a plain logo-free lid glowing softly on a steel crate in the center, neatly banded stacks of hundred-dollar bills in the shadows. Slow dramatic 35mm dolly-in on a single unbranded matte-black laptop with a plain logo-free lid glowing with cool steel-blue light atop a steel crate in the vast dark warehouse, stacks of neatly banded hundred-dollar bills resting beside it in moonlight, no people speaking. Audio design: subtle natural room foley ONLY, no dialogue. Strictly NO background music, NO musical score.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t3_03_boss_no_crew",
+    "ad": 3,
+    "line": "No cameras. No fifty editors. Just Tube A-P-I.",
+    "subtitle_lines": [
+      "No cameras.",
+      "No fifty editors.",
+      "Just TubeAPI.io."
+    ],
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a vast dark concrete warehouse at night, shafts of cold silver-blue moonlight through high industrial windows, a single unbranded matte-black laptop with a plain logo-free lid glowing softly on a steel crate in the center, neatly banded stacks of hundred-dollar bills in the shadows. the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat sits completely composed on a metal chair beside the steel crate, cool steel-blue light from the laptop illuminating his silver beard and charcoal overcoat. The boss begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"No cameras. No fifty editors. Just Tube A-P-I.\" Right after the final word, he presses the enter key slowly with one finger and looks up with a faint, cold smile, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t3_04_bruno_stamp",
+    "ad": 3,
+    "line": "One A-P-I key. Unlimited videos. Your agency is retired.",
+    "subtitle_lines": [
+      "One API key.",
+      "Unlimited videos.",
+      "Your agency is retired."
+    ],
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a vast dark concrete warehouse at night, shafts of cold silver-blue moonlight through high industrial windows, a single unbranded matte-black laptop with a plain logo-free lid glowing softly on a steel crate in the center, neatly banded stacks of hundred-dollar bills in the shadows. the enforcer, a broad-shouldered 38-year-old bald man with a short dark beard and stoic expression, in a tailored black wool overcoat and black leather gloves steps slowly out of the dark concrete shadows holding a bright neon-orange plastic toy water pistol dead-steady at waist height, completely serious and deadpan. The enforcer begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"One A-P-I key. Unlimited videos. Your agency is retired.\" Right after the final word, he squeezes the trigger once, shooting a single tiny comedic arc of water onto the dusty concrete floor without blinking, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t3_05_guru_beg",
+    "ad": 3,
+    "line": "Hold on. One endpoint renders all of this? Can I get a key?",
+    "subtitle_lines": [
+      "Hold on.",
+      "One endpoint renders all of this?",
+      "Can I get a key?"
+    ],
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a vast dark concrete warehouse at night, shafts of cold silver-blue moonlight through high industrial windows, a single unbranded matte-black laptop with a plain logo-free lid glowing softly on a steel crate in the center, neatly banded stacks of hundred-dollar bills in the shadows. Close-up on the rival video agency founder, a flashy 34-year-old man with slicked-back dark hair in an expensive cream suit and tinted designer sunglasses, holding a folding reflector in the cold silver-blue warehouse light, completely abandoning his swagger, pulling his tinted sunglasses off with stunned curiosity. The rival video agency founder begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Hold on. One endpoint renders all of this? Can I get a key?\" Right after the final word, he lowers his sunglasses slowly and leans forward eagerly, waiting like a student, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  },
+  {
+    "name": "t3_06_boss_close",
+    "ad": 3,
+    "line": "Tube A-P-I dot I-O. Bring your own laptop.",
+    "subtitle_lines": [
+      "tubeapi.io.",
+      "Bring your own laptop."
+    ],
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a vast dark concrete warehouse at night, shafts of cold silver-blue moonlight through high industrial windows, a single unbranded matte-black laptop with a plain logo-free lid glowing softly on a steel crate in the center, neatly banded stacks of hundred-dollar bills in the shadows. Tight iconic close-up on the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat standing in the moonlight of the warehouse, calmly shutting the matte-black unbranded laptop lid with one hand. The boss begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Tube A-P-I dot I-O. Bring your own laptop.\" Right after the final word, he tucks the closed matte-black laptop smoothly under his arm and turns away into the shadows, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, metal gun, cyan neon",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "aspect_ratio": "16:9"
+  }
+]

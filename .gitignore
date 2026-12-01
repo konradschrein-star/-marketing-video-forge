@@ -19,6 +19,10 @@ campaigns/**/out*/
 campaigns/**/qa*/
 campaigns/**/assets/
 campaigns/**/builds*/
+campaigns/**/clips*/
+campaigns/**/_work_*/
+campaigns/**/cards/
+*.jsonl
 node_modules/
 __pycache__/
 .venv/

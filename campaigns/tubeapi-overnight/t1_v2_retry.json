@@ -1,0 +1,12 @@
+[
+  {
+    "name": "t1_03_boss_tubeapi_v2",
+    "ad": 1,
+    "line": "We use Tube A-P-I. One endpoint. Every model. Pennies a clip.",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. A candlelit mahogany back room of an old trattoria at night, dark leather booth, crisp white tablecloth, snow falling softly past a fogged window, warm tungsten key light and deep filmic shadows. A slim completely unbranded matte-black laptop with a plain logo-free lid is ALREADY sitting open on the white tablecloth in front of the boss; cool steel-blue screen glow softly illuminates the face of the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat. Behind him in soft focus stands the enforcer, a broad-shouldered 38-year-old bald man with a short dark beard in a tailored black wool overcoat with hands folded calmly behind his back. The boss begins speaking immediately at frame zero with crisp, clear, authoritative deadpan delivery: \"We use Tube A-P-I. One endpoint. Every model. Pennies a clip.\" Right after the final word, the boss leans back slowly into the leather booth with a cold, unbothered nod while the steel-blue laptop screen glows in front of him, holding the commanding stare naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, hands moving laptop, deformed hands, extra fingers, apple logo, brand logo, watermark, subtitles, captions, text overlay, cyan neon"
+  }
+]

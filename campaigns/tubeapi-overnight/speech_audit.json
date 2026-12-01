@@ -1,0 +1,1827 @@
+{
+  "t1_01_nephew_invoice": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Uncle, big news. Forty thousand dollars. Thirty videos. Agency quality.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 6.8,
+    "transcript": "Uncle, big news, $40,000, 30 videos, agency quality.",
+    "words": [
+      {
+        "word": " Uncle,",
+        "start": 0.0,
+        "end": 0.78
+      },
+      {
+        "word": " big",
+        "start": 1.22,
+        "end": 1.44
+      },
+      {
+        "word": " news,",
+        "start": 1.44,
+        "end": 1.64
+      },
+      {
+        "word": " $40",
+        "start": 2.46,
+        "end": 2.68
+      },
+      {
+        "word": ",000,",
+        "start": 2.68,
+        "end": 3.08
+      },
+      {
+        "word": " 30",
+        "start": 4.26,
+        "end": 4.36
+      },
+      {
+        "word": " videos,",
+        "start": 4.36,
+        "end": 4.82
+      },
+      {
+        "word": " agency",
+        "start": 6.04,
+        "end": 6.36
+      },
+      {
+        "word": " quality.",
+        "start": 6.36,
+        "end": 6.8
+      }
+    ]
+  },
+  "c1_01_drowning": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Three thousand dollars this month. And I only got twelve videos.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.02,
+    "transcript": "$3,000 this month and I only got 12 videos",
+    "words": [
+      {
+        "word": " $3",
+        "start": 0.0,
+        "end": 0.5
+      },
+      {
+        "word": ",000",
+        "start": 0.5,
+        "end": 0.92
+      },
+      {
+        "word": " this",
+        "start": 0.92,
+        "end": 1.46
+      },
+      {
+        "word": " month",
+        "start": 1.46,
+        "end": 1.76
+      },
+      {
+        "word": " and",
+        "start": 1.76,
+        "end": 2.52
+      },
+      {
+        "word": " I",
+        "start": 2.52,
+        "end": 2.64
+      },
+      {
+        "word": " only",
+        "start": 2.64,
+        "end": 2.8
+      },
+      {
+        "word": " got",
+        "start": 2.8,
+        "end": 3.0
+      },
+      {
+        "word": " 12",
+        "start": 3.0,
+        "end": 3.3
+      },
+      {
+        "word": " videos",
+        "start": 3.3,
+        "end": 4.02
+      }
+    ]
+  },
+  "c1_02_piggybank": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Every single retry costs five bucks. I am literally going broke.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.38,
+    "transcript": "Every single retry costs five bucks. I am literally going broke.",
+    "words": [
+      {
+        "word": " Every",
+        "start": 0.0,
+        "end": 0.54
+      },
+      {
+        "word": " single",
+        "start": 0.54,
+        "end": 1.0
+      },
+      {
+        "word": " retry",
+        "start": 1.0,
+        "end": 1.48
+      },
+      {
+        "word": " costs",
+        "start": 1.48,
+        "end": 1.84
+      },
+      {
+        "word": " five",
+        "start": 1.84,
+        "end": 2.3
+      },
+      {
+        "word": " bucks.",
+        "start": 2.3,
+        "end": 2.56
+      },
+      {
+        "word": " I",
+        "start": 3.0,
+        "end": 3.1
+      },
+      {
+        "word": " am",
+        "start": 3.1,
+        "end": 3.22
+      },
+      {
+        "word": " literally",
+        "start": 3.22,
+        "end": 3.56
+      },
+      {
+        "word": " going",
+        "start": 3.56,
+        "end": 3.98
+      },
+      {
+        "word": " broke.",
+        "start": 3.98,
+        "end": 4.38
+      }
+    ]
+  },
+  "c1_03_discovery": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Wait. Tube A-P-I? Ten times cheaper?",
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.02,
+    "transcript": "Wait, tube API? 10 times cheaper?",
+    "words": [
+      {
+        "word": " Wait,",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": " tube",
+        "start": 0.88,
+        "end": 1.22
+      },
+      {
+        "word": " API?",
+        "start": 1.22,
+        "end": 1.38
+      },
+      {
+        "word": " 10",
+        "start": 2.32,
+        "end": 2.46
+      },
+      {
+        "word": " times",
+        "start": 2.46,
+        "end": 2.7
+      },
+      {
+        "word": " cheaper?",
+        "start": 2.7,
+        "end": 3.02
+      }
+    ]
+  },
+  "t1_03_boss_tubeapi": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "We use Tube A-P-I. One endpoint. Every model. Pennies a clip.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 7.2,
+    "transcript": "We use Tube API, one endpoint, every model. Penny's a clip.",
+    "words": [
+      {
+        "word": " We",
+        "start": 0.0,
+        "end": 0.96
+      },
+      {
+        "word": " use",
+        "start": 0.96,
+        "end": 1.16
+      },
+      {
+        "word": " Tube",
+        "start": 1.16,
+        "end": 1.4
+      },
+      {
+        "word": " API,",
+        "start": 1.4,
+        "end": 1.64
+      },
+      {
+        "word": " one",
+        "start": 2.54,
+        "end": 2.78
+      },
+      {
+        "word": " endpoint,",
+        "start": 2.78,
+        "end": 2.96
+      },
+      {
+        "word": " every",
+        "start": 4.16,
+        "end": 4.24
+      },
+      {
+        "word": " model.",
+        "start": 4.24,
+        "end": 4.7
+      },
+      {
+        "word": " Penny's",
+        "start": 6.5,
+        "end": 6.92
+      },
+      {
+        "word": " a",
+        "start": 6.92,
+        "end": 7.0
+      },
+      {
+        "word": " clip.",
+        "start": 7.0,
+        "end": 7.2
+      }
+    ]
+  },
+  "c1_04_king": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Now I make ten times the videos. And save ten times the money.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.6,
+    "transcript": "Now I make 10 times the videos and save 10 times the money.",
+    "words": [
+      {
+        "word": " Now",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "word": " I",
+        "start": 0.28,
+        "end": 0.46
+      },
+      {
+        "word": " make",
+        "start": 0.46,
+        "end": 0.62
+      },
+      {
+        "word": " 10",
+        "start": 0.62,
+        "end": 0.92
+      },
+      {
+        "word": " times",
+        "start": 0.92,
+        "end": 1.22
+      },
+      {
+        "word": " the",
+        "start": 1.22,
+        "end": 1.42
+      },
+      {
+        "word": " videos",
+        "start": 1.42,
+        "end": 1.68
+      },
+      {
+        "word": " and",
+        "start": 1.68,
+        "end": 2.36
+      },
+      {
+        "word": " save",
+        "start": 2.36,
+        "end": 2.62
+      },
+      {
+        "word": " 10",
+        "start": 2.62,
+        "end": 2.86
+      },
+      {
+        "word": " times",
+        "start": 2.86,
+        "end": 3.18
+      },
+      {
+        "word": " the",
+        "start": 3.18,
+        "end": 3.32
+      },
+      {
+        "word": " money.",
+        "start": 3.32,
+        "end": 3.6
+      }
+    ]
+  },
+  "c1_05_cta": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Stop burning cash making videos. Go to Tube A-P-I dot I-O.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.64,
+    "transcript": "Stop burning cash making videos. Go to tubeapi.io",
+    "words": [
+      {
+        "word": " Stop",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": " burning",
+        "start": 0.4,
+        "end": 0.72
+      },
+      {
+        "word": " cash",
+        "start": 0.72,
+        "end": 1.08
+      },
+      {
+        "word": " making",
+        "start": 1.08,
+        "end": 1.36
+      },
+      {
+        "word": " videos.",
+        "start": 1.36,
+        "end": 1.88
+      },
+      {
+        "word": " Go",
+        "start": 2.64,
+        "end": 2.68
+      },
+      {
+        "word": " to",
+        "start": 2.68,
+        "end": 2.8
+      },
+      {
+        "word": " tubeapi",
+        "start": 2.8,
+        "end": 3.5
+      },
+      {
+        "word": ".io",
+        "start": 3.5,
+        "end": 4.64
+      }
+    ]
+  },
+  "t1_00_ext_trattoria": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": false,
+    "expected_line": ""
+  },
+  "t1_02_boss_forty": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Forty thousand dollars. For thirty videos. You are breaking my heart.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 5.34,
+    "transcript": "$40,000. For 30 videos, you are breaking my heart.",
+    "words": [
+      {
+        "word": " $40",
+        "start": 0.0,
+        "end": 0.76
+      },
+      {
+        "word": ",000.",
+        "start": 0.76,
+        "end": 1.42
+      },
+      {
+        "word": " For",
+        "start": 2.32,
+        "end": 2.82
+      },
+      {
+        "word": " 30",
+        "start": 2.82,
+        "end": 3.1
+      },
+      {
+        "word": " videos,",
+        "start": 3.1,
+        "end": 3.62
+      },
+      {
+        "word": " you",
+        "start": 4.3,
+        "end": 4.44
+      },
+      {
+        "word": " are",
+        "start": 4.44,
+        "end": 4.52
+      },
+      {
+        "word": " breaking",
+        "start": 4.52,
+        "end": 4.76
+      },
+      {
+        "word": " my",
+        "start": 4.76,
+        "end": 5.06
+      },
+      {
+        "word": " heart.",
+        "start": 5.06,
+        "end": 5.34
+      }
+    ]
+  },
+  "t1_04_broll_laptop_cash": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": false,
+    "expected_line": ""
+  },
+  "c1_03_discovery_v2": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Wait. Tube A-P-I? Ten times cheaper?",
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.92,
+    "transcript": "Wait, tube API? 10 times cheaper?",
+    "words": [
+      {
+        "word": " Wait,",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": " tube",
+        "start": 1.4,
+        "end": 1.4
+      },
+      {
+        "word": " API?",
+        "start": 1.4,
+        "end": 1.82
+      },
+      {
+        "word": " 10",
+        "start": 3.18,
+        "end": 3.28
+      },
+      {
+        "word": " times",
+        "start": 3.28,
+        "end": 3.56
+      },
+      {
+        "word": " cheaper?",
+        "start": 3.56,
+        "end": 3.92
+      }
+    ]
+  },
+  "c1_04_king_v2": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Now I make ten times the videos. And save ten times the money.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.14,
+    "transcript": "Now I make 10 times the videos and save 10 times the money.",
+    "words": [
+      {
+        "word": " Now",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": " I",
+        "start": 0.32,
+        "end": 0.48
+      },
+      {
+        "word": " make",
+        "start": 0.48,
+        "end": 0.62
+      },
+      {
+        "word": " 10",
+        "start": 0.62,
+        "end": 0.9
+      },
+      {
+        "word": " times",
+        "start": 0.9,
+        "end": 1.24
+      },
+      {
+        "word": " the",
+        "start": 1.24,
+        "end": 1.42
+      },
+      {
+        "word": " videos",
+        "start": 1.42,
+        "end": 1.68
+      },
+      {
+        "word": " and",
+        "start": 1.68,
+        "end": 2.54
+      },
+      {
+        "word": " save",
+        "start": 2.54,
+        "end": 2.8
+      },
+      {
+        "word": " 10",
+        "start": 2.8,
+        "end": 3.1
+      },
+      {
+        "word": " times",
+        "start": 3.1,
+        "end": 3.48
+      },
+      {
+        "word": " the",
+        "start": 3.48,
+        "end": 3.62
+      },
+      {
+        "word": " money.",
+        "start": 3.62,
+        "end": 4.14
+      }
+    ]
+  },
+  "t1_05_nephew_contract": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Pennies? Uncle, I signed a twelve month retainer.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.2,
+    "transcript": "Pennies? Uncle, I signed a 12-month retainer.",
+    "words": [
+      {
+        "word": " Pennies?",
+        "start": 0.0,
+        "end": 0.94
+      },
+      {
+        "word": " Uncle,",
+        "start": 1.98,
+        "end": 2.34
+      },
+      {
+        "word": " I",
+        "start": 2.6,
+        "end": 2.7
+      },
+      {
+        "word": " signed",
+        "start": 2.7,
+        "end": 3.0
+      },
+      {
+        "word": " a",
+        "start": 3.0,
+        "end": 3.12
+      },
+      {
+        "word": " 12",
+        "start": 3.12,
+        "end": 3.38
+      },
+      {
+        "word": "-month",
+        "start": 3.38,
+        "end": 3.68
+      },
+      {
+        "word": " retainer.",
+        "start": 3.68,
+        "end": 4.2
+      }
+    ]
+  },
+  "t1_06_boss_exit": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Cancel it. The family runs on Tube A-P-I now.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.98,
+    "transcript": "Cancel it. The family runs on Tube API now.",
+    "words": [
+      {
+        "word": " Cancel",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": " it.",
+        "start": 0.64,
+        "end": 0.82
+      },
+      {
+        "word": " The",
+        "start": 1.8,
+        "end": 2.0
+      },
+      {
+        "word": " family",
+        "start": 2.0,
+        "end": 2.28
+      },
+      {
+        "word": " runs",
+        "start": 2.28,
+        "end": 2.62
+      },
+      {
+        "word": " on",
+        "start": 2.62,
+        "end": 2.84
+      },
+      {
+        "word": " Tube",
+        "start": 2.84,
+        "end": 3.06
+      },
+      {
+        "word": " API",
+        "start": 3.06,
+        "end": 3.56
+      },
+      {
+        "word": " now.",
+        "start": 3.56,
+        "end": 3.98
+      }
+    ]
+  },
+  "c1_05_cta_v2": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Stop burning cash making videos. Go to Tube A-P-I dot I-O.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.52,
+    "transcript": "Stop burning cash making videos. Go to tubeapi.io",
+    "words": [
+      {
+        "word": " Stop",
+        "start": 0.0,
+        "end": 0.42
+      },
+      {
+        "word": " burning",
+        "start": 0.42,
+        "end": 0.72
+      },
+      {
+        "word": " cash",
+        "start": 0.72,
+        "end": 1.06
+      },
+      {
+        "word": " making",
+        "start": 1.06,
+        "end": 1.36
+      },
+      {
+        "word": " videos.",
+        "start": 1.36,
+        "end": 1.88
+      },
+      {
+        "word": " Go",
+        "start": 2.52,
+        "end": 2.68
+      },
+      {
+        "word": " to",
+        "start": 2.68,
+        "end": 2.82
+      },
+      {
+        "word": " tubeapi",
+        "start": 2.82,
+        "end": 3.46
+      },
+      {
+        "word": ".io",
+        "start": 3.46,
+        "end": 4.52
+      }
+    ]
+  },
+  "t1_03_boss_tubeapi_v2": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "We use Tube A-P-I. One endpoint. Every model. Pennies a clip.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 6.74,
+    "transcript": "We use Tube API, one endpoint, every model. Penny's a clip.",
+    "words": [
+      {
+        "word": " We",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": " use",
+        "start": 0.62,
+        "end": 0.82
+      },
+      {
+        "word": " Tube",
+        "start": 0.82,
+        "end": 1.1
+      },
+      {
+        "word": " API,",
+        "start": 1.1,
+        "end": 1.36
+      },
+      {
+        "word": " one",
+        "start": 2.68,
+        "end": 2.76
+      },
+      {
+        "word": " endpoint,",
+        "start": 2.76,
+        "end": 2.98
+      },
+      {
+        "word": " every",
+        "start": 4.24,
+        "end": 4.36
+      },
+      {
+        "word": " model.",
+        "start": 4.36,
+        "end": 4.78
+      },
+      {
+        "word": " Penny's",
+        "start": 6.02,
+        "end": 6.46
+      },
+      {
+        "word": " a",
+        "start": 6.46,
+        "end": 6.54
+      },
+      {
+        "word": " clip.",
+        "start": 6.54,
+        "end": 6.74
+      }
+    ]
+  },
+  "c2_01_wallet_fire": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "My wallet is literally on fire. Just to render ten clips.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.46,
+    "transcript": "My wallet is literally on fire, just to render 10 clips.",
+    "words": [
+      {
+        "word": " My",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": " wallet",
+        "start": 0.4,
+        "end": 0.62
+      },
+      {
+        "word": " is",
+        "start": 0.62,
+        "end": 0.94
+      },
+      {
+        "word": " literally",
+        "start": 0.94,
+        "end": 1.28
+      },
+      {
+        "word": " on",
+        "start": 1.28,
+        "end": 1.64
+      },
+      {
+        "word": " fire,",
+        "start": 1.64,
+        "end": 2.04
+      },
+      {
+        "word": " just",
+        "start": 2.38,
+        "end": 2.54
+      },
+      {
+        "word": " to",
+        "start": 2.54,
+        "end": 2.66
+      },
+      {
+        "word": " render",
+        "start": 2.66,
+        "end": 2.86
+      },
+      {
+        "word": " 10",
+        "start": 2.86,
+        "end": 3.16
+      },
+      {
+        "word": " clips.",
+        "start": 3.16,
+        "end": 3.46
+      }
+    ]
+  },
+  "c2_02_stuck": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "I have a hundred video ideas. And zero budget left.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.42,
+    "transcript": "I have 100 video ideas and zero budget left.",
+    "words": [
+      {
+        "word": " I",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": " have",
+        "start": 0.34,
+        "end": 0.48
+      },
+      {
+        "word": " 100",
+        "start": 0.48,
+        "end": 0.74
+      },
+      {
+        "word": " video",
+        "start": 0.74,
+        "end": 1.18
+      },
+      {
+        "word": " ideas",
+        "start": 1.18,
+        "end": 1.74
+      },
+      {
+        "word": " and",
+        "start": 1.74,
+        "end": 2.46
+      },
+      {
+        "word": " zero",
+        "start": 2.46,
+        "end": 2.78
+      },
+      {
+        "word": " budget",
+        "start": 2.78,
+        "end": 3.1
+      },
+      {
+        "word": " left.",
+        "start": 3.1,
+        "end": 3.42
+      }
+    ]
+  },
+  "c2_03_spark": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Hold on. Tube A-P-I makes videos and images for pennies?",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.74,
+    "transcript": "Hold on. Tube API makes videos and images for pennies?",
+    "words": [
+      {
+        "word": " Hold",
+        "start": 0.0,
+        "end": 0.78
+      },
+      {
+        "word": " on.",
+        "start": 0.78,
+        "end": 0.94
+      },
+      {
+        "word": " Tube",
+        "start": 1.68,
+        "end": 1.68
+      },
+      {
+        "word": " API",
+        "start": 1.68,
+        "end": 1.98
+      },
+      {
+        "word": " makes",
+        "start": 1.98,
+        "end": 2.7
+      },
+      {
+        "word": " videos",
+        "start": 2.7,
+        "end": 3.06
+      },
+      {
+        "word": " and",
+        "start": 3.06,
+        "end": 3.4
+      },
+      {
+        "word": " images",
+        "start": 3.4,
+        "end": 3.74
+      },
+      {
+        "word": " for",
+        "start": 3.74,
+        "end": 4.1
+      },
+      {
+        "word": " pennies?",
+        "start": 4.1,
+        "end": 4.74
+      }
+    ]
+  },
+  "c2_04_mogul": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Ten times the content. A tenth of the bill. Every single day.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.56,
+    "transcript": "10 times the content, a tenth of the bill, every single day.",
+    "words": [
+      {
+        "word": " 10",
+        "start": 0.0,
+        "end": 0.3
+      },
+      {
+        "word": " times",
+        "start": 0.3,
+        "end": 0.62
+      },
+      {
+        "word": " the",
+        "start": 0.62,
+        "end": 0.84
+      },
+      {
+        "word": " content,",
+        "start": 0.84,
+        "end": 1.16
+      },
+      {
+        "word": " a",
+        "start": 2.04,
+        "end": 2.1
+      },
+      {
+        "word": " tenth",
+        "start": 2.1,
+        "end": 2.34
+      },
+      {
+        "word": " of",
+        "start": 2.34,
+        "end": 2.6
+      },
+      {
+        "word": " the",
+        "start": 2.6,
+        "end": 2.7
+      },
+      {
+        "word": " bill,",
+        "start": 2.7,
+        "end": 2.96
+      },
+      {
+        "word": " every",
+        "start": 3.46,
+        "end": 3.82
+      },
+      {
+        "word": " single",
+        "start": 3.82,
+        "end": 4.1
+      },
+      {
+        "word": " day.",
+        "start": 4.1,
+        "end": 4.56
+      }
+    ]
+  },
+  "c2_05_closer": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Save ten X. Make ten X more. Tube A-P-I dot I-O.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 5.44,
+    "transcript": "Save 10x. Make 10x more. TubeAPI.IO",
+    "words": [
+      {
+        "word": " Save",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": " 10x.",
+        "start": 0.36,
+        "end": 0.82
+      },
+      {
+        "word": " Make",
+        "start": 1.38,
+        "end": 1.56
+      },
+      {
+        "word": " 10x",
+        "start": 1.56,
+        "end": 2.18
+      },
+      {
+        "word": " more.",
+        "start": 2.18,
+        "end": 2.56
+      },
+      {
+        "word": " TubeAPI",
+        "start": 3.44,
+        "end": 4.42
+      },
+      {
+        "word": ".IO",
+        "start": 4.42,
+        "end": 5.44
+      }
+    ]
+  },
+  "t2_00_broll_monitors": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": false,
+    "expected_line": ""
+  },
+  "t2_01_book_hundred": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "One hundred channels uploaded overnight. Twelve languages. Zero late edits.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 7.18,
+    "transcript": "100 channels uploaded overnight, 12 languages, 0 late edits,",
+    "words": [
+      {
+        "word": " 100",
+        "start": 0.0,
+        "end": 0.84
+      },
+      {
+        "word": " channels",
+        "start": 0.84,
+        "end": 1.3
+      },
+      {
+        "word": " uploaded",
+        "start": 1.3,
+        "end": 1.7
+      },
+      {
+        "word": " overnight,",
+        "start": 1.7,
+        "end": 2.18
+      },
+      {
+        "word": " 12",
+        "start": 2.62,
+        "end": 3.82
+      },
+      {
+        "word": " languages,",
+        "start": 3.82,
+        "end": 4.32
+      },
+      {
+        "word": " 0",
+        "start": 5.44,
+        "end": 6.42
+      },
+      {
+        "word": " late",
+        "start": 6.42,
+        "end": 6.84
+      },
+      {
+        "word": " edits,",
+        "start": 6.84,
+        "end": 7.18
+      }
+    ]
+  },
+  "t2_02_nephew_actors": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Wait, Uncle. How many editors and voice actors do we even have?",
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.6,
+    "transcript": "Wait, Uncle, how many editors and voice actors do we even have?",
+    "words": [
+      {
+        "word": " Wait,",
+        "start": 0.0,
+        "end": 0.52
+      },
+      {
+        "word": " Uncle,",
+        "start": 0.66,
+        "end": 0.74
+      },
+      {
+        "word": " how",
+        "start": 1.42,
+        "end": 1.64
+      },
+      {
+        "word": " many",
+        "start": 1.64,
+        "end": 1.76
+      },
+      {
+        "word": " editors",
+        "start": 1.76,
+        "end": 2.1
+      },
+      {
+        "word": " and",
+        "start": 2.1,
+        "end": 2.34
+      },
+      {
+        "word": " voice",
+        "start": 2.34,
+        "end": 2.5
+      },
+      {
+        "word": " actors",
+        "start": 2.5,
+        "end": 2.78
+      },
+      {
+        "word": " do",
+        "start": 2.78,
+        "end": 3.06
+      },
+      {
+        "word": " we",
+        "start": 3.06,
+        "end": 3.16
+      },
+      {
+        "word": " even",
+        "start": 3.16,
+        "end": 3.3
+      },
+      {
+        "word": " have?",
+        "start": 3.3,
+        "end": 3.6
+      }
+    ]
+  },
+  "t2_03_boss_zero": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Zero. One endpoint. Tube A-P-I. Every video. Every voice.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 6.94,
+    "transcript": "0.1 endpoint. Tube API. Every video. Every voice.",
+    "words": [
+      {
+        "word": " 0",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": ".1",
+        "start": 0.64,
+        "end": 1.58
+      },
+      {
+        "word": " endpoint.",
+        "start": 1.58,
+        "end": 1.98
+      },
+      {
+        "word": " Tube",
+        "start": 2.68,
+        "end": 3.0
+      },
+      {
+        "word": " API.",
+        "start": 3.0,
+        "end": 3.34
+      },
+      {
+        "word": " Every",
+        "start": 4.6,
+        "end": 4.6
+      },
+      {
+        "word": " video.",
+        "start": 4.6,
+        "end": 4.98
+      },
+      {
+        "word": " Every",
+        "start": 5.91,
+        "end": 6.58
+      },
+      {
+        "word": " voice.",
+        "start": 6.58,
+        "end": 6.94
+      }
+    ]
+  },
+  "t2_04_book_phone": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Boss. Channel forty-seven says he needs a weekend off.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.66,
+    "transcript": "Boss, Channel 47 says he needs a weekend off.",
+    "words": [
+      {
+        "word": " Boss,",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": " Channel",
+        "start": 1.24,
+        "end": 1.66
+      },
+      {
+        "word": " 47",
+        "start": 1.66,
+        "end": 2.06
+      },
+      {
+        "word": " says",
+        "start": 2.06,
+        "end": 2.56
+      },
+      {
+        "word": " he",
+        "start": 2.56,
+        "end": 2.76
+      },
+      {
+        "word": " needs",
+        "start": 2.76,
+        "end": 2.92
+      },
+      {
+        "word": " a",
+        "start": 2.92,
+        "end": 3.08
+      },
+      {
+        "word": " weekend",
+        "start": 3.08,
+        "end": 3.26
+      },
+      {
+        "word": " off.",
+        "start": 3.26,
+        "end": 3.66
+      }
+    ]
+  },
+  "t2_05_boss_apicall": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Channel forty-seven is an A-P-I call. Bruno.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 5.88,
+    "transcript": "Channel 47 is an API call. Bruno.",
+    "words": [
+      {
+        "word": " Channel",
+        "start": 0.0,
+        "end": 0.72
+      },
+      {
+        "word": " 47",
+        "start": 0.72,
+        "end": 1.26
+      },
+      {
+        "word": " is",
+        "start": 1.26,
+        "end": 1.88
+      },
+      {
+        "word": " an",
+        "start": 1.88,
+        "end": 2.0
+      },
+      {
+        "word": " API",
+        "start": 2.0,
+        "end": 2.22
+      },
+      {
+        "word": " call.",
+        "start": 2.22,
+        "end": 2.82
+      },
+      {
+        "word": " Bruno.",
+        "start": 5.3,
+        "end": 5.88
+      }
+    ]
+  },
+  "t2_06_book_nevermind": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Never mind. He says he loves weekends.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 2.26,
+    "transcript": "Never mind, he says he loves weekends.",
+    "words": [
+      {
+        "word": " Never",
+        "start": 0.0,
+        "end": 0.56
+      },
+      {
+        "word": " mind,",
+        "start": 0.56,
+        "end": 0.82
+      },
+      {
+        "word": " he",
+        "start": 1.2,
+        "end": 1.4
+      },
+      {
+        "word": " says",
+        "start": 1.4,
+        "end": 1.56
+      },
+      {
+        "word": " he",
+        "start": 1.56,
+        "end": 1.74
+      },
+      {
+        "word": " loves",
+        "start": 1.74,
+        "end": 1.9
+      },
+      {
+        "word": " weekends.",
+        "start": 1.9,
+        "end": 2.26
+      }
+    ]
+  },
+  "t3_00_ext_warehouse": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": false,
+    "expected_line": ""
+  },
+  "t3_01_guru_barge": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Where are the cameras? Where are the fifty editors? Where is the studio?",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.94,
+    "transcript": "Where are the cameras? Where are the 50 editors? Where is the studio?",
+    "words": [
+      {
+        "word": " Where",
+        "start": 0.0,
+        "end": 0.78
+      },
+      {
+        "word": " are",
+        "start": 0.78,
+        "end": 0.9
+      },
+      {
+        "word": " the",
+        "start": 0.9,
+        "end": 1.0
+      },
+      {
+        "word": " cameras?",
+        "start": 1.0,
+        "end": 1.24
+      },
+      {
+        "word": " Where",
+        "start": 2.22,
+        "end": 2.24
+      },
+      {
+        "word": " are",
+        "start": 2.24,
+        "end": 2.36
+      },
+      {
+        "word": " the",
+        "start": 2.36,
+        "end": 2.46
+      },
+      {
+        "word": " 50",
+        "start": 2.46,
+        "end": 2.7
+      },
+      {
+        "word": " editors?",
+        "start": 2.7,
+        "end": 3.06
+      },
+      {
+        "word": " Where",
+        "start": 4.26,
+        "end": 4.36
+      },
+      {
+        "word": " is",
+        "start": 4.36,
+        "end": 4.52
+      },
+      {
+        "word": " the",
+        "start": 4.52,
+        "end": 4.64
+      },
+      {
+        "word": " studio?",
+        "start": 4.64,
+        "end": 4.94
+      }
+    ]
+  },
+  "t3_02_broll_crate_laptop": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": false,
+    "expected_line": ""
+  },
+  "t3_03_boss_no_crew": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "No cameras. No fifty editors. Just Tube A-P-I.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.6,
+    "transcript": "No cameras, no 50 editors, just Tube API.",
+    "words": [
+      {
+        "word": " No",
+        "start": 0.0,
+        "end": 0.54
+      },
+      {
+        "word": " cameras,",
+        "start": 0.54,
+        "end": 0.8
+      },
+      {
+        "word": " no",
+        "start": 1.78,
+        "end": 1.94
+      },
+      {
+        "word": " 50",
+        "start": 1.94,
+        "end": 2.2
+      },
+      {
+        "word": " editors,",
+        "start": 2.2,
+        "end": 2.68
+      },
+      {
+        "word": " just",
+        "start": 3.78,
+        "end": 3.96
+      },
+      {
+        "word": " Tube",
+        "start": 3.96,
+        "end": 4.24
+      },
+      {
+        "word": " API.",
+        "start": 4.24,
+        "end": 4.6
+      }
+    ]
+  },
+  "t3_04_bruno_stamp": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "One A-P-I key. Unlimited videos. Your agency is retired.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.76,
+    "transcript": "One API key, unlimited videos. Your agency is retired.",
+    "words": [
+      {
+        "word": " One",
+        "start": 0.0,
+        "end": 0.76
+      },
+      {
+        "word": " API",
+        "start": 0.76,
+        "end": 1.06
+      },
+      {
+        "word": " key,",
+        "start": 1.06,
+        "end": 1.62
+      },
+      {
+        "word": " unlimited",
+        "start": 2.28,
+        "end": 2.5
+      },
+      {
+        "word": " videos.",
+        "start": 2.5,
+        "end": 3.12
+      },
+      {
+        "word": " Your",
+        "start": 3.78,
+        "end": 3.8
+      },
+      {
+        "word": " agency",
+        "start": 3.8,
+        "end": 4.12
+      },
+      {
+        "word": " is",
+        "start": 4.12,
+        "end": 4.44
+      },
+      {
+        "word": " retired.",
+        "start": 4.44,
+        "end": 4.76
+      }
+    ]
+  },
+  "t3_05_guru_beg": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Hold on. One endpoint renders all of this? Can I get a key?",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.68,
+    "transcript": "Hold on. One endpoint renders all of this. Can I get a key?",
+    "words": [
+      {
+        "word": " Hold",
+        "start": 0.0,
+        "end": 0.54
+      },
+      {
+        "word": " on.",
+        "start": 0.54,
+        "end": 0.7
+      },
+      {
+        "word": " One",
+        "start": 1.6,
+        "end": 1.62
+      },
+      {
+        "word": " endpoint",
+        "start": 1.62,
+        "end": 1.94
+      },
+      {
+        "word": " renders",
+        "start": 1.94,
+        "end": 2.44
+      },
+      {
+        "word": " all",
+        "start": 2.44,
+        "end": 2.84
+      },
+      {
+        "word": " of",
+        "start": 2.84,
+        "end": 2.96
+      },
+      {
+        "word": " this.",
+        "start": 2.96,
+        "end": 3.14
+      },
+      {
+        "word": " Can",
+        "start": 4.1,
+        "end": 4.22
+      },
+      {
+        "word": " I",
+        "start": 4.22,
+        "end": 4.3
+      },
+      {
+        "word": " get",
+        "start": 4.3,
+        "end": 4.42
+      },
+      {
+        "word": " a",
+        "start": 4.42,
+        "end": 4.48
+      },
+      {
+        "word": " key?",
+        "start": 4.48,
+        "end": 4.68
+      }
+    ]
+  },
+  "t3_06_boss_close": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Tube A-P-I dot I-O. Bring your own laptop.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.6,
+    "transcript": "tubeapi.io. Bring your own laptop.",
+    "words": [
+      {
+        "word": " tubeapi",
+        "start": 0.0,
+        "end": 0.6
+      },
+      {
+        "word": ".io.",
+        "start": 0.6,
+        "end": 1.92
+      },
+      {
+        "word": " Bring",
+        "start": 2.92,
+        "end": 3.02
+      },
+      {
+        "word": " your",
+        "start": 3.02,
+        "end": 3.18
+      },
+      {
+        "word": " own",
+        "start": 3.18,
+        "end": 3.32
+      },
+      {
+        "word": " laptop.",
+        "start": 3.32,
+        "end": 3.6
+      }
+    ]
+  }
+}

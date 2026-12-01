@@ -1,0 +1,32 @@
+[
+  {
+    "name": "c1_03_discovery_v2",
+    "reel": 1,
+    "line": "Wait. Tube A-P-I? Ten times cheaper?",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "9:16",
+    "prompt": "Continuous unbroken vertical 9:16 35mm macro stylized 3D clay-cinema shot, no scene cuts, full-frame cinema image edge to edge. A dim late-night creator bedroom suddenly transformed as a serene, luminous cool slate-blue light beam radiates softly from a plain unbranded matte-black laptop on a wooden desk covered in plain white paper invoice sheets. Vertical medium close-up on Billy, a hyper-detailed stylized 3D clay-cinema miniature character with a hilariously giant oversized round head three times normal proportion, wild messy dark hair, huge expressive eyes with dark circles, and a tiny body wearing a rumpled charcoal hoodie. His oversized face is bathed in calm silver-blue screen light as his jaw drops in pure awe. Billy begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Wait. Tube A-P-I? Ten times cheaper?\" Right after the final word, he taps one glowing slate-blue key with his tiny finger and a dramatic gust of cool wind sweeps all the plain white invoice papers cleanly off the desk into the air while his huge eyes sparkle wide with joy, holding the ecstatic expression to the end of the shot. Strictly NO banknotes, NO currency, NO Chinese money, NO text or subtitles on screen. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, banknotes, currency, chinese yuan, rmb, red money, subtitles, captions, text overlay, stray text, apple logo, brand logo, watermark, deformed hands, cyan neon"
+  },
+  {
+    "name": "c1_04_king_v2",
+    "reel": 1,
+    "line": "Now I make ten times the videos. And save ten times the money.",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "9:16",
+    "prompt": "Continuous unbroken vertical 9:16 35mm macro stylized 3D clay-cinema shot, no scene cuts, full-frame cinema image edge to edge. A sleek luxury dark obsidian studio lounge accented with calm cool slate-blue rim lighting, glowing miniature studio monitors playing crisp cinema scenes, and neat banded stacks of green US hundred-dollar bills beside a completely plain logo-free matte-black laptop. Vertical medium shot: Billy, a hyper-detailed stylized 3D clay-cinema miniature character with a hilariously giant oversized round head three times normal proportion, neatly styled dark hair, calm rested eyes behind sleek tiny dark sunglasses, and a tiny body wearing a crisp tailored dark charcoal jacket, leans back effortlessly in a miniature dark velvet armchair looking totally relaxed and triumphant. Billy begins speaking immediately at frame zero with smooth, relaxed, confident comedic delivery: \"Now I make ten times the videos. And save ten times the money.\" Right after the final word, he casually raises a tiny porcelain espresso cup, takes a smooth unbothered sip, and nods with supreme confidence, holding naturally to the end of the shot. Strictly NO text, NO captions, NO subtitles, NO floating letters, NO apple logo anywhere in frame. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, subtitles, captions, text overlay, floating words, stray letters, apple logo, brand logo, watermark, deformed hands, cyan neon"
+  },
+  {
+    "name": "c1_05_cta_v2",
+    "reel": 1,
+    "line": "Stop burning cash making videos. Go to Tube A-P-I dot I-O.",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "9:16",
+    "prompt": "Continuous unbroken vertical 9:16 85mm macro stylized 3D clay-cinema shot, no scene cuts, full-frame cinema image edge to edge. A sleek dark obsidian luxury lounge with warm key light and subtle refined cool slate-blue rim glow. Vertical punchy close-up: Billy, a hyper-detailed stylized 3D clay-cinema miniature character with a hilariously giant oversized round head three times normal proportion, neatly styled dark hair, calm confident eyes clearly visible above sleek tiny dark sunglasses already resting halfway down his nose, wearing a crisp tailored dark charcoal jacket. His hands stay down out of frame while speaking (do NOT touch the glasses). Billy begins speaking immediately at frame zero with charismatic, punchy deadpan delivery straight into the camera lens: \"Stop burning cash making videos. Go to Tube A-P-I dot I-O.\" Right after the final word, he gives one clean slow confident eyebrow raise and a charismatic deadpan smirk straight into the lens, holding cleanly to the end of the shot. Strictly NO text, NO subtitles, NO hands touching glasses. Audio design: crisp, close-mic expressive lip-synced English voice and subtle room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, hands touching glasses, clipping fingers, subtitles, captions, text overlay, watermark, deformed hands, cyan neon"
+  }
+]
