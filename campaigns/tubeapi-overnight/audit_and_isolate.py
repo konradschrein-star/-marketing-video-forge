@@ -88,7 +88,7 @@ def main() -> None:
     args = ap.parse_args()
 
     jobs: dict[str, Any] = {}
-    for jf in [CAMPAIGN / "jobs.json", CAMPAIGN / "character_jobs.json", CAMPAIGN / "c1_v2_retries.json", CAMPAIGN / "t1_v2_retry.json"]:
+    for jf in [CAMPAIGN / "jobs.json", CAMPAIGN / "character_jobs.json", CAMPAIGN / "c1_v2_retries.json", CAMPAIGN / "t1_v2_retry.json", CAMPAIGN / "wave1_continuity_fixes.json"]:
         if jf.exists():
             for j in json.loads(jf.read_text(encoding="utf-8")):
                 jobs[j["name"]] = j

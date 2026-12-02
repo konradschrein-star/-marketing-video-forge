@@ -1,0 +1,32 @@
+[
+  {
+    "name": "c1_04_king_v3",
+    "reel": 1,
+    "line": "Now I make ten times the videos. For a tenth of the cost.",
+    "aspect_ratio": "9:16",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken vertical 9:16 35mm macro stylized 3D clay-cinema shot, no scene cuts, full-frame cinema image edge to edge. A sleek luxury dark obsidian studio lounge accented with calm cool slate-blue rim lighting, dark studio screens softly glowing in the background, neat stacks of green US hundred-dollar bills resting beside a completely plain logo-free unbranded matte-black laptop on a dark table. Vertical medium shot: Billy, a hyper-detailed stylized 3D clay-cinema miniature character with a hilariously giant oversized round head three times normal proportion, neatly styled dark hair, calm rested eyes behind sleek tiny dark sunglasses, and a tiny body wearing a crisp tailored dark charcoal jacket, leans back effortlessly in a miniature dark velvet armchair looking totally relaxed and triumphant. Billy begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Now I make ten times the videos. For a tenth of the cost.\" Right after the final word, he gives a cool confident nod and raises a tiny dark ceramic espresso cup in a quick crisp toast, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, laptop logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese text"
+  },
+  {
+    "name": "c2_04_mogul_v2",
+    "reel": 2,
+    "line": "Ten times the content. A tenth of the bill. Every single day.",
+    "aspect_ratio": "9:16",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken vertical 9:16 35mm macro A24 tactile stop-motion felt-puppet cinema shot, no scene cuts, full-frame cinema image edge to edge. A luxurious miniature dark obsidian cinema studio accented with refined cool slate-blue rim light, a wall of tiny glowing cinema monitors playing scenes behind a miniature black director's chair. Vertical medium shot: Max, the exact same youthful handcrafted tactile wool-felt stop-motion puppet filmmaker with an oversized fuzzy slate-grey head, wild messy spiky silver wool tufts of hair, massive glossy round glass eyes with NO glasses at all, and tiny felt hands, now dressed up in a miniature tailored black velvet tuxedo jacket with a tiny black bow tie, sits proudly in the director's chair holding a tiny matte-black cinema clapperboard. Max begins speaking immediately at frame zero with crisp, expressive, energetic comedic timing: \"Ten times the content. A tenth of the bill. Every single day.\" Right after the final word, he snaps the tiny cinema clapperboard shut with a sharp crisp clap and grins proudly, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "glasses, eyeglasses, spectacles, elderly, old man, neat combed hair, background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, brand logo, UI overlay, deformed hands, blurry, low quality, cyan neon"
+  },
+  {
+    "name": "c2_05_closer_v2",
+    "reel": 2,
+    "line": "Save ten X. Make ten X more. Tube A-P-I dot I-O.",
+    "aspect_ratio": "9:16",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken vertical 9:16 85mm macro A24 tactile stop-motion felt-puppet cinema shot, no scene cuts, full-frame cinema image edge to edge. The luxurious dark obsidian miniature cinema studio with soft warm key light and subtle cool slate-blue rim light. Vertical tight macro close-up: Max, the exact same youthful handcrafted tactile wool-felt stop-motion puppet filmmaker with an oversized fuzzy slate-grey head, wild messy spiky silver wool tufts of hair, massive glossy round glass eyes with NO glasses at all, wearing a miniature tailored black velvet tuxedo jacket with a tiny black bow tie, leans his oversized fuzzy felt head close to the camera lens with a charismatic grin. Max begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Save ten X. Make ten X more. Tube A-P-I dot I-O.\" Right after the final word, he gives a crisp, charming two-finger director's salute right to the camera, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "negative_prompt": "glasses, eyeglasses, spectacles, elderly, old man, neat combed hair, background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, brand logo, UI overlay, deformed hands, blurry, low quality, cyan neon"
+  }
+]

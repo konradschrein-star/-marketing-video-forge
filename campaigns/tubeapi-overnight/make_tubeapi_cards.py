@@ -33,17 +33,25 @@ ENDCARDS = [
         "filename": "end_t2.png",
         "eyebrow": "THE FAMILY BUSINESS  ·  EPISODE II",
         "headline": "100 channels. Zero retainers.",
-        "subline": "Generate cinema video, voices, and avatars on demand at scale.",
+        "subline": "10x more video at 1/10th the cost. Generate cinema video, voices & avatars at scale.",
         "cta": "tubeapi.io",
-        "specs": ["OMNI 1.2 FLASH", "12+ LANGUAGES", "ZERO RETAINERS", "ONE ENDPOINT"],
+        "specs": ["10X LOWER COST", "12+ LANGUAGES", "ZERO RETAINERS", "ONE ENDPOINT"],
     },
     {
         "filename": "end_t3.png",
         "eyebrow": "THE FAMILY BUSINESS  ·  EPISODE III",
-        "headline": "No crew. Just one API key.",
-        "subline": "Production-grade AI video and studio workflows in a single call.",
+        "headline": "No crew. 10x cheaper.",
+        "subline": "Production-grade AI video, voices & studio workflows at 1/10th the cost.",
         "cta": "tubeapi.io",
-        "specs": ["POST /V1/VIDEO", "OMNI 1.2 FLASH", "VEO 3.1", "INSTANT ACCESS"],
+        "specs": ["10X LOWER COST", "POST /V1/VIDEO", "OMNI 1.2 FLASH", "VEO 3.1"],
+    },
+    {
+        "filename": "end_t4.png",
+        "eyebrow": "THE FAMILY BUSINESS  ·  EPISODE IV",
+        "headline": "200 ads overnight.<br/>Total bill: $56.",
+        "subline": "Every frontier video, image & voice model behind one endpoint. Pennies a clip.",
+        "cta": "tubeapi.io",
+        "specs": ["OMNI 1.2 FLASH", "VEO 3.1", "AVATARS", "PENNIES A CLIP"],
     },
     {
         "filename": "end_viral.png",
@@ -269,7 +277,7 @@ html, body {{
 def main() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge", headless=True)
-        page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=2)
         for card in ENDCARDS:
             html = build_endcard_html(card)
             page.set_content(html, wait_until="load")

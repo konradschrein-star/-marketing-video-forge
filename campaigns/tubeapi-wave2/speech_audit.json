@@ -1,0 +1,949 @@
+{
+  "w2_c3_01_overheated": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Two thousand bucks in render fees. My circuits are literally melting.",
+    "transcript": "2,000 bucks in render fees. My circuits are literally melting.",
+    "words": [
+      {
+        "word": " 2",
+        "start": 0.0,
+        "end": 0.3
+      },
+      {
+        "word": ",000",
+        "start": 0.3,
+        "end": 0.74
+      },
+      {
+        "word": " bucks",
+        "start": 0.74,
+        "end": 1.0
+      },
+      {
+        "word": " in",
+        "start": 1.0,
+        "end": 1.22
+      },
+      {
+        "word": " render",
+        "start": 1.22,
+        "end": 1.38
+      },
+      {
+        "word": " fees.",
+        "start": 1.38,
+        "end": 1.8
+      },
+      {
+        "word": " My",
+        "start": 2.4,
+        "end": 2.44
+      },
+      {
+        "word": " circuits",
+        "start": 2.44,
+        "end": 2.78
+      },
+      {
+        "word": " are",
+        "start": 2.78,
+        "end": 3.1
+      },
+      {
+        "word": " literally",
+        "start": 3.1,
+        "end": 3.6
+      },
+      {
+        "word": " melting.",
+        "start": 3.6,
+        "end": 4.04
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.04
+  },
+  "w2_c3_02_empty_jar": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Five bucks every single retry. I cannot even afford to experiment.",
+    "transcript": "5 bucks every single retry. I cannot even afford to experiment.",
+    "words": [
+      {
+        "word": " 5",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": " bucks",
+        "start": 0.32,
+        "end": 0.58
+      },
+      {
+        "word": " every",
+        "start": 0.58,
+        "end": 1.0
+      },
+      {
+        "word": " single",
+        "start": 1.0,
+        "end": 1.64
+      },
+      {
+        "word": " retry.",
+        "start": 1.64,
+        "end": 2.16
+      },
+      {
+        "word": " I",
+        "start": 2.96,
+        "end": 2.96
+      },
+      {
+        "word": " cannot",
+        "start": 2.96,
+        "end": 3.18
+      },
+      {
+        "word": " even",
+        "start": 3.18,
+        "end": 3.56
+      },
+      {
+        "word": " afford",
+        "start": 3.56,
+        "end": 3.82
+      },
+      {
+        "word": " to",
+        "start": 3.82,
+        "end": 4.1
+      },
+      {
+        "word": " experiment.",
+        "start": 4.1,
+        "end": 4.6
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.6
+  },
+  "w2_c3_03_plug_in": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Wait. Tube A-P-I renders cinema videos for pennies?",
+    "transcript": "Wait, Tube API renders cinema videos for pennies?",
+    "words": [
+      {
+        "word": " Wait,",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": " Tube",
+        "start": 0.88,
+        "end": 1.24
+      },
+      {
+        "word": " API",
+        "start": 1.24,
+        "end": 1.62
+      },
+      {
+        "word": " renders",
+        "start": 1.62,
+        "end": 2.26
+      },
+      {
+        "word": " cinema",
+        "start": 2.26,
+        "end": 2.68
+      },
+      {
+        "word": " videos",
+        "start": 2.68,
+        "end": 3.16
+      },
+      {
+        "word": " for",
+        "start": 3.16,
+        "end": 3.5
+      },
+      {
+        "word": " pennies?",
+        "start": 3.5,
+        "end": 4.08
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.08
+  },
+  "w2_c3_04_studio_king": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Now I render ten times the videos. For a tenth of the cost.",
+    "transcript": "Now I render 10 times the videos for a tenth of the cost.",
+    "words": [
+      {
+        "word": " Now",
+        "start": 0.0,
+        "end": 0.4
+      },
+      {
+        "word": " I",
+        "start": 0.4,
+        "end": 0.56
+      },
+      {
+        "word": " render",
+        "start": 0.56,
+        "end": 0.7
+      },
+      {
+        "word": " 10",
+        "start": 0.7,
+        "end": 1.1
+      },
+      {
+        "word": " times",
+        "start": 1.1,
+        "end": 1.36
+      },
+      {
+        "word": " the",
+        "start": 1.36,
+        "end": 1.58
+      },
+      {
+        "word": " videos",
+        "start": 1.58,
+        "end": 1.82
+      },
+      {
+        "word": " for",
+        "start": 1.82,
+        "end": 2.5
+      },
+      {
+        "word": " a",
+        "start": 2.5,
+        "end": 2.58
+      },
+      {
+        "word": " tenth",
+        "start": 2.58,
+        "end": 2.78
+      },
+      {
+        "word": " of",
+        "start": 2.78,
+        "end": 2.98
+      },
+      {
+        "word": " the",
+        "start": 2.98,
+        "end": 3.06
+      },
+      {
+        "word": " cost.",
+        "start": 3.06,
+        "end": 3.38
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.38
+  },
+  "w2_c3_05_cta": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Stop burning cash on video tools. Go to Tube A-P-I dot I-O.",
+    "transcript": "Stop burning cash on video tools. Go to tubeapi.io",
+    "words": [
+      {
+        "word": " Stop",
+        "start": 0.0,
+        "end": 0.64
+      },
+      {
+        "word": " burning",
+        "start": 0.64,
+        "end": 0.96
+      },
+      {
+        "word": " cash",
+        "start": 0.96,
+        "end": 1.28
+      },
+      {
+        "word": " on",
+        "start": 1.28,
+        "end": 1.58
+      },
+      {
+        "word": " video",
+        "start": 1.58,
+        "end": 1.76
+      },
+      {
+        "word": " tools.",
+        "start": 1.76,
+        "end": 2.22
+      },
+      {
+        "word": " Go",
+        "start": 2.74,
+        "end": 2.78
+      },
+      {
+        "word": " to",
+        "start": 2.78,
+        "end": 2.88
+      },
+      {
+        "word": " tubeapi",
+        "start": 2.88,
+        "end": 3.5
+      },
+      {
+        "word": ".io",
+        "start": 3.5,
+        "end": 4.5
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.5
+  },
+  "w2_c4_01_quote": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Fifteen thousand dollars? For five ads? And a six-week wait?",
+    "transcript": "$15,000 for five ads and a six week wait.",
+    "words": [
+      {
+        "word": " $15",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": ",000",
+        "start": 0.62,
+        "end": 1.2
+      },
+      {
+        "word": " for",
+        "start": 1.2,
+        "end": 2.62
+      },
+      {
+        "word": " five",
+        "start": 2.62,
+        "end": 3.04
+      },
+      {
+        "word": " ads",
+        "start": 3.04,
+        "end": 3.42
+      },
+      {
+        "word": " and",
+        "start": 3.42,
+        "end": 4.06
+      },
+      {
+        "word": " a",
+        "start": 4.06,
+        "end": 4.16
+      },
+      {
+        "word": " six",
+        "start": 4.16,
+        "end": 4.36
+      },
+      {
+        "word": " week",
+        "start": 4.36,
+        "end": 4.66
+      },
+      {
+        "word": " wait.",
+        "start": 4.66,
+        "end": 5.02
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 5.02
+  },
+  "w2_c4_02_twenty_hooks": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "I just wanted to test twenty hooks. Not sell my kidney.",
+    "transcript": "I just wanted to test 20 hooks, not sell my kidney.",
+    "words": [
+      {
+        "word": " I",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": " just",
+        "start": 0.34,
+        "end": 0.5
+      },
+      {
+        "word": " wanted",
+        "start": 0.5,
+        "end": 0.72
+      },
+      {
+        "word": " to",
+        "start": 0.72,
+        "end": 0.9
+      },
+      {
+        "word": " test",
+        "start": 0.9,
+        "end": 1.14
+      },
+      {
+        "word": " 20",
+        "start": 1.14,
+        "end": 1.52
+      },
+      {
+        "word": " hooks,",
+        "start": 1.52,
+        "end": 1.82
+      },
+      {
+        "word": " not",
+        "start": 2.3,
+        "end": 2.5
+      },
+      {
+        "word": " sell",
+        "start": 2.5,
+        "end": 2.76
+      },
+      {
+        "word": " my",
+        "start": 2.76,
+        "end": 2.98
+      },
+      {
+        "word": " kidney.",
+        "start": 2.98,
+        "end": 3.3
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.3
+  },
+  "w2_c4_03_switch": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Hold on. Tube A-P-I has every video model? For pennies a clip?",
+    "transcript": "Hold on, Tube API has every video model for pennies a clip?",
+    "words": [
+      {
+        "word": " Hold",
+        "start": 0.0,
+        "end": 0.34
+      },
+      {
+        "word": " on,",
+        "start": 0.34,
+        "end": 0.5
+      },
+      {
+        "word": " Tube",
+        "start": 1.22,
+        "end": 1.22
+      },
+      {
+        "word": " API",
+        "start": 1.22,
+        "end": 1.56
+      },
+      {
+        "word": " has",
+        "start": 1.56,
+        "end": 2.2
+      },
+      {
+        "word": " every",
+        "start": 2.2,
+        "end": 2.62
+      },
+      {
+        "word": " video",
+        "start": 2.62,
+        "end": 3.04
+      },
+      {
+        "word": " model",
+        "start": 3.04,
+        "end": 3.34
+      },
+      {
+        "word": " for",
+        "start": 3.34,
+        "end": 4.08
+      },
+      {
+        "word": " pennies",
+        "start": 4.08,
+        "end": 4.6
+      },
+      {
+        "word": " a",
+        "start": 4.6,
+        "end": 4.68
+      },
+      {
+        "word": " clip?",
+        "start": 4.68,
+        "end": 4.96
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.96
+  },
+  "w2_c4_04_fifty_ads": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Fifty ads before lunch. One tenth the budget.",
+    "transcript": "50 ads before lunch. One tenth the budget.",
+    "words": [
+      {
+        "word": " 50",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": " ads",
+        "start": 0.32,
+        "end": 0.62
+      },
+      {
+        "word": " before",
+        "start": 0.62,
+        "end": 0.96
+      },
+      {
+        "word": " lunch.",
+        "start": 0.96,
+        "end": 1.34
+      },
+      {
+        "word": " One",
+        "start": 2.52,
+        "end": 2.52
+      },
+      {
+        "word": " tenth",
+        "start": 2.52,
+        "end": 2.88
+      },
+      {
+        "word": " the",
+        "start": 2.88,
+        "end": 3.2
+      },
+      {
+        "word": " budget.",
+        "start": 3.2,
+        "end": 3.52
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.52
+  },
+  "w2_c4_05_cta": {
+    "duration": 8.042667,
+    "width": 720,
+    "height": 1280,
+    "is_talk": true,
+    "expected_line": "Make ten times more videos. Keep ninety percent of your cash. Tube A-P-I dot I-O.",
+    "transcript": "Make 10 times more videos. Keep 90% of your cash. Tube, tubeapi.io.",
+    "words": [
+      {
+        "word": " Make",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": " 10",
+        "start": 0.22,
+        "end": 0.58
+      },
+      {
+        "word": " times",
+        "start": 0.58,
+        "end": 0.92
+      },
+      {
+        "word": " more",
+        "start": 0.92,
+        "end": 1.24
+      },
+      {
+        "word": " videos.",
+        "start": 1.24,
+        "end": 1.54
+      },
+      {
+        "word": " Keep",
+        "start": 2.38,
+        "end": 2.38
+      },
+      {
+        "word": " 90",
+        "start": 2.38,
+        "end": 2.72
+      },
+      {
+        "word": "%",
+        "start": 2.72,
+        "end": 3.16
+      },
+      {
+        "word": " of",
+        "start": 3.16,
+        "end": 3.3
+      },
+      {
+        "word": " your",
+        "start": 3.3,
+        "end": 3.4
+      },
+      {
+        "word": " cash.",
+        "start": 3.4,
+        "end": 3.7
+      },
+      {
+        "word": " Tube,",
+        "start": 4.66,
+        "end": 4.66
+      },
+      {
+        "word": " tubeapi",
+        "start": 5.06,
+        "end": 6.0
+      },
+      {
+        "word": ".io.",
+        "start": 6.0,
+        "end": 6.92
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 6.92
+  },
+  "w2_m4_00_ext_rain": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": false,
+    "expected_line": ""
+  },
+  "w2_m4_01_nico_panic": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Uncle, our rival just launched forty video ads this morning.",
+    "transcript": "Uncle, our rival just launched 40 video ads this morning.",
+    "words": [
+      {
+        "word": " Uncle,",
+        "start": 0.0,
+        "end": 0.84
+      },
+      {
+        "word": " our",
+        "start": 1.42,
+        "end": 1.48
+      },
+      {
+        "word": " rival",
+        "start": 1.48,
+        "end": 1.76
+      },
+      {
+        "word": " just",
+        "start": 1.76,
+        "end": 1.98
+      },
+      {
+        "word": " launched",
+        "start": 1.98,
+        "end": 2.2
+      },
+      {
+        "word": " 40",
+        "start": 2.2,
+        "end": 2.62
+      },
+      {
+        "word": " video",
+        "start": 2.62,
+        "end": 3.02
+      },
+      {
+        "word": " ads",
+        "start": 3.02,
+        "end": 3.24
+      },
+      {
+        "word": " this",
+        "start": 3.24,
+        "end": 3.42
+      },
+      {
+        "word": " morning.",
+        "start": 3.42,
+        "end": 3.76
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.76
+  },
+  "w2_m4_02_don_howmuch": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Forty ads. Good for them. How much did they pay their agency?",
+    "transcript": "40 ads. Good for them. How much did they pay their agency?",
+    "words": [
+      {
+        "word": " 40",
+        "start": 0.0,
+        "end": 0.36
+      },
+      {
+        "word": " ads.",
+        "start": 0.36,
+        "end": 0.7
+      },
+      {
+        "word": " Good",
+        "start": 2.12,
+        "end": 2.3
+      },
+      {
+        "word": " for",
+        "start": 2.3,
+        "end": 2.48
+      },
+      {
+        "word": " them.",
+        "start": 2.48,
+        "end": 2.68
+      },
+      {
+        "word": " How",
+        "start": 3.96,
+        "end": 4.2
+      },
+      {
+        "word": " much",
+        "start": 4.2,
+        "end": 4.34
+      },
+      {
+        "word": " did",
+        "start": 4.34,
+        "end": 4.52
+      },
+      {
+        "word": " they",
+        "start": 4.52,
+        "end": 4.64
+      },
+      {
+        "word": " pay",
+        "start": 4.64,
+        "end": 4.82
+      },
+      {
+        "word": " their",
+        "start": 4.82,
+        "end": 5.02
+      },
+      {
+        "word": " agency?",
+        "start": 5.02,
+        "end": 5.46
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 5.46
+  },
+  "w2_m4_03_nico_sixty": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Sixty thousand dollars. And three months of production.",
+    "transcript": "$60,000 and three months of production.",
+    "words": [
+      {
+        "word": " $60",
+        "start": 0.0,
+        "end": 0.48
+      },
+      {
+        "word": ",000",
+        "start": 0.48,
+        "end": 0.88
+      },
+      {
+        "word": " and",
+        "start": 0.88,
+        "end": 2.2
+      },
+      {
+        "word": " three",
+        "start": 2.2,
+        "end": 2.44
+      },
+      {
+        "word": " months",
+        "start": 2.44,
+        "end": 2.64
+      },
+      {
+        "word": " of",
+        "start": 2.64,
+        "end": 2.82
+      },
+      {
+        "word": " production.",
+        "start": 2.82,
+        "end": 3.24
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 3.24
+  },
+  "w2_m4_04_don_launch": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Cute. Launch two hundred ads tonight. Run it through Tube A-P-I.",
+    "transcript": "Qt. Launch 200 ads tonight. Run it through Tube API.",
+    "words": [
+      {
+        "word": " Qt.",
+        "start": 0.0,
+        "end": 0.56
+      },
+      {
+        "word": " Launch",
+        "start": 1.42,
+        "end": 1.42
+      },
+      {
+        "word": " 200",
+        "start": 1.42,
+        "end": 1.88
+      },
+      {
+        "word": " ads",
+        "start": 1.88,
+        "end": 2.14
+      },
+      {
+        "word": " tonight.",
+        "start": 2.14,
+        "end": 2.48
+      },
+      {
+        "word": " Run",
+        "start": 3.24,
+        "end": 3.26
+      },
+      {
+        "word": " it",
+        "start": 3.26,
+        "end": 3.38
+      },
+      {
+        "word": " through",
+        "start": 3.38,
+        "end": 3.56
+      },
+      {
+        "word": " Tube",
+        "start": 3.56,
+        "end": 3.76
+      },
+      {
+        "word": " API.",
+        "start": 3.76,
+        "end": 4.16
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.16
+  },
+  "w2_m4_05_bruno_cost": {
+    "duration": 8.042667,
+    "width": 1280,
+    "height": 720,
+    "is_talk": true,
+    "expected_line": "Total bill. Fifty-six dollars. Sleep well.",
+    "transcript": "Total bill, $56. Sleep well.",
+    "words": [
+      {
+        "word": " Total",
+        "start": 0.0,
+        "end": 0.48
+      },
+      {
+        "word": " bill,",
+        "start": 0.48,
+        "end": 0.78
+      },
+      {
+        "word": " $56.",
+        "start": 1.7,
+        "end": 2.26
+      },
+      {
+        "word": " Sleep",
+        "start": 3.16,
+        "end": 4.02
+      },
+      {
+        "word": " well.",
+        "start": 4.02,
+        "end": 4.28
+      }
+    ],
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.28
+  }
+}

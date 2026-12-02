@@ -1,0 +1,223 @@
+[
+  {
+    "name": "w2_c3_01_overheated",
+    "group": "c3",
+    "aspect_ratio": "9:16",
+    "line": "Two thousand bucks in render fees. My circuits are literally melting.",
+    "subtitle_lines": [
+      "$2,000 in render fees.",
+      "My circuits are literally melting."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 35mm macro Pixar-meets-A24 miniature stop-motion cinema shot, no scene cuts, full-frame cinema image edge to edge. a dim cluttered dark wooden workshop bench at night with moody shadows, tiny coils of copper wire and crumpled plain white paper receipts scattered around. Vertical medium shot: Tim, a hyper-detailed handcrafted miniature 1950s retro brushed-tin wind-up robot with a hilariously giant oversized boxy vintage CRT television for a head, expressive glowing pixelated eyes on his curved glass TV face, a tiny brass wind-up key on his back, and scuffed tin arms with tiny mechanical pincer hands sits slumped at the dark workbench, his giant CRT TV face glowing stressed warm amber-red with tiny comical wisps of grey steam puffing out from his side vents as he stares into the camera. Tim begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Two thousand bucks in render fees. My circuits are literally melting.\" Right after the final word, a tiny puff of grey steam pops from the top of his CRT head and his mechanical arms flop down heavily onto the dark wood bench, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_c3_02_empty_jar",
+    "group": "c3",
+    "aspect_ratio": "9:16",
+    "line": "Five bucks every single retry. I cannot even afford to experiment.",
+    "subtitle_lines": [
+      "$5 every single retry.",
+      "I can't afford to experiment."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 50mm macro Pixar-meets-A24 miniature stop-motion cinema shot, no scene cuts, full-frame cinema image edge to edge. the dim dark wooden workshop bench lit softly by a muted warm tungsten desk lamp. Vertical tight close-up on Tim, a hyper-detailed handcrafted miniature 1950s retro brushed-tin wind-up robot with a hilariously giant oversized boxy vintage CRT television for a head, expressive glowing pixelated eyes on his curved glass TV face, a tiny brass wind-up key on his back, and scuffed tin arms with tiny mechanical pincer hands holding up a tiny clear glass jar containing just two lonely copper pennies, his giant CRT eyes drooping with tragic comedic despair. Tim begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Five bucks every single retry. I cannot even afford to experiment.\" Right after the final word, he gently shakes the tiny glass jar twice so the two pennies clink sadly inside, then sets it down and hangs his giant TV head low, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_c3_03_plug_in",
+    "group": "c3",
+    "aspect_ratio": "9:16",
+    "line": "Wait. Tube A-P-I renders cinema videos for pennies?",
+    "subtitle_lines": [
+      "Wait... TubeAPI.io",
+      "renders videos for pennies?"
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 50mm macro Pixar-meets-A24 miniature stop-motion cinema shot, no scene cuts, full-frame cinema image edge to edge. the dim dark wooden workbench suddenly bathed in a serene, luminous cool slate-blue light radiating from an open unbranded matte-black laptop sitting cleanly on the dark bench. Vertical medium close-up on Tim, a hyper-detailed handcrafted miniature 1950s retro brushed-tin wind-up robot with a hilariously giant oversized boxy vintage CRT television for a head, expressive glowing pixelated eyes on his curved glass TV face, a tiny brass wind-up key on his back, and scuffed tin arms with tiny mechanical pincer hands, holding a sleek braided cool slate-blue power cable plugged into the side of his giant CRT head as his entire screen shifts to calm luminous slate-blue with huge wide-eyed awe. Tim begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Wait. Tube A-P-I renders cinema videos for pennies?\" Right after the final word, his giant CRT screen sparkles brightly in cool slate-blue and his tiny metal top antenna springs straight upright with a crisp celebratory ping, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_c3_04_studio_king",
+    "group": "c3",
+    "aspect_ratio": "9:16",
+    "line": "Now I render ten times the videos. For a tenth of the cost.",
+    "subtitle_lines": [
+      "10x the videos.",
+      "A tenth of the cost."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 35mm macro Pixar-meets-A24 miniature stop-motion cinema shot, no scene cuts, full-frame cinema image edge to edge. a sleek dark obsidian luxury studio lounge accented with refined cool slate-blue rim lighting, dark matte monitors playing film scenes in the background and neat stacks of green US hundred-dollar bills beside an unbranded matte-black laptop on a dark charcoal desk. Vertical medium shot: Tim, a hyper-detailed sleek upgraded dark obsidian and brushed steel miniature robot with a hilariously giant oversized sleek matte-black retro-futuristic glass monitor head glowing serene cool slate-blue, calm confident expressive eyes behind miniature tinted dark sunglasses, and polished brushed-steel arms reclines effortlessly in a miniature dark leather director armchair looking completely relaxed and triumphant. Tim begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Now I render ten times the videos. For a tenth of the cost.\" Right after the final word, he casually lifts a tiny polished chrome oil-can espresso cup, takes a smooth unbothered sip, and gives a slow satisfied nod, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_c3_05_cta",
+    "group": "c3",
+    "aspect_ratio": "9:16",
+    "line": "Stop burning cash on video tools. Go to Tube A-P-I dot I-O.",
+    "subtitle_lines": [
+      "Stop burning cash.",
+      "Go to tubeapi.io."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 85mm macro Pixar-meets-A24 miniature stop-motion cinema shot, no scene cuts, full-frame cinema image edge to edge. the sleek dark obsidian luxury studio with warm key light and subtle refined cool slate-blue rim glow. Vertical punchy macro close-up: Tim, a hyper-detailed sleek upgraded dark obsidian and brushed steel miniature robot with a hilariously giant oversized sleek matte-black retro-futuristic glass monitor head glowing serene cool slate-blue, calm confident expressive eyes behind miniature tinted dark sunglasses, and polished brushed-steel arms leans his giant glowing slate-blue monitor head right toward the camera lens with a charismatic confident smile. Tim begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Stop burning cash on video tools. Go to Tube A-P-I dot I-O.\" Right after the final word, he gives one crisp deadpan wink on his glass screen and raises a confident two-finger chrome salute, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_c4_01_quote",
+    "group": "c4",
+    "aspect_ratio": "9:16",
+    "line": "Fifteen thousand dollars? For five ads? And a six-week wait?",
+    "subtitle_lines": [
+      "$15,000 for five ads?",
+      "And a six-week wait?"
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 35mm macro stylized 3D clay-cinema shot, no scene cuts, full-frame cinema image edge to edge. a dim cramped late-night creator studio with moody shadows and a dark matte charcoal wooden desk. Vertical medium shot: Billy, a hyper-detailed stylized 3D clay-cinema miniature character with a hilariously giant oversized round head three times normal proportion, wild messy dark hair, huge expressive exhausted eyes with dark circles, and a tiny slumped body wearing a rumpled charcoal hoodie sits at the dark charcoal desk holding a single plain folded white paper quote in his tiny hands, his giant exhausted eyes bulging out in total disbelief straight at the camera. Billy begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Fifteen thousand dollars? For five ads? And a six-week wait?\" Right after the final word, his giant oversized jaw drops wide open in shock and the plain paper slips cleanly out of his tiny hands down out of frame, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_c4_02_twenty_hooks",
+    "group": "c4",
+    "aspect_ratio": "9:16",
+    "line": "I just wanted to test twenty hooks. Not sell my kidney.",
+    "subtitle_lines": [
+      "I just wanted to test 20 hooks.",
+      "Not sell my kidney."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 50mm macro stylized 3D clay-cinema shot, no scene cuts, full-frame cinema image edge to edge. the dim dark charcoal desk lit softly from one side by an open unbranded matte-black laptop with a subtle reddish warning glow. Vertical close-up on Billy, a hyper-detailed stylized 3D clay-cinema miniature character with a hilariously giant oversized round head three times normal proportion, wild messy dark hair, huge expressive exhausted eyes with dark circles, and a tiny slumped body wearing a rumpled charcoal hoodie clutching his tiny hands against his giant stressed clay forehead, exhausted dark circles under his massive eyes. Billy begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"I just wanted to test twenty hooks. Not sell my kidney.\" Right after the final word, he lets out a heavy dramatic sigh and slowly flops his giant oversized forehead down onto his crossed tiny arms on the dark desk, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_c4_03_switch",
+    "group": "c4",
+    "aspect_ratio": "9:16",
+    "line": "Hold on. Tube A-P-I has every video model? For pennies a clip?",
+    "subtitle_lines": [
+      "Hold on... TubeAPI.io",
+      "has every model for pennies?"
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 50mm macro stylized 3D clay-cinema shot, no scene cuts, full-frame cinema image edge to edge. the dim creator studio transformed by a serene, luminous cool slate-blue glow radiating cleanly from an already-open unbranded matte-black laptop on the dark charcoal desk. Vertical medium close-up on Billy, a hyper-detailed stylized 3D clay-cinema miniature character with a hilariously giant oversized round head three times normal proportion, wild messy dark hair, huge expressive exhausted eyes with dark circles, and a tiny slumped body wearing a rumpled charcoal hoodie, his oversized clay face bathed in cool slate-blue light as his dark eye circles soften and his giant eyes light up in pure realization. Billy begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Hold on. Tube A-P-I has every video model? For pennies a clip?\" Right after the final word, he reaches out with one tiny index finger, taps a single glowing key cleanly, and breaks into a huge triumphant grin, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_c4_04_fifty_ads",
+    "group": "c4",
+    "aspect_ratio": "9:16",
+    "line": "Fifty ads before lunch. One tenth the budget.",
+    "subtitle_lines": [
+      "50 ads before lunch.",
+      "One tenth the budget."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 35mm macro stylized 3D clay-cinema shot, no scene cuts, full-frame cinema image edge to edge. a sleek dark obsidian luxury cinema lounge accented with calm cool slate-blue rim lighting, dark studio screens softly glowing in the background and neat stacks of green US hundred-dollar bills beside an unbranded matte-black laptop on a dark obsidian table. Vertical medium shot: Billy, a hyper-detailed stylized 3D clay-cinema miniature character with a hilariously giant oversized round head three times normal proportion, neatly styled dark hair, calm rested eyes behind sleek tiny dark sunglasses, and a tiny body wearing a crisp tailored dark charcoal jacket leans back smoothly in a miniature dark leather armchair looking effortlessly rich and unbothered. Billy begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Fifty ads before lunch. One tenth the budget.\" Right after the final word, he calmly raises a tiny dark matte ceramic espresso cup in a subtle toast toward the camera with a cool confident smirk, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_c4_05_cta",
+    "group": "c4",
+    "aspect_ratio": "9:16",
+    "line": "Make ten times more videos. Keep ninety percent of your cash. Tube A-P-I dot I-O.",
+    "subtitle_lines": [
+      "Make 10x more videos.",
+      "Keep 90% of your cash.",
+      "tubeapi.io"
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, apple logo, brand logo, UI overlay, rounded corners, border frame, deformed hands, extra fingers, blurry, low quality, cyan neon, red banknotes, chinese characters",
+    "prompt": "Continuous unbroken vertical 9:16 85mm macro stylized 3D clay-cinema shot, no scene cuts, full-frame cinema image edge to edge. the sleek dark obsidian lounge with warm studio key light and subtle refined cool slate-blue rim glow. Vertical punchy close-up: Billy, a hyper-detailed stylized 3D clay-cinema miniature character with a hilariously giant oversized round head three times normal proportion, neatly styled dark hair, calm rested eyes behind sleek tiny dark sunglasses, and a tiny body wearing a crisp tailored dark charcoal jacket leans his giant oversized head smoothly toward the camera lens, nudging his tiny dark sunglasses down his nose with effortless charisma. Billy begins speaking immediately at frame zero with crisp, expressive, punchy comedic timing: \"Make ten times more videos. Keep ninety percent of your cash. Tube A-P-I dot I-O.\" Right after the final word, he gives one crisp deadpan wink and a smooth confident nod directly to the lens, holding naturally to the end of the shot. Audio design: crisp, close-mic expressive lip-synced English voice and subtle tactile foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_m4_00_ext_rain",
+    "group": "m4",
+    "aspect_ratio": "16:9",
+    "line": "",
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, white tablecloth, cyan neon",
+    "prompt": "Continuous unbroken 35mm anamorphic crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. A dark wet cobblestone European alley at night in steady rain, warm amber glow spilling from the tall mahogany windows of an old espresso bar. Low slow cinematic tracking shot as a black luxury sedan pulls smoothly to the curb, headlights glinting across rain puddles, no people speaking. Audio design: subtle natural rain and street foley ONLY, no dialogue. Strictly NO background music, NO musical score.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_m4_01_nico_panic",
+    "group": "m4",
+    "aspect_ratio": "16:9",
+    "line": "Uncle, our rival just launched forty video ads this morning.",
+    "subtitle_lines": [
+      "Uncle, our rival just launched",
+      "forty video ads this morning."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, white tablecloth, cyan neon",
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dimly lit private dark walnut wood booth inside an old European espresso bar at night, bare dark polished mahogany tabletop with NO white tablecloth, rain streaking down tall dark windows, warm low tungsten sconce light and deep obsidian filmic shadows. Medium two-shot across the bare dark polished mahogany table: the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat sits completely calm holding a tiny matte-black espresso cup while the nephew, a nervous 25-year-old slim man with slicked-back dark hair and a thin mustache, in a dark burgundy tailored blazer over an open-collar black shirt leans in breathlessly clutching his dark smartphone. The nephew begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Uncle, our rival just launched forty video ads this morning.\" Right after the final word, the boss does not flinch at all, calmly setting his tiny matte-black espresso cup down onto the dark walnut table with a quiet click, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_m4_02_don_howmuch",
+    "group": "m4",
+    "aspect_ratio": "16:9",
+    "line": "Forty ads. Good for them. How much did they pay their agency?",
+    "subtitle_lines": [
+      "Forty ads. Good for them.",
+      "How much did they pay their agency?"
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, white tablecloth, cyan neon",
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dimly lit private dark walnut wood booth inside an old European espresso bar at night, bare dark polished mahogany tabletop with NO white tablecloth, rain streaking down tall dark windows, warm low tungsten sconce light and deep obsidian filmic shadows. Tight cinematic close-up on the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat seated in the dark leather booth, warm tungsten sconce light sculpting half his face, deep obsidian shadow on the other; the enforcer, a broad-shouldered 38-year-old bald man with a short dark beard and stoic expression, in a tailored black wool overcoat and black leather gloves stands motionless in soft focus behind him. The boss begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Forty ads. Good for them. How much did they pay their agency?\" Right after the final word, the boss tilts his chin slightly and raises one silver eyebrow with serene, icy amusement, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_m4_03_nico_sixty",
+    "group": "m4",
+    "aspect_ratio": "16:9",
+    "line": "Sixty thousand dollars. And three months of production.",
+    "subtitle_lines": [
+      "Sixty thousand dollars.",
+      "And three months of production."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, white tablecloth, cyan neon",
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dimly lit private dark walnut wood booth inside an old European espresso bar at night, bare dark polished mahogany tabletop with NO white tablecloth, rain streaking down tall dark windows, warm low tungsten sconce light and deep obsidian filmic shadows. Close-up on the nephew, a nervous 25-year-old slim man with slicked-back dark hair and a thin mustache, in a dark burgundy tailored blazer over an open-collar black shirt sitting across the bare dark walnut table, rain glinting on the dark glass behind him, tense and sweating slightly. The nephew begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Sixty thousand dollars. And three months of production.\" Right after the final word, he shakes his head nervously and glances down at the dark mahogany tabletop waiting for the boss to explode, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_m4_04_don_launch",
+    "group": "m4",
+    "aspect_ratio": "16:9",
+    "line": "Cute. Launch two hundred ads tonight. Run it through Tube A-P-I.",
+    "subtitle_lines": [
+      "Cute. Launch 200 ads tonight.",
+      "Run it through TubeAPI.io."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, white tablecloth, cyan neon",
+    "prompt": "Continuous unbroken 50mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dimly lit private dark walnut wood booth inside an old European espresso bar at night, bare dark polished mahogany tabletop with NO white tablecloth, rain streaking down tall dark windows, warm low tungsten sconce light and deep obsidian filmic shadows. Medium shot on the boss, a commanding 60-year-old silver-haired European crime boss with a neatly trimmed silver beard, in a bespoke charcoal three-piece wool suit, crisp white pocket square, and heavy black cashmere overcoat seated behind an already-open slim unbranded matte-black laptop with a plain logo-free lid on the bare dark walnut table; cool steel-blue screen light softly illuminates his face while the enforcer, a broad-shouldered 38-year-old bald man with a short dark beard and stoic expression, in a tailored black wool overcoat and black leather gloves stands stoically behind him. The boss begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Cute. Launch two hundred ads tonight. Run it through Tube A-P-I.\" Right after the final word, the boss taps a single key smoothly with one finger and calmly closes the matte-black laptop lid with quiet finality, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  },
+  {
+    "name": "w2_m4_05_bruno_cost",
+    "group": "m4",
+    "aspect_ratio": "16:9",
+    "line": "Total bill. Fifty-six dollars. Sleep well.",
+    "subtitle_lines": [
+      "Total bill. Fifty-six dollars.",
+      "Sleep well."
+    ],
+    "negative_prompt": "background music, musical score, soundtrack, orchestral music, synth beat, singing, watermark, subtitles, captions, text overlay, logo, apple logo, brand logo, UI overlay, rounded corners, film gate border, vignette frame, cartoon, illustration, deformed hands, extra fingers, real firearm, white tablecloth, cyan neon",
+    "prompt": "Continuous unbroken 85mm anamorphic 35mm crime-drama shot, no scene cuts, full-frame cinema image with crisp square edges to all four corners. a dimly lit private dark walnut wood booth inside an old European espresso bar at night, bare dark polished mahogany tabletop with NO white tablecloth, rain streaking down tall dark windows, warm low tungsten sconce light and deep obsidian filmic shadows. Imposing cinematic close-up on the enforcer, a broad-shouldered 38-year-old bald man with a short dark beard and stoic expression, in a tailored black wool overcoat and black leather gloves standing in the rain-lit shadows beside the dark leather booth, completely deadpan and motionless. The enforcer begins speaking immediately at frame zero with crisp, clear, deadpan delivery: \"Total bill. Fifty-six dollars. Sleep well.\" Right after the final word, he slowly adjusts his black leather glove at his wrist without blinking and steps smoothly back into the shadow, holding the moment naturally to the end of the shot. Audio design: crisp, close-mic lip-synced English dialogue and subtle natural room foley ONLY. Strictly NO background music, NO musical score, NO synth drone.",
+    "duration": 8,
+    "model": "omni-1.2-flash"
+  }
+]
