@@ -292,28 +292,24 @@ def stage_audit(only: list[str] | None = None) -> None:
 
 
 def stage_master() -> None:
-    # Cinema Ad A: THE BOARDROOM AUDIT (16:9 — Succession strings drop aligned to Claire's reveal!)
+    # Cinema Ad A: THE BOARDROOM AUDIT v6 (16:9 — DSP-guarded zero cutoffs + explicit Omni 1.2 context!)
     ad_a_shots = [
-        Shot("talk", "v5_a01_creative_pitch", tail_hold=0.45, zoom=1.08, subtitle_lines=["Sir, good news.", "The agency locked in $40,000", "for twelve launch videos."]),
-        Shot("talk", "v5_a02_chairman_stare", tail_hold=0.45, zoom=1.08, subtitle_lines=["Forty thousand. For twelve videos.", "Claire, how many did we render before coffee?"]),
-        Shot("talk", "v5_a03_cfo_numbers", tail_hold=0.48, zoom=1.08, is_reveal=True, subtitle_lines=["Two hundred and forty.", "Total bill: $67. One TubeAPI endpoint."]),
-        Shot(
-            "talk",
-            "v5_a04_creative_panic",
-            slices=[
-                ShotSlice(0.00, 1.38, zoom=1.18, subtitle_lines=["Sixty-seven dollars?"]),
-                ShotSlice(2.18, 6.72, zoom=1.25, subtitle_lines=["Wait. I already signed the agency contract."]),
-            ],
-        ),
-        Shot("talk", "v5_a05_chairman_verdict", tail_hold=0.82, zoom=1.24, subtitle_lines=["Cancel the retainer.", "And get a TubeAPI key today."], sfx_at_end_offset=("impacts-punch-impact-01.mp3", 0.25, -11.5)),
-        Shot("endcard", dur_s=2.8, headline="240 videos. $67.", cta="tubeapi.io"),
+        Shot("talk", "v5_a01_creative_pitch", tail_hold=0.58, zoom=1.08, subtitle_lines=["Sir, good news.", "The agency locked in $40,000", "for twelve launch videos."]),
+        Shot("talk", "v5_a02_chairman_stare", tail_hold=0.58, zoom=1.08, subtitle_lines=["Forty thousand. For twelve videos.", "Claire, how many did we render before coffee?"]),
+        Shot("talk", "v5_a03_cfo_numbers", tail_hold=0.62, zoom=1.08, is_reveal=True, subtitle_lines=["Two hundred and forty.", "Total bill: $67. One TubeAPI endpoint."]),
+        # Unbroken full vocal delivery — zero mid-word slice!
+        Shot("talk", "v5_a04_creative_panic", tail_hold=0.58, zoom=1.20, subtitle_lines=["Sixty-seven dollars?", "Wait. I already signed the agency contract."]),
+        Shot("talk", "v5_a05_chairman_verdict", tail_hold=0.88, zoom=1.24, subtitle_lines=["Cancel the retainer.", "And get a TubeAPI key today."], sfx_at_end_offset=("impacts-punch-impact-01.mp3", 0.28, -11.5)),
+        Shot("endcard", dur_s=3.0, headline="240 Omni 1.2 clips. $67.", subline="Omni 1.2 Flash ($0.28 / 8s) · Veo 3.1 Lite (from $0.0088)", cta="tubeapi.io"),
     ]
+    v6_out = ROOT / "campaigns" / "tubeapi-cinema-v6" / "out"
+    v6_qa = ROOT / "campaigns" / "tubeapi-cinema-v6" / "qa"
     build_cinema_ad(
-        ad_id="boardroom_audit_16x9",
+        ad_id="boardroom_audit_v6_16x9",
         shots=ad_a_shots,
         music_track=AUDIO_V5 / "succession_main.mp3",
-        out_mp4=OUT_DIR / "01_tubeapi_cinema_boardroom_audit_16x9.mp4",
-        qa_dir=QA_DIR,
+        out_mp4=v6_out / "03_tubeapi_boardroom_audit_omni12_16x9.mp4",
+        qa_dir=v6_qa,
         title="",
         eyebrow="",
         width=1920,
@@ -337,7 +333,7 @@ def stage_master() -> None:
             ],
         ),
         Shot("talk", "v5_b02_producer_switch", out_s=7.90, zoom=1.08, is_reveal=True, subtitle_lines=["Not anymore. Watch this.", "One TubeAPI call.", "Twelve cinema scenes. Three dollars."]),
-        Shot("talk", "v5_b03_director_stunned", in_s=1.08, out_s=5.04, zoom=1.08, subtitle_lines=["Three dollars? For all twelve?", "Wait. What model is that?"]),
+        Shot("talk", "v5_b03_director_stunned", in_s=0.45, out_s=5.04, zoom=1.08, subtitle_lines=["Three dollars? For all twelve?", "Wait. What model is that?"]),
         Shot(
             "talk",
             "v5_b04_producer_verdict",
@@ -376,7 +372,7 @@ def stage_master() -> None:
             ],
         ),
         Shot("talk", "v5_b02_producer_switch", out_s=7.90, zoom=1.04, crop_x_frac=0.86, is_reveal=True, subtitle_lines=["Not anymore. Watch this.", "One TubeAPI call.", "Twelve cinema scenes. Three dollars."]),
-        Shot("talk", "v5_b03_director_stunned", in_s=1.08, out_s=5.04, zoom=1.04, crop_x_frac=0.69, subtitle_lines=["Three dollars? For all twelve?", "Wait. What model is that?"]),
+        Shot("talk", "v5_b03_director_stunned", in_s=0.45, out_s=5.04, zoom=1.04, crop_x_frac=0.69, subtitle_lines=["Three dollars? For all twelve?", "Wait. What model is that?"]),
         Shot(
             "talk",
             "v5_b04_producer_verdict",

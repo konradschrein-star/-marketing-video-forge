@@ -21,6 +21,7 @@ campaigns/**/assets/
 campaigns/**/builds*/
 campaigns/**/clips*/
 campaigns/**/_work_*/
+campaigns/**/_asset_cache*/
 campaigns/**/cards/
 *.jsonl
 node_modules/

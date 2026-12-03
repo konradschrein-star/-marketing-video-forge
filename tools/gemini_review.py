@@ -114,9 +114,11 @@ def _is_safety_refusal(text: str) -> bool:
     return any(
         p in t
         for p in (
-            "safety filters kicked in",
-            "safety checks are stopping",
-            "because of my safety settings",
+            "safety filters",
+            "safety checks",
+            "my safety settings",
+            "i can't answer this one",
+            "something else you had in mind",
             "i'm hitting a wall on this one",
             "try a new topic",
             "i cannot assist with",

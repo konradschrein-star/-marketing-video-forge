@@ -84,6 +84,51 @@ def ffprobe_duration(path: Path) -> float:
     return float(out)
 
 
+def measure_acoustic_speech_bounds(voc_path: Path, threshold: float = 0.014) -> tuple[float, float, list[float]]:
+    """Measure true acoustic vocal activity in 50ms buckets on the Demucs vocal stem.
+
+    Whisper word timestamps frequently under-report phrase endings by 0.3s-0.65s (e.g., on numbers).
+    Using true acoustic RMS prevents cutting mid-word or mid-syllable.
+    """
+    import numpy as np
+
+    raw = subprocess.check_output(
+        ["ffmpeg", "-v", "error", "-i", str(voc_path), "-vn", "-ar", "16000", "-ac", "1", "-f", "f32le", "pipe:1"]
+    )
+    a = np.frombuffer(raw, dtype=np.float32)
+    hop = 800  # 50ms at 16kHz
+    rms = [float(np.sqrt(np.mean(a[i : i + hop] ** 2))) for i in range(0, len(a) - hop + 1, hop)]
+    active_idx = [i for i, v in enumerate(rms) if v > threshold]
+    if not active_idx:
+        return 0.0, len(a) / 16000.0, rms
+    return active_idx[0] * 0.05, (active_idx[-1] + 1) * 0.05, rms
+
+
+def assert_clean_cut_boundary(voc_path: Path, cut_in_s: float, cut_out_s: float, clip_label: str) -> None:
+    """Hard QC gate: fail loudly if a vocal slice starts or ends right across active speech energy."""
+    _, _, rms = measure_acoustic_speech_bounds(voc_path)
+    if not rms:
+        return
+    # Check 150ms immediately before cut_out_s and 150ms immediately after cut_out_s (in source clip)
+    idx_out = min(len(rms) - 1, max(0, int(round(cut_out_s / 0.05))))
+    pre_peak = max(rms[max(0, idx_out - 3) : idx_out], default=0.0)
+    post_peak = max(rms[idx_out : min(len(rms), idx_out + 4)], default=0.0)
+    if pre_peak > 0.022 and post_peak > 0.022:
+        raise RuntimeError(
+            f"[QC-FAIL] Clipped speech detected in {clip_label} at cut_out={cut_out_s:.2f}s "
+            f"(pre_rms={pre_peak:.3f}, post_rms={post_peak:.3f}). Extend cut_out past silence!"
+        )
+    if cut_in_s > 0.15:
+        idx_in = min(len(rms) - 1, max(0, int(round(cut_in_s / 0.05))))
+        pre_in = max(rms[max(0, idx_in - 3) : idx_in], default=0.0)
+        post_in = max(rms[idx_in : min(len(rms), idx_in + 3)], default=0.0)
+        if pre_in > 0.022 and post_in > 0.022:
+            raise RuntimeError(
+                f"[QC-FAIL] Clipped speech start detected in {clip_label} at cut_in={cut_in_s:.2f}s "
+                f"(pre_rms={pre_in:.3f}, post_rms={post_in:.3f}). Move cut_in earlier!"
+            )
+
+
 def load_speech_map(extra_audits: list[Path] | None = None) -> dict[str, Any]:
     merged: dict[str, Any] = {}
     paths = [WAVE1_DIR / "speech_audit.json", WAVE2_DIR / "speech_audit.json", V5_DIR / "speech_audit.json"]
@@ -408,10 +453,11 @@ def build_cinema_ad(
 
         # kind == "talk"
         audit = speech_map.get(sh.clip) or {}
-        sp_in = float(audit.get("speech_start_s", 0.0))
-        sp_out = float(audit.get("speech_end_s", clip_dur - 0.5))
-        words = audit.get("words") or []
         voc_src = resolve_clip(sh.clip, vocals=True, search_dirs=search_dirs)
+        ac_in, ac_out, _ = measure_acoustic_speech_bounds(voc_src)
+        sp_in = min(float(audit.get("speech_start_s", ac_in)), ac_in)
+        sp_out = max(float(audit.get("speech_end_s", ac_out)), ac_out)
+        words = audit.get("words") or []
 
         if sh.is_reveal and reveal_time_s is None:
             reveal_time_s = t_cursor
@@ -422,7 +468,7 @@ def build_cinema_ad(
             if sh.out_s is not None:
                 out_s = min(clip_dur - 0.04, sh.out_s)
             else:
-                out_s = min(clip_dur - 0.04, max(sp_out + sh.tail_hold, in_s + 1.4))
+                out_s = min(clip_dur - 0.04, max(sp_out + max(0.40, sh.tail_hold), in_s + 1.4))
             active_slices = [ShotSlice(in_s=in_s, out_s=out_s, zoom=sh.zoom, crop_x_frac=sh.crop_x_frac, subtitle_lines=sh.subtitle_lines)]
 
         for s_idx, sl in enumerate(active_slices):
@@ -430,6 +476,8 @@ def build_cinema_ad(
             is_last_slice = (s_idx == len(active_slices) - 1)
             eff_in = max(0.0, sl.in_s)
             eff_out = min(clip_dur - 0.04, sl.out_s)
+            # Hard DSP QC gate: mathematically block any mid-word or mid-sentence cut!
+            assert_clean_cut_boundary(voc_src, eff_in, eff_out, f"{sh.clip}[slice {s_idx}]")
             fade_str = f",fade=t=out:st={max(0.0, (eff_out - eff_in) - 0.38):.3f}:d=0.38" if (is_before_card and is_last_slice) else ""
             vf = _scale_crop_vf(width, height, sl.zoom, crop_x_frac=sl.crop_x_frac, extra=fade_str)
             subprocess.run(
