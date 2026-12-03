@@ -1,0 +1,572 @@
+{
+  "v5_a01_creative_pitch": {
+    "expected_line": "Sir, good news. The agency locked in forty thousand dollars for twelve launch videos.",
+    "transcript": "Sir, good news. The agency locked in $40,000 for 12 launch videos.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 5.72,
+    "max_internal_gap_s": 0.84,
+    "max_gap_detail": "news.(1.7) -> The(2.54) = 0.84s",
+    "words": [
+      {
+        "word": " Sir,",
+        "start": 0.0,
+        "end": 0.86
+      },
+      {
+        "word": " good",
+        "start": 1.18,
+        "end": 1.5
+      },
+      {
+        "word": " news.",
+        "start": 1.5,
+        "end": 1.7
+      },
+      {
+        "word": " The",
+        "start": 2.54,
+        "end": 2.56
+      },
+      {
+        "word": " agency",
+        "start": 2.56,
+        "end": 2.82
+      },
+      {
+        "word": " locked",
+        "start": 2.82,
+        "end": 3.24
+      },
+      {
+        "word": " in",
+        "start": 3.24,
+        "end": 3.46
+      },
+      {
+        "word": " $40",
+        "start": 3.46,
+        "end": 3.88
+      },
+      {
+        "word": ",000",
+        "start": 3.88,
+        "end": 4.3
+      },
+      {
+        "word": " for",
+        "start": 4.3,
+        "end": 4.78
+      },
+      {
+        "word": " 12",
+        "start": 4.78,
+        "end": 5.06
+      },
+      {
+        "word": " launch",
+        "start": 5.06,
+        "end": 5.34
+      },
+      {
+        "word": " videos.",
+        "start": 5.34,
+        "end": 5.72
+      }
+    ]
+  },
+  "v5_a02_chairman_stare": {
+    "expected_line": "Forty thousand. For twelve videos. Claire, how many did we render before coffee?",
+    "transcript": "40,000 for 12 videos. Claire, how many did we render before coffee?",
+    "speech_start_s": 0.0,
+    "speech_end_s": 6.0,
+    "max_internal_gap_s": 1.32,
+    "max_gap_detail": "videos.(2.84) -> Claire,(4.16) = 1.32s",
+    "words": [
+      {
+        "word": " 40",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": ",000",
+        "start": 0.62,
+        "end": 1.14
+      },
+      {
+        "word": " for",
+        "start": 1.14,
+        "end": 2.08
+      },
+      {
+        "word": " 12",
+        "start": 2.08,
+        "end": 2.32
+      },
+      {
+        "word": " videos.",
+        "start": 2.32,
+        "end": 2.84
+      },
+      {
+        "word": " Claire,",
+        "start": 4.16,
+        "end": 4.2
+      },
+      {
+        "word": " how",
+        "start": 4.56,
+        "end": 4.72
+      },
+      {
+        "word": " many",
+        "start": 4.72,
+        "end": 4.82
+      },
+      {
+        "word": " did",
+        "start": 4.82,
+        "end": 5.0
+      },
+      {
+        "word": " we",
+        "start": 5.0,
+        "end": 5.14
+      },
+      {
+        "word": " render",
+        "start": 5.14,
+        "end": 5.36
+      },
+      {
+        "word": " before",
+        "start": 5.36,
+        "end": 5.74
+      },
+      {
+        "word": " coffee?",
+        "start": 5.74,
+        "end": 6.0
+      }
+    ]
+  },
+  "v5_a03_cfo_numbers": {
+    "expected_line": "Two hundred and forty. Total bill, sixty-seven dollars. One Tube A-P-I endpoint.",
+    "transcript": "$240. Total bill $67. One tube API endpoint.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 6.26,
+    "max_internal_gap_s": 1.32,
+    "max_gap_detail": "$240.(0.62) -> Total(1.94) = 1.32s",
+    "words": [
+      {
+        "word": " $240.",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": " Total",
+        "start": 1.94,
+        "end": 2.32
+      },
+      {
+        "word": " bill",
+        "start": 2.32,
+        "end": 2.58
+      },
+      {
+        "word": " $67.",
+        "start": 2.58,
+        "end": 3.78
+      },
+      {
+        "word": " One",
+        "start": 4.74,
+        "end": 4.96
+      },
+      {
+        "word": " tube",
+        "start": 4.96,
+        "end": 5.24
+      },
+      {
+        "word": " API",
+        "start": 5.24,
+        "end": 5.58
+      },
+      {
+        "word": " endpoint.",
+        "start": 5.58,
+        "end": 6.26
+      }
+    ]
+  },
+  "v5_b01_director_tired": {
+    "expected_line": "Ten grand a shoot. Three weeks to cut. Every test burns cash.",
+    "transcript": "10 grand to shoot, three weeks to cut, every test burns cash.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 5.62,
+    "max_internal_gap_s": 1.68,
+    "max_gap_detail": "cut,(2.94) -> every(4.62) = 1.68s",
+    "words": [
+      {
+        "word": " 10",
+        "start": 0.0,
+        "end": 0.56
+      },
+      {
+        "word": " grand",
+        "start": 0.56,
+        "end": 0.78
+      },
+      {
+        "word": " to",
+        "start": 0.78,
+        "end": 0.94
+      },
+      {
+        "word": " shoot,",
+        "start": 0.94,
+        "end": 1.18
+      },
+      {
+        "word": " three",
+        "start": 1.76,
+        "end": 2.34
+      },
+      {
+        "word": " weeks",
+        "start": 2.34,
+        "end": 2.54
+      },
+      {
+        "word": " to",
+        "start": 2.54,
+        "end": 2.72
+      },
+      {
+        "word": " cut,",
+        "start": 2.72,
+        "end": 2.94
+      },
+      {
+        "word": " every",
+        "start": 4.62,
+        "end": 4.62
+      },
+      {
+        "word": " test",
+        "start": 4.62,
+        "end": 4.98
+      },
+      {
+        "word": " burns",
+        "start": 4.98,
+        "end": 5.32
+      },
+      {
+        "word": " cash.",
+        "start": 5.32,
+        "end": 5.62
+      }
+    ]
+  },
+  "v5_b02_producer_switch": {
+    "expected_line": "Not anymore. Watch this. One Tube A-P-I call. Twelve cinema scenes. Three dollars.",
+    "transcript": "Not anymore, watch this. One Tube API call, 12 cinema scenes, $3. $8.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 7.44,
+    "max_internal_gap_s": 1.04,
+    "max_gap_detail": "this.(2.62) -> One(3.66) = 1.04s",
+    "words": [
+      {
+        "word": " Not",
+        "start": 0.0,
+        "end": 0.78
+      },
+      {
+        "word": " anymore,",
+        "start": 0.78,
+        "end": 1.02
+      },
+      {
+        "word": " watch",
+        "start": 1.98,
+        "end": 2.36
+      },
+      {
+        "word": " this.",
+        "start": 2.36,
+        "end": 2.62
+      },
+      {
+        "word": " One",
+        "start": 3.66,
+        "end": 3.66
+      },
+      {
+        "word": " Tube",
+        "start": 3.66,
+        "end": 3.92
+      },
+      {
+        "word": " API",
+        "start": 3.92,
+        "end": 4.24
+      },
+      {
+        "word": " call,",
+        "start": 4.24,
+        "end": 4.7
+      },
+      {
+        "word": " 12",
+        "start": 5.22,
+        "end": 5.52
+      },
+      {
+        "word": " cinema",
+        "start": 5.52,
+        "end": 5.82
+      },
+      {
+        "word": " scenes,",
+        "start": 5.82,
+        "end": 6.14
+      },
+      {
+        "word": " $3.",
+        "start": 7.02,
+        "end": 7.18
+      },
+      {
+        "word": " $8.",
+        "start": 7.18,
+        "end": 7.44
+      }
+    ]
+  },
+  "v5_b03_director_stunned": {
+    "expected_line": "Three dollars? For all twelve? Wait, what model is that?",
+    "transcript": "$3 for all 12? Wait, what model is that?",
+    "speech_start_s": 1.2,
+    "speech_end_s": 4.62,
+    "max_internal_gap_s": 1.12,
+    "max_gap_detail": "12?(2.52) -> Wait,(3.64) = 1.12s",
+    "words": [
+      {
+        "word": " $3",
+        "start": 1.2,
+        "end": 1.66
+      },
+      {
+        "word": " for",
+        "start": 1.66,
+        "end": 2.12
+      },
+      {
+        "word": " all",
+        "start": 2.12,
+        "end": 2.26
+      },
+      {
+        "word": " 12?",
+        "start": 2.26,
+        "end": 2.52
+      },
+      {
+        "word": " Wait,",
+        "start": 3.64,
+        "end": 3.74
+      },
+      {
+        "word": " what",
+        "start": 3.8,
+        "end": 3.96
+      },
+      {
+        "word": " model",
+        "start": 3.96,
+        "end": 4.24
+      },
+      {
+        "word": " is",
+        "start": 4.24,
+        "end": 4.44
+      },
+      {
+        "word": " that?",
+        "start": 4.44,
+        "end": 4.62
+      }
+    ]
+  },
+  "v5_a05_chairman_verdict": {
+    "expected_line": "Cancel the retainer. And get a Tube A-P-I key today.",
+    "transcript": "Cancel the retainer and get a tube API key today.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 4.08,
+    "max_internal_gap_s": 0.0,
+    "max_gap_detail": "",
+    "words": [
+      {
+        "word": " Cancel",
+        "start": 0.0,
+        "end": 0.88
+      },
+      {
+        "word": " the",
+        "start": 0.88,
+        "end": 1.04
+      },
+      {
+        "word": " retainer",
+        "start": 1.04,
+        "end": 1.38
+      },
+      {
+        "word": " and",
+        "start": 1.38,
+        "end": 2.46
+      },
+      {
+        "word": " get",
+        "start": 2.46,
+        "end": 2.6
+      },
+      {
+        "word": " a",
+        "start": 2.6,
+        "end": 2.7
+      },
+      {
+        "word": " tube",
+        "start": 2.7,
+        "end": 2.92
+      },
+      {
+        "word": " API",
+        "start": 2.92,
+        "end": 3.12
+      },
+      {
+        "word": " key",
+        "start": 3.12,
+        "end": 3.7
+      },
+      {
+        "word": " today.",
+        "start": 3.7,
+        "end": 4.08
+      }
+    ]
+  },
+  "v5_a04_creative_panic": {
+    "expected_line": "Sixty-seven dollars? Wait, I already signed the agency contract.",
+    "transcript": "$67? Wait, I already signed the agency contract.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 6.28,
+    "max_internal_gap_s": 1.44,
+    "max_gap_detail": "$67?(1.14) -> Wait,(2.58) = 1.44s",
+    "words": [
+      {
+        "word": " $67?",
+        "start": 0.0,
+        "end": 1.14
+      },
+      {
+        "word": " Wait,",
+        "start": 2.58,
+        "end": 3.58
+      },
+      {
+        "word": " I",
+        "start": 4.26,
+        "end": 5.02
+      },
+      {
+        "word": " already",
+        "start": 5.02,
+        "end": 5.14
+      },
+      {
+        "word": " signed",
+        "start": 5.14,
+        "end": 5.42
+      },
+      {
+        "word": " the",
+        "start": 5.42,
+        "end": 5.6
+      },
+      {
+        "word": " agency",
+        "start": 5.6,
+        "end": 5.84
+      },
+      {
+        "word": " contract.",
+        "start": 5.84,
+        "end": 6.28
+      }
+    ]
+  },
+  "v5_b04_producer_verdict": {
+    "expected_line": "Every model. One key. Ten times the output. Tube A-P-I dot I-O.",
+    "transcript": "Every model, one key, 10 times the output. Tubeapi.io.",
+    "speech_start_s": 0.0,
+    "speech_end_s": 7.22,
+    "max_internal_gap_s": 1.38,
+    "max_gap_detail": "output.(4.46) -> Tubeapi(5.84) = 1.38s",
+    "words": [
+      {
+        "word": " Every",
+        "start": 0.0,
+        "end": 0.66
+      },
+      {
+        "word": " model,",
+        "start": 0.66,
+        "end": 0.96
+      },
+      {
+        "word": " one",
+        "start": 1.52,
+        "end": 2.14
+      },
+      {
+        "word": " key,",
+        "start": 2.14,
+        "end": 2.52
+      },
+      {
+        "word": " 10",
+        "start": 3.02,
+        "end": 3.68
+      },
+      {
+        "word": " times",
+        "start": 3.68,
+        "end": 4.0
+      },
+      {
+        "word": " the",
+        "start": 4.0,
+        "end": 4.18
+      },
+      {
+        "word": " output.",
+        "start": 4.18,
+        "end": 4.46
+      },
+      {
+        "word": " Tubeapi",
+        "start": 5.84,
+        "end": 6.34
+      },
+      {
+        "word": ".io.",
+        "start": 6.34,
+        "end": 7.22
+      }
+    ]
+  }
+}

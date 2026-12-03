@@ -124,6 +124,9 @@ def _is_safety_refusal(text: str) -> bool:
             "encountering an error",
             "try something else for you",
             "something went wrong",
+            "could not be opened or loaded",
+            "cannot view the frames",
+            "please re-upload the video",
         )
     )
 
