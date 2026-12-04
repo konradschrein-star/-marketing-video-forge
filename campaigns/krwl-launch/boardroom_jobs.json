@@ -1,0 +1,146 @@
+[
+  {
+    "name": "kr01_kira_bill",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Kira",
+    "line": "Arthur! We spent forty thousand dollars on scraping credits last year!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\portraits\\kira.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Kira",
+        "voiceId": "cv_2fde5b4767d89f7a"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit glass high-rise conference room overlooking a hazy stylized 3D city skyline, pale grey architectural walls, a dark polished conference table with printed SaaS billing invoices and an unbranded sleek silver laptop, and potted green plants by the floor-to-ceiling windows. Centered medium close-up on @Kira leaning forward over the boardroom table in wide-eyed disbelief waving a thick printed software invoice. @Kira begins speaking immediately at frame zero with frantic, wide-eyed corporate shock, speaking the line cleanly once without repeating any words: \"Arthur! We spent forty thousand dollars on scraping credits last year!\" Right as the final word ends, @Kira slaps the printed invoice flat onto the conference table and stares in disbelief. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kr02_devon_vps",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Devon",
+    "line": "I pulled two hundred eighty-six thousand businesses on a five-dollar VPS.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\portraits\\devon.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Devon",
+        "voiceId": "cv_47581fb6f39f0a11"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit glass high-rise conference room overlooking a hazy stylized 3D city skyline, pale grey architectural walls, a dark polished conference table with printed SaaS billing invoices and an unbranded sleek silver laptop, and potted green plants by the floor-to-ceiling windows. Centered medium close-up on @Devon leaning back effortlessly in his conference chair in dark sunglasses, totally calm and unbothered. @Devon begins speaking immediately at frame zero with effortless, laid-back, deadpan dry humor, speaking the line cleanly once without repeating any words: \"I pulled two hundred eighty-six thousand businesses on a five-dollar VPS.\" Right as the final word ends, @Devon gives a slight smirk and casually adjusts his dark sunglasses with one finger. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kr03_arthur_math",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Arthur",
+    "line": "Mm. Five dollars versus forty thousand. I prefer five.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\portraits\\arthur.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Arthur",
+        "voiceId": "cv_89037f42efa38354"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit glass high-rise conference room overlooking a hazy stylized 3D city skyline, pale grey architectural walls, a dark polished conference table with printed SaaS billing invoices and an unbranded sleek silver laptop, and potted green plants by the floor-to-ceiling windows. Dead-center symmetrical medium close-up on @Arthur seated straight at the head of the conference table in front of sunlit skyscraper windows, hands clasped calmly. @Arthur begins speaking immediately at frame zero with deep, gravelly, unhurried stoic deadpan authority, speaking the line cleanly once without repeating any words: \"Mm. Five dollars versus forty thousand. I prefer five.\" Right as the final word ends, @Arthur gives one slow, decisive nod without blinking. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kr04_kira_keys",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Kira",
+    "line": "Wait, where are the API keys?! How many packages did you even install?!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\portraits\\kira.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Kira",
+        "voiceId": "cv_2fde5b4767d89f7a"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit glass high-rise conference room overlooking a hazy stylized 3D city skyline, pale grey architectural walls, a dark polished conference table with printed SaaS billing invoices and an unbranded sleek silver laptop, and potted green plants by the floor-to-ceiling windows. Centered medium close-up on @Kira flipping sharply through printed audit pages, eyebrows raised high in baffled incredulity. @Kira begins speaking immediately at frame zero with sharp, breathless disbelief, speaking the line cleanly once without repeating any words: \"Wait, where are the API keys?! How many packages did you even install?!\" Right as the final word ends, @Kira looks up abruptly from the pages with wide stunned eyes. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kr05_devon_zero",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Devon",
+    "line": "Zero API keys. Zero npm packages. Just Node and built-in SQLite.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\portraits\\devon.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Devon",
+        "voiceId": "cv_47581fb6f39f0a11"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit glass high-rise conference room overlooking a hazy stylized 3D city skyline, pale grey architectural walls, a dark polished conference table with printed SaaS billing invoices and an unbranded sleek silver laptop, and potted green plants by the floor-to-ceiling windows. Centered medium close-up on @Devon resting one arm casually on the polished desk, aviator-cool posture in sleek dark sunglasses. @Devon begins speaking immediately at frame zero with dry, casual, effortlessly confident deadpan, speaking the line cleanly once without repeating any words: \"Zero API keys. Zero npm packages. Just Node and built-in SQLite.\" Right as the final word ends, @Devon gives an effortless shrug and leans back in his chair. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kr06_kira_insta",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Kira",
+    "line": "It even grabbed every Instagram handle, email, and phone number into a clean CSV?!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\portraits\\kira.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Kira",
+        "voiceId": "cv_2fde5b4767d89f7a"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit glass high-rise conference room overlooking a hazy stylized 3D city skyline, pale grey architectural walls, a dark polished conference table with printed SaaS billing invoices and an unbranded sleek silver laptop, and potted green plants by the floor-to-ceiling windows. Tight medium close-up on @Kira staring down at a printed spreadsheet table then snapping her head up in total astonishment. @Kira begins speaking immediately at frame zero with stunned, incredulous amazement, speaking the line cleanly once without repeating any words: \"It even grabbed every Instagram handle, email, and phone number into a clean CSV?!\" Right as the final word ends, @Kira holds the printed spreadsheet up with both hands in shock. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kr07_arthur_stamp",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Arthur",
+    "line": "Mm. Cancel every scraper subscription today. Give Devon a raise.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\portraits\\arthur.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Arthur",
+        "voiceId": "cv_89037f42efa38354"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit glass high-rise conference room overlooking a hazy stylized 3D city skyline, pale grey architectural walls, a dark polished conference table with printed SaaS billing invoices and an unbranded sleek silver laptop, and potted green plants by the floor-to-ceiling windows. Centered medium shot of @Arthur seated at the head of the conference table holding a heavy wooden rubber office stamp poised above a printed invoice. @Arthur begins speaking immediately at frame zero with deep, icy, deadpan executive finality, speaking the line cleanly once without repeating any words: \"Mm. Cancel every scraper subscription today. Give Devon a raise.\" Right as the final word ends, @Arthur slams the heavy wooden stamp squarely down onto the paper with a decisive loud thud and holds his stone-cold stare. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kr08_devon_twist",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Devon",
+    "line": "No need. I already open-sourced it on GitHub. It's called crawl. M-I-T license.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\portraits\\devon.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Devon",
+        "voiceId": "cv_47581fb6f39f0a11"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit glass high-rise conference room overlooking a hazy stylized 3D city skyline, pale grey architectural walls, a dark polished conference table with printed SaaS billing invoices and an unbranded sleek silver laptop, and potted green plants by the floor-to-ceiling windows. Tight centered medium close-up on @Devon turning smoothly toward the camera lens with a subtle knowing deadpan smirk behind his dark sunglasses. @Devon begins speaking immediately at frame zero with cool, relaxed, dry fourth-wall deadpan twist delivery, speaking the line cleanly once without repeating any words: \"No need. I already open-sourced it on GitHub. It's called crawl. M-I-T license.\" Right as the final word ends, @Devon taps the sleek silver laptop lid shut calmly with one hand while holding direct eye contact with the camera. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

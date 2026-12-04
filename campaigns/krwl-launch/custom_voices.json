@@ -1,0 +1,20 @@
+{
+  "Kira": {
+    "tag": "Kira",
+    "voiceId": "cv_2fde5b4767d89f7a",
+    "baseVoiceId": "kore",
+    "custom": true
+  },
+  "Devon": {
+    "tag": "Devon",
+    "voiceId": "cv_47581fb6f39f0a11",
+    "baseVoiceId": "zubenelgenubi",
+    "custom": true
+  },
+  "Arthur": {
+    "tag": "Arthur",
+    "voiceId": "cv_89037f42efa38354",
+    "baseVoiceId": "algenib",
+    "custom": true
+  }
+}

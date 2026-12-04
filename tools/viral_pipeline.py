@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import viral_master_lib as vml  # noqa: E402
 
 SR = vml.SR
-AURA_BED = Path(r"C:\Projekte\marketing-video-forge\campaigns\uploader-free-launch\viral_omni\audio\aura_drop_bed_48k.wav")
+AURA_BED_RAW = Path(r"C:\Projekte\marketing-video-forge\campaigns\uploader-free-launch\viral_omni\audio\aura_ref_raw_48k.wav")
 TENSION_BED = Path(r"C:\Projekte\marketing-video-forge\campaigns\tubeapi-cinema-v5\audio\nocturnal_cello.mp3")
 
 CAMPAIGNS: dict[str, dict[str, Any]] = {
@@ -82,15 +82,20 @@ CAMPAIGNS: dict[str, dict[str, Any]] = {
             "up11_marcus_twist": 1.05,
         },
         "aura_sequence": [
-            ("ua01_opener", 0.00, 2.10, None),
-            ("ua02_jets", 2.10, 3.65, 2.6),
-            ("ua03_motorcade", 3.65, 5.44, 4.2),
-            ("ua04_airport_pass", 5.44, 7.44, 2.6),
-            ("ua05_hypercar_drift", 7.44, 10.34, 2.8),
-            ("ua06_benchpress_laptops", 10.34, 12.90, 2.8),
-            ("ua07_velvet_briefcase", 12.90, 15.20, 2.4),
-            ("ua08_rooftop_upload", 15.20, 17.00, 2.2),
+            # Exact measured scene cut cadence of ref_A_aura_ai.mp4:
+            # [2.125, 3.625, 5.750, 7.500, 8.708, 10.333, 11.417, 12.833, 14.875, 17.333, 18.600]
+            ("ua01_opener", 0.000, 2.125, None),
+            ("ua02_jets", 2.125, 3.625, 2.6),
+            ("ua03_motorcade", 3.625, 5.750, 3.9),
+            ("ua04_airport_pass", 5.750, 7.500, 2.7),
+            ("ua05_hypercar_drift", 7.500, 8.708, 2.4),
+            ("ua05_hypercar_drift", 8.708, 10.333, 4.7),
+            ("ua06_benchpress_laptops", 10.333, 11.417, 1.8),
+            ("ua06_benchpress_laptops", 11.417, 12.833, 4.9),
+            ("ua07_velvet_briefcase", 12.833, 14.875, 2.4),
+            ("ua08_rooftop_upload", 14.875, 17.333, 1.8),
         ],
+        "aura_endcard_dur_s": 1.267,
     },
     "avatarity": {
         "dir": Path(r"C:\Projekte\marketing-video-forge\campaigns\avatarity-omni-custom-voices"),
@@ -133,15 +138,75 @@ CAMPAIGNS: dict[str, dict[str, Any]] = {
             "av08_don_closer": 0.95,
         },
         "aura_sequence": [
-            ("ax01_opener", 0.00, 2.10, None),
-            ("ax02_hollywood_jets", 2.10, 3.65, 3.2),
-            ("ax03_red_carpet_coin", 3.65, 5.44, 3.3),
-            ("ax06_voice_booth", 5.44, 7.44, 1.8),
-            ("ax07_shred_200", 7.44, 10.34, 1.6),
-            ("ax04_benchpress_cameras", 10.34, 12.90, 2.6),
-            ("ax05_velvet_clapboard", 12.90, 15.20, 2.5),
-            ("ax08_rooftop_slate", 15.20, 17.00, 3.0),
+            # Exact measured scene cut cadence of ref_A_aura_ai.mp4:
+            # [2.125, 3.625, 5.750, 7.500, 8.708, 10.333, 11.417, 12.833, 14.875, 17.333, 18.600]
+            ("ax01_opener", 0.000, 2.125, None),
+            ("ax02_hollywood_jets", 2.125, 3.625, 3.2),
+            ("ax03_red_carpet_coin", 3.625, 5.750, 3.1),
+            ("ax06_voice_booth", 5.750, 7.500, 1.8),
+            ("ax07_shred_200", 7.500, 8.708, 1.1),
+            ("ax07_shred_200", 8.708, 10.333, 3.2),
+            ("ax04_benchpress_cameras", 10.333, 11.417, 1.6),
+            ("ax04_benchpress_cameras", 11.417, 12.833, 4.6),
+            ("ax05_velvet_clapboard", 12.833, 14.875, 2.5),
+            ("ax08_rooftop_slate", 14.875, 17.333, 2.6),
         ],
+        "aura_endcard_dur_s": 1.267,
+    },
+    "krwl": {
+        "dir": Path(r"C:\Projekte\marketing-video-forge\campaigns\krwl-launch"),
+        "out_dir": Path(r"C:\Projekte\marketing-video-forge\campaigns\krwl-launch\out"),
+        "theme": "tubeapi_light",
+        "drama_out_name": "02_krwl_boardroom_drama_1x1.mp4",
+        "aura_out_4x3": "03_krwl_god_aura_edit_4x3.mp4",
+        "aura_out_9x16": "03b_krwl_god_aura_edit_9x16.mp4",
+        "drama_endcard": {
+            "kicker": "MIT OPEN SOURCE · FREE",
+            "headline_lines": ["krwl.", "0 Deps. 0 API Keys."],
+            "subline": "286,000+ businesses · 170 GB SQLite on 1 VPS · Node ESM",
+            "cta_pill": "github.com/konradschrein-star/krwl",
+        },
+        "aura_endcard": {
+            "kicker": "ZERO DEPENDENCIES · ZERO API KEYS",
+            "headline_lines": ["krwl.", "Open Source."],
+            "subline": "286,000+ businesses · @Instagram, emails & phones to CSV",
+            "cta_pill": "github.com/konradschrein-star/krwl",
+        },
+        "stamp_clip": "kr07_arthur_stamp",
+        "endcard_dur_s": 3.20,
+        "display_subs": {
+            "kr01_kira_bill": ["Arthur! We spent $40,000 on scraping credits last year!"],
+            "kr02_devon_vps": ["I pulled 286,000 businesses", "on a $5 VPS."],
+            "kr03_arthur_math": ["Mm. Five dollars versus forty thousand.", "I prefer five."],
+            "kr04_kira_keys": ["Wait — where are the API keys?!", "How many packages did you install?!"],
+            "kr05_devon_zero": ["Zero API keys. Zero npm packages.", "Just Node and built-in SQLite."],
+            "kr06_kira_insta": ["It grabbed every Instagram handle, email,", "and phone number into a clean CSV?!"],
+            "kr07_arthur_stamp": ["Mm. Cancel every scraper subscription today.", "Give Devon a raise."],
+            "kr08_devon_twist": ["No need. I open-sourced it on GitHub.", "It's called krwl. MIT license."],
+        },
+        "drama_tail_overrides": {
+            "kr01_kira_bill": 0.35,
+            "kr02_devon_vps": 0.48,
+            "kr03_arthur_math": 0.42,
+            "kr04_kira_keys": 0.38,
+            "kr05_devon_zero": 0.45,
+            "kr06_kira_insta": 0.38,
+            "kr07_arthur_stamp": 0.95,
+            "kr08_devon_twist": 1.05,
+        },
+        "aura_sequence": [
+            ("ka01_opener", 0.000, 2.125, None),
+            ("ka02_jets", 2.125, 3.625, 2.6),
+            ("ka03_globe_motorcade", 3.625, 5.750, 5.15),
+            ("ka04_shred_invoices", 5.750, 7.500, 2.30),
+            ("ka05_hypercar_drift", 7.500, 8.708, 2.20),
+            ("ka05_hypercar_drift", 8.708, 10.333, 4.70),
+            ("ka06_benchpress_servers", 10.333, 11.417, 1.80),
+            ("ka06_benchpress_servers", 11.417, 12.833, 4.80),
+            ("ka07_velvet_briefcase", 12.833, 14.875, 4.60),
+            ("ka08_rooftop_closer", 14.875, 17.333, 2.10),
+        ],
+        "aura_endcard_dur_s": 1.267,
     },
 }
 
@@ -540,24 +605,9 @@ def master_drama(cfg: dict[str, Any]) -> dict[str, Any]:
     else:
         mix = mix[:total_n]
 
-    if TENSION_BED.is_file():
-        bed = vml.read_stereo_f64(TENSION_BED, start_s=0.0, dur_s=total_dur + 1.0)
-        if len(bed) < total_n:
-            bed = np.tile(bed, (int(math.ceil(total_n / max(1, len(bed)))), 1))
-        bed = bed[:total_n]
-        bed = vml.level_rms(bed, target_dbfs=-27.5)
-        ec_i = max(0, total_n - int(end_dur * SR))
-        env = np.ones(total_n, dtype=np.float64)
-        fade_up = min(int(0.4 * SR), total_n - ec_i)
-        if fade_up > 1:
-            env[ec_i : ec_i + fade_up] = np.linspace(1.0, 2.4, fade_up)
-            env[ec_i + fade_up :] = 2.4
-        fade_out = min(int(0.55 * SR), total_n)
-        env[-fade_out:] *= np.linspace(1.0, 0.0, fade_out)
-        mix = mix + bed * env[:, None]
-
+    # Pure dry crystal-clear voices ONLY (ZERO loud cello bed, ZERO artificial end swells!)
     if stamp_timeline_s is not None:
-        thud = vml.synth_stamp_thud() * 0.92
+        thud = vml.synth_stamp_thud() * 0.88
         idx0 = int(round(stamp_timeline_s * SR))
         idx1 = min(total_n, idx0 + len(thud))
         if idx0 >= 0 and idx1 > idx0:
@@ -590,9 +640,9 @@ def master_aura(cfg: dict[str, Any]) -> list[dict[str, Any]]:
         op_voc = cdir / "clips_aura_vocals" / f"{op_name}.mp4"
         s_in = float(op_info.get("speech_in_s", 0.0))
         s_out = float(op_info.get("speech_out_s", 2.2))
-        op_t_in = max(0.0, s_in - 0.06)
-        # Keep 100% natural 1.0x deadpan voice speed! Align the 2.10s bass drop directly after the final word + 0.16s pause
-        op_dur = round(min(float(op_info["duration_s"]) - op_t_in - 0.05, max(2.10, (s_out - op_t_in) + 0.16)), 3)
+        op_t_in = max(0.0, s_in - 0.04)
+        # Keep 100% natural 1.0x deadpan voice speed with crisp 0.12s beat right before the raw untouched bass drop!
+        op_dur = round(min(float(op_info["duration_s"]) - op_t_in - 0.05, max(2.125, (s_out - op_t_in) + 0.12)), 3)
 
         op_seg = work_a / f"a00_{op_name}.mp4"
         vml.render_cropped_segment(op_voc, op_seg, op_t_in, op_dur, w, h, pan_x=0.0, sub_png=None)
@@ -607,7 +657,7 @@ def master_aura(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             vml.render_cropped_segment(src_p, seg_p, in_s, dur, w, h, pan_x=0.0, sub_png=None)
             asegs.append(seg_p)
 
-        end_dur_a = 1.60
+        end_dur_a = float(cfg.get("aura_endcard_dur_s", 1.267))
         end_png_a = work_a / f"endcard_{label}.png"
         eca = cfg["aura_endcard"]
         vml.render_endcard_png(w, h, end_png_a, cfg["theme"], eca["kicker"], eca["headline_lines"], eca["subline"], eca["cta_pill"])
@@ -620,33 +670,28 @@ def master_aura(cfg: dict[str, Any]) -> list[dict[str, Any]]:
         tot_dur_a = vml.probe_duration(silent_aura)
         tot_n_a = int(round(tot_dur_a * SR))
 
-        # Align aura_drop_bed_48k.wav's 2.10s NUCLEAR DROP to the exact millisecond `op_dur` ends!
-        bed_raw = vml.read_stereo_f64(AURA_BED)
+        # 100% RAW UNTOUCHED DROP MUSIC (ZERO Demucs subtraction, ZERO classical cello intro!)
+        # Opener = pure crisp dry voice -> exact 2.125s raw full-range track drop through 18.600s natural end!
+        bed_raw = vml.read_stereo_f64(AURA_BED_RAW)
         drop_idx_bed = int(round(bed_drop_s * SR))
         drop_idx_out = int(round(op_dur * SR))
         mix_a = np.zeros((tot_n_a, 2), dtype=np.float64)
 
-        # Place post-drop beat bed starting cleanly at drop_idx_out
         post_bed = bed_raw[drop_idx_bed:]
+        # Level post_bed cleanly so opener voice and drop sit naturally balanced (~5 dB drop lift, never blown out)
+        post_bed = vml.level_rms(post_bed, target_dbfs=-11.5)
         avail = min(len(post_bed), tot_n_a - drop_idx_out)
         if avail > 0:
             mix_a[drop_idx_out : drop_idx_out + avail] = vml.apply_raised_cosine_fades(
-                post_bed[:avail], fade_in_s=0.012, fade_out_s=0.350
+                post_bed[:avail], fade_in_s=0.008, fade_out_s=0.180
             )
 
-        # Place subtle dark tension pre-drop bed underneath opener (-22 dB)
-        if TENSION_BED.is_file() and drop_idx_out > 0:
-            pre_t = vml.read_stereo_f64(TENSION_BED, start_s=0.0, dur_s=op_dur + 0.2)
-            pre_t = vml.level_rms(pre_t[:drop_idx_out], target_dbfs=-29.0)
-            pre_t = vml.apply_raised_cosine_fades(pre_t, fade_in_s=0.030, fade_out_s=0.060)
-            mix_a[: len(pre_t)] += pre_t
-
-        # Place 100% natural 1.0x Demucs isolated opener vocal cleanly across 0..op_dur
+        # Pure clean 1.0x Demucs isolated opener vocal (ZERO unrelated intro music!)
         voc_a = vml.read_stereo_f64(op_voc, start_s=op_t_in, dur_s=op_dur)
-        voc_a = vml.level_rms(voc_a, target_dbfs=-14.0)
-        voc_a = vml.apply_raised_cosine_fades(voc_a, fade_in_s=0.025, fade_out_s=0.035)
+        voc_a = vml.level_rms(voc_a, target_dbfs=-15.5)
+        voc_a = vml.apply_raised_cosine_fades(voc_a, fade_in_s=0.020, fade_out_s=0.025)
         n_v = min(len(voc_a), drop_idx_out)
-        mix_a[:n_v] += voc_a[:n_v]
+        mix_a[:n_v] = voc_a[:n_v]
 
         out_a = out_dir / out_name
         metrics = vml.normalize_lufs_and_mux(silent_aura, mix_a, out_a)

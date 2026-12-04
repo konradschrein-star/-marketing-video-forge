@@ -76,10 +76,11 @@ def run_vps_python(py_code: str, timeout_s: int = 360) -> subprocess.CompletedPr
     remote_cmd = f"echo {b64} | base64 -d | python3 -"
     return subprocess.run(
         [
-            "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
+            "ssh", "-n", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
             "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=6",
             VPS_HOST, remote_cmd,
         ],
+        stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -94,13 +95,15 @@ def stage_video_on_vps(video_path: Path, remote_dir: str) -> str:
     safe_name = f"{int(time.time())}_{re.sub(r'[^A-Za-z0-9._-]+', '_', video_path.name)}"
     remote_path = f"{remote_dir}/{safe_name}"
     subprocess.run(
-        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", VPS_HOST, f"mkdir -p {remote_dir} && chmod 755 {remote_dir}"],
+        ["ssh", "-n", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", VPS_HOST, f"mkdir -p {remote_dir} && chmod 755 {remote_dir}"],
+        stdin=subprocess.DEVNULL,
         check=True,
         capture_output=True,
         timeout=60,
     )
     subprocess.run(
         ["scp", "-q", "-o", "BatchMode=yes", "-o", "ConnectTimeout=25", str(video_path), f"{VPS_HOST}:{remote_path}"],
+        stdin=subprocess.DEVNULL,
         check=True,
         timeout=150,
     )

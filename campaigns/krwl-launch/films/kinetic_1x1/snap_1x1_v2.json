@@ -1,0 +1,37 @@
+﻿{
+  "ok": true,
+  "outputDir": "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\films\\kinetic_1x1\\.hyperframes\\artifacts\\snapshots\\fab37c0c-69e6-49f6-afa9-a98f462bc005",
+  "frames": [
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\films\\kinetic_1x1\\.hyperframes\\artifacts\\snapshots\\fab37c0c-69e6-49f6-afa9-a98f462bc005\\frame-00-at-2.15s.png",
+      "time": 2.15
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\films\\kinetic_1x1\\.hyperframes\\artifacts\\snapshots\\fab37c0c-69e6-49f6-afa9-a98f462bc005\\frame-01-at-4.65s.png",
+      "time": 4.65
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\films\\kinetic_1x1\\.hyperframes\\artifacts\\snapshots\\fab37c0c-69e6-49f6-afa9-a98f462bc005\\frame-02-at-7.45s.png",
+      "time": 7.45
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\films\\kinetic_1x1\\.hyperframes\\artifacts\\snapshots\\fab37c0c-69e6-49f6-afa9-a98f462bc005\\frame-03-at-13.8s.png",
+      "time": 13.8
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\films\\kinetic_1x1\\.hyperframes\\artifacts\\snapshots\\fab37c0c-69e6-49f6-afa9-a98f462bc005\\frame-04-at-14.9s.png",
+      "time": 14.9
+    }
+  ],
+  "contactSheets": [
+    "C:\\Projekte\\marketing-video-forge\\campaigns\\krwl-launch\\films\\kinetic_1x1\\.hyperframes\\artifacts\\snapshots\\fab37c0c-69e6-49f6-afa9-a98f462bc005\\contact-sheet.jpg"
+  ],
+  "_meta": {
+    "version": "0.10.14",
+    "latestVersion": "0.10.14",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-04T08:46:53.429Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}

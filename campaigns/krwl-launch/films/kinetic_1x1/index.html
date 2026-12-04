@@ -1,0 +1,1663 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>krwl - 125 BPM Kinetic Drop (1x1 Square)</title>
+    <script src="./lib/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/Inter.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "GeistMono";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        color: #0a0a0b;
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mono {
+        font-family: "GeistMono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Shared full-screen Gallery White & Deep Slate polarity plates */
+      .beat-plate {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 64px 72px;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .beat-plate.slate-bg {
+        background: #22303f;
+        color: #ffffff;
+      }
+
+      /* OPENER (0.000s - 1.980s): EXPLOSIVE ENTHUSIASTIC VOICE TYPOGRAPHY */
+      .shout-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+      }
+
+      .shout-word {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 168px;
+        font-weight: 900;
+        line-height: 0.90;
+        letter-spacing: -0.055em;
+        color: #0a0a0b;
+        display: block;
+      }
+
+      .shout-word.xl { font-size: 186px; }
+      .shout-word.mega { font-size: 222px; color: #4f6782; }
+      .shout-word.slate { color: #4f6782; }
+
+      /* GIANT TYPOGRAPHY SLAMS */
+      .giant-word {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 190px;
+        font-weight: 900;
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+        color: #0a0a0b;
+      }
+
+      .giant-word.on-slate {
+        color: #ffffff;
+      }
+
+      .giant-word.slate {
+        color: #22303f;
+      }
+
+      .giant-word.mega-mit {
+        font-size: 256px;
+        color: #22303f;
+        letter-spacing: -0.06em;
+      }
+
+      .giant-word.ig-slam {
+        font-size: 136px;
+        letter-spacing: -0.055em;
+      }
+
+      .giant-word.stack-2 {
+        font-size: 174px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .giant-word.stack-2.tight {
+        font-size: 158px;
+      }
+
+      .giant-word.stack-3 {
+        font-size: 158px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .giant-word .accent-plus {
+        color: #4f6782;
+      }
+
+      .giant-word .accent-slate {
+        color: #22303f;
+      }
+
+      /* BEAT 07: 0 PACKAGES. */
+      .zero-pkg-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .zero-pkg-num {
+        font-family: "GeistMono", monospace;
+        font-size: 236px;
+        font-weight: 800;
+        line-height: 0.86;
+        letter-spacing: -0.06em;
+        color: #ffffff;
+      }
+
+      .zero-pkg-word {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 136px;
+        font-weight: 900;
+        line-height: 0.94;
+        letter-spacing: -0.055em;
+        color: #c3d0de;
+      }
+
+      /* GIANT STATS (BEAT 02 & BEAT 09) */
+      .num-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .num-kicker {
+        font-family: "GeistMono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #4f6782;
+        text-transform: uppercase;
+      }
+
+      .num-kicker.on-slate {
+        color: #c3d0de;
+      }
+
+      .giant-num {
+        margin: 0;
+        font-family: "GeistMono", monospace;
+        font-size: 162px;
+        font-weight: 800;
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+        color: #22303f;
+      }
+
+      .giant-num.on-slate {
+        font-size: 196px;
+        color: #ffffff;
+      }
+
+      /* MACRO ARTIFACT CARDS (BEATS 04, 08, 12, 14, 16) */
+      .macro-cam {
+        width: 880px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .macro-cam.wide {
+        width: 916px;
+      }
+
+      .artifact-card {
+        width: 100%;
+        border-radius: 20px;
+        background: #ffffff;
+        border: 2px solid #22303f;
+        box-shadow: 0 26px 68px rgba(34, 48, 63, 0.11);
+        overflow: hidden;
+        text-align: left;
+      }
+
+      .artifact-bar {
+        padding: 16px 28px;
+        background: #f4f4f5;
+        border-bottom: 1.5px solid #e4e4e7;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "GeistMono", monospace;
+        font-size: 22px;
+        font-weight: 700;
+        color: #4f6782;
+      }
+
+      .artifact-bar .bar-tag {
+        color: #22303f;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 20px;
+      }
+
+      /* BEAT 04: TERMINAL CARD */
+      .term-body {
+        padding: 38px 34px;
+        background: #eef2f6;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .term-line {
+        font-family: "GeistMono", monospace;
+        font-size: 39px;
+        font-weight: 800;
+        line-height: 1.24;
+        letter-spacing: -0.025em;
+        color: #0a0a0b;
+        white-space: nowrap;
+      }
+
+      .term-prompt {
+        color: #4f6782;
+        margin-right: 12px;
+      }
+
+      .term-flag {
+        color: #4f6782;
+      }
+
+      .term-val {
+        color: #22303f;
+      }
+
+      .term-caret {
+        display: inline-block;
+        width: 18px;
+        height: 36px;
+        background: #22303f;
+        vertical-align: -5px;
+        margin-left: 6px;
+      }
+
+      /* BEATS 05 + 06: 2-BEAT STACKED COMPARISON */
+      .compare-stack {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .compare-card {
+        width: 100%;
+        padding: 36px 38px;
+        border-radius: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        text-align: left;
+      }
+
+      .compare-card.dull {
+        background: #f4f4f5;
+        border: 1.5px solid #d4d4d8;
+      }
+
+      .compare-card.ours {
+        background: #eef2f6;
+        border: 2.5px solid #22303f;
+        box-shadow: 0 24px 60px rgba(34, 48, 63, 0.14);
+      }
+
+      .compare-top {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .compare-name {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 46px;
+        font-weight: 900;
+        line-height: 1.0;
+        letter-spacing: -0.04em;
+        color: #52525b;
+      }
+
+      .compare-card.ours .compare-name {
+        font-size: 52px;
+        color: #0a0a0b;
+      }
+
+      .compare-price {
+        font-family: "GeistMono", monospace;
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #52525b;
+        white-space: nowrap;
+      }
+
+      .compare-card.ours .compare-price {
+        font-size: 54px;
+        color: #22303f;
+      }
+
+      .compare-meter {
+        width: 100%;
+        height: 18px;
+        border-radius: 999px;
+        background: #e4e4e7;
+        overflow: hidden;
+      }
+
+      .compare-card.ours .compare-meter {
+        background: #c3d0de;
+      }
+
+      .compare-fill-dull {
+        width: 86%;
+        height: 100%;
+        border-radius: 999px;
+        background: #9b9ba1;
+        transform-origin: left center;
+      }
+
+      .compare-fill-ours {
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        background: #22303f;
+        transform-origin: left center;
+      }
+
+      .compare-sub {
+        font-family: "GeistMono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #52525b;
+      }
+
+      .compare-card.ours .compare-sub {
+        color: #22303f;
+      }
+
+      /* BEAT 08: PACKAGE.JSON MACRO CARD */
+      .json-body {
+        padding: 42px 36px;
+        background: #eef2f6;
+        font-family: "GeistMono", monospace;
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: #4f6782;
+        white-space: nowrap;
+      }
+
+      .json-body .json-brace {
+        color: #0a0a0b;
+      }
+
+      /* BEAT 10: LIVE CANVAS MAP-NODE SPIDER */
+      .spider-stage {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .spider-canvas-box {
+        width: 100%;
+        height: 540px;
+        position: relative;
+      }
+
+      .spider-canvas-box canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .spider-label {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 88px;
+        font-weight: 900;
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+        color: #0a0a0b;
+      }
+
+      /* BEAT 12: EXTRACTED RECORD CARD */
+      .record-rows {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .record-row {
+        padding: 28px 34px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        border-bottom: 1.5px solid #e4e4e7;
+        background: #ffffff;
+      }
+
+      .record-row:last-child {
+        border-bottom: none;
+      }
+
+      .record-row.primary {
+        background: #eef2f6;
+      }
+
+      .record-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1.5px solid #c3d0de;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .record-row.primary .record-icon {
+        background: #22303f;
+        border-color: #22303f;
+      }
+
+      .record-val {
+        font-family: "GeistMono", monospace;
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: #0a0a0b;
+        white-space: nowrap;
+      }
+
+      .record-row.primary .record-val {
+        color: #22303f;
+      }
+
+      .record-row.phone .record-val {
+        color: #4f6782;
+      }
+
+      /* BEAT 14: POLITE CRAWLER CARD */
+      .polite-main {
+        padding: 42px 36px;
+        background: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .polite-file {
+        font-family: "GeistMono", monospace;
+        font-size: 54px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #0a0a0b;
+      }
+
+      .polite-badge {
+        padding: 16px 30px;
+        border-radius: 999px;
+        background: #22303f;
+        color: #ffffff;
+        font-family: "GeistMono", monospace;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .polite-foot {
+        padding: 24px 36px;
+        background: #eef2f6;
+        border-top: 1.5px solid #c3d0de;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "GeistMono", monospace;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #22303f;
+      }
+
+      .polite-foot .sub {
+        color: #4f6782;
+      }
+
+      /* BEAT 16: CRISP 3-ROW CSV TABLE */
+      .csv-grid {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .csv-row {
+        display: grid;
+        grid-template-columns: 1.15fr 1.18fr 1.15fr 1.02fr;
+        align-items: center;
+        padding: 22px 26px;
+        gap: 14px;
+        border-bottom: 1.5px solid #e4e4e7;
+        font-family: "GeistMono", monospace;
+        font-size: 23px;
+        font-weight: 600;
+        color: #0a0a0b;
+        white-space: nowrap;
+      }
+
+      .csv-row:last-child {
+        border-bottom: none;
+      }
+
+      .csv-row.head {
+        background: #eef2f6;
+        padding: 18px 26px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #22303f;
+        border-bottom: 1.5px solid #c3d0de;
+      }
+
+      .csv-row .col-ig {
+        color: #22303f;
+        font-weight: 800;
+      }
+
+      .csv-row .col-ph {
+        color: #4f6782;
+      }
+
+      /* BEAT 17: DEEP SLATE 2-BAR CONTRAST */
+      .bars-wrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 54px;
+      }
+
+      .bar-row {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .bar-meta {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .bar-name {
+        font-size: 52px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #c3d0de;
+      }
+
+      .bar-row.ours .bar-name {
+        color: #ffffff;
+        font-size: 58px;
+      }
+
+      .bar-val {
+        font-family: "GeistMono", monospace;
+        font-size: 56px;
+        font-weight: 800;
+        color: #c3d0de;
+      }
+
+      .bar-row.ours .bar-val {
+        color: #ffffff;
+        font-size: 66px;
+      }
+
+      .bar-track-dark {
+        width: 100%;
+        height: 60px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .bar-fill-wrappers {
+        width: 92%;
+        height: 100%;
+        border-radius: 14px;
+        background: #7a94b0;
+        transform-origin: left center;
+      }
+
+      .bar-fill-zero {
+        width: 18px;
+        height: 100%;
+        border-radius: 14px;
+        background: #ffffff;
+        transform-origin: left center;
+      }
+
+      /* BEATS 21-24 + CLOSER: ANIMATED GEOMETRIC SPIDER-NODE EMBLEM STAGE */
+      #emblem-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+        background: #fcfcfc;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      #wrap-emblem {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      #canvas-emblem {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* CLOSER (13.020s - 15.150s): BREATHABLE GALLERY WHITE HOLD UNDER ELEVATED EMBLEM */
+      #plate-closer {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 48px 72px 72px 72px;
+        pointer-events: none;
+      }
+
+      #closer-stack {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+      }
+
+      .closer-brand {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 96px;
+        font-weight: 900;
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+        color: #0a0a0b;
+      }
+
+      .closer-sub {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: #4f6782;
+      }
+
+      .closer-cta {
+        margin-top: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 42px;
+        border-radius: 999px;
+        background: #22303f;
+        color: #ffffff;
+        font-family: "GeistMono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        box-shadow: 0 16px 40px rgba(34, 48, 63, 0.24);
+        white-space: nowrap;
+      }
+
+      /* Kinetic Slate Flash (#22303F ONLY) */
+      #slate-flash {
+        position: absolute;
+        inset: 0;
+        z-index: 80;
+        background: #22303f;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="krwl-kinetic-1x1"
+      data-start="0"
+      data-width="1080"
+      data-height="1080"
+      data-duration="15.15"
+      data-fps="30"
+    >
+      <!-- BEATS 21-24 + CLOSER: ANIMATED GEOMETRIC SLATE-BLUE SPIDER-NODE EMBLEM (11.580s - 15.150s) -->
+      <div
+        id="emblem-stage"
+        class="clip"
+        data-start="11.580"
+        data-duration="3.570"
+        data-track-index="1"
+        data-layout-allow-overflow
+      >
+        <div id="wrap-emblem">
+          <canvas id="canvas-emblem" width="2160" height="2160" data-layout-allow-overflow></canvas>
+        </div>
+      </div>
+
+      <!-- OPENER PART 1 (0.000s - 0.980s): WE'RE / DOING / IT! -->
+      <div id="plate-open-1" class="clip beat-plate" data-start="0" data-duration="0.980" data-track-index="2">
+        <div id="shout-1" class="shout-stack">
+          <span id="sw-1" class="shout-word">WE'RE</span>
+          <span id="sw-2" class="shout-word">DOING</span>
+          <span id="sw-3" class="shout-word slate">IT!</span>
+        </div>
+      </div>
+
+      <!-- OPENER PART 2 (0.980s - 1.980s): BIGGER SECOND SCREAM + SNAP-SHRINK INTO EXACT 1.980s DROP -->
+      <div id="plate-open-2" class="clip beat-plate" data-start="0.980" data-duration="1.000" data-track-index="2">
+        <div id="shout-2" class="shout-stack">
+          <span id="sw-4" class="shout-word xl">WE'RE</span>
+          <span id="sw-5" class="shout-word xl">DOING</span>
+          <span id="sw-6" class="shout-word mega">IT!!</span>
+        </div>
+      </div>
+
+      <!-- BEAT 01 (1.980s - 2.460s): DEEP SLATE #22303F SLAM -> ZERO API KEYS. -->
+      <div id="plate-k01" class="clip beat-plate slate-bg" data-start="1.980" data-duration="0.480" data-track-index="2">
+        <h1 id="k01-txt" class="giant-word stack-3 on-slate">
+          <span>ZERO</span>
+          <span>API</span>
+          <span>KEYS.</span>
+        </h1>
+      </div>
+
+      <!-- BEAT 02 (2.460s - 2.940s): BRIGHT WHITE GIANT NUMBER -> 286,000+ (BUSINESSES CRAWLED) -->
+      <div id="plate-k02" class="clip beat-plate" data-start="2.460" data-duration="0.480" data-track-index="2">
+        <div id="k02-inner" class="num-stack">
+          <div class="num-kicker">BUSINESSES CRAWLED</div>
+          <div id="num-286k" class="giant-num tnum">286,000+</div>
+        </div>
+      </div>
+
+      <!-- BEAT 03 (2.940s - 3.420s): DEEP SLATE #22303F SLAM -> ONE VPS. -->
+      <div id="plate-k03" class="clip beat-plate slate-bg" data-start="2.940" data-duration="0.480" data-track-index="2">
+        <h1 id="k03-txt" class="giant-word stack-2 on-slate">
+          <span>ONE</span>
+          <span>VPS.</span>
+        </h1>
+      </div>
+
+      <!-- BEAT 04 (3.420s - 3.900s): BRIGHT WHITE MACRO TERMINAL CARD -->
+      <div id="plate-k04" class="clip beat-plate" data-start="3.420" data-duration="0.480" data-track-index="2" data-layout-allow-overflow>
+        <div id="term-macro-cam" class="macro-cam">
+          <div class="artifact-card">
+            <div class="artifact-bar" data-layout-ignore>
+              <span>krwl · cli</span>
+              <span class="bar-tag">OSM DISCOVERY</span>
+            </div>
+            <div class="term-body">
+              <div class="term-line"><span class="term-prompt">$</span>krwl run</div>
+              <div class="term-line"><span class="term-flag">--query</span> <span class="term-val">dentist</span> <span class="term-flag">--in</span> <span class="term-val">"Berlin"</span><span class="term-caret"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEATS 05 + 06 (3.900s - 4.860s, FULL 2-BEAT 0.960s): STACKED COST COMPARISON -->
+      <div id="plate-k0506" class="clip beat-plate" data-start="3.900" data-duration="0.960" data-track-index="2">
+        <div class="compare-stack">
+          <div id="row-wrappers" class="compare-card dull">
+            <div class="compare-top">
+              <h2 class="compare-name">SCRAPER WRAPPERS</h2>
+              <div class="compare-price tnum">$499 / MO</div>
+            </div>
+            <div class="compare-meter">
+              <div id="fill-dull" class="compare-fill-dull"></div>
+            </div>
+            <div class="compare-sub">API KEYS · RATE LIMITS</div>
+          </div>
+
+          <div id="row-krwl" class="compare-card ours">
+            <div class="compare-top">
+              <h2 class="compare-name">KRWL (MIT)</h2>
+              <div class="compare-price tnum">$0 / MO</div>
+            </div>
+            <div class="compare-meter">
+              <div id="fill-ours" class="compare-fill-ours"></div>
+            </div>
+            <div class="compare-sub">DIRECT HTTP · LOCAL SQLITE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 07 (4.860s - 5.340s): DEEP SLATE #22303F SLAM -> 0 PACKAGES. -->
+      <div id="plate-k07" class="clip beat-plate slate-bg" data-start="4.860" data-duration="0.480" data-track-index="2">
+        <div id="k07-inner" class="zero-pkg-stack">
+          <div class="zero-pkg-num tnum">0</div>
+          <h1 class="zero-pkg-word">PACKAGES.</h1>
+        </div>
+      </div>
+
+      <!-- BEAT 08 (5.340s - 5.820s): BRIGHT WHITE MACRO PUNCH-IN JSON CARD -->
+      <div id="plate-k08" class="clip beat-plate" data-start="5.340" data-duration="0.480" data-track-index="2" data-layout-allow-overflow>
+        <div id="json-macro-cam" class="macro-cam">
+          <div class="artifact-card">
+            <div class="artifact-bar" data-layout-ignore>
+              <span>package.json</span>
+              <span class="bar-tag">NODE &gt;= 22.5</span>
+            </div>
+            <div class="json-body">"dependencies": <span class="json-brace">{}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 09 (5.820s - 6.300s): DEEP SLATE #22303F GIANT STAT -> 170 GB (SQLITE CORPUS) -->
+      <div id="plate-k09" class="clip beat-plate slate-bg" data-start="5.820" data-duration="0.480" data-track-index="2">
+        <div id="k09-inner" class="num-stack">
+          <div class="num-kicker on-slate">SQLITE CORPUS</div>
+          <div id="num-170gb" class="giant-num on-slate tnum">170 GB</div>
+        </div>
+      </div>
+
+      <!-- BEAT 10 (6.300s - 6.780s): BRIGHT WHITE LIVE CANVAS MAP-NODE SPIDER (Berlin -> 25 websites) -->
+      <div id="plate-k10" class="clip beat-plate" data-start="6.300" data-duration="0.480" data-track-index="2">
+        <div id="k10-inner" class="spider-stage">
+          <div id="spider-kicker" class="num-kicker tnum">BERLIN · 25 WEBSITES</div>
+          <div class="spider-canvas-box">
+            <canvas id="canvas-spider" width="1600" height="920" data-layout-allow-overflow></canvas>
+          </div>
+          <h2 class="spider-label">MAP SPIDER.</h2>
+        </div>
+      </div>
+
+      <!-- BEAT 11 (6.780s - 7.260s): DEEP SLATE #22303F SLAM -> INSTAGRAM. -->
+      <div id="plate-k11" class="clip beat-plate slate-bg" data-start="6.780" data-duration="0.480" data-track-index="2">
+        <h1 id="k11-txt" class="giant-word ig-slam on-slate">INSTAGRAM.</h1>
+      </div>
+
+      <!-- BEAT 12 (7.260s - 7.740s): BRIGHT WHITE MACRO EXTRACTED RECORD CARD -->
+      <div id="plate-k12" class="clip beat-plate" data-start="7.260" data-duration="0.480" data-track-index="2" data-layout-allow-overflow>
+        <div id="record-macro-cam" class="macro-cam">
+          <div class="artifact-card">
+            <div class="artifact-bar" data-layout-ignore>
+              <span>krwl inspect · extracted</span>
+              <span class="bar-tag">VERIFIED</span>
+            </div>
+            <div class="record-rows">
+              <div id="rec-row-1" class="record-row primary">
+                <div class="record-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.5" cy="6.5" r="1" fill="#FFFFFF" stroke="none"></circle>
+                  </svg>
+                </div>
+                <div class="record-val">@studio.berlin</div>
+              </div>
+              <div id="rec-row-2" class="record-row">
+                <div class="record-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22303F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="M22 7l-10 6L2 7"></path>
+                  </svg>
+                </div>
+                <div class="record-val">hello@studio.de</div>
+              </div>
+              <div id="rec-row-3" class="record-row phone">
+                <div class="record-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F6782" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div class="record-val tnum">+49 30 555</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 13 (7.740s - 8.220s): DEEP SLATE #22303F SLAM -> NO KEYS. -->
+      <div id="plate-k13" class="clip beat-plate slate-bg" data-start="7.740" data-duration="0.480" data-track-index="2">
+        <h1 id="k13-txt" class="giant-word stack-2 on-slate">
+          <span>NO</span>
+          <span>KEYS.</span>
+        </h1>
+      </div>
+
+      <!-- BEAT 14 (8.220s - 8.700s): BRIGHT WHITE POLITE CRAWLER CARD -->
+      <div id="plate-k14" class="clip beat-plate" data-start="8.220" data-duration="0.480" data-track-index="2" data-layout-allow-overflow>
+        <div id="polite-macro-cam" class="macro-cam">
+          <div class="artifact-card">
+            <div class="artifact-bar" data-layout-ignore>
+              <span>polite crawler</span>
+              <span class="bar-tag">DEFAULT ON</span>
+            </div>
+            <div class="polite-main">
+              <div class="polite-file">robots.txt</div>
+              <div id="polite-badge" class="polite-badge">RESPECTED</div>
+            </div>
+            <div class="polite-foot">
+              <span>LOCAL CACHE</span>
+              <span class="sub">INSTANT RESUME</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 15 (8.700s - 9.180s): DEEP SLATE #22303F SLAM -> CLEAN CSV. -->
+      <div id="plate-k15" class="clip beat-plate slate-bg" data-start="8.700" data-duration="0.480" data-track-index="2">
+        <h1 id="k15-txt" class="giant-word stack-2 on-slate">
+          <span>CLEAN</span>
+          <span>CSV.</span>
+        </h1>
+      </div>
+
+      <!-- BEAT 16 (9.180s - 9.660s): BRIGHT WHITE CRISP 3-ROW CSV TABLE PUNCH-IN -->
+      <div id="plate-k16" class="clip beat-plate" data-start="9.180" data-duration="0.480" data-track-index="2" data-layout-allow-overflow>
+        <div id="csv-macro-cam" class="macro-cam wide">
+          <div class="artifact-card">
+            <div class="artifact-bar" data-layout-ignore>
+              <span>out/berlin_leads.csv</span>
+              <span class="bar-tag">DEDUPED</span>
+            </div>
+            <div class="csv-grid">
+              <div class="csv-row head">
+                <span>name</span>
+                <span>instagram</span>
+                <span>email</span>
+                <span>phone</span>
+              </div>
+              <div id="csv-r1" class="csv-row">
+                <span>Studio Nord</span>
+                <span class="col-ig">@studionord</span>
+                <span>hi@nord.de</span>
+                <span class="col-ph tnum">+49 30 555</span>
+              </div>
+              <div id="csv-r2" class="csv-row">
+                <span>Klinik Mitte</span>
+                <span class="col-ig">@klinikmitte</span>
+                <span>info@mitte.de</span>
+                <span class="col-ph tnum">+49 30 412</span>
+              </div>
+              <div id="csv-r3" class="csv-row">
+                <span>Praxis West</span>
+                <span class="col-ig">@praxiswest</span>
+                <span>team@west.de</span>
+                <span class="col-ph tnum">+49 30 890</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 17 (9.660s - 10.140s): DEEP SLATE #22303F 2-BAR CONTRAST (Wrappers 48 deps vs krwl 0 deps) -->
+      <div id="plate-k17" class="clip beat-plate slate-bg" data-start="9.660" data-duration="0.480" data-track-index="2">
+        <div id="k17-inner" class="bars-wrap">
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Wrappers</span>
+              <span class="bar-val tnum">48 deps</span>
+            </div>
+            <div class="bar-track-dark">
+              <div id="bar-wrappers" class="bar-fill-wrappers"></div>
+            </div>
+          </div>
+          <div class="bar-row ours">
+            <div class="bar-meta">
+              <span class="bar-name">krwl</span>
+              <span class="bar-val tnum">0 deps</span>
+            </div>
+            <div class="bar-track-dark">
+              <div id="bar-krwl" class="bar-fill-zero"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 18 (10.140s - 10.620s): BRIGHT WHITE GIANT -> NODE + SQLITE. -->
+      <div id="plate-k18" class="clip beat-plate" data-start="10.140" data-duration="0.480" data-track-index="2">
+        <h1 id="k18-txt" class="giant-word stack-2 tight">
+          <span>NODE <span class="accent-plus">+</span></span>
+          <span class="accent-slate">SQLITE.</span>
+        </h1>
+      </div>
+
+      <!-- BEAT 19 (10.620s - 11.100s): DEEP SLATE #22303F SLAM -> OPEN SOURCE. -->
+      <div id="plate-k19" class="clip beat-plate slate-bg" data-start="10.620" data-duration="0.480" data-track-index="2">
+        <h1 id="k19-txt" class="giant-word stack-2 tight on-slate">
+          <span>OPEN</span>
+          <span>SOURCE.</span>
+        </h1>
+      </div>
+
+      <!-- BEAT 20 (11.100s - 11.580s): BRIGHT WHITE SLAM -> MIT. -->
+      <div id="plate-k20" class="clip beat-plate" data-start="11.100" data-duration="0.480" data-track-index="2">
+        <h1 id="k20-txt" class="giant-word mega-mit">MIT.</h1>
+      </div>
+
+      <!-- BEAT 24 + CLOSER (13.020s - 15.150s): BREATHABLE GALLERY WHITE HOLD UNDER ELEVATED EMBLEM -->
+      <div id="plate-closer" class="clip" data-start="13.020" data-duration="2.130" data-track-index="2" data-layout-allow-overlap>
+        <div id="closer-stack">
+          <h1 class="closer-brand">krwl.</h1>
+          <p class="closer-sub">Zero deps. Zero API keys.</p>
+          <div id="closer-cta" class="closer-cta">github.com/konradschrein-star/krwl</div>
+        </div>
+      </div>
+
+      <div id="slate-flash" data-layout-ignore></div>
+    </div>
+
+    <script>
+      gsap.config({ force3D: false });
+      const tl = gsap.timeline({ paused: true });
+
+      function slateFlash(time, peakOpacity, dur) {
+        tl.fromTo(
+          "#slate-flash",
+          { opacity: peakOpacity },
+          { opacity: 0, duration: dur, ease: "power3.out", immediateRender: false },
+          time
+        );
+      }
+
+      // =====================================================================
+      // OPENER (0.000s - 1.980s): EXPLOSIVE ENTHUSIASTIC VOICE TYPOGRAPHY
+      // =====================================================================
+      tl.fromTo("#sw-1", { scale: 0.78, opacity: 1, rotation: -3.2, y: 16 }, { scale: 1.0, opacity: 1, rotation: 0, y: 0, duration: 0.16, ease: "back.out(2.4)" }, 0.0);
+      tl.fromTo("#sw-2", { scale: 0.42, opacity: 0, rotation: 3.5, y: 26 }, { scale: 1.0, opacity: 1, rotation: 0, y: 0, duration: 0.14, ease: "back.out(2.5)" }, 0.500);
+      tl.fromTo("#sw-3", { scale: 0.35, opacity: 0, rotation: -4.0, y: 28 }, { scale: 1.05, opacity: 1, rotation: 0, y: 0, duration: 0.16, ease: "back.out(2.8)" }, 0.640);
+      tl.to("#shout-1", { scale: 1.06, duration: 0.08, ease: "power2.out" }, 0.640);
+      tl.to("#shout-1", { scale: 1.0, duration: 0.18, ease: "power2.out" }, 0.720);
+
+      tl.fromTo("#sw-4", { scale: 0.42, opacity: 0, rotation: 4.0, y: 26 }, { scale: 1.0, opacity: 1, rotation: 0, y: 0, duration: 0.14, ease: "back.out(2.6)" }, 0.980);
+      tl.fromTo("#sw-5", { scale: 0.40, opacity: 0, rotation: -4.0, y: 26 }, { scale: 1.0, opacity: 1, rotation: 0, y: 0, duration: 0.14, ease: "back.out(2.6)" }, 1.200);
+      tl.fromTo("#sw-6", { scale: 0.30, opacity: 0, rotation: 4.5, y: 30 }, { scale: 1.08, opacity: 1, rotation: 0, y: 0, duration: 0.16, ease: "back.out(3.0)" }, 1.480);
+      tl.to("#shout-2", { x: -7, scale: 1.06, duration: 0.05, ease: "power1.inOut" }, 1.500);
+      tl.to("#shout-2", { x: 7, scale: 1.03, duration: 0.05, ease: "power1.inOut" }, 1.550);
+      tl.to("#shout-2", { x: -5, scale: 1.07, duration: 0.05, ease: "power1.inOut" }, 1.600);
+      tl.to("#shout-2", { x: 4, scale: 1.04, duration: 0.05, ease: "power1.inOut" }, 1.650);
+      tl.to("#shout-2", { x: 0, scale: 1.06, duration: 0.04, ease: "power1.out" }, 1.700);
+      // Aggressive snap-shrink landing squarely on the exact 1.980s kick drop!
+      tl.to("#shout-2", { scale: 0.08, rotation: -7, opacity: 0, duration: 0.240, ease: "power4.in" }, 1.740);
+
+      // =====================================================================
+      // SURGICAL 125.000 BPM BEAT-LOCKED KINETIC SEQUENCE (t_k = 1.980 + k*0.480)
+      // =====================================================================
+      // Beat 01 (1.980): DEEP SLATE SLAM -> ZERO API KEYS.
+      tl.fromTo("#k01-txt", { scale: 1.34, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 1.980);
+      tl.to("#k01-txt", { scale: 1.06, duration: 0.31, ease: "none" }, 2.140);
+
+      // Beat 02 (2.460): BRIGHT WHITE GIANT -> 286,000+
+      tl.fromTo("#k02-inner", { scale: 1.36, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.17, ease: "power4.out" }, 2.460);
+      tl.to("#k02-inner", { scale: 1.06, duration: 0.30, ease: "none" }, 2.630);
+
+      // Beat 03 (2.940): DEEP SLATE SLAM -> ONE VPS.
+      tl.fromTo("#k03-txt", { scale: 1.32, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 2.940);
+      tl.to("#k03-txt", { scale: 1.05, duration: 0.31, ease: "none" }, 3.100);
+
+      // Beat 04 (3.420): MACRO TERMINAL CARD PUNCH-IN
+      tl.fromTo("#term-macro-cam", { scale: 0.88, rotation: -1.4, opacity: 0.35 }, { scale: 1.03, rotation: 0, opacity: 1, duration: 0.17, ease: "expo.out" }, 3.420);
+      tl.to("#term-macro-cam", { scale: 1.07, duration: 0.30, ease: "none" }, 3.590);
+
+      // Beats 05 + 06 (3.900 -> 4.860): 2-BEAT READABLE STACKED COST COMPARISON
+      tl.fromTo("#row-wrappers", { scale: 1.08, y: 12, opacity: 0.35 }, { scale: 1.0, y: 0, opacity: 1, duration: 0.15, ease: "power4.out" }, 3.900);
+      tl.fromTo("#fill-dull", { scaleX: 0.15 }, { scaleX: 1.0, duration: 0.22, ease: "power3.out" }, 3.920);
+      tl.set("#row-krwl", { opacity: 0, y: 28, scale: 0.94 }, 3.900);
+      tl.to("#row-krwl", { opacity: 1, y: 0, scale: 1.0, duration: 0.15, ease: "power4.out" }, 4.380);
+      tl.fromTo("#fill-ours", { scaleX: 0.08 }, { scaleX: 1.0, duration: 0.20, ease: "power4.out" }, 4.400);
+
+      // Beat 07 (4.860): DEEP SLATE SLAM -> 0 PACKAGES.
+      tl.fromTo("#k07-inner", { scale: 1.34, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 4.860);
+      tl.to("#k07-inner", { scale: 1.05, duration: 0.31, ease: "none" }, 5.020);
+
+      // Beat 08 (5.340): MACRO JSON CARD PUNCH-IN
+      tl.fromTo("#json-macro-cam", { scale: 0.88, rotation: 1.4, opacity: 0.35 }, { scale: 1.04, rotation: 0, opacity: 1, duration: 0.17, ease: "expo.out" }, 5.340);
+      tl.to("#json-macro-cam", { scale: 1.08, duration: 0.30, ease: "none" }, 5.510);
+
+      // Beat 09 (5.820): DEEP SLATE GIANT STAT -> 170 GB
+      tl.fromTo("#k09-inner", { scale: 1.36, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.17, ease: "power4.out" }, 5.820);
+      tl.to("#k09-inner", { scale: 1.06, duration: 0.30, ease: "none" }, 5.990);
+
+      // Beat 10 (6.300): LIVE CANVAS MAP-NODE SPIDER
+      tl.fromTo("#k10-inner", { scale: 1.12, opacity: 0.4 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 6.300);
+
+      // Beat 11 (6.780): DEEP SLATE SLAM -> INSTAGRAM.
+      tl.fromTo("#k11-txt", { scale: 1.32, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 6.780);
+      tl.to("#k11-txt", { scale: 1.05, duration: 0.31, ease: "none" }, 6.940);
+
+      // Beat 12 (7.260): MACRO EXTRACTED RECORD CARD
+      tl.fromTo("#record-macro-cam", { scale: 0.90, rotation: -1.2, opacity: 0.4 }, { scale: 1.03, rotation: 0, opacity: 1, duration: 0.15, ease: "expo.out" }, 7.260);
+      tl.to("#record-macro-cam", { scale: 1.07, duration: 0.32, ease: "none" }, 7.410);
+      tl.fromTo("#rec-row-1", { x: -16, opacity: 0.35 }, { x: 0, opacity: 1, duration: 0.10, ease: "power3.out" }, 7.260);
+      tl.fromTo("#rec-row-2", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.10, ease: "power3.out" }, 7.310);
+      tl.fromTo("#rec-row-3", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.10, ease: "power3.out" }, 7.360);
+
+      // Beat 13 (7.740): DEEP SLATE SLAM -> NO KEYS.
+      tl.fromTo("#k13-txt", { scale: 1.32, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 7.740);
+      tl.to("#k13-txt", { scale: 1.05, duration: 0.31, ease: "none" }, 7.900);
+
+      // Beat 14 (8.220): POLITE CRAWLER CARD
+      tl.fromTo("#polite-macro-cam", { scale: 0.90, opacity: 0.35 }, { scale: 1.03, opacity: 1, duration: 0.16, ease: "expo.out" }, 8.220);
+      tl.to("#polite-macro-cam", { scale: 1.07, duration: 0.31, ease: "none" }, 8.380);
+      tl.fromTo("#polite-badge", { scale: 0.80 }, { scale: 1.0, duration: 0.14, ease: "back.out(2.2)" }, 8.290);
+
+      // Beat 15 (8.700): DEEP SLATE SLAM -> CLEAN CSV.
+      tl.fromTo("#k15-txt", { scale: 1.32, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 8.700);
+      tl.to("#k15-txt", { scale: 1.05, duration: 0.31, ease: "none" }, 8.860);
+
+      // Beat 16 (9.180): CRISP 3-ROW CSV TABLE PUNCH-IN
+      tl.fromTo("#csv-macro-cam", { scale: 0.91, opacity: 0.35 }, { scale: 1.01, opacity: 1, duration: 0.15, ease: "expo.out" }, 9.180);
+      tl.to("#csv-macro-cam", { scale: 1.04, duration: 0.32, ease: "none" }, 9.330);
+      tl.fromTo("#csv-r1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.09, ease: "power3.out" }, 9.200);
+      tl.fromTo("#csv-r2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.09, ease: "power3.out" }, 9.250);
+      tl.fromTo("#csv-r3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.09, ease: "power3.out" }, 9.300);
+
+      // Beat 17 (9.660): DEEP SLATE 2-BAR CONTRAST (Wrappers 48 deps vs krwl 0 deps)
+      tl.fromTo("#bar-wrappers", { scaleX: 0.08 }, { scaleX: 1.0, duration: 0.20, ease: "power4.out" }, 9.660);
+      tl.fromTo("#bar-krwl", { scaleX: 0.1 }, { scaleX: 1.0, duration: 0.14, ease: "power3.out" }, 9.700);
+
+      // Beat 18 (10.140): BRIGHT WHITE GIANT -> NODE + SQLITE.
+      tl.fromTo("#k18-txt", { scale: 1.30, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 10.140);
+      tl.to("#k18-txt", { scale: 1.05, duration: 0.31, ease: "none" }, 10.300);
+
+      // Beat 19 (10.620): DEEP SLATE SLAM -> OPEN SOURCE.
+      tl.fromTo("#k19-txt", { scale: 1.32, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 10.620);
+      tl.to("#k19-txt", { scale: 1.05, duration: 0.31, ease: "none" }, 10.780);
+
+      // Beat 20 (11.100): BRIGHT WHITE SLAM -> MIT.
+      tl.fromTo("#k20-txt", { scale: 1.38, opacity: 0.25 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 11.100);
+      tl.to("#k20-txt", { scale: 1.07, duration: 0.31, ease: "none" }, 11.260);
+
+      // Beats 21-23 (11.580 / 12.060 / 12.540): GEOMETRIC SLATE-BLUE SPIDER-NODE EMBLEM BEAT ZOOMS + FLASHES
+      slateFlash(11.580, 0.72, 0.060);
+      tl.fromTo("#wrap-emblem", { scale: 0.84 }, { scale: 1.0, duration: 0.18, ease: "power4.out" }, 11.580);
+      slateFlash(12.060, 0.42, 0.050);
+      tl.to("#wrap-emblem", { scale: 1.22, duration: 0.11, ease: "power4.out" }, 12.060);
+      slateFlash(12.540, 0.55, 0.055);
+      tl.to("#wrap-emblem", { scale: 1.0, duration: 0.16, ease: "power4.out" }, 12.540);
+
+      // Beat 24 + Closer (13.020 - 15.150): BREATHABLE GALLERY WHITE HOLD + CTA EASE-IN SCALE
+      tl.fromTo("#closer-stack", { y: 18, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.16, ease: "power3.out" }, 13.020);
+      tl.fromTo("#closer-cta", { scale: 0.88, opacity: 0.35 }, { scale: 1.0, opacity: 1, duration: 0.18, ease: "power3.out" }, 13.020);
+      tl.to("#closer-cta", { scale: 1.024, duration: 1.85, ease: "sine.inOut" }, 13.220);
+
+      // =====================================================================
+      // DETERMINISTIC CANVAS VISUALIZATIONS (100% PURE SLATE BLUE PALETTE)
+      // =====================================================================
+      const num286El = document.getElementById("num-286k");
+      const num170El = document.getElementById("num-170gb");
+      const spiderKickerEl = document.getElementById("spider-kicker");
+
+      const SPIDER_NODES = [
+        { a: -2.75, r: 0.34, ring: 0, tag: "" },
+        { a: -1.85, r: 0.32, ring: 0, tag: "" },
+        { a: -0.95, r: 0.36, ring: 0, tag: "" },
+        { a: -0.10, r: 0.33, ring: 0, tag: "" },
+        { a: 0.78, r: 0.35, ring: 0, tag: "" },
+        { a: 1.68, r: 0.32, ring: 0, tag: "" },
+        { a: 2.55, r: 0.36, ring: 0, tag: "" },
+        { a: -2.98, r: 0.63, ring: 1, tag: "@dental.west" },
+        { a: -2.30, r: 0.59, ring: 1, tag: "" },
+        { a: -1.52, r: 0.64, ring: 1, tag: "" },
+        { a: -0.72, r: 0.60, ring: 1, tag: "@praxis.mitte" },
+        { a: 0.12, r: 0.65, ring: 1, tag: "" },
+        { a: 0.92, r: 0.58, ring: 1, tag: "" },
+        { a: 1.56, r: 0.64, ring: 1, tag: "hi@nord.de" },
+        { a: 2.24, r: 0.61, ring: 1, tag: "" },
+        { a: 2.86, r: 0.63, ring: 1, tag: "" },
+        { a: -2.62, r: 0.92, ring: 2, tag: "" },
+        { a: -1.96, r: 0.90, ring: 2, tag: "@studio.xberg" },
+        { a: -1.18, r: 0.94, ring: 2, tag: "" },
+        { a: -0.40, r: 0.89, ring: 2, tag: "" },
+        { a: 0.42, r: 0.93, ring: 2, tag: "+49 30 555" },
+        { a: 1.18, r: 0.90, ring: 2, tag: "" },
+        { a: 1.92, r: 0.92, ring: 2, tag: "" },
+        { a: 2.52, r: 0.89, ring: 2, tag: "" },
+        { a: 3.10, r: 0.94, ring: 2, tag: "" }
+      ];
+
+      const ctxSpider = document.getElementById("canvas-spider").getContext("2d");
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - x, 3);
+      }
+
+      function drawSpiderAt(u) {
+        const W = 1600;
+        const H = 920;
+        const cx = W * 0.5;
+        const cy = H * 0.5;
+        const rx = 640;
+        const ry = 368;
+
+        ctxSpider.clearRect(0, 0, W, H);
+
+        ctxSpider.strokeStyle = "#EEF2F6";
+        ctxSpider.lineWidth = 2;
+        for (let gx = 160; gx < W; gx += 160) {
+          ctxSpider.beginPath();
+          ctxSpider.moveTo(gx, 28);
+          ctxSpider.lineTo(gx, H - 28);
+          ctxSpider.stroke();
+        }
+        for (let gy = 115; gy < H; gy += 115) {
+          ctxSpider.beginPath();
+          ctxSpider.moveTo(28, gy);
+          ctxSpider.lineTo(W - 28, gy);
+          ctxSpider.stroke();
+        }
+
+        const ringScales = [0.34, 0.62, 0.92];
+        ringScales.forEach((sc, idx) => {
+          ctxSpider.save();
+          ctxSpider.setLineDash(idx === 2 ? [10, 10] : []);
+          ctxSpider.beginPath();
+          ctxSpider.ellipse(cx, cy, rx * sc, ry * sc, 0, 0, Math.PI * 2);
+          ctxSpider.strokeStyle = idx === 1 ? "#C3D0DE" : "#E4E4E7";
+          ctxSpider.lineWidth = 2.5;
+          ctxSpider.stroke();
+          ctxSpider.restore();
+        });
+
+        const waveR = Math.min(1.0, u * 1.15);
+        ctxSpider.beginPath();
+        ctxSpider.ellipse(cx, cy, rx * waveR, ry * waveR, 0, 0, Math.PI * 2);
+        ctxSpider.strokeStyle = "rgba(79, 103, 130, " + (0.36 * (1 - waveR * 0.65)).toFixed(3) + ")";
+        ctxSpider.lineWidth = 4;
+        ctxSpider.stroke();
+
+        let activeCount = 0;
+        SPIDER_NODES.forEach((n, idx) => {
+          const delay = n.ring * 0.14 + (idx % 5) * 0.025;
+          const localU = Math.max(0, Math.min(1, (u - delay) / 0.42));
+          if (localU <= 0) return;
+          activeCount++;
+          const eu = easeOutCubic(localU);
+          const tx = cx + Math.cos(n.a) * rx * n.r;
+          const ty = cy + Math.sin(n.a) * ry * n.r;
+          const curX = cx + (tx - cx) * eu;
+          const curY = cy + (ty - cy) * eu;
+
+          ctxSpider.beginPath();
+          ctxSpider.moveTo(cx, cy);
+          ctxSpider.lineTo(curX, curY);
+          ctxSpider.strokeStyle = n.ring === 0 ? "#4F6782" : n.ring === 1 ? "#7A94B0" : "#A3B6CB";
+          ctxSpider.lineWidth = n.ring === 0 ? 4.5 : 3.2;
+          ctxSpider.stroke();
+
+          const pulseT = Math.min(1, eu * 1.05);
+          const px = cx + (tx - cx) * pulseT;
+          const py = cy + (ty - cy) * pulseT;
+          ctxSpider.beginPath();
+          ctxSpider.arc(px, py, 5.5, 0, Math.PI * 2);
+          ctxSpider.fillStyle = "#22303F";
+          ctxSpider.fill();
+
+          if (eu > 0.55) {
+            const pop = Math.min(1, (eu - 0.55) / 0.45);
+            ctxSpider.beginPath();
+            ctxSpider.arc(tx, ty, 19 * pop, 0, Math.PI * 2);
+            ctxSpider.fillStyle = "#EEF2F6";
+            ctxSpider.fill();
+            ctxSpider.lineWidth = 3;
+            ctxSpider.strokeStyle = "#7A94B0";
+            ctxSpider.stroke();
+
+            ctxSpider.beginPath();
+            ctxSpider.arc(tx, ty, 9 * pop, 0, Math.PI * 2);
+            ctxSpider.fillStyle = n.tag ? "#22303F" : "#4F6782";
+            ctxSpider.fill();
+
+            if (n.tag && pop > 0.7) {
+              ctxSpider.font = "700 22px GeistMono, monospace";
+              const tw = ctxSpider.measureText(n.tag).width;
+              const padX = 14;
+              const boxW = tw + padX * 2;
+              const boxH = 38;
+              const bx = tx - boxW * 0.5;
+              const by = ty + (Math.sin(n.a) >= 0 ? 24 : -62);
+              ctxSpider.fillStyle = "#FFFFFF";
+              ctxSpider.strokeStyle = "#22303F";
+              ctxSpider.lineWidth = 2.5;
+              ctxSpider.beginPath();
+              ctxSpider.roundRect(bx, by, boxW, boxH, 10);
+              ctxSpider.fill();
+              ctxSpider.stroke();
+              ctxSpider.fillStyle = "#22303F";
+              ctxSpider.textAlign = "center";
+              ctxSpider.textBaseline = "middle";
+              ctxSpider.fillText(n.tag, bx + boxW * 0.5, by + boxH * 0.5 + 1);
+            }
+          }
+        });
+
+        ctxSpider.beginPath();
+        ctxSpider.arc(cx, cy, 86, 0, Math.PI * 2);
+        ctxSpider.fillStyle = "#EEF2F6";
+        ctxSpider.fill();
+        ctxSpider.lineWidth = 4;
+        ctxSpider.strokeStyle = "#4F6782";
+        ctxSpider.stroke();
+
+        ctxSpider.beginPath();
+        ctxSpider.arc(cx, cy, 66, 0, Math.PI * 2);
+        ctxSpider.fillStyle = "#22303F";
+        ctxSpider.fill();
+
+        ctxSpider.font = "800 26px GeistMono, monospace";
+        ctxSpider.fillStyle = "#FFFFFF";
+        ctxSpider.textAlign = "center";
+        ctxSpider.textBaseline = "middle";
+        ctxSpider.fillText("BERLIN", cx, cy + 1);
+
+        const shown = Math.max(4, Math.min(25, activeCount));
+        spiderKickerEl.textContent = "BERLIN · " + String(shown).padStart(2, "0") + " WEBSITES";
+      }
+
+      // =====================================================================
+      // ARCHITECTURAL 3D-PROJECTED SLATE-BLUE SPIDER-NODE EMBLEM (1x1 SQUARE)
+      // =====================================================================
+      const ctxEmb = document.getElementById("canvas-emblem").getContext("2d");
+
+      function rot3D(x, y, z, ax, ay, az) {
+        const cy = Math.cos(ay), sy = Math.sin(ay);
+        let x1 = x * cy + z * sy;
+        let z1 = -x * sy + z * cy;
+        let y1 = y;
+        const cx = Math.cos(ax), sx = Math.sin(ax);
+        let y2 = y1 * cx - z1 * sx;
+        let z2 = y1 * sx + z1 * cx;
+        let x2 = x1;
+        const cz = Math.cos(az), sz = Math.sin(az);
+        let x3 = x2 * cz - y2 * sz;
+        let y3 = x2 * sz + y2 * cz;
+        return [x3, y3, z2];
+      }
+
+      function drawEmblemAt(t) {
+        const W = 2160;
+        const H = 2160;
+        ctxEmb.clearRect(0, 0, W, H);
+
+        // Smooth elevation into upper-center zone at Beat 24 (13.020s) so zero overlap with closer
+        const liftRaw = Math.max(0, Math.min(1, (t - 12.920) / 0.420));
+        const lift = 1 - Math.pow(1 - liftRaw, 3);
+        const cx = W * 0.5;
+        const cy = H * (0.50 - lift * 0.175); // Moves from 50% -> 32.5%
+        const baseScale = (1.12 - lift * 0.28);
+
+        // Heroic sculptural 3/4 orbital sway (NEVER collapses edge-on!) + continuous face-on spin
+        const localT = Math.max(0, t - 11.580);
+        const ay = Math.sin(localT * 0.95 + 0.35) * 0.42;
+        const ax = Math.cos(localT * 0.80) * 0.24;
+        const az = localT * 0.36;
+        const coreAy = localT * 1.15 + 0.45;
+        const coreAx = 0.32 + Math.sin(localT * 1.1) * 0.14;
+
+        const fov = 1800;
+        function proj(pt) {
+          const [rx, ry, rz] = rot3D(pt[0], pt[1], pt[2], ax, ay, az);
+          const s = (fov / (fov - rz)) * baseScale;
+          return { x: cx + rx * s, y: cy + ry * s, z: rz, s: s };
+        }
+
+        ctxEmb.save();
+        ctxEmb.beginPath();
+        ctxEmb.arc(cx, cy, 520 * baseScale, 0, Math.PI * 2);
+        ctxEmb.strokeStyle = "#EEF2F6";
+        ctxEmb.lineWidth = 4;
+        ctxEmb.stroke();
+        ctxEmb.setLineDash([14, 14]);
+        ctxEmb.beginPath();
+        ctxEmb.arc(cx, cy, 430 * baseScale, 0, Math.PI * 2);
+        ctxEmb.strokeStyle = "#C3D0DE";
+        ctxEmb.lineWidth = 3;
+        ctxEmb.stroke();
+        ctxEmb.restore();
+
+        const outerR = 390;
+        const midR = 235;
+        const outerPts = [];
+        const midPts = [];
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI * 2) / 8 - Math.PI / 8;
+          const oz = (i % 2 === 0 ? 1 : -1) * 95;
+          const mz = (i % 2 === 0 ? -1 : 1) * 58;
+          outerPts.push(proj([Math.cos(ang) * outerR, Math.sin(ang) * outerR, oz]));
+          midPts.push(proj([Math.cos(ang) * midR, Math.sin(ang) * midR, mz]));
+        }
+
+        ctxEmb.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const a = outerPts[i];
+          const b = outerPts[(i + 1) % 8];
+          ctxEmb.moveTo(a.x, a.y);
+          ctxEmb.lineTo(b.x, b.y);
+        }
+        ctxEmb.strokeStyle = "#C3D0DE";
+        ctxEmb.lineWidth = 4;
+        ctxEmb.stroke();
+
+        ctxEmb.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const a = midPts[i];
+          const b = midPts[(i + 1) % 8];
+          ctxEmb.moveTo(a.x, a.y);
+          ctxEmb.lineTo(b.x, b.y);
+        }
+        ctxEmb.strokeStyle = "#A3B6CB";
+        ctxEmb.lineWidth = 3.5;
+        ctxEmb.stroke();
+
+        for (let i = 0; i < 8; i++) {
+          const m = midPts[i];
+          const o = outerPts[i];
+          ctxEmb.beginPath();
+          ctxEmb.moveTo(cx, cy);
+          ctxEmb.lineTo(m.x, m.y);
+          ctxEmb.lineTo(o.x, o.y);
+          ctxEmb.strokeStyle = i % 2 === 0 ? "#4F6782" : "#7A94B0";
+          ctxEmb.lineWidth = i % 2 === 0 ? 6 : 4.5;
+          ctxEmb.stroke();
+
+          const pFrac = (1.0 - ((localT * 1.15 + i * 0.125) % 1.0));
+          const px = cx + (o.x - cx) * pFrac;
+          const py = cy + (o.y - cy) * pFrac;
+          ctxEmb.beginPath();
+          ctxEmb.arc(px, py, 9 * baseScale, 0, Math.PI * 2);
+          ctxEmb.fillStyle = "#22303F";
+          ctxEmb.fill();
+        }
+
+        const allSat = [];
+        for (let i = 0; i < 8; i++) {
+          allSat.push({ pt: midPts[i], kind: "mid" });
+          allSat.push({ pt: outerPts[i], kind: "outer" });
+        }
+        allSat.sort((a, b) => a.pt.z - b.pt.z);
+
+        function renderSat(item) {
+          const p = item.pt;
+          const rad = (item.kind === "outer" ? 26 : 16) * p.s;
+          ctxEmb.beginPath();
+          ctxEmb.arc(p.x, p.y, rad + 9 * p.s, 0, Math.PI * 2);
+          ctxEmb.fillStyle = "#FFFFFF";
+          ctxEmb.fill();
+          ctxEmb.lineWidth = 3.5;
+          ctxEmb.strokeStyle = item.kind === "outer" ? "#4F6782" : "#A3B6CB";
+          ctxEmb.stroke();
+
+          ctxEmb.beginPath();
+          ctxEmb.arc(p.x, p.y, rad, 0, Math.PI * 2);
+          ctxEmb.fillStyle = item.kind === "outer" ? "#22303F" : "#7A94B0";
+          ctxEmb.fill();
+        }
+
+        allSat.filter((s) => s.pt.z < 0).forEach(renderSat);
+
+        const coreR = 142;
+        const verts = [
+          [0, -coreR * 1.18, 0],
+          [coreR, 0, 0],
+          [0, 0, coreR],
+          [-coreR, 0, 0],
+          [0, 0, -coreR],
+          [0, coreR * 1.18, 0]
+        ].map((v) => {
+          const [rx, ry, rz] = rot3D(v[0], v[1], v[2], coreAx, coreAy, az * 0.35);
+          const s = (fov / (fov - rz)) * baseScale;
+          return { rx, ry, rz, x: cx + rx * s, y: cy + ry * s };
+        });
+
+        const faces = [
+          [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
+          [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
+        ];
+
+        const lightDir = [-0.42, -0.68, 0.60];
+        const lLen = Math.hypot(lightDir[0], lightDir[1], lightDir[2]);
+        const lx = lightDir[0] / lLen, ly = lightDir[1] / lLen, lz = lightDir[2] / lLen;
+
+        const shaded = faces.map((f) => {
+          const a = verts[f[0]], b = verts[f[1]], c = verts[f[2]];
+          const ux = b.rx - a.rx, uy = b.ry - a.ry, uz = b.rz - a.rz;
+          const vx = c.rx - a.rx, vy = c.ry - a.ry, vz = c.rz - a.rz;
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+          const avgZ = (a.rz + b.rz + c.rz) / 3;
+          const diff = Math.max(0, nx * lx + ny * ly + nz * lz);
+          return { a, b, c, nz, avgZ, diff };
+        }).sort((p, q) => p.avgZ - q.avgZ);
+
+        function slateShade(d) {
+          const stops = [
+            [34, 48, 63],
+            [79, 103, 130],
+            [122, 148, 176],
+            [195, 208, 222]
+          ];
+          const pos = Math.max(0, Math.min(1, d)) * (stops.length - 1);
+          const idx = Math.min(stops.length - 2, Math.floor(pos));
+          const f = pos - idx;
+          const r = Math.round(stops[idx][0] + (stops[idx + 1][0] - stops[idx][0]) * f);
+          const g = Math.round(stops[idx][1] + (stops[idx + 1][1] - stops[idx][1]) * f);
+          const bl = Math.round(stops[idx][2] + (stops[idx + 1][2] - stops[idx][2]) * f);
+          return "rgb(" + r + "," + g + "," + bl + ")";
+        }
+
+        shaded.forEach((f) => {
+          if (f.nz <= -0.05) return;
+          ctxEmb.beginPath();
+          ctxEmb.moveTo(f.a.x, f.a.y);
+          ctxEmb.lineTo(f.b.x, f.b.y);
+          ctxEmb.lineTo(f.c.x, f.c.y);
+          ctxEmb.closePath();
+          ctxEmb.fillStyle = slateShade(f.diff);
+          ctxEmb.fill();
+          ctxEmb.strokeStyle = "#EEF2F6";
+          ctxEmb.lineWidth = 3;
+          ctxEmb.lineJoin = "round";
+          ctxEmb.stroke();
+        });
+
+        allSat.filter((s) => s.pt.z >= 0).forEach(renderSat);
+      }
+
+      function renderAllAt(time) {
+        const t = Number.isFinite(time) ? time : 0;
+
+        if (t >= 2.460 && t < 2.940) {
+          const u = Math.max(0, Math.min(1, (t - 2.460) / 0.18));
+          const val = Math.round(240000 + easeOutCubic(u) * 46000);
+          num286El.textContent = val.toLocaleString("en-US") + "+";
+        } else {
+          num286El.textContent = "286,000+";
+        }
+
+        if (t >= 5.820 && t < 6.300) {
+          const u = Math.max(0, Math.min(1, (t - 5.820) / 0.18));
+          const gb = Math.round(128 + easeOutCubic(u) * 42);
+          num170El.textContent = gb + " GB";
+        } else {
+          num170El.textContent = "170 GB";
+        }
+
+        if (t >= 6.300 && t < 6.780) {
+          const u = Math.max(0.22, Math.min(1, (t - 6.300) / 0.34));
+          drawSpiderAt(u);
+        } else if (t === 0) {
+          drawSpiderAt(1.0);
+        }
+
+        if (t >= 11.580) {
+          drawEmblemAt(t);
+        } else if (t === 0) {
+          drawEmblemAt(13.80);
+        }
+      }
+
+      window.addEventListener("hf-seek", (event) => {
+        renderAllAt(event.detail.time);
+      });
+
+      renderAllAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["krwl-kinetic-1x1"] = tl;
+    </script>
+  </body>
+</html>

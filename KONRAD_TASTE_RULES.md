@@ -48,6 +48,10 @@
 ## 7. Broadcast & Craft Invariants (Never Regress)
 - Zero startup audio pops (`t0_15ms_peak < 0.005`), `-14.0 LUFS ± 1.0`, `TP <= -1.0 dBTP`, 48kHz AAC stereo, `+faststart`.
 - Never use FFmpeg `zoompan` (blocky!), never use `mix-blend-mode: difference` over footage, never cut off spoken words, always visually inspect decoded final MP4 frames before showing Konrad.
+- **NEVER run Demucs vocal subtraction (`stereo - voc`) on a music bed** — it rips underwater holes out of lead synths & vocal chops. Only use Demucs to isolate *speech* from Omni dialogue clips; keep music beds 100% raw & untouched.
+- **NEVER invent/splice unrelated intro music (like classical cello) before a phonk/beat drop OR underneath dry reality-drama skits** — reality-drama skits work best with pure crisp dry dialogue (zero loud background music, zero artificial end swells); beat-drop edits go clean dry opener -> raw untouched song drop.
+- **NEVER use FFmpeg dynamic `loudnorm` on dialogue mixes** (causes weird pumping/breathing between lines) — always measure LUFS and apply ONE pure linear scalar gain + transparent soft peak ceiling.
+- **HARD BAN ON YELLOW SUBTITLES (`2026-12-04`):** Never use yellow subtitles (those were reposter artifacts). Always use **styled pure white (`#FFFFFF`) bold geometric typography (`Montserrat ExtraBold`) with a thick black outline (`stroke_width=8`) and soft grounded drop shadow**.
 
 ## 8. Scroll-Stop Frame-0 Curiosity Hooks & Viral Storytelling Formats (`2026-12-04`)
 - **Frame 0 (`t = 0.00s`) MUST Hook Like a Viral X Thumbnail:** Never open an official launch video on a quiet sterile blank grid. Open Frame 0 with an immediate curiosity gap (e.g., mid-action blind test, provocative single-line mystery like `"One of these hands isn't real."` — the exact psychology behind 600K+ view X clips like `"Eight if you count sarcasm."`) so muted autoplay scrollers immediately stop and click.

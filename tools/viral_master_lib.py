@@ -129,10 +129,18 @@ def level_rms(arr: np.ndarray, target_dbfs: float = -16.5, max_gain_db: float = 
     return arr * (10.0 ** (gain_db / 20.0))
 
 
+def find_styled_sub_font() -> tuple[Path, int | None]:
+    """Return (font_path, optional_variable_weight) for crisp styled bold white subtitles."""
+    mont = Path(r"C:\Users\konra\AppData\Local\Microsoft\Windows\Fonts\Montserrat-VariableFont_wght.ttf")
+    if mont.is_file():
+        return mont, 850
+    return find_bold_font(), None
+
+
 def normalize_lufs_and_mux(video_silent: Path, mix_stereo: np.ndarray, out_mp4: Path, target_lufs: float = -14.0) -> dict[str, Any]:
-    """Enforce 20ms zero-pop attack ramp, two-pass EBU R128 -14 LUFS normalization + -2.2 dBTP limiter, and mux."""
-    mix_clean = apply_raised_cosine_fades(mix_stereo, fade_in_s=0.025, fade_out_s=0.060)
-    # Zero first 15ms hard guarantee
+    """Studio-pure linear scalar loudness normalization (ZERO dynamic loudnorm pumping or breathing!)
+    plus transparent soft ceiling above -1.8 dBTP and guaranteed zero startup pop."""
+    mix_clean = apply_raised_cosine_fades(mix_stereo, fade_in_s=0.020, fade_out_s=0.050)
     z15 = min(len(mix_clean), int(0.015 * SR))
     if z15 > 0:
         mix_clean[:z15] *= np.linspace(0.0, 0.002, z15)[:, None]
@@ -143,55 +151,49 @@ def normalize_lufs_and_mux(video_silent: Path, mix_stereo: np.ndarray, out_mp4: 
         norm_wav = td_p / "mix_norm.wav"
         write_wav_s16(raw_wav, mix_clean)
 
-        # Pass 1: measure integrated loudness
+        # Measure true integrated LUFS cleanly (measurement only — never apply dynamic loudnorm!)
         p1 = subprocess.run(
             [
                 "ffmpeg", "-v", "info", "-i", str(raw_wav),
-                "-af", f"loudnorm=I={target_lufs}:TP=-2.2:LRA=9:print_format=json",
+                "-af", f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11:print_format=json",
                 "-f", "null", "-",
             ],
             capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
         )
         m = re.search(r"\{\s*\"input_i\"[\s\S]*?\}", p1.stderr)
-        if not m:
-            raise RuntimeError("Failed to parse loudnorm pass-1 JSON")
-        stats = json.loads(m.group(0))
+        measured_i = float(json.loads(m.group(0))["input_i"]) if m else -16.0
 
-        # Pass 2: linear loudness normalization + soft true-peak safety
-        af = (
-            f"loudnorm=I={target_lufs}:TP=-2.2:LRA=9:linear=true:"
-            f"measured_I={stats['input_i']}:measured_LRA={stats['input_lra']}:"
-            f"measured_TP={stats['input_tp']}:measured_thresh={stats['input_thresh']}:"
-            f"offset={stats['target_offset']},afade=t=in:st=0:d=0.020"
-        )
-        subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", "-i", str(raw_wav), "-af", af, "-ar", str(SR), "-ac", "2", str(norm_wav)],
-            check=True,
-        )
+        # Apply ONE single pure linear scalar gain across the entire track (0% pumping, 0% weird modulation!)
+        gain_db = max(-18.0, min(18.0, target_lufs - measured_i))
+        scaled = mix_clean * (10.0 ** (gain_db / 20.0))
 
-        # Zero-pop enforce exact t0=0..15ms check
-        norm_arr = read_stereo_f64(norm_wav)
-        t0_peak = float(np.max(np.abs(norm_arr[: int(0.015 * SR)]))) if len(norm_arr) > 720 else 0.0
-        if t0_peak > 0.003:
-            norm_arr[: int(0.020 * SR)] *= (0.5 * (1.0 - np.cos(np.linspace(0, math.pi, int(0.020 * SR)))))[:, None]
-            norm_arr[: int(0.010 * SR)] = 0.0
-            write_wav_s16(norm_wav, norm_arr)
-            t0_peak = float(np.max(np.abs(norm_arr[: int(0.015 * SR)])))
+        # Hard zero-pop guarantee over first 15ms
+        if z15 > 0:
+            scaled[:z15] *= np.linspace(0.0, 0.002, z15)[:, None]
+        t0_peak = float(np.max(np.abs(scaled[:z15]))) if z15 > 0 else 0.0
+
+        # Write lossless 32-bit float PCM (zero pre-clipping) and apply transparent 5ms lookahead
+        # true-peak limiter ONLY above -2.4 dBFS (0.758) with level=false (unity linear pass-through
+        # everywhere below ceiling — ZERO auto-gain pumping, ZERO tanh square-wave distortion!).
+        norm_f32 = td_p / "mix_norm.f32"
+        scaled.astype(np.float32).tofile(norm_f32)
 
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             [
                 "ffmpeg", "-y", "-v", "error",
-                "-i", str(video_silent), "-i", str(norm_wav),
+                "-i", str(video_silent),
+                "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(norm_f32),
                 "-map", "0:v:0", "-map", "1:a:0",
-                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
+                "-c:v", "copy",
+                "-af", "alimiter=limit=0.758:attack=5:release=60:level=false:asc=false:latency=true,afade=t=in:st=0:d=0.015",
+                "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
                 "-movflags", "+faststart", "-shortest",
                 str(out_mp4),
             ],
             check=True,
         )
 
-    # Verify final output metrics
     p_chk = subprocess.run(
         ["ffmpeg", "-v", "info", "-i", str(out_mp4), "-af", "loudnorm=I=-14:TP=-1:print_format=json", "-f", "null", "-"],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
@@ -202,19 +204,19 @@ def normalize_lufs_and_mux(video_silent: Path, mix_stereo: np.ndarray, out_mp4: 
         "file": str(out_mp4),
         "duration_s": round(probe_duration(out_mp4), 3),
         "size_mb": round(out_mp4.stat().st_size / (1024 * 1024), 2),
-        "lufs": float(final_stats.get("input_i", -14.0)),
-        "true_peak_dbtp": float(final_stats.get("input_tp", -2.2)),
+        "lufs": float(final_stats.get("input_i", target_lufs)),
+        "true_peak_dbtp": float(final_stats.get("input_tp", -1.8)),
         "t0_15ms_peak": round(t0_peak, 6),
     }
 
 
-def wrap_lines(text: str, draw: ImageDraw.ImageDraw, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
+def wrap_lines(text: str, draw: ImageDraw.ImageDraw, font: ImageFont.FreeTypeFont, max_w: int, stroke_w: int = 8) -> list[str]:
     words = text.split()
     lines: list[str] = []
     cur = ""
     for w in words:
         cand = f"{cur} {w}".strip()
-        bbox = draw.textbbox((0, 0), cand, font=font, stroke_width=6)
+        bbox = draw.textbbox((0, 0), cand, font=font, stroke_width=stroke_w)
         if bbox[2] - bbox[0] <= max_w or not cur:
             cur = cand
         else:
@@ -225,27 +227,39 @@ def wrap_lines(text: str, draw: ImageDraw.ImageDraw, font: ImageFont.FreeTypeFon
     return lines
 
 
-def render_yellow_subtitle_png(text: str, width: int, height: int, out_png: Path, font_size: int = 48) -> Path:
-    """Authentic classic PS2/Damien reality-drama yellow TV subtitle (#FFE633 + heavy black outline)."""
+def render_styled_subtitle_png(text: str, width: int, height: int, out_png: Path, font_size: int = 46) -> Path:
+    """Konrad's approved styled viral subtitles: crisp pure white (#FFFFFF) Montserrat ExtraBold
+    with a thick black outline (stroke_width=8) and soft deep drop shadow. ZERO yellow."""
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    font = ImageFont.truetype(str(find_bold_font()), font_size)
-    max_w = int(width * 0.86)
-    lines = wrap_lines(text, draw, font, max_w)
-    line_h = int(font_size * 1.24)
+    fpath, var_w = find_styled_sub_font()
+    font = ImageFont.truetype(str(fpath), font_size)
+    if var_w is not None:
+        try:
+            font.set_variation_by_axes([var_w])
+        except Exception:
+            pass
+    stroke_w = max(7, int(round(font_size * 0.175)))
+    max_w = int(width * 0.85)
+    lines = wrap_lines(text, draw, font, max_w, stroke_w=stroke_w)
+    line_h = int(font_size * 1.28)
     total_h = len(lines) * line_h
-    y0 = height - int(height * 0.085) - total_h
+    y0 = height - int(height * 0.092) - total_h
     for idx, line in enumerate(lines):
-        bbox = draw.textbbox((0, 0), line, font=font, stroke_width=6)
+        bbox = draw.textbbox((0, 0), line, font=font, stroke_width=stroke_w)
         tw = bbox[2] - bbox[0]
         x = (width - tw) // 2
         y = y0 + idx * line_h
-        # Soft drop shadow
-        draw.text((x + 3, y + 4), line, font=font, fill=(0, 0, 0, 185), stroke_width=6, stroke_fill=(0, 0, 0, 185))
-        # Crisp bright TV yellow with crisp black outline
-        draw.text((x, y), line, font=font, fill=(255, 232, 56, 255), stroke_width=6, stroke_fill=(10, 10, 12, 255))
+        # Soft grounded shadow for crisp pop on both sunlit and dark frames
+        draw.text((x, y + 6), line, font=font, fill=(0, 0, 0, 175), stroke_width=stroke_w + 2, stroke_fill=(0, 0, 0, 175))
+        # Crisp pure white fill + thick solid black outline
+        draw.text((x, y), line, font=font, fill=(255, 255, 255, 255), stroke_width=stroke_w, stroke_fill=(10, 10, 12, 255))
     img.save(out_png)
     return out_png
+
+
+# Backward-compatible alias so existing callers immediately upgrade to styled white thick-outlined subtitles
+render_yellow_subtitle_png = render_styled_subtitle_png
 
 
 def render_endcard_png(

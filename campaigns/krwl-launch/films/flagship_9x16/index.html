@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>krwl - Official Flagship Launch Film (9:16)</title>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --bg-gallery: #FCFCFC;
+      --bg-white: #FFFFFF;
+      --bg-soft: #F4F4F5;
+      --border-soft: #E4E4E7;
+      --border-neutral: #D4D4D8;
+      --border-slate: #C3D0DE;
+      --ink-black: #0A0A0B;
+      --ink-dark: #2C2C2F;
+      --ink-muted: #52525B;
+      --ink-grey: #6C6C72;
+      --slate-deep: #22303F;
+      --slate-main: #4F6782;
+      --slate-mid: #7A94B0;
+      --slate-light: #A3B6CB;
+      --slate-pale: #C3D0DE;
+      --slate-wash: #EEF2F6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg-gallery);
+      color: var(--ink-black);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg-gallery);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: var(--bg-gallery);
+      z-index: 5;
+    }
+
+    /* ===================== ACT 1 (0.00s - 4.80s): FRAME-0 BERLIN MAP HOOK ===================== */
+    #canvas-act1 {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+      z-index: 2;
+    }
+
+    .act1-topbar {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .map-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 22px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--border-slate);
+      border-radius: 999px;
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--slate-deep);
+      box-shadow: 0 10px 28px rgba(34, 48, 63, 0.08);
+    }
+
+    .map-pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--slate-main);
+    }
+
+    .map-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--border-slate);
+      border-radius: 999px;
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      box-shadow: 0 10px 28px rgba(34, 48, 63, 0.08);
+    }
+
+    .map-counter-num {
+      color: var(--slate-deep);
+      font-size: 19px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hook-bar-wrap {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 186px;
+      display: flex;
+      justify-content: center;
+      z-index: 12;
+    }
+
+    .hook-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 36px 42px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1.5px solid var(--border-slate);
+      border-radius: 26px;
+      box-shadow: 0 28px 72px rgba(34, 48, 63, 0.16);
+    }
+
+    .hook-accent {
+      width: 7px;
+      height: 110px;
+      border-radius: 999px;
+      background: var(--slate-main);
+      flex-shrink: 0;
+    }
+
+    .hook-title {
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.09;
+      color: var(--ink-black);
+    }
+
+    .accent-slate {
+      color: var(--slate-main);
+    }
+
+    /* ===================== SHARED VERTICAL HEADER ===================== */
+    .stage-header {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      top: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .stage-headline {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: var(--ink-black);
+    }
+
+    .stage-badge-grey {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-neutral);
+      font-family: "Geist Mono", monospace;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .stage-badge-slate {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1.5px solid var(--border-slate);
+      font-family: "Geist Mono", monospace;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--slate-deep);
+      text-transform: uppercase;
+    }
+
+    /* ===================== ACT 2A (4.80s - 7.50s): SCRAPER TAX ===================== */
+    .tax-card-wrap {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      top: 326px;
+    }
+
+    .tax-card {
+      width: 100%;
+      padding: 46px 42px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-neutral);
+      border-radius: 28px;
+      box-shadow: 0 22px 54px rgba(10, 10, 11, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .tax-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      border-bottom: 1.5px solid var(--border-soft);
+      padding-bottom: 32px;
+    }
+
+    .tax-plan-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .tax-plan-kicker {
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-grey);
+      text-transform: uppercase;
+    }
+
+    .tax-price {
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--ink-dark);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .tax-price-unit {
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--ink-grey);
+    }
+
+    .tax-credits-block {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .tax-credits-num {
+      font-family: "Geist Mono", monospace;
+      font-size: 74px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-dark);
+      line-height: 1;
+    }
+
+    .tax-credits-num.empty {
+      color: var(--ink-grey);
+    }
+
+    .tax-credits-lbl {
+      font-family: "Geist Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-grey);
+      text-transform: uppercase;
+    }
+
+    .tax-meter-track {
+      width: 100%;
+      height: 26px;
+      border-radius: 999px;
+      background: #ECECEE;
+      border: 1px solid var(--border-neutral);
+      overflow: hidden;
+    }
+
+    .tax-meter-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: #6C6C72;
+    }
+
+    #canvas-tax {
+      width: 884px;
+      height: 410px;
+      display: block;
+      border-radius: 18px;
+    }
+
+    .tax-lock-banner {
+      padding: 24px 28px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-neutral);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Geist Mono", monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .tax-lock-banner.depleted {
+      background: #E4E4E7;
+      border-color: #9B9BA1;
+      color: var(--ink-black);
+    }
+
+    /* ===================== ACT 2B (7.50s - 10.20s): KRWL SINGLE-COMMAND TERMINAL ===================== */
+    .term-wrap {
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      top: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .term-window {
+      width: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--slate-deep);
+      border: 1.5px solid var(--slate-main);
+      box-shadow: 0 32px 84px rgba(34, 48, 63, 0.20);
+    }
+
+    .term-chrome {
+      height: 74px;
+      padding: 0 28px;
+      background: var(--bg-white);
+      border-bottom: 1.5px solid var(--border-slate);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .term-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: var(--border-slate);
+    }
+
+    .term-title {
+      font-family: "Geist Mono", monospace;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--slate-deep);
+    }
+
+    .term-cost-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      font-family: "Geist Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+
+    .term-body {
+      padding: 50px 42px 58px;
+      min-height: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      font-family: "Geist Mono", monospace;
+    }
+
+    .term-cmd-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: 32px;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .term-prompt {
+      color: var(--slate-light);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .term-caret {
+      display: inline-block;
+      width: 14px;
+      height: 34px;
+      background: var(--slate-pale);
+      vertical-align: middle;
+      margin-left: 6px;
+      border-radius: 2px;
+    }
+
+    .term-divider {
+      height: 1px;
+      background: rgba(195, 208, 222, 0.22);
+    }
+
+    .term-out-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .term-out-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--slate-wash);
+      opacity: 0;
+    }
+
+    .term-out-row.visible {
+      opacity: 1;
+    }
+
+    .term-arrow {
+      color: var(--slate-light);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .term-out-strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .term-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .term-meta-pill {
+      flex: 1;
+      text-align: center;
+      padding: 18px 16px;
+      border-radius: 999px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-slate);
+      font-family: "Geist Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+
+    /* ===================== ACT 3 (10.20s - 17.60s): STACKED EXTRACTION -> SQLITE / CSV ===================== */
+    .act3-stack {
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      top: 320px;
+      bottom: 140px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .act3-card {
+      position: relative;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-slate);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 16px 46px rgba(34, 48, 63, 0.07);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .act3-top {
+      height: 676px;
+      flex-shrink: 0;
+    }
+
+    .act3-bot {
+      flex: 1;
+    }
+
+    .card-topbar {
+      height: 70px;
+      padding: 0 28px;
+      border-bottom: 1.5px solid var(--border-soft);
+      background: var(--bg-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .card-topbar-title {
+      font-family: "Geist Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .card-topbar-tag {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-deep);
+      letter-spacing: 0.08em;
+    }
+
+    #canvas-act3 {
+      width: 976px;
+      height: 604px;
+      display: block;
+    }
+
+    .csv-body {
+      flex: 1;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-white);
+    }
+
+    .csv-table {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .csv-head {
+      display: grid;
+      grid-template-columns: 248px 344px 1fr;
+      padding: 0 18px 10px;
+      border-bottom: 1.5px solid var(--border-soft);
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--slate-main);
+    }
+
+    .csv-row {
+      display: grid;
+      grid-template-columns: 248px 344px 1fr;
+      align-items: center;
+      height: 102px;
+      padding: 0 18px;
+      border-radius: 16px;
+      background: var(--bg-gallery);
+      border: 1.5px solid var(--border-soft);
+      font-family: "Geist Mono", monospace;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink-black);
+      opacity: 0;
+    }
+
+    .csv-row.featured {
+      background: var(--slate-wash);
+      border-color: var(--slate-mid);
+    }
+
+    .csv-handle {
+      color: var(--slate-deep);
+      font-weight: 700;
+    }
+
+    .csv-email {
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .csv-phone {
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .csv-footer {
+      height: 60px;
+      padding: 0 22px;
+      border-radius: 14px;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .csv-footer-sub {
+      color: var(--slate-pale);
+    }
+
+    /* ===================== ACT 4 (17.60s - 23.60s): PURE CRAFT PROOF ===================== */
+    .swiss-stage {
+      background: var(--bg-gallery);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 68px;
+    }
+
+    .swiss-frame {
+      position: absolute;
+      inset: 44px;
+      border: 1.5px solid #ECECEE;
+      border-radius: 30px;
+      pointer-events: none;
+    }
+
+    /* Act 4A */
+    .craft-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 48px;
+    }
+
+    .craft-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .craft-kicker {
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--slate-deep);
+    }
+
+    .craft-display {
+      font-size: 92px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      color: var(--ink-black);
+    }
+
+    .craft-sub {
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.32;
+      color: var(--ink-muted);
+    }
+
+    .pkg-card {
+      width: 100%;
+      border-radius: 26px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-slate);
+      box-shadow: 0 24px 64px rgba(34, 48, 63, 0.10);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .pkg-top {
+      height: 66px;
+      padding: 0 32px;
+      background: var(--bg-gallery);
+      border-bottom: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Geist Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+
+    .pkg-code {
+      padding: 40px 44px;
+      font-family: "Geist Mono", monospace;
+      font-size: 27px;
+      line-height: 1.82;
+      color: var(--ink-dark);
+    }
+
+    .pkg-key {
+      color: var(--slate-main);
+      font-weight: 600;
+    }
+
+    .pkg-val {
+      color: var(--ink-black);
+      font-weight: 700;
+    }
+
+    .pkg-foot {
+      padding: 24px 44px;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      font-family: "Geist Mono", monospace;
+      font-size: 22px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Act 4B */
+    .monument-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .monument-num {
+      font-size: 218px;
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 0.96;
+      font-variant-numeric: tabular-nums;
+      color: var(--slate-deep);
+    }
+
+    .monument-title {
+      margin-top: 28px;
+      font-size: 74px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--ink-black);
+    }
+
+    .monument-sub {
+      margin-top: 22px;
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      max-width: 820px;
+    }
+
+    .monument-bar-track {
+      margin-top: 56px;
+      width: 780px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      overflow: hidden;
+    }
+
+    .monument-bar-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7A94B0 0%, #22303F 100%);
+    }
+
+    /* Act 4C */
+    .polite-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .polite-title {
+      font-size: 86px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--ink-black);
+    }
+
+    .polite-sub {
+      margin-top: 16px;
+      font-size: 58px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--slate-main);
+    }
+
+    .polite-tiles {
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      width: 100%;
+    }
+
+    .polite-tile {
+      padding: 36px 38px;
+      border-radius: 24px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-slate);
+      box-shadow: 0 14px 40px rgba(34, 48, 63, 0.07);
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 28px;
+    }
+
+    .polite-icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .polite-tile-title {
+      font-family: "Geist Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+
+    .polite-tile-desc {
+      margin-top: 6px;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* ===================== ACT 5 (23.60s - 32.00s): 3D GLOBE CREST FINALE ===================== */
+    #globe-canvas {
+      position: absolute;
+      left: 0;
+      top: 148px;
+      width: 1080px;
+      height: 980px;
+      display: block;
+      z-index: 3;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+    }
+
+    .act5-copy {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 246px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 8;
+    }
+
+    .act5-title {
+      font-size: 108px;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.0;
+      color: var(--ink-black);
+    }
+
+    .act5-sub {
+      margin-top: 22px;
+      font-size: 46px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--slate-main);
+    }
+
+    .act5-cta-wrap {
+      margin-top: 46px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .act5-cta-halo {
+      position: absolute;
+      inset: -12px;
+      border-radius: 999px;
+      border: 2.5px solid var(--slate-mid);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .act5-cta {
+      padding: 26px 42px;
+      border-radius: 999px;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      font-family: "Geist Mono", monospace;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      box-shadow: 0 22px 54px rgba(34, 48, 63, 0.24);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"
+       data-composition-id="krwl-flagship-9x16"
+       data-width="1080"
+       data-height="1920"
+       data-fps="30"
+       data-duration="32">
+
+    <!-- ===================== ACT 1 (0.00s - 4.80s): FRAME-0 LIVE MAP HOOK ===================== -->
+    <section id="act1" class="scene clip" data-start="0" data-duration="4.8" data-hold>
+      <canvas id="canvas-act1" width="2160" height="3840"></canvas>
+      <div class="act1-topbar">
+        <div class="map-pill" data-layout-ignore>
+          <span class="map-pill-dot"></span>
+          <span>OPENSTREETMAP · BERLIN</span>
+        </div>
+        <div class="map-counter" data-layout-ignore>
+          <span class="map-counter-num" id="act1-node-count">16 NODES</span>
+        </div>
+      </div>
+      <div class="hook-bar-wrap">
+        <div class="hook-bar" id="act1-hook">
+          <div class="hook-accent"></div>
+          <div class="hook-title">286,000 businesses.<br /><span class="accent-slate">Zero API keys.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 2A (4.80s - 7.50s): SCRAPER TAX DRAIN ===================== -->
+    <section id="act2a" class="scene clip" data-start="4.8" data-duration="2.7">
+      <div class="stage-header">
+        <div class="stage-badge-grey" data-layout-ignore>PAID SCRAPER WRAPPER</div>
+        <div class="stage-headline" id="act2a-head">Stop paying per page.</div>
+      </div>
+      <div class="tax-card-wrap">
+        <div class="tax-card" id="act2a-card">
+          <div class="tax-top-row">
+            <div class="tax-plan-row">
+              <span class="tax-plan-kicker" data-layout-ignore>MANAGED CREDITS</span>
+              <span class="tax-price">$499<span class="tax-price-unit"> / mo</span></span>
+            </div>
+            <div class="tax-credits-block">
+              <span class="tax-credits-num" id="tax-credits-num">1,240</span>
+              <span class="tax-credits-lbl" id="tax-credits-lbl" data-layout-ignore>CREDITS LEFT</span>
+            </div>
+          </div>
+          <div class="tax-meter-track">
+            <div class="tax-meter-fill" id="tax-meter-fill"></div>
+          </div>
+          <canvas id="canvas-tax" width="1768" height="820"></canvas>
+          <div class="tax-lock-banner" id="tax-lock-banner" data-layout-ignore>
+            <span id="tax-lock-text">API METER RUNNING</span>
+            <span id="tax-lock-code">METERED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 2B (7.50s - 10.20s): KRWL SINGLE-COMMAND SWEEP ===================== -->
+    <section id="act2b" class="scene clip" data-start="7.5" data-duration="2.7">
+      <div class="stage-header">
+        <div class="stage-badge-slate" data-layout-ignore>KRWL CLI · DIRECT HTTP</div>
+        <div class="stage-headline" id="act2b-head">One command.<br /><span class="accent-slate">Zero keys.</span></div>
+      </div>
+      <div class="term-wrap">
+        <div class="term-window" id="act2b-term">
+          <div class="term-chrome">
+            <div class="term-dots">
+              <span class="term-dot"></span>
+              <span class="term-dot"></span>
+              <span class="term-dot"></span>
+            </div>
+            <div class="term-title" data-layout-ignore>krwl — Berlin</div>
+            <div class="term-cost-pill" data-layout-ignore>$0 / MO</div>
+          </div>
+          <div class="term-body">
+            <div class="term-cmd-line">
+              <span class="term-prompt">$</span>
+              <span><span id="term-typed">krwl run --query dentist --in "Berlin" --out leads.csv</span><span class="term-caret" id="term-caret"></span></span>
+            </div>
+            <div class="term-divider"></div>
+            <div class="term-out-list">
+              <div class="term-out-row" id="term-out-1">
+                <span class="term-arrow">-&gt;</span>
+                <span>OpenStreetMap: <span class="term-out-strong">84 websites found</span> (0 API keys)</span>
+              </div>
+              <div class="term-out-row" id="term-out-2">
+                <span class="term-arrow">-&gt;</span>
+                <span>Crawling <span class="term-out-strong">/</span>, <span class="term-out-strong">/contact</span>, <span class="term-out-strong">/about</span>, <span class="term-out-strong">/impressum</span></span>
+              </div>
+              <div class="term-out-row" id="term-out-3">
+                <span class="term-arrow">-&gt;</span>
+                <span>Exported <span class="term-out-strong">leads.csv</span> · deduplicated in SQLite</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="term-meta-strip" id="act2b-pills">
+          <div class="term-meta-pill" data-layout-ignore>NODE 22</div>
+          <div class="term-meta-pill" data-layout-ignore>NATIVE FETCH</div>
+          <div class="term-meta-pill" data-layout-ignore>SQLITE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 3 (10.20s - 17.60s): LIVE EXTRACTION -> SQLITE / CSV ===================== -->
+    <section id="act3" class="scene clip" data-start="10.2" data-duration="7.4" data-hold>
+      <div class="stage-header">
+        <div class="stage-badge-slate" data-layout-ignore>SUBPAGE EXTRACTION</div>
+        <div class="stage-headline" id="act3-head">Every site. <span class="accent-slate">Clean contacts.</span></div>
+      </div>
+      <div class="act3-stack">
+        <div class="act3-card act3-top">
+          <div class="card-topbar">
+            <span class="card-topbar-title" data-layout-ignore>Site Fan-Out</span>
+            <span class="card-topbar-tag" data-layout-ignore>POLITE HTTP</span>
+          </div>
+          <canvas id="canvas-act3" width="1952" height="1208"></canvas>
+        </div>
+        <div class="act3-card act3-bot">
+          <div class="card-topbar">
+            <span class="card-topbar-title" data-layout-ignore>SQLite -&gt; leads.csv</span>
+            <span class="card-topbar-tag" data-layout-ignore>DEDUPLICATED</span>
+          </div>
+          <div class="csv-body">
+            <div class="csv-table">
+              <div class="csv-head" data-layout-ignore>
+                <span>INSTAGRAM</span>
+                <span>EMAIL</span>
+                <span style="text-align:right;">PHONE</span>
+              </div>
+              <div class="csv-row featured" id="csv-row-1" data-layout-ignore>
+                <span class="csv-handle">@berlin.dental</span>
+                <span class="csv-email">hello@praxis.de</span>
+                <span class="csv-phone">+49 30 555 0192</span>
+              </div>
+              <div class="csv-row" id="csv-row-2" data-layout-ignore>
+                <span class="csv-handle">@mitte.zahn</span>
+                <span class="csv-email">info@mittezahn.de</span>
+                <span class="csv-phone">+49 30 555 0148</span>
+              </div>
+              <div class="csv-row" id="csv-row-3" data-layout-ignore>
+                <span class="csv-handle">@spree.praxis</span>
+                <span class="csv-email">kontakt@spree-dent.de</span>
+                <span class="csv-phone">+49 30 555 0174</span>
+              </div>
+              <div class="csv-row" id="csv-row-4" data-layout-ignore>
+                <span class="csv-handle">@charlotte.dent</span>
+                <span class="csv-email">hi@charlotte.de</span>
+                <span class="csv-phone">+49 30 555 0119</span>
+              </div>
+            </div>
+            <div class="csv-footer" data-layout-ignore>
+              <span id="csv-status-count">Scanning websites...</span>
+              <span class="csv-footer-sub">CSV · JSONL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 4A (17.60s - 19.60s): 0 DEPENDENCIES ===================== -->
+    <section id="act4a" class="scene swiss-stage clip" data-start="17.6" data-duration="2.0">
+      <div class="swiss-frame"></div>
+      <div class="craft-stack">
+        <div class="craft-copy" id="act4a-copy">
+          <div class="craft-kicker" data-layout-ignore>ZERO BLOAT</div>
+          <div class="craft-display">0 Dependencies.</div>
+          <div class="craft-sub">Native fetch. Built-in SQLite.<br />Runs straight on Node 22.</div>
+        </div>
+        <div class="pkg-card" id="act4a-card">
+          <div class="pkg-top" data-layout-ignore>
+            <span>package.json</span>
+            <span>MIT</span>
+          </div>
+          <div class="pkg-code" data-layout-ignore>
+            <div>{</div>
+            <div>&nbsp;&nbsp;<span class="pkg-key">"name"</span>: <span class="pkg-val">"krwl"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="pkg-key">"type"</span>: <span class="pkg-val">"module"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="pkg-key">"license"</span>: <span class="pkg-val">"MIT"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="pkg-key">"engines"</span>: { <span class="pkg-key">"node"</span>: <span class="pkg-val">"&gt;=22.5.0"</span> }</div>
+            <div>}</div>
+          </div>
+          <div class="pkg-foot" data-layout-ignore>
+            <span>dependencies</span>
+            <span>0 packages</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 4B (19.60s - 21.60s): 170 GB SQLITE. ONE VPS. ===================== -->
+    <section id="act4b" class="scene swiss-stage clip" data-start="19.6" data-duration="2.0">
+      <div class="swiss-frame"></div>
+      <div class="monument-wrap">
+        <div class="monument-num" id="act4b-num">170 GB</div>
+        <div class="monument-title" id="act4b-title">SQLite. <span class="accent-slate">One VPS.</span></div>
+        <div class="monument-sub" id="act4b-sub">286,000+ businesses resolved in production.</div>
+        <div class="monument-bar-track">
+          <div class="monument-bar-fill" id="act4b-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 4C (21.60s - 23.60s): POLITE BY DEFAULT ===================== -->
+    <section id="act4c" class="scene swiss-stage clip" data-start="21.6" data-duration="2.0">
+      <div class="swiss-frame"></div>
+      <div class="polite-wrap">
+        <div class="polite-title" id="act4c-title">Polite by default.</div>
+        <div class="polite-sub" id="act4c-sub">robots.txt respected.</div>
+        <div class="polite-tiles" id="act4c-tiles">
+          <div class="polite-tile">
+            <div class="polite-icon-box">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22303F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="polite-tile-title">robots.txt</div>
+              <div class="polite-tile-desc" data-layout-ignore>Checked before every request.</div>
+            </div>
+          </div>
+          <div class="polite-tile">
+            <div class="polite-icon-box">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22303F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15 14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="polite-tile-title">Rate limits</div>
+              <div class="polite-tile-desc" data-layout-ignore>Calm per-host crawl pacing.</div>
+            </div>
+          </div>
+          <div class="polite-tile">
+            <div class="polite-icon-box">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22303F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="polite-tile-title">Disk cache</div>
+              <div class="polite-tile-desc" data-layout-ignore>Instant local resume anytime.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 5 (23.60s - 32.00s): 3D SLATE-BLUE GLOBE CREST FINALE ===================== -->
+    <section id="act5" class="scene clip" data-start="23.6" data-duration="8.4" data-hold>
+      <canvas id="globe-canvas" data-layout-allow-overflow></canvas>
+      <div class="act5-copy">
+        <div class="act5-title" id="act5-title">krwl</div>
+        <div class="act5-sub" id="act5-sub">MIT Open Source. Free. Public.</div>
+        <div class="act5-cta-wrap" id="act5-cta-wrap">
+          <div class="act5-cta-halo" id="act5-cta-halo"></div>
+          <div class="act5-cta" id="act5-cta">github.com/konradschrein-star/krwl</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="lib/gsap.min.js"></script>
+  <script type="module">
+    import * as THREE from "./lib/three.module.js";
+    import { createKrwlGlobeScene } from "./lib/scene_krwl_globe.js";
+    import {
+      setupHiDPICanvas,
+      renderAct1BerlinMap,
+      renderAct2CreditDrainChart,
+      computeAct2TerminalState,
+      renderAct3ExtractionFlow,
+      clamp01,
+      easeOutCubic,
+    } from "./lib/krwl_visual_engine.js";
+
+    window.__hf = window.__hf || {};
+    window.__hf.buildReady = window.__hf.buildReady || {};
+    let resolveReady;
+    window.__hf.buildReady["krwl_flagship_9x16_ready"] = new Promise((res) => {
+      resolveReady = res;
+    });
+
+    const c1 = setupHiDPICanvas(document.getElementById("canvas-act1"), 1080, 1920, 2);
+    const cTax = setupHiDPICanvas(document.getElementById("canvas-tax"), 884, 410, 2);
+    const c3 = setupHiDPICanvas(document.getElementById("canvas-act3"), 976, 604, 2);
+
+    const act1NodeCount = document.getElementById("act1-node-count");
+    const taxCreditsNum = document.getElementById("tax-credits-num");
+    const taxCreditsLbl = document.getElementById("tax-credits-lbl");
+    const taxMeterFill = document.getElementById("tax-meter-fill");
+    const taxLockBanner = document.getElementById("tax-lock-banner");
+    const taxLockText = document.getElementById("tax-lock-text");
+    const taxLockCode = document.getElementById("tax-lock-code");
+    const termTyped = document.getElementById("term-typed");
+    const termCaret = document.getElementById("term-caret");
+    const termOut1 = document.getElementById("term-out-1");
+    const termOut2 = document.getElementById("term-out-2");
+    const termOut3 = document.getElementById("term-out-3");
+    const csvStatusCount = document.getElementById("csv-status-count");
+    const act4bNum = document.getElementById("act4b-num");
+    const act4bBar = document.getElementById("act4b-bar");
+
+    const globeCanvas = document.getElementById("globe-canvas");
+    const globeScene = createKrwlGlobeScene(THREE, globeCanvas, 1080, 980, {
+      theme: "light",
+      duration: 8.4,
+      cameraOffset: [0, 0.08, 0.95],
+      lookAtY: -0.04,
+    });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#act1-hook", { y: 6 }, { y: 0, duration: 0.45, ease: "power3.out" }, 0.0);
+
+    tl.fromTo("#act2a-head", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 4.82);
+    tl.fromTo("#act2a-card", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 4.86);
+
+    tl.fromTo("#act2b-head", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 7.52);
+    tl.fromTo("#act2b-term", { x: 38, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 7.54);
+    tl.fromTo("#act2b-pills", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 7.82);
+
+    tl.fromTo("#act3-head", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 10.22);
+    tl.fromTo("#csv-row-1", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 12.45);
+    tl.fromTo("#csv-row-2", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 14.10);
+    tl.fromTo("#csv-row-3", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 15.30);
+    tl.fromTo("#csv-row-4", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 16.40);
+
+    tl.fromTo("#act4a-copy", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 17.62);
+    tl.fromTo("#act4a-card", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 17.70);
+
+    tl.fromTo("#act4b-num", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "power3.out" }, 19.62);
+    tl.fromTo("#act4b-title", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 19.72);
+    tl.fromTo("#act4b-sub", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 19.82);
+
+    tl.fromTo("#act4c-title", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 21.62);
+    tl.fromTo("#act4c-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 21.72);
+    tl.fromTo("#act4c-tiles", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 21.84);
+
+    tl.fromTo("#act5-title", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" }, 24.10);
+    tl.fromTo("#act5-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 24.35);
+    tl.fromTo("#act5-cta-wrap", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 24.60);
+
+    tl.to("#act5-cta", { scale: 1.018, duration: 0.25, ease: "power2.out" }, 27.55);
+    tl.to("#act5-cta", { scale: 1.0, duration: 0.35, ease: "power2.inOut" }, 27.80);
+
+    // Exact 30.95s Boccherini final-chord CTA micro-pulse + halo bloom
+    tl.to("#act5-cta", { scale: 1.038, duration: 0.14, ease: "power2.out" }, 30.82);
+    tl.to("#act5-cta", { scale: 1.0, duration: 0.38, ease: "power2.inOut" }, 30.96);
+    tl.fromTo(
+      "#act5-cta-halo",
+      { scale: 0.98, opacity: 0 },
+      { scale: 1.07, opacity: 0.56, duration: 0.16, ease: "power2.out" },
+      30.84
+    );
+    tl.to("#act5-cta-halo", { scale: 1.14, opacity: 0, duration: 0.52, ease: "power2.out" }, 31.00);
+
+    tl.set({}, {}, 32.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["krwl-flagship-9x16"] = tl;
+
+    function renderAt(t) {
+      tl.time(t, false);
+
+      if (t <= 5.0) {
+        const res1 = renderAct1BerlinMap(c1.ctx, c1.w, c1.h, Math.max(0, t), { vertical: true });
+        act1NodeCount.textContent = `${res1.discoveredCount} NODES`;
+      }
+
+      if (t >= 4.6 && t <= 7.7) {
+        const local2a = Math.max(0, t - 4.80);
+        const st2a = renderAct2CreditDrainChart(cTax.ctx, cTax.w, cTax.h, local2a);
+        taxCreditsNum.textContent = st2a.creditsLeft.toLocaleString("en-US");
+        taxMeterFill.style.width = `${(st2a.remainFrac * 100).toFixed(2)}%`;
+        if (st2a.depleted) {
+          taxCreditsNum.classList.add("empty");
+          taxCreditsLbl.textContent = "0 CREDITS LEFT";
+          taxLockBanner.classList.add("depleted");
+          taxLockText.textContent = "QUOTA EXCEEDED · UPGRADE PLAN";
+          taxLockCode.textContent = "BLOCKED";
+        } else {
+          taxCreditsNum.classList.remove("empty");
+          taxCreditsLbl.textContent = "CREDITS LEFT";
+          taxLockBanner.classList.remove("depleted");
+          taxLockText.textContent = "API METER RUNNING";
+          taxLockCode.textContent = "METERED";
+        }
+      }
+
+      if (t >= 7.3 && t <= 10.4) {
+        const st2b = computeAct2TerminalState(Math.max(0, t - 7.50));
+        termTyped.textContent = st2b.typedCmd;
+        termCaret.style.opacity = st2b.caretOn ? "1" : "0.18";
+        termOut1.classList.toggle("visible", st2b.showLine1);
+        termOut2.classList.toggle("visible", st2b.showLine2);
+        termOut3.classList.toggle("visible", st2b.showLine3);
+      }
+
+      if (t >= 10.0 && t <= 17.8) {
+        const local3 = Math.max(0, t - 10.20);
+        const st3 = renderAct3ExtractionFlow(c3.ctx, c3.w, c3.h, local3, { compact: true });
+        if (st3.rowsVisible === 0) {
+          csvStatusCount.textContent = "Crawling subpages...";
+        } else if (st3.rowsVisible === 1) {
+          csvStatusCount.textContent = "1 clean business saved";
+        } else {
+          csvStatusCount.textContent = `${st3.rowsVisible} unique · 1 dup merged`;
+        }
+      }
+
+      if (t >= 19.4 && t <= 21.8) {
+        const u4b = easeOutCubic(clamp01((t - 19.64) / 0.48));
+        const gb = Math.round(112 + u4b * 58);
+        act4bNum.textContent = `${gb} GB`;
+        act4bBar.style.width = `${(32 + u4b * 68).toFixed(1)}%`;
+      }
+
+      if (t >= 23.4) {
+        globeScene.renderAt(Math.max(0, t - 23.60));
+      }
+    }
+
+    renderAt(window.__hfThreeTime || 0);
+    globeScene.renderAt(0.01);
+    window.addEventListener("hf-seek", (e) => {
+      const t = e && e.detail && typeof e.detail.time === "number" ? e.detail.time : 0;
+      renderAt(t);
+    });
+    resolveReady();
+  </script>
+</body>
+</html>
