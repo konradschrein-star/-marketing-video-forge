@@ -1,0 +1,42 @@
+{
+  "Marcus": {
+    "tag": "Marcus",
+    "voiceId": "cv_70f986b01bc32725",
+    "baseVoiceId": "algenib",
+    "name": "Marcus",
+    "description": "Deep gravelly deadpan male executive speaking slowly with icy stoic calm and dry authority",
+    "custom": true
+  },
+  "Cole": {
+    "tag": "Cole",
+    "voiceId": "cv_4207d959f5f19f92",
+    "baseVoiceId": "zubenelgenubi",
+    "name": "Cole",
+    "description": "Laid-back young man speaking with effortless casual cocky deadpan sarcasm",
+    "custom": true
+  },
+  "Elena": {
+    "tag": "Elena",
+    "voiceId": "cv_28daad1f300fa707",
+    "baseVoiceId": "kore",
+    "name": "Elena",
+    "description": "High-energy corporate woman speaking briskly with wide-eyed shocked disbelief",
+    "custom": true
+  },
+  "Architect": {
+    "tag": "Architect",
+    "voiceId": "cv_aa62f26fcc3e46ab",
+    "baseVoiceId": "algieba",
+    "name": "Architect",
+    "description": "Smooth deep alpha founder speaking with effortless amused calm confidence",
+    "custom": true
+  },
+  "Tara": {
+    "tag": "Tara",
+    "voiceId": "cv_f84cacdbf8edb50d",
+    "baseVoiceId": "pulcherrima",
+    "name": "Tara",
+    "description": "Sharp assertive woman speaking with loud exasperated outrage and punchy emphasis",
+    "custom": true
+  }
+}

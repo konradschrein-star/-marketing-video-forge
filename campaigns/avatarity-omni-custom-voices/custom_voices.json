@@ -1,0 +1,34 @@
+{
+  "Don": {
+    "tag": "Don",
+    "voiceId": "cv_88889eebd7e24024",
+    "baseVoiceId": "algenib",
+    "name": "Don",
+    "description": "Commanding silver-haired billionaire investor speaking slowly with deep gravelly authority",
+    "custom": true
+  },
+  "Victor": {
+    "tag": "Victor",
+    "voiceId": "cv_968ebcc8297f811a",
+    "baseVoiceId": "fenrir",
+    "name": "Victor",
+    "description": "Fast-talking smug startup CEO with slick salesman energy that cracks into panicked disbelief",
+    "custom": true
+  },
+  "Chloe": {
+    "tag": "Chloe",
+    "voiceId": "cv_a247c2d52b05df68",
+    "baseVoiceId": "erinome",
+    "name": "Chloe",
+    "description": "Sharp articulate young woman speaking with cool dry deadpan clarity and subtle amusement",
+    "custom": true
+  },
+  "CinemaBoss": {
+    "tag": "CinemaBoss",
+    "voiceId": "cv_5a8a6f4ff6d2b1d1",
+    "baseVoiceId": "gacrux",
+    "name": "CinemaBoss",
+    "description": "Rich charismatic movie mogul with mature cinematic baritone and confident deadpan delivery",
+    "custom": true
+  }
+}

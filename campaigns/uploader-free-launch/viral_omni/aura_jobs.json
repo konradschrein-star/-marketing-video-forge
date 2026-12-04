@@ -1,0 +1,73 @@
+[
+  {
+    "name": "au01_opener_free",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "line": "Yeah. We are dropping it for free.",
+    "prompt": "Continuous unbroken 50mm cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside a grand sunlit minimalist walnut-and-marble executive office. an impossibly broad-shouldered, heavily muscular, deadpan charismatic man in his late 30s with neatly slicked-back dark hair, strong square jaw, and a calm amused half-smile, wearing a crisp tailored white dress shirt stretched tight across his chest and a deep slate-blue silk tie sits squarely in a massive leather executive chair facing dead-straight into the camera, calmly holding a sleek matte-white wireless computer mouse resting in his palm like a prized artifact while two stoic suited bodyguards stand motionless behind him. He begins speaking immediately at frame zero with effortless, amused, deep deadpan confidence: \"Yeah. We are dropping it for free.\" Right as the final word ends, he gives a slight knowing grin and clicks the white mouse button once with a crisp audible click. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "au02_fighter_jets",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken aerial cinema tracking shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Three matte slate-grey stealth fighter jets scream closely past the camera banking steeply through bright high-altitude sunlit clouds in tight synchronized formation, leaving sweeping white vapor contrails curving smoothly across a pale blue sky. Audio design: rich realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "au03_motorcade_drop",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 85mm telephoto cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Outside a monumental white limestone European grand courtyard archway at golden hour. A gleaming obsidian-black luxury Maybach sedan glides to a smooth stop; the rear door swings open and the same impossibly broad-shouldered, heavily muscular, deadpan charismatic man in his late 30s with neatly slicked-back dark hair and strong square jaw, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie steps out calmly waving to a massive cheering crowd behind velvet ropes with cameras flashing, casually holding a pristine matte-white wireless computer mouse in his other hand. Audio design: rich realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "au04_airport_human_check",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 35mm dolly tracking shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside a gleaming bright white architectural airport security hall. the same impossibly broad-shouldered, heavily muscular, deadpan charismatic man in his late 30s with neatly slicked-back dark hair and strong square jaw, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie wearing dark sunglasses strolls effortlessly through a minimalist brushed-steel walk-through security scanner gate without breaking stride; the clean crisp dark-slate digital sign mounted directly above the scanner arch lights up clearly with bold white letters reading '94 HUMAN PASS', while two amazed uniformed security officers beside the gate snap to attention and salute him. Audio design: rich realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "au05_night_hypercar_drift",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken low-angle high-speed camera car tracking shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. At night on a wide floodlit modern race track with white stadium lights overhead. A sleek glossy deep slate-blue hypercar executes an impossibly smooth graceful sweeping drift right toward the camera with faint tire smoke, while a boxy plain dull-grey sedan awkwardly spins out far behind it. Audio design: rich realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "au06_benchpress_mice",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm gritty cinema medium-wide shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside an upscale moody architectural gym with dark concrete walls. the same impossibly broad-shouldered, heavily muscular, deadpan charismatic man in his late 30s with neatly slicked-back dark hair and strong square jaw, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie STILL WEARING HIS FULL TAILORED DARK SLATE-BLUE SUIT AND TIE lies flat on a heavy weight bench, powerfully bench-pressing a massive steel barbell whose ends are hilariously stacked with giant heavy steel racks packed with dozens of sleek matte-white ergonomic computer mice instead of gym weight plates; he presses the absurdly heavy barbell cleanly upward with heroic deadpan intensity. Audio design: rich realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "au07_velvet_box_mouse",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside a warm wood-paneled Swiss haute-horlogerie luxury boutique with glass display cabinets. A distinguished silver-haired master jeweler in a dark turtleneck and crisp white cotton gloves stands behind a polished counter smiling proudly as he slowly opens a heavy dark leather velvet-lined watch presentation briefcase facing the camera, revealing a single pristine matte-white wireless ergonomic computer mouse gleaming under a soft museum spotlight like a million-dollar timepiece. Audio design: rich realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "au08_polygraph_espresso",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm film-noir cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside a dramatic wood-and-glass interrogation room with sharp daylight venetian blind shadows. the same impossibly broad-shouldered, heavily muscular, deadpan charismatic man in his late 30s with neatly slicked-back dark hair and strong square jaw, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie sits totally relaxed hooked up to a vintage mechanical paper polygraph machine on the table; he calmly sips from a tiny white porcelain espresso cup while the mechanical needle draws a smooth graceful curve on the moving paper strip, and a stressed detective sitting opposite him stares down at the paper and slowly drops his pen in stunned disbelief. Audio design: rich realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "au09_gallery_walkout",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 85mm slow-motion cinema tracking shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. In a soaring sunlit white marble architectural gallery hall with tall columns. the same impossibly broad-shouldered, heavily muscular, deadpan charismatic man in his late 30s with neatly slicked-back dark hair and strong square jaw, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie wearing sleek dark sunglasses walks effortlessly straight toward the camera in confident slow-motion, casually tossing a pristine matte-white wireless computer mouse once into the air and catching it smoothly in his palm without even looking down. Audio design: rich realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "au10_rooftop_finale",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm golden-dusk cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. On a grand minimalist white-stone penthouse terrace overlooking a wide twilight city skyline. the same impossibly broad-shouldered, heavily muscular, deadpan charismatic man in his late 30s with neatly slicked-back dark hair and strong square jaw, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie stands calmly beside a clean white marble podium holding an unbranded matte-silver laptop and a sleek matte-white wireless mouse; he rests his hand on the mouse, slides it in one confident smooth arc, looks dead-straight into the camera with a subtle amused smirk, and strolls casually away toward the glass doors. Audio design: rich realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

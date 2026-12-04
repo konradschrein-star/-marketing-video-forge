@@ -1,0 +1,200 @@
+[
+  {
+    "name": "up01_elena_hook",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Elena",
+    "line": "Marcus! He uploaded twelve YouTube videos while we were at lunch?!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\elena.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Elena",
+        "voiceId": "cv_28daad1f300fa707"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium close-up on @Elena seated at the conference table leaning forward in wide-eyed shock, gripping printed YouTube upload logs. @Elena begins speaking immediately at frame zero with frantic, wide-eyed corporate disbelief: \"Marcus! He uploaded twelve YouTube videos while we were at lunch?!\" Right as the final word ends, @Elena slaps the printed upload log flat onto the table and gasps. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up02_cole_nap",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Cole",
+    "line": "Actually fourteen. I took a nap.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\cole.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Cole",
+        "voiceId": "cv_4207d959f5f19f92"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium close-up on @Cole leaning back effortlessly in his conference chair in front of the sunlit skyscraper windows, aviator sunglasses gleaming, totally relaxed. @Cole begins speaking immediately at frame zero with effortless, cocky, laid-back deadpan delivery: \"Actually fourteen. I took a nap.\" Right as the final word ends, @Cole gives a tiny smug smirk and casually adjusts his aviator sunglasses with one finger. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up03_marcus_rested",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marcus",
+    "line": "Mm. Well rested. Good habits.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\marcus.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Marcus",
+        "voiceId": "cv_70f986b01bc32725"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Dead-center symmetrical medium close-up on @Marcus seated straight at the head of the conference table in front of sunlit glass windows, hands steepled calmly. @Marcus begins speaking immediately at frame zero with deep, gravelly, unhurried stoic deadpan authority: \"Mm. Well rested. Good habits.\" Speak the line once cleanly without repeating any words. Right as the final word ends, @Marcus gives one slow approving nod without blinking. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up04_tara_nocdp",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Tara",
+    "line": "We checked for Selenium, Playwright, Chrome DevTools. Nothing! Zero debugger ports open!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\tara.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Tara",
+        "voiceId": "cv_f84cacdbf8edb50d"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium close-up on @Tara leaning angrily over the conference table waving a printed technical audit sheet with both hands, eyebrows furrowed sharply. @Tara begins speaking immediately at frame zero with sharp, loud, exasperated disbelief: \"We checked for Selenium, Playwright, Chrome DevTools. Nothing! Zero debugger ports open!\" Right as the final word ends, @Tara shakes the paper furiously toward the head of the table. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up05_marcus_clean",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marcus",
+    "line": "Mm. Clean Chrome. Respects his computer. Next.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\marcus.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Marcus",
+        "voiceId": "cv_70f986b01bc32725"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Dead-center medium close-up on @Marcus sitting completely motionless at the head of the boardroom table, totally unfazed. @Marcus begins speaking immediately at frame zero with deep, calm, poker-faced deadpan authority: \"Mm. Clean Chrome. Respects his computer. Next.\" Right as the final word ends, @Marcus gently taps one index finger twice on the polished desk. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up06_elena_mouse",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Elena",
+    "line": "He moved the mouse like a real human, made a typo in the title, and hit Backspace!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\elena.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Elena",
+        "voiceId": "cv_28daad1f300fa707"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium close-up on @Elena staring down at printed mouse-trajectory papers then snapping her head up in total astonishment. @Elena begins speaking immediately at frame zero with breathless, stunned disbelief: \"He moved the mouse like a real human, made a typo in the title, and hit Backspace!\" Enunciate every word clearly including human and Backspace. Right as the final word ends, @Elena holds up both hands in helpless exasperation. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up07_cole_thumbs",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Cole",
+    "line": "Fat thumbs. Happens when you upload manually.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\cole.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Cole",
+        "voiceId": "cv_4207d959f5f19f92"
+      }
+    ],
+    "prompt": "RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT ANYWHERE ON SCREEN. Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium close-up on @Cole slouched comfortably in his chair in aviator sunglasses with a casual amused half-smile. @Cole begins speaking immediately at frame zero with dry, casual, deadpan sarcasm: \"Fat thumbs. Happens when you upload manually.\" Right as the final word ends, @Cole shrugs both shoulders effortlessly and leans back. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up08_tara_private",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Tara",
+    "line": "It even checks the video ID and starts Private so nothing leaks! Score: ninety-four out of a hundred!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\tara.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Tara",
+        "voiceId": "cv_f84cacdbf8edb50d"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Tight intense medium close-up on @Tara losing her temper, clutching the printed audit sheet beside her face while shouting toward the head of the table. @Tara begins speaking immediately at frame zero with loud, incredulous outrage: \"It even checks the video ID and starts Private so nothing leaks! Score: ninety-four out of a hundred!\" Right as the final word ends, @Tara points sharply down at the audit score and glares in fury. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up09_marcus_stamp",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marcus",
+    "line": "Mm. Safer than our own staff. Verified human. Approved.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\marcus.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Marcus",
+        "voiceId": "cv_70f986b01bc32725"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium shot of @Marcus seated at the head of the conference table holding a heavy wooden rubber office stamp poised above a printed approval form. @Marcus begins speaking immediately at frame zero with deep, icy, deadpan finality: \"Mm. Safer than our own staff. Verified human. Approved.\" Right as the final word ends, @Marcus slams the heavy wooden stamp squarely down onto the paper with a decisive loud thud and stares straight ahead. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up10_elena_free",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Elena",
+    "line": "Wait... you are dropping the entire YouTube Uploader for FREE?!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\elena.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Elena",
+        "voiceId": "cv_28daad1f300fa707"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Tight shocked close-up on @Elena, jaw dropped, eyes wide open, leaning forward staring straight across the table in total disbelief. @Elena begins speaking immediately at frame zero with stunned, gasping incredulity: \"Wait... you are dropping the entire YouTube Uploader for FREE?!\" Right as the final word ends, @Elena blinks twice rapidly in frozen shock. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "up11_marcus_twist",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marcus",
+    "line": "Mm. Good. Because I am running forty channels on it right now. DM him for the six-platform fleet.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\marcus.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Marcus",
+        "voiceId": "cv_70f986b01bc32725"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D office drama game aesthetic, no HUD, no subtitles, no captions, no text overlays, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed channel analytics papers and a sleek white computer mouse, and a potted green ficus tree by the window. Dramatic centered medium shot of @Marcus standing slowly up behind the conference table in front of the bright high-rise skyline, one hand resting calmly on a sleek matte-white wireless mouse. @Marcus begins speaking immediately at frame zero with deep, slow, chillingly calm deadpan twist delivery: \"Mm. Good. Because I am running forty channels on it right now. DM him for the six-platform fleet.\" Right as the final word ends, @Marcus smoothly glides the white wireless mouse across the table in one graceful arc without breaking eye contact with the camera. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

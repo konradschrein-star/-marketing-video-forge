@@ -1,0 +1,60 @@
+[
+  {
+    "name": "ax01_opener",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "CinemaBoss",
+    "line": "Fourteen cents a clip. Custom voices free.",
+    "prompt": "Continuous unbroken 50mm cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside a warm wood-paneled luxury film-studio penthouse overlooking city lights. A charismatic broad-shouldered movie mogul in his late 40s with salt-and-pepper slicked-back hair, neat dark beard, wearing a bespoke black tuxedo and white shirt sits comfortably in a deep leather armchair swirling a tiny white porcelain espresso cup while looking straight into the camera with an effortless amused half-smile. A charismatic broad-shouldered movie mogul in his late 40s with salt-and-pepper slicked-back hair, neat dark beard, wearing a bespoke black tuxedo and white shirt begins speaking immediately at frame zero with rich, calm, deadpan movie-mogul authority: \"Fourteen cents a clip. Custom voices free.\" Right as the final word ends, he sets the porcelain cup neatly onto its saucer with a crisp audible click. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ax02_hollywood_jets",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken aerial 35mm cinema tracking shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Three matte-black stealth fighter jets blast closely past the camera banking steeply through golden sunset clouds in dramatic cinematic formation with glowing afterburners. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ax03_red_carpet_coin",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 85mm telephoto cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Outside a grand classical cinema theater premiere at night with flashing photographer strobes and cheering crowds behind red velvet ropes. A gleaming black Rolls-Royce pulls smoothly to the curb; a charismatic broad-shouldered movie mogul in his late 40s with salt-and-pepper slicked-back hair and neat dark beard in his bespoke black tuxedo steps out calmly and flips a single gleaming silver coin into the air and catches it cleanly without breaking stride. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ax04_benchpress_cameras",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm gritty cinema medium-wide shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside a moody dark-concrete luxury gym. A charismatic broad-shouldered movie mogul in his late 40s with salt-and-pepper slicked-back hair and neat dark beard STILL WEARING HIS FULL BLACK TUXEDO AND BOW TIE lies on a heavy steel bench press, powerfully pressing a massive chrome barbell whose ends are hilariously loaded with heavy matte-black Hollywood cinema cameras and vintage brass studio microphones instead of gym weights; he presses the barbell cleanly upward with heroic deadpan composure. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ax05_velvet_clapboard",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside a warm wood-paneled luxury Swiss boutique with glass display cabinets. A silver-haired white-gloved concierge behind the polished counter smiles proudly as he slowly opens a heavy velvet-lined black leather presentation case facing the camera, revealing a sleek matte-black cinema slate clapboard cleanly engraved with crisp white text reading '$0.14 / CLIP' gleaming under a museum spotlight. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ax06_voice_booth",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 35mm cinema dolly shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside a warm golden-lit mahogany Hollywood voice-over recording studio behind acoustic glass. Three wildly distinct stylish actors in bespoke evening attire stand side-by-side at three vintage silver condenser microphones wearing studio headphones, nodding smoothly in confident unison as the warm analog studio console meter peaks cleanly in front of them. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ax07_shred_200",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. Inside a sleek sunlit modernist penthouse office. A charismatic broad-shouldered movie mogul in his late 40s with salt-and-pepper slicked-back hair and neat dark beard in his black tuxedo casually feeds a thick crisp invoice boldly printed with '$200 / MO' into a sleek brushed-steel paper shredder with one hand while calmly sipping espresso with his other hand and smirking straight at the camera. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ax08_rooftop_slate",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm twilight cinema shot, no scene cuts. Ultra-photorealistic 35mm cinema film footage, ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no subtitles, no watermark, no brand logos. On a grand penthouse rooftop terrace overlooking a sparkling twilight skyline. A charismatic broad-shouldered movie mogul in his late 40s with salt-and-pepper slicked-back hair and neat dark beard in his black tuxedo and sleek dark sunglasses walks smoothly toward the camera, holds up a crisp matte-black cinema clapboard cleanly displaying white text 'AVATARITY.DEV', snaps the clapboard shut decisively, and strolls effortlessly past the lens. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]
