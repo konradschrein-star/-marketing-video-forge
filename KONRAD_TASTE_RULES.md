@@ -48,3 +48,10 @@
 ## 7. Broadcast & Craft Invariants (Never Regress)
 - Zero startup audio pops (`t0_15ms_peak < 0.005`), `-14.0 LUFS ± 1.0`, `TP <= -1.0 dBTP`, 48kHz AAC stereo, `+faststart`.
 - Never use FFmpeg `zoompan` (blocky!), never use `mix-blend-mode: difference` over footage, never cut off spoken words, always visually inspect decoded final MP4 frames before showing Konrad.
+
+## 8. Scroll-Stop Frame-0 Curiosity Hooks & Viral Storytelling Formats (`2026-12-04`)
+- **Frame 0 (`t = 0.00s`) MUST Hook Like a Viral X Thumbnail:** Never open an official launch video on a quiet sterile blank grid. Open Frame 0 with an immediate curiosity gap (e.g., mid-action blind test, provocative single-line mystery like `"One of these hands isn't real."` — the exact psychology behind 600K+ view X clips like `"Eight if you count sarcasm."`) so muted autoplay scrollers immediately stop and click.
+- **Visualize Speed Directly on the Tracing Line:** Encode velocity live as a clean TubeAPI Slate Blue heat trail (`#C3D0DE` slow/braking -> `#7A94B0` mid-glide -> `#22303F` peak burst speed) and sample genuine `human-kinematics` `v4` traces with real organic bow, subtle wrist tremor, and slight natural overshoot/correction rather than smooth artificial Bezier arcs.
+- **High-Converting Viral Formats to Keep in the Arsenal:**
+  1. **Reality-Drama / Deadpan Interview Skits** (escalating absurd dialogue + poker-faced boss + twist reveal — e.g. Damien `"I'm not the boss, I'm the intern."`)
+  2. **Escalating Absurd Aura AI Montages** (1.5s spoken opener -> bass drop -> 1–2s hyper-specific visual flex gags with real diegetic SFX, zero generic sci-fi slop).

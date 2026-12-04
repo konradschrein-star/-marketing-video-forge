@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Blind Test - Official Flagship Launch Version B (16:9)</title>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --bg-gallery: #FCFCFC;
+      --bg-white: #FFFFFF;
+      --bg-soft: #F4F4F5;
+      --border-soft: #E4E4E7;
+      --border-slate: #C3D0DE;
+      --ink-black: #0A0A0B;
+      --ink-dark: #2C2C2F;
+      --ink-muted: #6C6C72;
+      --ink-grey: #9B9BA1;
+      --slate-deep: #22303F;
+      --slate-main: #4F6782;
+      --slate-mid: #7A94B0;
+      --slate-pale: #C3D0DE;
+      --slate-wash: #EEF2F6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg-gallery);
+      color: var(--ink-black);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg-gallery);
+    }
+
+    /* Direct-child full-bleed / split slow-mo clips */
+    #vid-sm01 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 960px;
+      height: 1080px;
+      object-fit: cover;
+      object-position: 54% 50%;
+      z-index: 2;
+    }
+
+    #vid-sm10,
+    #vid-sm03 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 5;
+    }
+
+    .scene-overlay {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* ===================== ACT 1A: FRAME 0 HOOK SPLIT (0.00s - 1.80s) ===================== */
+    #act1a {
+      background: transparent;
+      z-index: 10;
+    }
+
+    .split-right-stage {
+      position: absolute;
+      left: 960px;
+      top: 0;
+      width: 960px;
+      height: 1080px;
+      background: var(--bg-gallery);
+      border-left: 2px solid var(--border-slate);
+      overflow: hidden;
+    }
+
+    #canvas-act1a {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 960px;
+      height: 1080px;
+      display: block;
+    }
+
+    .split-left-tag {
+      position: absolute;
+      left: 56px;
+      top: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-slate);
+      border-radius: 999px;
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--slate-deep);
+      box-shadow: 0 8px 24px rgba(10, 10, 11, 0.08);
+    }
+
+    .split-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--slate-main);
+    }
+
+    .hook-bar-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 64px;
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .hook-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 26px 48px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--border-slate);
+      border-radius: 20px;
+      box-shadow: 0 24px 64px rgba(34, 48, 63, 0.16);
+    }
+
+    .hook-accent {
+      width: 6px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--slate-main);
+    }
+
+    .hook-title {
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink-black);
+    }
+
+    /* ===================== ACT 1B & ACT 2A: BLIND TEST + REVEAL ===================== */
+    #act1b,
+    #act2a {
+      background: var(--bg-gallery);
+    }
+
+    .bt-header {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 56px;
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bt-headline {
+      font-size: 58px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: var(--ink-black);
+    }
+
+    .bt-headline-accent {
+      color: var(--slate-main);
+    }
+
+    .bt-header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .speed-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+    }
+
+    .speed-legend-lbl {
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .speed-legend-bar {
+      width: 112px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #C3D0DE 0%, #7A94B0 50%, #22303F 100%);
+    }
+
+    .countdown-box {
+      min-width: 158px;
+      height: 68px;
+      padding: 0 24px;
+      border-radius: 16px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .countdown-box.active {
+      background: var(--slate-deep);
+      border-color: var(--slate-deep);
+    }
+
+    .countdown-lbl {
+      font-family: "Geist Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .countdown-box.active .countdown-lbl {
+      color: var(--slate-pale);
+    }
+
+    .countdown-num {
+      font-family: "Geist Mono", monospace;
+      font-size: 36px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--slate-deep);
+      line-height: 1;
+    }
+
+    .countdown-box.active .countdown-num {
+      color: var(--bg-white);
+    }
+
+    .bt-panes {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 188px;
+      height: 816px;
+      display: flex;
+      gap: 36px;
+    }
+
+    .bt-pane {
+      position: relative;
+      flex: 1;
+      height: 816px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(34, 48, 63, 0.05);
+    }
+
+    .bt-pane.slate-frame {
+      border-color: var(--slate-mid);
+      box-shadow: 0 16px 44px rgba(79, 103, 130, 0.12);
+    }
+
+    .bt-pane-topbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 76px;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      z-index: 4;
+    }
+
+    .bt-pane-name {
+      font-family: "Geist Mono", monospace;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-black);
+    }
+
+    .bt-pane-sub {
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .bt-pane-canvas {
+      position: absolute;
+      left: 0;
+      top: 76px;
+      width: 854px;
+      height: 740px;
+      display: block;
+    }
+
+    .reveal-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .reveal-stamp.human {
+      background: var(--ink-black);
+      color: var(--bg-white);
+    }
+
+    .reveal-stamp.engine {
+      background: var(--slate-main);
+      color: var(--bg-white);
+    }
+
+    .reveal-kicker {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      font-family: "Geist Mono", monospace;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--slate-deep);
+      text-transform: uppercase;
+    }
+
+    /* ===================== ACT 2B: STANDARD BOT CONTRAST (10.60s - 14.00s) ===================== */
+    #act2b {
+      background: var(--bg-gallery);
+    }
+
+    .bot-header {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 58px;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background: var(--bg-soft);
+      border: 1.5px solid #D4D4D8;
+      border-radius: 999px;
+      font-family: "Geist Mono", monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .bot-card {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 184px;
+      height: 820px;
+      background: var(--bg-white);
+      border: 1.5px solid #D4D4D8;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    #canvas-bot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1744px;
+      height: 820px;
+      display: block;
+    }
+
+    /* ===================== ACT 3A & 3B: SLOW-MO PROOF OVERLAYS ===================== */
+    .whisper-caption-wrap {
+      position: absolute;
+      left: 72px;
+      bottom: 68px;
+      z-index: 16;
+    }
+
+    .whisper-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 40px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--border-slate);
+      border-radius: 18px;
+      box-shadow: 0 20px 54px rgba(10, 10, 11, 0.14);
+    }
+
+    .whisper-bar {
+      width: 5px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--slate-main);
+    }
+
+    .whisper-text {
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-black);
+      line-height: 1.08;
+    }
+
+    /* Floating typing bar for Act 3B */
+    .typing-bar-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 86px;
+      display: flex;
+      justify-content: center;
+      z-index: 16;
+    }
+
+    .typing-bar {
+      width: 780px;
+      height: 100px;
+      padding: 0 34px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--border-slate);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(34, 48, 63, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .typing-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: "Geist Mono", monospace;
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--ink-black);
+      letter-spacing: -0.01em;
+    }
+
+    .typing-caret {
+      display: inline-block;
+      width: 3px;
+      height: 40px;
+      border-radius: 2px;
+      background: var(--slate-main);
+      margin-left: 3px;
+    }
+
+    .key-pill {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid #D4D4D8;
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .key-pill.pressed {
+      background: var(--slate-deep);
+      border-color: var(--slate-deep);
+      color: var(--bg-white);
+    }
+
+    /* ===================== ACT 3C: OUTSIDE-IN REAL CURSOR (19.00s - 21.50s) ===================== */
+    #act3c {
+      background: var(--bg-soft);
+    }
+
+    .act3c-header {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 4;
+    }
+
+    .desk-label {
+      position: absolute;
+      left: 118px;
+      bottom: 92px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-slate);
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--slate-main);
+      z-index: 4;
+    }
+
+    .browser-shell {
+      position: absolute;
+      left: 420px;
+      top: 214px;
+      width: 1120px;
+      height: 700px;
+      background: var(--bg-white);
+      border: 1.5px solid #D4D4D8;
+      border-radius: 22px;
+      box-shadow: 0 30px 90px rgba(34, 48, 63, 0.11);
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    .browser-chrome {
+      height: 62px;
+      padding: 0 24px;
+      background: var(--bg-gallery);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .chrome-dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .chrome-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #D4D4D8;
+    }
+
+    .chrome-url {
+      flex: 1;
+      max-width: 480px;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .browser-body {
+      height: 638px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      background: var(--bg-white);
+    }
+
+    .browser-modal {
+      width: 640px;
+      padding: 52px;
+      border-radius: 20px;
+      background: var(--bg-gallery);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .modal-kicker {
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--slate-main);
+      text-transform: uppercase;
+    }
+
+    .modal-heading {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink-black);
+    }
+
+    .skel-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 6px 0 14px;
+    }
+
+    .skel-line {
+      height: 12px;
+      border-radius: 6px;
+      background: #E4E4E7;
+    }
+
+    .skel-line.short {
+      width: 68%;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    #btn-continue {
+      width: 220px;
+      height: 64px;
+      border-radius: 14px;
+      background: var(--slate-deep);
+      color: var(--bg-white);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(34, 48, 63, 0.22);
+    }
+
+    #btn-continue.clicked {
+      background: var(--slate-main);
+    }
+
+    #canvas-outside {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    /* ===================== ACT 4: STARK SWISS TYPOGRAPHY (21.50s - 26.80s) ===================== */
+    .swiss-stage {
+      background: var(--bg-gallery);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 140px;
+    }
+
+    .swiss-frame {
+      position: absolute;
+      inset: 44px;
+      border: 1px solid #ECECEE;
+      border-radius: 28px;
+      pointer-events: none;
+    }
+
+    .swiss-display {
+      font-size: 96px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      color: var(--ink-black);
+      max-width: 1520px;
+    }
+
+    .swiss-display.slate {
+      color: var(--slate-main);
+    }
+
+    .score-hero {
+      font-family: "Inter", sans-serif;
+      font-size: 210px;
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 0.96;
+      font-variant-numeric: tabular-nums;
+      color: var(--slate-deep);
+    }
+
+    .score-sub {
+      margin-top: 32px;
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink-muted);
+    }
+
+    /* ===================== ACT 5: 3D SLATE-BLUE STAR CREST FINALE (26.80s - 32.00s) ===================== */
+    #act5 {
+      background: var(--bg-gallery);
+    }
+
+    #crest-canvas {
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 1920px;
+      height: 680px;
+      z-index: 3;
+      display: block;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+    }
+
+    .act5-copy {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 8;
+    }
+
+    .act5-title {
+      font-size: 74px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--ink-black);
+    }
+
+    .act5-sub {
+      margin-top: 12px;
+      font-size: 46px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--slate-main);
+    }
+
+    .act5-cta-wrap {
+      margin-top: 36px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .act5-cta-halo {
+      position: absolute;
+      inset: -10px;
+      border-radius: 999px;
+      border: 2px solid var(--slate-mid);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .act5-cta {
+      padding: 22px 46px;
+      border-radius: 999px;
+      background: var(--slate-deep);
+      color: var(--bg-white);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      box-shadow: 0 18px 46px rgba(34, 48, 63, 0.24);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"
+       data-composition-id="flagship-v2-16x9"
+       data-width="1920"
+       data-height="1080"
+       data-fps="30"
+       data-duration="32">
+
+    <!-- DIRECT-CHILD SLOW-MO VIDEO CLIPS (Never nested inside timed containers!) -->
+    <video id="vid-sm01" class="clip" src="assets/clips/sm01_human_hand_mouse_slowmo.mp4"
+           data-start="0" data-duration="1.8" muted playsinline data-layout-allow-overlap></video>
+
+    <video id="vid-sm10" class="clip" src="assets/clips/sm10_mouse_click_profile_slowmo.mp4"
+           data-start="14" data-duration="2.5" muted playsinline data-layout-allow-overlap></video>
+
+    <video id="vid-sm03" class="clip" src="assets/clips/sm03_mechanical_keys_slowmo.mp4"
+           data-start="16.5" data-duration="2.5" muted playsinline data-layout-allow-overlap></video>
+
+    <!-- ===================== ACT 1A (0.00s - 1.80s): FRAME 0 HOOK SPLIT ===================== -->
+    <section id="act1a" class="scene clip" data-start="0" data-duration="1.8">
+      <div class="split-left-tag">
+        <span class="split-dot"></span>
+        <span>LIVE BLIND TEST</span>
+      </div>
+      <div class="split-right-stage">
+        <canvas id="canvas-act1a" width="1920" height="2160"></canvas>
+      </div>
+      <div class="hook-bar-wrap">
+        <div class="hook-bar">
+          <div class="hook-accent"></div>
+          <div class="hook-title">One of these hands isn't real.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 1B (1.80s - 7.50s): 3-TARGET BLIND TEST ===================== -->
+    <section id="act1b" class="scene clip" data-start="1.8" data-duration="5.7">
+      <div class="bt-header">
+        <div class="bt-headline" id="act1b-head">Watch closely. <span class="bt-headline-accent">Pick the bot.</span></div>
+        <div class="bt-header-right">
+          <div class="speed-legend">
+            <span class="speed-legend-lbl">Slow</span>
+            <div class="speed-legend-bar"></div>
+            <span class="speed-legend-lbl">Fast</span>
+          </div>
+          <div class="countdown-box" id="cd-box">
+            <span class="countdown-lbl" id="cd-lbl">TEST</span>
+            <span class="countdown-num" id="cd-num">01</span>
+          </div>
+        </div>
+      </div>
+      <div class="bt-panes">
+        <div class="bt-pane">
+          <div class="bt-pane-topbar">
+            <span class="bt-pane-name">Cursor A</span>
+            <span class="bt-pane-sub">LIVE PATH</span>
+          </div>
+          <canvas id="canvas-1b-a" class="bt-pane-canvas" width="1708" height="1480"></canvas>
+        </div>
+        <div class="bt-pane">
+          <div class="bt-pane-topbar">
+            <span class="bt-pane-name">Cursor B</span>
+            <span class="bt-pane-sub">LIVE PATH</span>
+          </div>
+          <canvas id="canvas-1b-b" class="bt-pane-canvas" width="1708" height="1480"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 2A (7.50s - 10.60s): THE TWIST REVEAL ===================== -->
+    <section id="act2a" class="scene clip" data-start="7.5" data-duration="3.1">
+      <div class="bt-header">
+        <div class="bt-headline" id="act2a-head">You couldn't tell.</div>
+        <div class="bt-header-right">
+          <div class="reveal-kicker" id="act2a-kicker">VERDICT</div>
+          <div class="speed-legend">
+            <span class="speed-legend-lbl">Slow</span>
+            <div class="speed-legend-bar"></div>
+            <span class="speed-legend-lbl">Fast</span>
+          </div>
+        </div>
+      </div>
+      <div class="bt-panes">
+        <div class="bt-pane">
+          <div class="bt-pane-topbar">
+            <span class="bt-pane-name">Cursor A</span>
+            <span class="reveal-stamp human" id="stamp-human">Real Human</span>
+          </div>
+          <canvas id="canvas-2a-a" class="bt-pane-canvas" width="1708" height="1480"></canvas>
+        </div>
+        <div class="bt-pane slate-frame">
+          <div class="bt-pane-topbar">
+            <span class="bt-pane-name">Cursor B</span>
+            <span class="reveal-stamp engine" id="stamp-engine">Our Engine</span>
+          </div>
+          <canvas id="canvas-2a-b" class="bt-pane-canvas" width="1708" height="1480"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 2B (10.60s - 14.00s): STANDARD BOT CONTRAST ===================== -->
+    <section id="act2b" class="scene clip" data-start="10.6" data-duration="3.4" data-hold>
+      <div class="bot-header">
+        <div class="bt-headline" id="act2b-head">This is what normal bots look like.</div>
+        <div class="bot-tag">Standard Bot</div>
+      </div>
+      <div class="bot-card">
+        <canvas id="canvas-bot" width="3488" height="1640"></canvas>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 3A (14.00s - 16.50s): SLOW-MO CLICK PROOF ===================== -->
+    <section id="act3a" class="scene-overlay clip" data-start="14" data-duration="2.5">
+      <div class="whisper-caption-wrap" id="act3a-cap">
+        <div class="whisper-card">
+          <div class="whisper-bar"></div>
+          <div class="whisper-text">Real acceleration. Real braking.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 3B (16.50s - 19.00s): SLOW-MO TYPING PROOF ===================== -->
+    <section id="act3b" class="scene-overlay clip" data-start="16.5" data-duration="2.5">
+      <div class="typing-bar-wrap" id="act3b-bar">
+        <div class="typing-bar">
+          <div class="typing-left">
+            <span id="typed-str">h</span><span class="typing-caret" id="typed-caret"></span>
+          </div>
+          <div class="key-pill" id="backspace-pill">Backspace</div>
+        </div>
+      </div>
+      <div class="whisper-caption-wrap" id="act3b-cap">
+        <div class="whisper-card">
+          <div class="whisper-bar"></div>
+          <div class="whisper-text">Even the typing feels human.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 3C (19.00s - 21.50s): OUTSIDE-IN CURSOR PROOF ===================== -->
+    <section id="act3c" class="scene clip" data-start="19" data-duration="2.5">
+      <div class="act3c-header">
+        <div class="bt-headline" id="act3c-head">No browser hacks. <span class="bt-headline-accent">Just a real cursor.</span></div>
+      </div>
+      <div class="desk-label">OUTSIDE WINDOW</div>
+      <div class="browser-shell">
+        <div class="browser-chrome">
+          <div class="chrome-dots">
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+            <span class="chrome-dot"></span>
+          </div>
+          <div class="chrome-url">app.workspace.local</div>
+        </div>
+        <div class="browser-body">
+          <div class="browser-modal">
+            <div class="modal-kicker">SESSION</div>
+            <div class="modal-heading">Confirm workspace step</div>
+            <div class="skel-lines">
+              <div class="skel-line"></div>
+              <div class="skel-line short"></div>
+            </div>
+            <div class="modal-actions">
+              <div id="btn-continue">Continue</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <canvas id="canvas-outside" width="3840" height="2160" data-layout-allow-overflow></canvas>
+    </section>
+
+    <!-- ===================== ACT 4A (21.50s - 23.40s): THE DROP TWIST 1 ===================== -->
+    <section id="act4a" class="scene swiss-stage clip" data-start="21.5" data-duration="1.9">
+      <div class="swiss-frame"></div>
+      <div class="swiss-display" id="act4a-txt">Teams pay thousands to fake this.</div>
+    </section>
+
+    <!-- ===================== ACT 4B (23.40s - 25.10s): THE DROP TWIST 2 (94/100) ===================== -->
+    <section id="act4b" class="scene swiss-stage clip" data-start="23.4" data-duration="1.7">
+      <div class="swiss-frame"></div>
+      <div class="score-hero" id="act4b-score">94 / 100</div>
+      <div class="score-sub" id="act4b-sub">Measured against real human movement.</div>
+    </section>
+
+    <!-- ===================== ACT 4C (25.10s - 26.80s): THE DROP TWIST 3 ===================== -->
+    <section id="act4c" class="scene swiss-stage clip" data-start="25.1" data-duration="1.7">
+      <div class="swiss-frame"></div>
+      <div class="swiss-display slate" id="act4c-txt">We're dropping it for free.</div>
+    </section>
+
+    <!-- ===================== ACT 5 (26.80s - 32.00s): 3D SLATE-BLUE STAR CREST FINALE ===================== -->
+    <section id="act5" class="scene clip" data-start="26.8" data-duration="5.2">
+      <canvas id="crest-canvas" data-layout-allow-overflow></canvas>
+      <div class="act5-copy">
+        <div class="act5-title" id="act5-title">Human Mouse Kinematics.</div>
+        <div class="act5-sub" id="act5-sub">Free. Public.</div>
+        <div class="act5-cta-wrap" id="act5-cta-wrap">
+          <div class="act5-cta-halo" id="act5-cta-halo"></div>
+          <div class="act5-cta" id="act5-cta">Want the full private system? DM me.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="lib/gsap.min.js"></script>
+  <script type="module">
+    import * as THREE from "./lib/three.module.js";
+    import { createScene as createFleetConstellationScene } from "./lib/scene_fleet_constellation.js";
+    import {
+      setupHiDPICanvas,
+      renderAct1APreview,
+      renderBlindTestPane,
+      renderStandardBotContrast,
+      renderOutsideInCursor,
+      computeHumanTypingState,
+      clamp01,
+      easeOutCubic,
+    } from "./lib/blind_test_engine.js";
+
+    // Register deterministic buildReady gate synchronously before WebGL setup
+    window.__hf = window.__hf || {};
+    window.__hf.buildReady = window.__hf.buildReady || {};
+    let resolveReady;
+    window.__hf.buildReady["flagship_v2_16x9_ready"] = new Promise((res) => {
+      resolveReady = res;
+    });
+
+    // HiDPI 2D canvases
+    const c1a = setupHiDPICanvas(document.getElementById("canvas-act1a"), 960, 1080, 2);
+    const c1bA = setupHiDPICanvas(document.getElementById("canvas-1b-a"), 854, 740, 2);
+    const c1bB = setupHiDPICanvas(document.getElementById("canvas-1b-b"), 854, 740, 2);
+    const c2aA = setupHiDPICanvas(document.getElementById("canvas-2a-a"), 854, 740, 2);
+    const c2aB = setupHiDPICanvas(document.getElementById("canvas-2a-b"), 854, 740, 2);
+    const cBot = setupHiDPICanvas(document.getElementById("canvas-bot"), 1744, 820, 2);
+    const cOut = setupHiDPICanvas(document.getElementById("canvas-outside"), 1920, 1080, 2);
+
+    // DOM dynamic references
+    const cdBox = document.getElementById("cd-box");
+    const cdLbl = document.getElementById("cd-lbl");
+    const cdNum = document.getElementById("cd-num");
+    const typedStr = document.getElementById("typed-str");
+    const typedCaret = document.getElementById("typed-caret");
+    const backspacePill = document.getElementById("backspace-pill");
+    const btnContinue = document.getElementById("btn-continue");
+    const scoreHero = document.getElementById("act4b-score");
+
+    // Pre-compute exact Continue button center in 1920x1080 coordinates:
+    // Browser shell: left=420, top=214, w=1120, h=700; chrome=62 -> body y=276..914 (center y=595)
+    // Modal w=640 centered horizontally inside 1120 -> modal left=420+240=660, right=1300.
+    // Inside modal padding=52 -> button right edge at 1248, width=220 -> center X = 1138!
+    // Vertical button center measured directly from DOM bounding rect once rendered!
+    function getContinueCenter() {
+      const rootRect = document.getElementById("root").getBoundingClientRect();
+      const btnRect = btnContinue.getBoundingClientRect();
+      if (btnRect.width > 0) {
+        return {
+          x: btnRect.left - rootRect.left + btnRect.width * 0.5,
+          y: btnRect.top - rootRect.top + btnRect.height * 0.5,
+        };
+      }
+      return { x: 1138, y: 690 };
+    }
+
+    // Initialize Act 5 Three.js Brushed Slate-Blue TubeAPI Star Crest (dead-center horizontally!)
+    const crestCanvas = document.getElementById("crest-canvas");
+    const crestScene = createFleetConstellationScene(THREE, crestCanvas, 1920, 680, {
+      theme: "light",
+      mode: "monolith_only",
+      emblem: "tubeapi_crest",
+      duration: 5.2,
+      cameraOffset: [0, 0.15, 1.4],
+      recenterLookAt: true,
+      lookAtY: -0.08,
+    });
+
+    // Master paused GSAP timeline (drives clean typographic entrances & 30.95s final-chord CTA pulse)
+    const tl = gsap.timeline({ paused: true });
+
+    // Subtle slow motion breath on Act 1B header
+    tl.fromTo("#act1b-head", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.80);
+
+    // Act 2A reveal stamps & headline punch
+    tl.fromTo("#stamp-human", { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.6)" }, 7.56);
+    tl.fromTo("#stamp-engine", { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.6)" }, 7.66);
+    tl.fromTo("#act2a-head", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 7.82);
+
+    // Act 2B Standard Bot entrance
+    tl.fromTo("#act2b-head", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 10.62);
+
+    // Act 3A caption entrance
+    tl.fromTo("#act3a-cap", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 14.12);
+
+    // Act 3B typing bar & caption entrance
+    tl.fromTo("#act3b-bar", { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 16.58);
+    tl.fromTo("#act3b-cap", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 16.64);
+
+    // Act 3C headline entrance
+    tl.fromTo("#act3c-head", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 19.04);
+
+    // Act 4 stark Swiss beat transitions
+    tl.fromTo("#act4a-txt", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 21.54);
+    tl.fromTo("#act4b-score", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "power3.out" }, 23.42);
+    tl.fromTo("#act4b-sub", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 23.58);
+    tl.fromTo("#act4c-txt", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 25.14);
+
+    // Act 5 end-card entrance + subtle micro-pulse landing RIGHT on Boccherini's 30.95s final chord!
+    tl.fromTo("#act5-title", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 27.05);
+    tl.fromTo("#act5-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 27.25);
+    tl.fromTo("#act5-cta-wrap", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 27.45);
+
+    // Exact 30.95s concert-hall final-chord CTA micro-pulse + halo bloom
+    tl.to("#act5-cta", { scale: 1.038, duration: 0.14, ease: "power2.out" }, 30.82);
+    tl.to("#act5-cta", { scale: 1.0, duration: 0.38, ease: "power2.inOut" }, 30.96);
+    tl.fromTo("#act5-cta-halo",
+      { scale: 0.98, opacity: 0 },
+      { scale: 1.07, opacity: 0.55, duration: 0.16, ease: "power2.out" },
+      30.84
+    );
+    tl.to("#act5-cta-halo", { scale: 1.14, opacity: 0, duration: 0.52, ease: "power2.out" }, 31.00);
+
+    // Keep timeline spanning full 32.00s
+    tl.set({}, {}, 32.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["flagship-v2-16x9"] = tl;
+
+    // Deterministic master frame renderer
+    function renderAt(t) {
+      tl.time(t, false);
+
+      // Act 1A (0.00s - 1.80s): Frame 0 ALREADY mid-arc!
+      if (t <= 2.0) {
+        renderAct1APreview(c1a.ctx, c1a.w, c1a.h, Math.max(0, t), false);
+      }
+
+      // Act 1B (1.80s - 7.50s): Live 3-target race + 3..2..1 countdown
+      if (t >= 1.6 && t <= 7.7) {
+        const local1b = Math.max(0, t - 1.80);
+        renderBlindTestPane(c1bA.ctx, c1bA.w, c1bA.h, "blind_a", local1b, { cursorFill: "#0A0A0B", widthScale: 1.16 });
+        renderBlindTestPane(c1bB.ctx, c1bB.w, c1bB.h, "blind_b", local1b, { cursorFill: "#22303F", widthScale: 1.16 });
+
+        if (t >= 6.60) {
+          cdBox.classList.add("active");
+          cdLbl.textContent = "LOCK";
+          cdNum.textContent = "1";
+        } else if (t >= 5.70) {
+          cdBox.classList.add("active");
+          cdLbl.textContent = "LOCK";
+          cdNum.textContent = "2";
+        } else if (t >= 4.80) {
+          cdBox.classList.add("active");
+          cdLbl.textContent = "LOCK";
+          cdNum.textContent = "3";
+        } else {
+          cdBox.classList.remove("active");
+          cdLbl.textContent = "TARGET";
+          cdNum.textContent = t >= 5.40 ? "03" : t >= 3.60 ? "02" : "01";
+        }
+      }
+
+      // Act 2A (7.50s - 10.60s): Seamless frozen completed trails + reveal stamps
+      if (t >= 7.3 && t <= 10.8) {
+        renderBlindTestPane(c2aA.ctx, c2aA.w, c2aA.h, "blind_a", 6.0, {
+          cursorFill: "#0A0A0B",
+          widthScale: 1.16,
+          revealGlow: true,
+        });
+        renderBlindTestPane(c2aB.ctx, c2aB.w, c2aB.h, "blind_b", 6.0, {
+          cursorFill: "#22303F",
+          widthScale: 1.16,
+          revealGlow: true,
+        });
+      }
+
+      // Act 2B (10.60s - 14.00s): Standard Bot cold dead-grey straight line + flat speed bar
+      if (t >= 10.4 && t <= 14.2) {
+        renderStandardBotContrast(cBot.ctx, cBot.w, cBot.h, Math.max(0, t - 10.60), false);
+      }
+
+      // Act 3B (16.50s - 19.00s): Organic typing + 1 typo + [Backspace]
+      if (t >= 16.4 && t <= 19.2) {
+        const st = computeHumanTypingState(Math.max(0, t - 16.50));
+        typedStr.textContent = st.text;
+        typedCaret.style.opacity = st.caretOn ? "1" : "0.15";
+        if (st.showBackspaceBadge) {
+          backspacePill.classList.add("pressed");
+        } else {
+          backspacePill.classList.remove("pressed");
+        }
+      }
+
+      // Act 3C (19.00s - 21.50s): Outside-in cursor gliding across browser chrome to Continue
+      if (t >= 18.8 && t <= 21.7) {
+        const local3c = Math.max(0, t - 19.00);
+        const btnPos = getContinueCenter();
+        const res = renderOutsideInCursor(cOut.ctx, cOut.w, cOut.h, local3c, btnPos.x + 56, btnPos.y + 8, 185, 895);
+        if (res.clicked) {
+          btnContinue.classList.add("clicked");
+          btnContinue.textContent = "Confirmed";
+        } else {
+          btnContinue.classList.remove("clicked");
+          btnContinue.textContent = "Continue";
+        }
+      }
+
+      // Act 4B (23.40s - 25.10s): Crisp count-up 78 -> 94 over first 0.42s
+      if (t >= 23.3 && t <= 25.3) {
+        const uScore = easeOutCubic(clamp01((t - 23.42) / 0.42));
+        const val = Math.round(78 + uScore * 16);
+        scoreHero.textContent = `${val} / 100`;
+      }
+
+      // Act 5 (26.80s - 32.00s): 3D Brushed Slate-Blue TubeAPI Star Crest
+      if (t >= 26.6) {
+        crestScene.renderAt(Math.max(0, t - 26.80));
+      }
+    }
+
+    // Initial render at t=0 (or seek target) and signal ready
+    renderAt(window.__hfThreeTime || 0);
+    crestScene.renderAt(0.01);
+    window.addEventListener("hf-seek", (e) => {
+      const t = e && e.detail && typeof e.detail.time === "number" ? e.detail.time : 0;
+      renderAt(t);
+    });
+    resolveReady();
+  </script>
+</body>
+</html>
