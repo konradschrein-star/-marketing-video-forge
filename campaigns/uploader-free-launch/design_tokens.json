@@ -1,0 +1,330 @@
+{
+  "schema_version": "2.0.0",
+  "campaign": "uploader-free-launch",
+  "primary_theme": "look_b_light",
+  "brand": {
+    "id": "tubeapi",
+    "name": "TubeAPI",
+    "display_name": "TubeAPI.io",
+    "url": "tubeapi.io",
+    "design_source": "TubeAPI.io / UI 2 (Look B Light ElevenLabs-led White + Slate Blue) unified with Fleet Console light-mode shadcn UI and human-kinematics lab",
+    "accent_policy": "Slate blue ONLY. Plain neutral grey base with zero blue tint in neutrals. Zero neon, zero cyan, zero purple, zero emojis, zero em dashes.",
+    "logo": {
+      "viewBox": "0 0 512 512",
+      "light_fill": "#0A0A0B",
+      "slate_fill": "#4F6782",
+      "dark_fill": "#F7F7F8",
+      "paths": [
+        "M 262.37,55.72 L 262.37,135.96 L 266.19,172.90 L 271.92,193.91 L 280.20,211.10 L 293.57,224.48 L 316.50,237.21 L 354.07,245.49 L 383.36,247.40 L 485.89,246.77 L 447.04,235.30 L 408.20,214.29 L 368.08,216.84 L 348.98,213.65 L 337.51,208.56 L 327.32,198.37 L 323.50,185.00 L 326.05,166.53 L 332.42,149.97 L 298.03,117.49 L 296.12,162.71 L 299.30,186.27 L 304.40,200.92 L 311.40,213.01 L 323.50,225.75 L 336.24,234.03 L 353.43,241.03 L 333.05,235.30 L 317.13,225.11 L 303.76,209.83 L 293.57,186.27 L 289.11,157.61 L 289.75,108.58 Z",
+        "M 249.63,55.72 L 221.61,108.58 L 222.25,159.52 L 217.79,186.91 L 208.88,207.92 L 193.59,225.75 L 177.03,235.94 L 159.84,240.40 L 187.22,227.02 L 199.32,214.29 L 208.88,197.09 L 215.24,167.16 L 213.33,117.49 L 178.95,150.61 L 186.59,170.35 L 187.86,187.54 L 185.31,196.46 L 177.67,206.01 L 166.21,212.38 L 150.29,216.20 L 124.18,216.84 L 103.16,214.29 L 64.32,235.30 L 25.47,246.77 L 126.73,247.40 L 162.39,244.86 L 199.96,235.94 L 222.25,221.93 L 238.17,197.73 L 247.08,162.07 L 249.63,121.31 Z",
+        "M 485.89,261.41 L 347.06,261.41 L 312.04,269.69 L 296.12,277.33 L 287.84,284.34 L 273.83,307.90 L 266.83,333.37 L 263.64,365.85 L 262.37,455.64 L 290.39,427.62 L 288.48,377.95 L 292.94,333.37 L 304.40,302.17 L 321.59,281.15 L 333.05,273.51 L 334.33,274.79 L 315.22,292.62 L 305.67,309.81 L 300.58,325.09 L 295.48,363.30 L 297.39,420.62 L 333.69,386.87 L 324.78,352.48 L 324.14,331.46 L 328.60,316.18 L 338.15,304.72 L 347.70,298.99 L 365.53,294.53 L 405.65,297.07 L 435.58,277.97 L 464.88,266.51 Z",
+        "M 25.47,261.41 L 71.96,276.06 L 93.61,287.52 L 105.71,297.07 L 123.54,294.53 L 150.29,295.16 L 162.39,298.35 L 176.40,307.26 L 184.04,318.73 L 187.22,330.19 L 186.59,353.75 L 177.67,386.87 L 213.97,420.62 L 215.88,360.12 L 208.88,318.09 L 193.59,287.52 L 167.48,269.69 L 180.22,274.15 L 192.96,283.70 L 211.42,310.45 L 220.34,342.29 L 222.89,370.31 L 220.98,426.99 L 249.00,455.64 L 248.36,377.95 L 245.17,336.56 L 236.90,305.99 L 221.61,282.43 L 198.05,269.05 L 164.30,261.41 Z"
+      ]
+    }
+  },
+  "slate_blue": {
+    "tint": "#EEF2F6",
+    "pale": "#C3D0DE",
+    "light_text": "#A3B6CB",
+    "main": "#7A94B0",
+    "ink": "#4F6782",
+    "darkest": "#22303F"
+  },
+  "look_b_light": {
+    "role": "PRIMARY CAMPAIGN THEME (White Background + Slate Blue Details)",
+    "bg": "#FCFCFC",
+    "s1": "#F4F4F5",
+    "s2": "#FFFFFF",
+    "s3": "#ECECEE",
+    "line": "rgba(0,0,0,0.08)",
+    "line_hex": "#E8E8E9",
+    "line2": "rgba(0,0,0,0.13)",
+    "line2_hex": "#DCDCDD",
+    "fg": "#0A0A0B",
+    "fg2": "#2C2C2F",
+    "mut": "#6C6C72",
+    "mut2": "#9B9BA1",
+    "acc": "#4F6782",
+    "acc_text": "#4F6782",
+    "on_acc": "#FFFFFF",
+    "acc_soft": "#EEF2F6",
+    "acc_border": "rgba(79,103,130,0.28)",
+    "ok": "#2F8A55",
+    "ok_soft": "#ECFDF3",
+    "ok_border": "rgba(47,138,85,0.28)",
+    "warn": "#B45309",
+    "warn_soft": "#FFFBEB",
+    "warn_border": "rgba(180,83,9,0.28)",
+    "danger": "#C53030",
+    "danger_soft": "#FEF2F2",
+    "danger_border": "rgba(197,48,48,0.28)",
+    "card_shadow": "0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(10,10,11,0.04)",
+    "window_shadow": "0 2px 6px rgba(0,0,0,0.04), 0 24px 64px rgba(10,10,11,0.08)"
+  },
+  "look_a_dark_secondary": {
+    "role": "SECONDARY / REFERENCE ONLY (Use Look B Light as primary unless a specific beat calls for dark contrast)",
+    "bg": "#08090A",
+    "s1": "#0F1011",
+    "s2": "#141516",
+    "s3": "#1B1C1E",
+    "line": "rgba(255,255,255,0.08)",
+    "line2": "rgba(255,255,255,0.13)",
+    "fg": "#F7F7F8",
+    "fg2": "#D2D2D5",
+    "mut": "#8C8C92",
+    "mut2": "#5F5F65",
+    "acc": "#7A94B0",
+    "acc_text": "#A3B6CB",
+    "on_acc": "#0D141C",
+    "acc_soft": "rgba(122,148,176,0.13)",
+    "ok": "#6FBF8E",
+    "fleet_console_dark_zinc_reference": {
+      "bg_zinc_950": "#09090B",
+      "card_zinc_900": "#18181B",
+      "border_zinc_800": "#27272A",
+      "border_zinc_700": "#3F3F46",
+      "text_zinc_100": "#F4F4F5",
+      "text_zinc_400": "#A1A1AA"
+    }
+  },
+  "fleet_console_light_shadcn": {
+    "source": "C:/Projekte/wt_v2/apps/fleet-console/src/index.css (:root)",
+    "background": "#FFFFFF",
+    "foreground": "#0A0A0A",
+    "card": "#FFFFFF",
+    "card_foreground": "#0A0A0A",
+    "sidebar": "#FAFAFA",
+    "sidebar_foreground": "#0A0A0A",
+    "primary": "#171717",
+    "primary_foreground": "#FAFAFA",
+    "secondary": "#F5F5F5",
+    "secondary_foreground": "#171717",
+    "muted": "#F5F5F5",
+    "muted_foreground": "#737373",
+    "border": "#E5E5E5",
+    "input": "#E5E5E5",
+    "ring": "#A1A1A1",
+    "destructive": "#DC2626",
+    "tone_pills_light": {
+      "ok": { "bg": "rgba(16,185,129,0.10)", "border": "rgba(5,150,105,0.25)", "text": "#065F46" },
+      "warn": { "bg": "rgba(245,158,11,0.10)", "border": "rgba(217,119,6,0.30)", "text": "#92400E" },
+      "bad": { "bg": "rgba(239,68,68,0.10)", "border": "rgba(220,38,38,0.30)", "text": "#991B1B" },
+      "info": { "bg": "#EEF2F6", "border": "rgba(79,103,130,0.28)", "text": "#4F6782" },
+      "muted": { "bg": "#F4F4F5", "border": "rgba(0,0,0,0.08)", "text": "#6C6C72" },
+      "plain": { "bg": "transparent", "border": "rgba(0,0,0,0.08)", "text": "#0A0A0B" }
+    }
+  },
+  "platform_colors": {
+    "video_usage_rule": "In Look B Light videos, platform marks default to monochrome currentColor (#0A0A0B or #4F6782) per PlatformIcon default. Use YouTube red (#E34948) sparingly if highlighting YouTube. NEVER render purple (#6250D6) or neon cyan in TubeAPI Look B scenes.",
+    "fleet_console_light_validated": {
+      "youtube": "#E34948",
+      "x": "#6250D6",
+      "tiktok": "#1BAF7A",
+      "pinterest": "#EB6834",
+      "facebook": "#2A78D6",
+      "instagram": "#E87BA4",
+      "linkedin": "#008300",
+      "other": "#EDA100"
+    },
+    "fleet_console_dark_validated": {
+      "youtube": "#E66767",
+      "x": "#9085E9",
+      "tiktok": "#199E70",
+      "pinterest": "#D95926",
+      "facebook": "#3987E5",
+      "instagram": "#D55181",
+      "linkedin": "#008300",
+      "other": "#C98500"
+    },
+    "tubeapi_light_restrained_overrides": {
+      "youtube": "#DC2626",
+      "x": "#0A0A0B",
+      "tiktok": "#22303F",
+      "instagram": "#4F6782",
+      "linkedin": "#4F6782",
+      "facebook": "#4F6782",
+      "pinterest": "#7A94B0",
+      "heat_calendar_verified": "#2F8A55"
+    }
+  },
+  "velocity_heat_ramp": {
+    "primary_tubeapi_light": {
+      "usage": "PRIMARY for all uploader-free-launch videos (zero cyan, zero purple, high-contrast scientific Slate Blue on white #FCFCFC/#FFFFFF)",
+      "css_gradient": "linear-gradient(90deg, #C3D0DE 0%, #A3B6CB 30%, #7A94B0 62%, #4F6782 84%, #22303F 100%)",
+      "stops": [
+        { "at": 0.0, "label": "Settle", "hex": "#C3D0DE", "rgb": [195, 208, 222] },
+        { "at": 0.3, "label": "Accel", "hex": "#A3B6CB", "rgb": [163, 182, 203] },
+        { "at": 0.62, "label": "Cruise", "hex": "#7A94B0", "rgb": [122, 148, 176] },
+        { "at": 0.84, "label": "Fast", "hex": "#4F6782", "rgb": [79, 103, 130] },
+        { "at": 1.0, "label": "Peak", "hex": "#22303F", "rgb": [34, 48, 63] }
+      ]
+    },
+    "comparison_models_light": {
+      "sigma_lognormal_human": {
+        "stroke": "#4F6782",
+        "peak_stroke": "#22303F",
+        "area_fill": "rgba(79,103,130,0.12)",
+        "badge_bg": "#EEF2F6",
+        "badge_border": "rgba(79,103,130,0.32)",
+        "badge_text": "#22303F"
+      },
+      "windmouse_naive": {
+        "stroke": "#B45309",
+        "stroke_soft": "rgba(180,83,9,0.12)",
+        "badge_bg": "#FFFBEB",
+        "badge_border": "rgba(180,83,9,0.30)",
+        "badge_text": "#92400E"
+      },
+      "linear_robot": {
+        "stroke": "#9B9BA1",
+        "dash_array": "5 4",
+        "stroke_soft": "rgba(155,155,161,0.14)",
+        "badge_bg": "#F4F4F5",
+        "badge_border": "rgba(0,0,0,0.10)",
+        "badge_text": "#6C6C72"
+      },
+      "human_tpeak_band": {
+        "min": 0.28,
+        "max": 0.5,
+        "fill": "rgba(79,103,130,0.09)",
+        "border": "rgba(79,103,130,0.32)",
+        "label_color": "#4F6782"
+      }
+    },
+    "oscilloscope_light": {
+      "stage_bg": "#FFFFFF",
+      "chart_well_bg": "#FCFCFC",
+      "grid_minor_20px": "#F1F1F3",
+      "grid_major_100px": "#E4E4E7",
+      "axis_label": "#6C6C72",
+      "origin_crosshair": "#6C6C72",
+      "chord_line": "#D4D4D8",
+      "target_aperture_fill": "rgba(79,103,130,0.08)",
+      "target_aperture_stroke": "#4F6782",
+      "zoom_inset_bg": "#FFFFFF",
+      "zoom_inset_border": "rgba(0,0,0,0.13)",
+      "zoom_grid_5px": "#F1F1F3",
+      "playhead_line": "#0A0A0B",
+      "gantt_standard_dwell": "#4F6782",
+      "gantt_rollover_overlap": "rgba(122,148,176,0.28)",
+      "gantt_typo_backspace": "#B45309",
+      "gantt_space": "#9B9BA1"
+    },
+    "source_repo_dark_reference_only": {
+      "warning": "Reference from source dark apps only. Do NOT use cyan or purple stops in Look B Light campaign renders.",
+      "human_kinematics_css": "linear-gradient(90deg, #475569 0%, #6366f1 30%, #38bdf8 62%, #67e8f9 84%, #fbbf24 100%)",
+      "fleet_console_live_trace_css": "linear-gradient(90deg, #6366f1 0%, #818cf8 45%, #38bdf8 78%, #22d3ee 100%)",
+      "fleet_console_map_sim_css": "linear-gradient(90deg, #6366f1 0%, #818cf8 42%, #38bdf8 74%, #22d3ee 100%)",
+      "fleet_console_speed_bands": {
+        "dwell": "#6366F1",
+        "cruise": "#10B981",
+        "ballistic": "#F59E0B",
+        "peak": "#F43F5E"
+      }
+    }
+  },
+  "typography": {
+    "font_sans": "'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    "font_sans_variable": "'Inter Variable', 'Inter', sans-serif",
+    "font_mono": "'GeistMono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "font_lab_mono": "'JetBrains Mono', 'GeistMono', ui-monospace, monospace",
+    "numeric_rule": "font-variant-numeric: tabular-nums on ALL numbers, counts, percentages, timecodes, coordinates, speeds, and chart ticks.",
+    "scale_px": {
+      "hero_display": { "size": 68, "weight": 700, "line_height": 1.04, "letter_spacing": "-0.035em" },
+      "section_headline": { "size": 44, "weight": 600, "line_height": 1.08, "letter_spacing": "-0.03em" },
+      "ui_page_title": { "size": 18, "weight": 600, "line_height": 1.3, "letter_spacing": "-0.02em" },
+      "ui_section_title": { "size": 14, "weight": 500, "line_height": 1.35, "letter_spacing": "-0.01em" },
+      "ui_body": { "size": 13, "weight": 400, "line_height": 1.45, "letter_spacing": "0em" },
+      "ui_label": { "size": 12, "weight": 500, "line_height": 1.3, "letter_spacing": "0em" },
+      "ui_caption_mono": { "size": 11, "weight": 500, "line_height": 1.3, "letter_spacing": "0em" },
+      "ui_micro_badge": { "size": 10, "weight": 600, "line_height": 1.0, "letter_spacing": "0.04em" }
+    }
+  },
+  "spacing_and_radii": {
+    "base_radius_px": 10,
+    "radii_px": {
+      "xs": 4,
+      "sm": 6,
+      "md": 8,
+      "lg": 10,
+      "xl": 14,
+      "2xl": 18,
+      "full": 9999
+    },
+    "chrome_px": {
+      "sidebar_width": 256,
+      "top_bar_height": 48,
+      "embed_bar_height": 40,
+      "human_kinematics_header_height": 56,
+      "slide_to_kill_track_w": 168,
+      "slide_to_kill_track_h": 32,
+      "slide_to_kill_knob_size": 28,
+      "heat_calendar_cell": 16,
+      "heat_calendar_gap": 4,
+      "heat_calendar_pitch": 20,
+      "heat_calendar_weeks": 20,
+      "icon_standard": 16,
+      "icon_compact": 14,
+      "icon_micro": 12
+    },
+    "canvas_viewboxes": {
+      "human_kinematics_stage": { "width": 840, "height": 500, "grid_minor": 20, "grid_major": 100 },
+      "human_kinematics_velocity_chart": { "width": 380, "height": 168 },
+      "human_kinematics_zoom_inset_width": 168,
+      "map_simulator_stage": { "width": 960, "height": 540 },
+      "motion_lab_replica": { "width": 1920, "height": 1080, "grid_step": 120 },
+      "tutorial_practice_sandbox": { "width": 640, "height": 280, "grid_step": 40 }
+    }
+  },
+  "bundled_assets": {
+    "hyperframes_cli_version": "0.10.11",
+    "vendor": {
+      "three_esm": {
+        "path": "assets/vendor/three.module.js",
+        "version": "0.181.2",
+        "revision": "181",
+        "bytes": 719759,
+        "esm_exports": 428,
+        "self_contained": true
+      },
+      "three_iife_bundle": {
+        "path": "assets/vendor/three-bundle.js",
+        "bytes": 709225,
+        "globals": ["window.THREE", "window.THREEX"]
+      },
+      "gsap": {
+        "path": "assets/vendor/gsap.min.js",
+        "version": "3.15.0",
+        "bytes": 72927,
+        "plugins": [
+          "assets/vendor/CustomEase.min.js",
+          "assets/vendor/MotionPathPlugin.min.js"
+        ]
+      }
+    },
+    "fonts": {
+      "stylesheet": "assets/fonts/fonts.css",
+      "files": [
+        { "family": "Inter", "file": "assets/fonts/Inter.woff2", "weight": "100 900", "style": "normal", "bytes": 48256 },
+        { "family": "Inter", "file": "assets/fonts/Inter-italic.woff2", "weight": "100 900", "style": "italic", "bytes": 79744 },
+        { "family": "Inter Variable", "file": "assets/fonts/Inter-normal.woff2", "weight": "100 900", "style": "normal", "bytes": 73016 },
+        { "family": "GeistMono", "file": "assets/fonts/GeistMono.woff2", "weight": "100 900", "style": "normal", "bytes": 23108 },
+        { "family": "JetBrains Mono", "file": "assets/fonts/JetBrainsMono-normal.woff2", "weight": "100 800", "style": "normal", "bytes": 40480 },
+        { "family": "JetBrains Mono", "file": "assets/fonts/JetBrainsMono-italic.woff2", "weight": "100 800", "style": "italic", "bytes": 42928 }
+      ]
+    },
+    "icons": {
+      "brand_logos": [
+        "assets/icons/tubeapi-logo-light.svg",
+        "assets/icons/tubeapi-logo-slate.svg",
+        "assets/icons/tubeapi-logo-dark.svg"
+      ],
+      "platforms_dir": "assets/icons/platforms",
+      "platforms": ["youtube.svg", "youtubestudio.svg", "x.svg", "tiktok.svg", "instagram.svg", "facebook.svg", "pinterest.svg"],
+      "agents_dir": "assets/icons/agents",
+      "agents": ["claude.svg", "claudecode.svg", "codex.svg", "gemini.svg", "github.svg", "google.svg", "openai.svg"],
+      "ui_lucide_dir": "assets/icons/ui",
+      "ui_lucide_count": 43
+    }
+  }
+}

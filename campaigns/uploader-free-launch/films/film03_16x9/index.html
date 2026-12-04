@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Film 03 - Zero CDP &amp; Adaptive Controls (16:9)</title>
+    <script src="./lib/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/Inter.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "GeistMono";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #fcfcfc;
+        color: #0a0a0b;
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #fcfcfc;
+        overflow: hidden;
+      }
+
+      .mono {
+        font-family: "GeistMono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .lab-grid-bg {
+        background-color: #fcfcfc;
+        background-image:
+          linear-gradient(to right, rgba(0, 0, 0, 0.032) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.032) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+
+      .scene-pad {
+        width: 100%;
+        height: 100%;
+        padding: 54px 88px 50px 88px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .header-block {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 14;
+      }
+
+      .kicker-pill {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: #eef2f6;
+        border: 1px solid #c3d0de;
+        color: #22303f;
+        font-family: "GeistMono", monospace;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .kicker-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #4f6782;
+        display: block;
+      }
+
+      .headline {
+        margin: 0;
+        font-size: 50px;
+        font-weight: 760;
+        line-height: 1.08;
+        letter-spacing: -0.032em;
+        color: #0a0a0b;
+      }
+
+      .subhead {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 450;
+        color: #4b4b52;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-family: "GeistMono", monospace;
+        font-size: 14px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pill-slate {
+        background: #eef2f6;
+        border: 1px solid #c3d0de;
+        color: #22303f;
+      }
+
+      .pill-ok {
+        background: #22303f;
+        border: 1.5px solid #22303f;
+        color: #ffffff;
+      }
+
+      .pill-warn {
+        background: #f4f4f5;
+        border: 1.5px dashed #6c6c72;
+        color: #2c2c2f;
+      }
+
+      .pill-danger {
+        background: #ececee;
+        border: 1.5px solid #2c2c2f;
+        color: #0a0a0b;
+      }
+
+      /* ===================== SCENE 1: ZERO-CDP 3D STACK ===================== */
+      #s1-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        z-index: 1;
+      }
+
+      .s1-overlay {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        height: 100%;
+        padding: 52px 88px 46px 88px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .s1-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      .s1-headline-slot {
+        position: relative;
+        min-height: 62px;
+      }
+
+      .s1-status-card {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1.5px dashed #525258;
+        border-radius: 14px;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 10px 26px rgba(10, 10, 11, 0.06);
+      }
+
+      .s1-status-card.locked {
+        border: 1.5px solid #4f6782;
+        background: #eef2f6;
+      }
+
+      .s1-status-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0a0a0b;
+      }
+
+      .s1-status-sub {
+        font-size: 14px;
+        color: #4b4b52;
+        margin-top: 2px;
+      }
+
+      .s1-layers-dock {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .layer-pill-card {
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(0, 0, 0, 0.09);
+        border-radius: 14px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 8px 22px rgba(10, 10, 11, 0.04);
+      }
+
+      .layer-badge-num {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: #eef2f6;
+        border: 1px solid #c3d0de;
+        color: #22303f;
+        font-family: "GeistMono", monospace;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .layer-title {
+        font-size: 18px;
+        font-weight: 650;
+        color: #0a0a0b;
+      }
+
+      .layer-sub {
+        font-size: 14px;
+        color: #4b4b52;
+        margin-top: 2px;
+      }
+
+      /* ===================== SCENE 2A: RIGID MACRO BOT BREAKS ===================== */
+      .s2a-body {
+        margin-top: 28px;
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 28px;
+        min-height: 0;
+      }
+
+      .yt-modal-card {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 14px 36px rgba(10, 10, 11, 0.05);
+      }
+
+      .yt-modal-top {
+        padding: 16px 24px;
+        background: #f4f4f5;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .yt-modal-stage {
+        flex: 1;
+        position: relative;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .s2a-side-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .drift-card {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.09);
+        border-radius: 16px;
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        box-shadow: 0 10px 26px rgba(10, 10, 11, 0.035);
+      }
+
+      .drift-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: #f4f4f5;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        font-size: 15px;
+        font-weight: 600;
+        color: #2c2c2f;
+      }
+
+      .drift-row.active {
+        background: #ececee;
+        border-color: #9b9ba1;
+        color: #0a0a0b;
+      }
+
+      .drift-row.failed {
+        background: #e4e4e7;
+        border-color: #525258;
+        color: #0a0a0b;
+      }
+
+      /* ===================== SCENE 2B: 3D APPMAP & OCCLUSION CARVER ===================== */
+      #s2b-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        z-index: 1;
+      }
+
+      .s2b-overlay {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        height: 100%;
+        padding: 54px 88px 46px 88px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .s2b-bottom-dock {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .adapt-card {
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(0, 0, 0, 0.09);
+        border-radius: 14px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 8px 22px rgba(10, 10, 11, 0.045);
+      }
+
+      .adapt-card.ok-card {
+        border: 1.5px solid #4f6782;
+        background: #eef2f6;
+      }
+
+      /* ===================== SCENE 3: READ-BACK VERIFICATION ===================== */
+      .s3-stage {
+        margin-top: 34px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 26px;
+      }
+
+      .studio-table-card {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 16px 40px rgba(10, 10, 11, 0.05);
+        position: relative;
+      }
+
+      .studio-top-strip {
+        padding: 18px 28px;
+        background: #f4f4f5;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .studio-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 19px;
+        font-weight: 700;
+        color: #0a0a0b;
+      }
+
+      .studio-cols-head {
+        display: grid;
+        grid-template-columns: 2.1fr 0.85fr 1fr 0.85fr;
+        gap: 16px;
+        padding: 14px 28px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+        font-size: 13px;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #525258;
+        background: #fcfcfc;
+      }
+
+      .studio-row {
+        display: grid;
+        grid-template-columns: 2.1fr 0.85fr 1fr 0.85fr;
+        gap: 16px;
+        align-items: center;
+        padding: 26px 28px;
+        position: relative;
+        background: #ffffff;
+      }
+
+      .video-cell {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .thumb-mock {
+        width: 168px;
+        height: 94px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #22303f 0%, #4f6782 100%);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .thumb-dur {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        padding: 3px 7px;
+        border-radius: 5px;
+        background: rgba(10, 10, 11, 0.86);
+        color: #ffffff;
+        font-family: "GeistMono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .video-meta-title {
+        font-size: 23px;
+        font-weight: 700;
+        color: #0a0a0b;
+      }
+
+      .video-meta-sub {
+        font-size: 15px;
+        color: #4b4b52;
+        margin-top: 5px;
+      }
+
+      .vid-id-box {
+        display: inline-flex;
+        align-items: center;
+        padding: 9px 14px;
+        border-radius: 10px;
+        background: #f4f4f5;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        font-family: "GeistMono", monospace;
+        font-size: 18px;
+        font-weight: 650;
+        color: #0a0a0b;
+      }
+
+      .vid-id-box.locked {
+        background: #eef2f6;
+        border-color: #4f6782;
+        color: #22303f;
+      }
+
+      #s3-scan-beam {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 10px;
+        background: linear-gradient(90deg, rgba(79, 103, 130, 0) 0%, rgba(79, 103, 130, 0.85) 50%, rgba(79, 103, 130, 0) 100%);
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      .verified-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 28px;
+        border-radius: 16px;
+        background: #eef2f6;
+        border: 1.8px solid #4f6782;
+        box-shadow: 0 12px 30px rgba(34, 48, 63, 0.1);
+      }
+
+      .verified-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .verified-icon-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #22303f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .verified-title {
+        font-size: 26px;
+        font-weight: 760;
+        color: #22303f;
+      }
+
+      .verified-sub {
+        font-size: 16px;
+        color: #4f6782;
+        margin-top: 2px;
+      }
+
+      /* ===================== SCENE 4: PAYOFF ===================== */
+      .s4-stage {
+        width: 100%;
+        height: 100%;
+        padding: 64px 120px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+        text-align: center;
+      }
+
+      .s4-crest {
+        width: 84px;
+        height: 84px;
+        display: block;
+      }
+
+      .s4-hero-title {
+        margin: 0;
+        font-size: 74px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.036em;
+        color: #0a0a0b;
+      }
+
+      .s4-sub-hero {
+        margin: -6px 0 0 0;
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #4f6782;
+      }
+
+      .s4-pills {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 4px;
+      }
+
+      .s4-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 11px 18px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.09);
+        font-size: 17px;
+        font-weight: 600;
+        color: #2c2c2f;
+      }
+
+      .s4-cta-pill {
+        margin-top: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 17px 34px;
+        border-radius: 999px;
+        background: #22303f;
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: 650;
+      }
+
+      .s4-footer-note {
+        font-family: "GeistMono", monospace;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #4f6782;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="film03-16x9"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="22"
+    >
+      <!-- ================= SCENE 1 (0.0s - 6.2s): ZERO CDP STACK ================= -->
+      <section id="scene1" class="scene clip" data-start="0" data-duration="6.2">
+        <canvas id="s1-canvas" data-layout-allow-overflow></canvas>
+        <div class="s1-overlay">
+          <div class="s1-top-bar">
+            <div id="s1-header" class="header-block">
+              <span class="kicker-pill"><span class="kicker-dot"></span>01 · ZERO HIDDEN DEBUG WIRE</span>
+              <div class="s1-headline-slot">
+                <h1 id="s1-headline-text" class="headline">Browser bots leave a giant footprint.</h1>
+              </div>
+              <p id="s1-sub-text" class="subhead">External browser control wires expose an open debug port.</p>
+            </div>
+
+            <div id="s1-status-card" class="s1-status-card">
+              <img id="s1-status-icon" src="assets/icons/ui/shield-alert.svg" width="26" height="26" alt="" />
+              <div>
+                <div id="s1-status-title" class="s1-status-title">Browser Debug Port · Exposed</div>
+                <div id="s1-status-sub" class="s1-status-sub">External automation wire trying to connect</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="s1-layers" class="s1-layers-dock">
+            <div class="layer-pill-card">
+              <span class="layer-badge-num">01</span>
+              <div>
+                <div class="layer-title">Real OS Mouse &amp; Keyboard</div>
+                <div class="layer-sub">Clean hardware input signals from your PC</div>
+              </div>
+            </div>
+            <div class="layer-pill-card">
+              <span class="layer-badge-num">02</span>
+              <div>
+                <div class="layer-title">Reads Live Screen Controls</div>
+                <div class="layer-sub">Finds buttons by role and name, not fragile pixels</div>
+              </div>
+            </div>
+            <div class="layer-pill-card">
+              <span class="layer-badge-num">03</span>
+              <div>
+                <div class="layer-title">Normal Signed Chrome</div>
+                <div class="layer-sub">Zero CDP. Debug ports stay completely closed.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 2A (6.2s - 9.2s): RIGID MACRO BOT BREAKS ================= -->
+      <section id="scene2a" class="scene lab-grid-bg clip" data-start="6.2" data-duration="3.0">
+        <div class="scene-pad">
+          <div id="s2a-header" class="header-block">
+            <span class="kicker-pill"><span class="kicker-dot"></span>02 · SELF-ADAPTING CONTROLS</span>
+            <h1 class="headline">YouTube moves a button. Bots break. Ours adapts.</h1>
+          </div>
+
+          <div class="s2a-body">
+            <!-- Simulated YouTube Studio Window where layout shifts & promo banner slides over button -->
+            <div id="s2a-modal" class="yt-modal-card">
+              <div class="yt-modal-top">
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700">
+                  <img src="assets/icons/platforms/youtube.svg" width="22" height="22" alt="" />
+                  <span>YouTube Studio · Upload videos</span>
+                </div>
+                <span id="s2a-env-pill" class="status-pill pill-slate">1080p · English UI</span>
+              </div>
+
+              <div class="yt-modal-stage">
+                <svg id="s2a-svg" viewBox="0 0 1100 560" width="100%" height="100%">
+                  <!-- Subtle layout grid -->
+                  <g stroke="#F1F1F3" stroke-width="1">
+                    <line x1="110" y1="0" x2="110" y2="560" />
+                    <line x1="220" y1="0" x2="220" y2="560" />
+                    <line x1="330" y1="0" x2="330" y2="560" />
+                    <line x1="440" y1="0" x2="440" y2="560" />
+                    <line x1="550" y1="0" x2="550" y2="560" />
+                    <line x1="660" y1="0" x2="660" y2="560" />
+                    <line x1="770" y1="0" x2="770" y2="560" />
+                    <line x1="880" y1="0" x2="880" y2="560" />
+                    <line x1="990" y1="0" x2="990" y2="560" />
+                    <line x1="0" y1="112" x2="1100" y2="112" />
+                    <line x1="0" y1="224" x2="1100" y2="224" />
+                    <line x1="0" y1="336" x2="1100" y2="336" />
+                    <line x1="0" y1="448" x2="1100" y2="448" />
+                  </g>
+
+                  <!-- Ghost outline showing OLD hardcoded coordinate where Macro Bot expects the button -->
+                  <g id="s2a-old-spot">
+                    <rect x="290" y="180" width="240" height="66" rx="12" fill="none" stroke="#6C6C72" stroke-width="2" stroke-dasharray="8 6" />
+                    <text x="410" y="166" text-anchor="middle" font-family="GeistMono, monospace" font-size="14" font-weight="600" fill="#525258">OLD FIXED PIXEL SPOT</text>
+                  </g>
+
+                  <!-- Actual YouTube Button (shifts down-right when zoom & German UI kick in!) -->
+                  <g id="s2a-real-btn" transform="translate(290, 180)">
+                    <rect x="0" y="0" width="268" height="72" rx="12" fill="#22303F" />
+                    <text id="s2a-btn-label" x="134" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="650" fill="#FFFFFF">Select files</text>
+                  </g>
+
+                  <!-- Promo Banner sliding over upper edge of the moved button (keeps German label readable!) -->
+                  <g id="s2a-promo-banner" transform="translate(650, -140)">
+                    <rect x="0" y="0" width="380" height="84" rx="14" fill="#F4F4F5" stroke="#525258" stroke-width="2.2" />
+                    <rect x="16" y="14" width="10" height="56" rx="5" fill="#6C6C72" />
+                    <text x="42" y="38" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#0A0A0B">New YouTube Studio Update</text>
+                    <text x="42" y="62" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#525258">Promo popup covers upper edge</text>
+                  </g>
+
+                  <!-- Rigid Charcoal Macro Bot Straight Path to Old Spot -->
+                  <line id="s2a-bot-line" x1="110" y1="450" x2="110" y2="450" stroke="#6C6C72" stroke-width="3.5" stroke-dasharray="9 6" />
+                  <g id="s2a-bot-cursor" transform="translate(110, 450)">
+                    <path d="M0,0 L0,26 L7,20 L12,30 L16,28 L11,18 L19,18 Z" fill="#2C2C2F" stroke="#FFFFFF" stroke-width="2" />
+                  </g>
+
+                  <!-- Missed! Monochrome Pulse & Badge (cleanly separated from promo popup!) -->
+                  <g id="s2a-miss-group" opacity="0">
+                    <circle id="s2a-miss-ring" cx="410" cy="213" r="24" fill="none" stroke="#525258" stroke-width="4" />
+                    <rect x="296" y="264" width="228" height="44" rx="22" fill="#F4F4F5" stroke="#2C2C2F" stroke-width="2" />
+                    <text x="410" y="292" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="750" fill="#0A0A0B">Missed! Bot Broken</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Right Breakdown Card -->
+            <div id="s2a-side" class="s2a-side-panel">
+              <div class="drift-card">
+                <div style="font-size: 19px; font-weight: 700; color: #0a0a0b">Live Screen Changes</div>
+                <div id="s2a-drift-1" class="drift-row">
+                  <span>1. Display Scale</span>
+                  <span class="mono">1080p -> 150%</span>
+                </div>
+                <div id="s2a-drift-2" class="drift-row">
+                  <span>2. Interface Language</span>
+                  <span class="mono">EN -> German</span>
+                </div>
+                <div id="s2a-drift-3" class="drift-row">
+                  <span>3. Surprise Popup</span>
+                  <span class="mono">Overlaps button</span>
+                </div>
+              </div>
+
+              <div id="s2a-verdict" class="drift-card" style="background: #f4f4f5; border-color: #525258">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <img src="assets/icons/ui/octagon-x.svg" width="22" height="22" alt="" />
+                  <span style="font-size: 19px; font-weight: 750; color: #0a0a0b">Coordinate Macro Bot</span>
+                </div>
+                <p style="margin: 0; font-size: 16px; line-height: 1.4; color: #2c2c2f">
+                  Clicks empty white space where the button used to be. Workflow crashes instantly.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 2B (9.2s - 13.5s): 41-SCREEN MAP & 3D OCCLUSION CARVER ================= -->
+      <section id="scene2b" class="scene clip" data-start="9.2" data-duration="4.3">
+        <canvas id="s2b-canvas" data-layout-allow-overflow></canvas>
+        <div class="s2b-overlay">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px">
+            <div id="s2b-header" class="header-block">
+              <span class="kicker-pill"><span class="kicker-dot"></span>02 · SELF-ADAPTING CONTROLS</span>
+              <h1 class="headline">YouTube moves a button. Bots break. Ours adapts.</h1>
+            </div>
+            <span id="s2b-phase-pill" class="status-pill pill-slate">41 YouTube Screens Mapped</span>
+          </div>
+
+          <div id="s2b-dock" class="s2b-bottom-dock">
+            <div class="adapt-card">
+              <img src="assets/icons/ui/crosshair.svg" width="24" height="24" alt="" />
+              <div>
+                <div class="layer-title">41-Screen YouTube Map</div>
+                <div class="layer-sub">Works across 1080p, 150% zoom, and German UI</div>
+              </div>
+            </div>
+            <div class="adapt-card">
+              <img src="assets/icons/ui/eye.svg" width="24" height="24" alt="" />
+              <div>
+                <div class="layer-title">Sees Overlapping Popups</div>
+                <div class="layer-sub">Carves away blocked zones automatically</div>
+              </div>
+            </div>
+            <div id="s2b-lock-card" class="adapt-card ok-card">
+              <img src="assets/icons/ui/target.svg" width="24" height="24" alt="" />
+              <div>
+                <div class="layer-title" style="color: #22303f">Locks Safe Button Area</div>
+                <div class="layer-sub">Clicks the clean exposed part every time</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 3 (13.5s - 17.8s): CONFIRMED ON YOUTUBE ================= -->
+      <section id="scene3" class="scene lab-grid-bg clip" data-start="13.5" data-duration="4.3">
+        <div class="scene-pad">
+          <div id="s3-header" class="header-block">
+            <span class="kicker-pill"><span class="kicker-dot"></span>03 · CONFIRMED ON YOUTUBE</span>
+            <h1 class="headline">Never guesses. Always checks YouTube before saying done.</h1>
+          </div>
+
+          <div class="s3-stage">
+            <div id="s3-table-card" class="studio-table-card">
+              <div class="studio-top-strip">
+                <div class="studio-brand">
+                  <img src="assets/icons/platforms/youtube.svg" width="26" height="26" alt="" />
+                  <span>YouTube Studio · Channel content</span>
+                </div>
+                <span id="s3-scan-pill" class="status-pill pill-slate">Reading back from YouTube...</span>
+              </div>
+
+              <div class="studio-cols-head">
+                <span>Video</span>
+                <span>Visibility</span>
+                <span>YouTube Video ID</span>
+                <span>Verification</span>
+              </div>
+
+              <div class="studio-row">
+                <div class="video-cell">
+                  <div class="thumb-mock">
+                    <img src="assets/icons/tubeapi-logo-slate.svg" width="44" height="44" alt="" style="opacity: 0.45" />
+                    <span class="thumb-dur">08:02</span>
+                  </div>
+                  <div>
+                    <div class="video-meta-title">How I Scaled 5 Faceless Channels</div>
+                    <div class="video-meta-sub">Uploaded via real browser · Local control plane</div>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="status-pill pill-slate">
+                    <img src="assets/icons/ui/lock.svg" width="15" height="15" alt="" />
+                    <span>Private</span>
+                  </span>
+                </div>
+
+                <div>
+                  <span id="s3-vid-id" class="vid-id-box">v=k8M4pQ2xN9w</span>
+                </div>
+
+                <div>
+                  <span id="s3-row-badge" class="status-pill pill-slate">Checking...</span>
+                </div>
+
+                <!-- Sweeping Slate Blue Read-Back Scanner Beam -->
+                <div id="s3-scan-beam" data-layout-allow-overlap></div>
+              </div>
+            </div>
+
+            <!-- Verified on YouTube Stamp Card -->
+            <div id="s3-verified-banner" class="verified-banner">
+              <div class="verified-left">
+                <div class="verified-icon-circle">
+                  <img src="assets/icons/ui/check.svg" width="26" height="26" alt="" style="filter: brightness(0) invert(1)" />
+                </div>
+                <div>
+                  <div class="verified-title">Verified on YouTube</div>
+                  <div class="verified-sub">Real Video ID matched · Private visibility confirmed · Ready for review</div>
+                </div>
+              </div>
+              <span class="status-pill pill-ok">READ-BACK PASSED</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 4 (17.8s - 22.0s): FREE PUBLIC DROP PAYOFF ================= -->
+      <section id="scene4" class="scene lab-grid-bg clip" data-start="17.8" data-duration="4.2">
+        <div class="s4-stage">
+          <img id="s4-crest" class="s4-crest" src="assets/icons/tubeapi-logo-light.svg" alt="TubeAPI" />
+
+          <span id="s4-kicker" class="kicker-pill" style="align-self: center"><span class="kicker-dot"></span>TUBEAPI · PUBLIC RELEASE</span>
+
+          <h1 id="s4-title" class="s4-hero-title">Free Core Uploader. Public Drop.</h1>
+          <p id="s4-sub" class="s4-sub-hero">Zero browser hacks. Private by default.</p>
+
+          <div id="s4-pills" class="s4-pills">
+            <span class="s4-pill"><img src="assets/icons/ui/shield-check.svg" width="18" height="18" alt="" />Zero CDP · Real Browser</span>
+            <span class="s4-pill"><img src="assets/icons/ui/target.svg" width="18" height="18" alt="" />Adapts to YouTube Updates</span>
+            <span class="s4-pill"><img src="assets/icons/ui/lock.svg" width="18" height="18" alt="" />100% Local on Your PC</span>
+          </div>
+
+          <div id="s4-cta" class="s4-cta-pill">
+            <span>DM me for the full private system.</span>
+          </div>
+
+          <div id="s4-footer" class="s4-footer-note">TubeAPI · Free Core Uploader · Safe By Default</div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Scene 1 (0.0s - 6.2s)
+      tl.fromTo("#s1-header", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.08);
+      tl.fromTo("#s1-status-card", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.3);
+      tl.fromTo("#s1-layers", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 2.95);
+
+      // Scene 2A (6.2s - 9.2s)
+      tl.fromTo("#s2a-header", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 6.24);
+      tl.fromTo("#s2a-modal", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 6.32);
+      tl.fromTo("#s2a-side", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 6.4);
+
+      // Scene 2B (9.2s - 13.5s)
+      tl.fromTo("#s2b-dock", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 9.35);
+
+      // Scene 3 (13.5s - 17.8s)
+      tl.fromTo("#s3-header", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 13.56);
+      tl.fromTo("#s3-table-card", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 13.7);
+      tl.fromTo("#s3-verified-banner", { y: 24, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 15.85);
+
+      // Scene 4 (17.8s - 22.0s)
+      tl.fromTo("#s4-crest", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.48, ease: "power3.out" }, 17.88);
+      tl.fromTo("#s4-kicker", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 18.02);
+      tl.fromTo("#s4-title", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 18.14);
+      tl.fromTo("#s4-sub", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 18.32);
+      tl.fromTo("#s4-pills", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 18.5);
+      tl.fromTo("#s4-cta", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 18.72);
+      tl.fromTo("#s4-footer", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 19.0);
+
+      window.__timelines["film03-16x9"] = tl;
+    </script>
+
+    <script type="module">
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      let resolveReady;
+      window.__hf.buildReady["film03-16x9-stage"] = new Promise((r) => (resolveReady = r));
+
+      import * as THREE from "./lib/three.module.js";
+      import { createScene as createZeroCdp } from "./lib/scene_zerocdp_stack.js";
+      import { createScene as createAppMap } from "./lib/scene_appmap_graph.js";
+
+      function clamp01(v) {
+        return Math.max(0, Math.min(1, v));
+      }
+      function lerp(a, b, u) {
+        return a + (b - a) * u;
+      }
+      function smoothstep(e0, e1, x) {
+        const u = clamp01((x - e0) / Math.max(1e-6, e1 - e0));
+        return u * u * (3 - 2 * u);
+      }
+
+      const s1Scene = createZeroCdp(THREE, document.getElementById("s1-canvas"), 1920, 1080, {
+        theme: "light",
+        duration: 6.2,
+        explodeStart: 0.35,
+        explodeEnd: 2.35,
+        cdpProbeAt: 1.5,
+      });
+
+      const s2bScene = createAppMap(THREE, document.getElementById("s2b-canvas"), 1920, 1080, {
+        theme: "light",
+        phaseMode: "full",
+        duration: 4.3,
+        occlusionStart: 1.48,
+      });
+
+      // Scene 1 DOM refs
+      const s1HeadText = document.getElementById("s1-headline-text");
+      const s1SubText = document.getElementById("s1-sub-text");
+      const s1StatusCard = document.getElementById("s1-status-card");
+      const s1StatusIcon = document.getElementById("s1-status-icon");
+      const s1StatusTitle = document.getElementById("s1-status-title");
+      const s1StatusSub = document.getElementById("s1-status-sub");
+
+      // Scene 2A DOM refs
+      const s2aEnvPill = document.getElementById("s2a-env-pill");
+      const s2aRealBtn = document.getElementById("s2a-real-btn");
+      const s2aBtnLabel = document.getElementById("s2a-btn-label");
+      const s2aBanner = document.getElementById("s2a-promo-banner");
+      const s2aBotLine = document.getElementById("s2a-bot-line");
+      const s2aBotCursor = document.getElementById("s2a-bot-cursor");
+      const s2aMissGroup = document.getElementById("s2a-miss-group");
+      const s2aMissRing = document.getElementById("s2a-miss-ring");
+      const s2aDrift1 = document.getElementById("s2a-drift-1");
+      const s2aDrift2 = document.getElementById("s2a-drift-2");
+      const s2aDrift3 = document.getElementById("s2a-drift-3");
+
+      // Scene 2B DOM refs
+      const s2bPhasePill = document.getElementById("s2b-phase-pill");
+
+      // Scene 3 DOM refs
+      const s3ScanPill = document.getElementById("s3-scan-pill");
+      const s3RowBadge = document.getElementById("s3-row-badge");
+      const s3VidId = document.getElementById("s3-vid-id");
+      const s3ScanBeam = document.getElementById("s3-scan-beam");
+
+      function updateScene1(t) {
+        const lt = Math.max(0, Math.min(6.2, t));
+        s1Scene.renderAt(lt);
+
+        if (lt >= 2.85) {
+          s1HeadText.textContent = "Real mouse. Real keyboard. Real browser.";
+          s1SubText.textContent = "Armor shield blocks debug probes. Clean native signals flow directly into Chrome.";
+          s1StatusCard.className = "s1-status-card locked";
+          s1StatusIcon.src = "assets/icons/ui/shield-check.svg";
+          s1StatusTitle.textContent = "Zero CDP · Debug Ports Closed";
+          s1StatusTitle.style.color = "#22303F";
+          s1StatusSub.textContent = "Blocked at shield · Normal signed browser";
+        } else {
+          s1HeadText.textContent = "Browser bots leave a giant footprint.";
+          s1SubText.textContent = "External browser control wires plug into a hidden debug port.";
+          s1StatusCard.className = "s1-status-card";
+          s1StatusIcon.src = "assets/icons/ui/shield-alert.svg";
+          s1StatusTitle.textContent = "Browser Debug Port · Exposed";
+          s1StatusTitle.style.color = "#0A0A0B";
+          s1StatusSub.textContent = "External automation wire trying to connect";
+        }
+      }
+
+      function updateScene2A(t) {
+        const lt = Math.max(0, Math.min(3.0, t - 6.2));
+        // Shift button down-right as 150% zoom + German UI kick in
+        const shiftU = smoothstep(0.45, 1.15, lt);
+        const bx = lerp(290, 670, shiftU);
+        const by = lerp(180, 368, shiftU);
+        s2aRealBtn.setAttribute("transform", `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
+
+        // Promo banner slides smoothly over top ~28% of the moved button so "Dateien auswählen" stays readable!
+        const bannerU = smoothstep(1.05, 1.75, lt);
+        const banY = lerp(-120, 304, bannerU);
+        s2aBanner.setAttribute("transform", `translate(640, ${banY.toFixed(1)})`);
+
+        if (lt < 0.65) {
+          s2aEnvPill.textContent = "1080p · English UI";
+          s2aEnvPill.className = "status-pill pill-slate";
+          s2aBtnLabel.textContent = "Select files";
+        } else if (lt < 1.2) {
+          s2aEnvPill.textContent = "150% Zoom · Layout Shifted";
+          s2aEnvPill.className = "status-pill pill-warn";
+          s2aBtnLabel.textContent = "Select files";
+        } else {
+          s2aEnvPill.textContent = "150% Zoom · German UI + Popup";
+          s2aEnvPill.className = "status-pill pill-danger";
+          s2aBtnLabel.textContent = "Dateien auswählen";
+        }
+
+        s2aDrift1.className = lt >= 0.5 ? "drift-row active" : "drift-row";
+        s2aDrift2.className = lt >= 1.15 ? "drift-row active" : "drift-row";
+        s2aDrift3.className = lt >= 1.5 ? "drift-row failed" : "drift-row";
+
+        // Macro bot drives rigidly straight to old fixed coordinate (410, 213)
+        const botU = clamp01((lt - 0.95) / 0.95);
+        const cx = lerp(110, 410, botU);
+        const cy = lerp(450, 213, botU);
+        s2aBotLine.setAttribute("x2", cx.toFixed(1));
+        s2aBotLine.setAttribute("y2", cy.toFixed(1));
+        s2aBotCursor.setAttribute("transform", `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`);
+
+        // Click miss pulse at lt = 1.90s (global 8.10s)
+        if (lt >= 1.9) {
+          const age = lt - 1.9;
+          s2aMissGroup.setAttribute("opacity", "1");
+          s2aMissRing.setAttribute("r", (16 + Math.min(1, age / 0.45) * 30).toFixed(1));
+        } else {
+          s2aMissGroup.setAttribute("opacity", "0");
+        }
+      }
+
+      function updateScene2B(t) {
+        const lt = Math.max(0, Math.min(4.3, t - 9.2));
+        s2bScene.renderAt(lt);
+        if (lt >= 2.25) {
+          s2bPhasePill.textContent = "Safe Target Area Locked";
+          s2bPhasePill.className = "status-pill pill-ok";
+        } else if (lt >= 1.45) {
+          s2bPhasePill.textContent = "Carving Around Overlapping Popup";
+          s2bPhasePill.className = "status-pill pill-warn";
+        } else {
+          s2bPhasePill.textContent = "41 YouTube Screens Mapped";
+          s2bPhasePill.className = "status-pill pill-slate";
+        }
+      }
+
+      function updateScene3(t) {
+        const lt = Math.max(0, Math.min(4.3, t - 13.5));
+        const scanU = smoothstep(0.6, 2.25, lt);
+        if (lt >= 0.55 && lt <= 2.35) {
+          s3ScanBeam.style.opacity = "0.95";
+          s3ScanBeam.style.left = (scanU * 98).toFixed(1) + "%";
+        } else {
+          s3ScanBeam.style.opacity = "0";
+        }
+
+        if (lt >= 2.3) {
+          s3ScanPill.textContent = "Read-Back Confirmed";
+          s3ScanPill.className = "status-pill pill-ok";
+          s3RowBadge.textContent = "Verified";
+          s3RowBadge.className = "status-pill pill-ok";
+          s3VidId.className = "vid-id-box locked";
+        } else if (lt >= 0.6) {
+          s3ScanPill.textContent = "Inspecting Published Row...";
+          s3ScanPill.className = "status-pill pill-slate";
+          s3RowBadge.textContent = "Scanning...";
+          s3RowBadge.className = "status-pill pill-slate";
+          s3VidId.className = "vid-id-box";
+        } else {
+          s3ScanPill.textContent = "Upload Complete · Verifying";
+          s3ScanPill.className = "status-pill pill-slate";
+          s3RowBadge.textContent = "Pending";
+          s3RowBadge.className = "status-pill pill-slate";
+          s3VidId.className = "vid-id-box";
+        }
+      }
+
+      function renderAt(time) {
+        const t = Number.isFinite(time) ? time : 0;
+        if (t < 6.25) updateScene1(t);
+        if (t >= 6.15 && t < 9.25) updateScene2A(t);
+        if (t >= 9.15 && t < 13.55) updateScene2B(t);
+        if (t >= 13.45 && t < 17.85) updateScene3(t);
+      }
+
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(window.__hfThreeTime || 0);
+      resolveReady();
+    </script>
+  </body>
+</html>

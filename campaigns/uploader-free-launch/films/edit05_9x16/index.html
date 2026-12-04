@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Edit 05 - Interstellar Kinematics Edit (9x16)</title>
+    <script src="./lib/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/Inter.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/Inter-italic.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "GeistMono";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      }
+
+      :root {
+        --white: #ffffff;
+        --bg: #fcfcfc;
+        --s1: #f4f4f5;
+        --grid-minor: #f1f1f3;
+        --grid-major: #e4e4e7;
+        --line: rgba(0, 0, 0, 0.08);
+        --line2: rgba(0, 0, 0, 0.14);
+        --fg: #0a0a0b;
+        --fg2: #2c2c2f;
+        --mut: #6c6c72;
+        --mut2: #9b9ba1;
+        --dot: #d4d4d8;
+        --slate-darkest: #22303f;
+        --slate-ink: #4f6782;
+        --slate-main: #7a94b0;
+        --slate-light: #a3b6cb;
+        --slate-pale: #c3d0de;
+        --slate-tint: #eef2f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--white);
+        color: var(--fg);
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: var(--white);
+        overflow: hidden;
+      }
+
+      .mono {
+        font-family: "GeistMono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Full-bleed untouched slow-mo hand, mouse & keyboard cinema */
+      .bg-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 6;
+        display: block;
+      }
+
+      #vid-hand {
+        object-position: 58% 52%;
+      }
+      #vid-overhead {
+        object-position: 42% 52%;
+      }
+      #vid-click {
+        object-position: 50% 52%;
+      }
+      #vid-keys {
+        object-position: 54% 48%;
+      }
+
+      /* 3D Monochrome + Slate-Blue TubeAPI Star Crest Stage */
+      #webgl-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 8;
+        pointer-events: none;
+      }
+
+      #fleet-stage-wrap {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform-origin: 50% 50%;
+      }
+
+      #canvas-fleet {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        opacity: 0;
+      }
+
+      /* Timed scenes */
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 16;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .camera-rig {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform-origin: 50% 50%;
+      }
+
+      /* Stateless pure-white transient shutter flash */
+      #beat-flash {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        opacity: 0;
+        z-index: 50;
+        pointer-events: none;
+      }
+
+      .stark-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 84px;
+        text-align: center;
+      }
+
+      /* ========== SHOT 1 (0.000 - 2.495): Opening Statement ========== */
+      #scene-1 {
+        background: var(--white);
+      }
+      #s1-h1 {
+        margin: 0;
+        font-size: 94px;
+        font-weight: 800;
+        line-height: 1.03;
+        letter-spacing: -0.046em;
+        color: var(--fg);
+      }
+      .slate-em {
+        display: block;
+        color: var(--slate-ink);
+      }
+
+      /* ========== SHOT 2 (2.495 - 4.445): Linear -> Sine -> Jitter ========== */
+      #scene-2 {
+        background: var(--white);
+      }
+      .curve-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 68px;
+        gap: 44px;
+      }
+      .stage-label-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .stage-tag {
+        font-family: "GeistMono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--mut2);
+        padding: 10px 24px;
+        border-radius: 9999px;
+        background: var(--s1);
+        border: 1px solid var(--line2);
+      }
+      .stage-tag-slate {
+        color: var(--slate-darkest);
+        background: var(--slate-tint);
+        border: 1.5px solid var(--slate-ink);
+      }
+      .stage-tag-obs {
+        color: var(--white);
+        background: var(--fg);
+        border: 1.5px solid var(--fg);
+      }
+      .curve-svg-box {
+        width: 944px;
+        height: 640px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--white);
+        overflow: hidden;
+      }
+      .curve-headline {
+        margin: 0;
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        color: var(--fg);
+        text-align: center;
+      }
+
+      /* ========== SHOT 4 (6.495 - 8.650): Build + Snap-Shrink ========== */
+      #scene-4a,
+      #scene-4b {
+        background: var(--white);
+      }
+      #s4a-h1 {
+        margin: 0;
+        font-size: 86px;
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.044em;
+        color: var(--fg);
+      }
+      #s4b-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 26px;
+      }
+      .snap-rule {
+        width: 132px;
+        height: 2px;
+        background: var(--slate-ink);
+      }
+      #s4b-h1 {
+        margin: 0;
+        font-size: 112px;
+        font-weight: 800;
+        line-height: 1.0;
+        letter-spacing: -0.048em;
+        color: var(--slate-ink);
+      }
+
+      /* ========== SHOT 5 & 6 (8.650 - 10.035): Ours -> Real Human Overlay ========== */
+      #scene-5 {
+        background: var(--white);
+      }
+      #s5-caption {
+        margin: 0;
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        color: var(--fg);
+        text-align: center;
+        min-height: 74px;
+      }
+
+      /* ========== SHOT 7 (10.035 - 10.880): 2.8x Macro Punch-In 93.7 / 100 ========== */
+      #scene-7 {
+        background: var(--bg);
+      }
+      .score-macro-card {
+        position: absolute;
+        left: 365px;
+        top: 855px;
+        width: 350px;
+        height: 210px;
+        border: 1.5px solid var(--slate-ink);
+        border-left: 5px solid var(--slate-darkest);
+        border-radius: 12px;
+        background: var(--slate-tint);
+        padding: 24px 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 20px 56px rgba(10, 10, 11, 0.06);
+      }
+      .sm-val-row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .sm-num {
+        font-family: "GeistMono", monospace;
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+        color: var(--slate-darkest);
+      }
+      .sm-den {
+        font-family: "GeistMono", monospace;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--slate-ink);
+      }
+      .sm-lbl {
+        font-family: "GeistMono", monospace;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--slate-ink);
+        text-transform: uppercase;
+      }
+
+      /* ========== SHOT 9 (11.430 - 12.130): Velocity Bell Wave Overlap ========== */
+      #scene-9 {
+        background: var(--white);
+      }
+
+      /* ========== SHOT 10 (12.130 - 12.975): ZERO CDP. Slam ========== */
+      #scene-10 {
+        background: var(--white);
+      }
+      #s10-h1 {
+        margin: 0;
+        font-size: 126px;
+        font-weight: 900;
+        line-height: 0.96;
+        letter-spacing: -0.052em;
+        color: var(--fg);
+      }
+
+      /* ========== SHOT 11 (12.975 - 13.950): 2.8x Macro Punch-In 2 Telemetry Lines ========== */
+      #scene-11 {
+        background: var(--bg);
+      }
+      .cdp-macro-card {
+        position: absolute;
+        left: 355px;
+        top: 865px;
+        width: 370px;
+        height: 190px;
+        border: 1.5px solid var(--slate-ink);
+        border-left: 5px solid var(--slate-darkest);
+        border-radius: 12px;
+        background: var(--slate-tint);
+        padding: 22px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        box-shadow: 0 20px 56px rgba(10, 10, 11, 0.06);
+      }
+      .cdp-line {
+        font-family: "GeistMono", monospace;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--mut);
+        background: var(--white);
+        border: 1px solid rgba(79, 103, 130, 0.24);
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .cdp-val {
+        color: var(--slate-darkest);
+        font-weight: 800;
+      }
+
+      /* ========== SHOT 13 (14.545 - 15.345): Single Clean Live Human Typing Bar ========== */
+      #scene-13 {
+        background: var(--white);
+      }
+      .type-macro-wrap {
+        position: absolute;
+        left: 290px;
+        top: 870px;
+        width: 500px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .type-bar {
+        width: 100%;
+        height: 76px;
+        padding: 0 22px;
+        border-radius: 12px;
+        background: var(--white);
+        border: 1.5px solid var(--slate-ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 18px 48px rgba(10, 10, 11, 0.07);
+      }
+      .type-txt-row {
+        font-family: "GeistMono", monospace;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--fg);
+        display: inline-flex;
+        align-items: center;
+      }
+      #s13-typo {
+        display: inline-block;
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: var(--slate-tint);
+        color: var(--slate-ink);
+        border: 1px solid rgba(79, 103, 130, 0.35);
+      }
+      .type-caret {
+        display: inline-block;
+        width: 3px;
+        height: 28px;
+        background: var(--slate-darkest);
+        margin-left: 3px;
+        border-radius: 2px;
+      }
+      #s13-bs-pill {
+        padding: 6px 12px;
+        border-radius: 7px;
+        background: var(--slate-darkest);
+        color: var(--white);
+        font-family: "GeistMono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .type-sub {
+        font-family: "GeistMono", monospace;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--slate-ink);
+      }
+
+      /* ========== PHASE 3 FINALE (17.860 - 21.200) ========== */
+      #s15-lockup {
+        position: absolute;
+        left: 72px;
+        right: 72px;
+        top: 1020px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 22px;
+      }
+      #s15-h1 {
+        margin: 0;
+        font-size: 74px;
+        font-weight: 800;
+        line-height: 1.03;
+        letter-spacing: -0.044em;
+        color: var(--fg);
+      }
+      #s15-sub {
+        margin: 0;
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.036em;
+        color: var(--slate-ink);
+      }
+      #s15-rule {
+        width: 96px;
+        height: 2px;
+        background: var(--slate-pale);
+        margin: 6px 0;
+      }
+      #s15-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 40px;
+        border-radius: 9999px;
+        background: var(--slate-darkest);
+        color: var(--white);
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        box-shadow: 0 20px 52px rgba(34, 48, 63, 0.22);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="edit05-9x16"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-duration="21.2"
+      data-fps="30"
+    >
+      <!-- ==================== 100% TOPICAL FULL-BLEED SLOW-MO (ZERO OVERLAYS!) ==================== -->
+      <video
+        id="vid-hand"
+        class="bg-video"
+        src="assets/clips/sm01_human_hand_mouse_slowmo.mp4"
+        data-start="4.445"
+        data-duration="1.12"
+        data-media-start="1.6"
+        data-track-index="0"
+        muted
+        playsinline
+        data-layout-allow-overflow
+      ></video>
+
+      <video
+        id="vid-overhead"
+        class="bg-video"
+        src="assets/clips/sm09_overhead_mouse_arc_slowmo.mp4"
+        data-start="5.565"
+        data-duration="0.93"
+        data-media-start="1.8"
+        data-track-index="0"
+        muted
+        playsinline
+        data-layout-allow-overflow
+      ></video>
+
+      <video
+        id="vid-click"
+        class="bg-video"
+        src="assets/clips/sm10_mouse_click_profile_slowmo.mp4"
+        data-start="10.88"
+        data-duration="0.55"
+        data-media-start="2.4"
+        data-track-index="0"
+        muted
+        playsinline
+        data-layout-allow-overflow
+      ></video>
+
+      <video
+        id="vid-keys"
+        class="bg-video"
+        src="assets/clips/sm03_mechanical_keys_slowmo.mp4"
+        data-start="13.95"
+        data-duration="0.595"
+        data-media-start="2.6"
+        data-track-index="0"
+        muted
+        playsinline
+        data-layout-allow-overflow
+      ></video>
+
+      <!-- ==================== 3D MONOCHROME + SLATE-BLUE TUBEAPI STAR CREST ==================== -->
+      <div id="webgl-layer" data-layout-allow-overflow data-layout-ignore>
+        <div id="fleet-stage-wrap" data-layout-allow-overflow>
+          <canvas id="canvas-fleet" data-layout-allow-overflow></canvas>
+        </div>
+      </div>
+
+      <!-- ==================== PHASE 1: CLEAN BUILD (0.000 - 8.650s) ==================== -->
+
+      <!-- Shot 1 (0.000 - 2.495): Opening Statement locked to kicks 0.085 & 1.520 -->
+      <div id="scene-1" class="clip" data-start="0" data-duration="2.495" data-track-index="1">
+        <div class="stark-center">
+          <h1 id="s1-h1">Nothing else <span class="slate-em">comes close.</span></h1>
+        </div>
+      </div>
+
+      <!-- Shot 2 (2.495 - 4.445): Linear (2.495) -> Sine (3.195) -> Jitter (3.655) -->
+      <div id="scene-2" class="clip" data-start="2.495" data-duration="1.95" data-track-index="1">
+        <div class="curve-stage">
+          <div class="stage-label-row">
+            <span id="s2-tag" class="stage-tag">Linear</span>
+          </div>
+          <div class="curve-svg-box">
+            <svg viewBox="0 0 944 640" width="944" height="640" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="g20" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#F1F1F3" stroke-width="1" />
+                </pattern>
+                <pattern id="g160" width="160" height="160" patternUnits="userSpaceOnUse">
+                  <rect width="160" height="160" fill="url(#g20)" />
+                  <path d="M 160 0 L 0 0 0 160" fill="none" stroke="#E4E4E7" stroke-width="1.2" />
+                </pattern>
+              </defs>
+              <rect width="944" height="640" fill="url(#g160)" />
+
+              <circle cx="112" cy="500" r="8" fill="#FFFFFF" stroke="#9B9BA1" stroke-width="2.5" />
+              <circle cx="832" cy="140" r="24" fill="none" stroke="#D4D4D8" stroke-width="2" stroke-dasharray="6 5" />
+
+              <!-- 1. Linear (dead straight grey line) -->
+              <line
+                id="path-linear"
+                x1="112"
+                y1="500"
+                x2="832"
+                y2="140"
+                stroke="#6C6C72"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="820"
+                stroke-dashoffset="820"
+              />
+
+              <!-- 2. Sine (artificial textbook symmetrical curve) -->
+              <path
+                id="path-sine"
+                d="M 112 500 C 260 220, 380 540, 472 320 C 564 100, 684 420, 832 140"
+                fill="none"
+                stroke="#6C6C72"
+                stroke-width="6"
+                stroke-linecap="round"
+                opacity="0"
+              />
+
+              <!-- 3. Jitter (chaotic shaky bot noise) -->
+              <polyline
+                id="path-jitter"
+                points="112,500 158,448 192,482 238,396 276,434 322,340 364,394 410,302 452,356 496,262 542,318 588,218 632,276 680,176 724,226 774,148 804,174 832,140"
+                fill="none"
+                stroke="#6C6C72"
+                stroke-width="6"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                opacity="0"
+              />
+            </svg>
+          </div>
+          <h2 id="s2-headline" class="curve-headline">Every bot looks fake.</h2>
+        </div>
+      </div>
+
+      <!-- Shot 4A (6.495 - 7.670): "So we built a real hand." -->
+      <div id="scene-4a" class="clip" data-start="6.495" data-duration="1.175" data-track-index="1">
+        <div class="stark-center">
+          <h1 id="s4a-h1">So we built a real hand.</h1>
+        </div>
+      </div>
+
+      <!-- Shot 4B (7.670 - 8.650): "Free. Public." + 8.130s Snap-Shrink into 8.650s DROP -->
+      <div
+        id="scene-4b"
+        class="clip"
+        data-start="7.67"
+        data-duration="0.98"
+        data-track-index="1"
+        data-layout-allow-overflow
+      >
+        <div class="stark-center">
+          <div id="s4b-wrap">
+            <div class="snap-rule"></div>
+            <h1 id="s4b-h1">Free. Public.</h1>
+            <div class="snap-rule"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PHASE 2: INTERSTELLAR DROP (8.650 - 15.345s) ==================== -->
+
+      <!-- Shot 5 & 6 (8.650 - 10.035): Slate-Blue Ours (8.650) -> Real Human Overlay (9.480) -->
+      <div id="scene-5" class="clip" data-start="8.65" data-duration="1.385" data-track-index="1">
+        <div id="s5-stage" class="curve-stage">
+          <div class="stage-label-row">
+            <span class="stage-tag stage-tag-slate">Ours</span>
+            <span id="s5-human-pill" class="stage-tag stage-tag-obs" style="opacity: 0">Real Human</span>
+          </div>
+          <div class="curve-svg-box">
+            <svg viewBox="0 0 944 640" width="944" height="640" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="oursGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#C3D0DE" />
+                  <stop offset="30%" stop-color="#7A94B0" />
+                  <stop offset="68%" stop-color="#4F6782" />
+                  <stop offset="100%" stop-color="#22303F" />
+                </linearGradient>
+              </defs>
+              <rect width="944" height="640" fill="url(#g160)" />
+
+              <!-- Faint ghosted linear bot chord for instant contrast -->
+              <line x1="112" y1="500" x2="832" y2="140" stroke="#D4D4D8" stroke-width="2.5" stroke-dasharray="8 8" />
+
+              <!-- Origin & Target -->
+              <circle cx="112" cy="500" r="8" fill="#FFFFFF" stroke="#4F6782" stroke-width="2.5" />
+              <circle cx="832" cy="140" r="34" fill="#EEF2F6" stroke="#4F6782" stroke-width="2" stroke-dasharray="6 4" />
+              <circle cx="832" cy="140" r="10" fill="#22303F" />
+
+              <!-- OUR ENGINE: Broad gleaming Slate-Blue organic human curve -->
+              <path
+                id="path-ours"
+                d="M 112 500 C 260 364, 430 184, 620 144 C 718 124, 786 130, 832 140"
+                fill="none"
+                stroke="url(#oursGrad)"
+                stroke-width="11"
+                stroke-linecap="round"
+                stroke-dasharray="880"
+                stroke-dashoffset="880"
+              />
+
+              <!-- REAL HUMAN: Fine crisp obsidian curve overlaid directly on top at 9.480s (indistinguishable!) -->
+              <path
+                id="path-real-human"
+                d="M 112 500 C 262 361, 428 186, 619 145 C 717 125, 787 131, 832 140"
+                fill="none"
+                stroke="#0A0A0B"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-dasharray="880"
+                stroke-dashoffset="880"
+              />
+            </svg>
+          </div>
+          <h2 id="s5-caption">Zero visual distinction.</h2>
+        </div>
+      </div>
+
+      <!-- Shot 7 (10.035 - 10.880): Extreme 2.8x Vector-Sharp Macro Punch-In onto 93.7 / 100 -->
+      <div
+        id="scene-7"
+        class="clip"
+        data-start="10.035"
+        data-duration="0.845"
+        data-track-index="1"
+        data-layout-allow-overflow
+      >
+        <div id="s7-rig" class="camera-rig" data-layout-allow-overflow>
+          <div class="score-macro-card">
+            <div class="sm-val-row">
+              <span class="sm-num">93.7</span>
+              <span class="sm-den">/ 100</span>
+            </div>
+            <span class="sm-lbl">HUMAN SCORE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shot 9 (11.430 - 12.130): Clean Macro Velocity Bell Wave (Ours + Real Human Overlap) -->
+      <div id="scene-9" class="clip" data-start="11.43" data-duration="0.7" data-track-index="1">
+        <div id="s9-stage" class="curve-stage">
+          <div class="stage-label-row">
+            <span class="stage-tag stage-tag-slate">Ours</span>
+            <span class="stage-tag stage-tag-obs">Real Human</span>
+          </div>
+          <div class="curve-svg-box">
+            <svg viewBox="0 0 944 640" width="944" height="640" xmlns="http://www.w3.org/2000/svg">
+              <rect width="944" height="640" fill="url(#g160)" />
+              <!-- Shaded Slate Human Zone -->
+              <rect x="268" y="64" width="218" height="480" fill="#EEF2F6" />
+              <line x1="268" y1="64" x2="268" y2="544" stroke="#C3D0DE" stroke-width="2" stroke-dasharray="6 6" />
+              <line x1="486" y1="64" x2="486" y2="544" stroke="#C3D0DE" stroke-width="2" stroke-dasharray="6 6" />
+              <text x="304" y="102" fill="#4F6782" font-family="GeistMono, monospace" font-size="20" font-weight="700">HUMAN ZONE</text>
+
+              <!-- Flat grey bot velocity plateau -->
+              <path d="M 76 544 L 84 348 L 860 348 L 868 544" fill="none" stroke="#9B9BA1" stroke-width="3.5" stroke-dasharray="10 8" />
+
+              <!-- OUR ENGINE Slate-Blue Bell Curve -->
+              <path
+                d="M 76 544 C 190 538, 286 154, 386 150 C 504 144, 622 448, 744 504 C 804 532, 840 542, 868 544"
+                fill="none"
+                stroke="#4F6782"
+                stroke-width="11"
+                stroke-linecap="round"
+              />
+
+              <!-- REAL HUMAN Obsidian Bell Curve directly overlaid -->
+              <path
+                d="M 76 544 C 192 536, 284 157, 388 152 C 502 147, 624 446, 742 503 C 803 531, 840 542, 868 544"
+                fill="none"
+                stroke="#0A0A0B"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+
+              <line x1="56" y1="544" x2="888" y2="544" stroke="#D4D4D8" stroke-width="2" />
+            </svg>
+          </div>
+          <h2 class="curve-headline">Real speed curve.</h2>
+        </div>
+      </div>
+
+      <!-- Shot 10 (12.130 - 12.975): Stark Black-on-White Slam "ZERO CDP." -->
+      <div id="scene-10" class="clip" data-start="12.13" data-duration="0.845" data-track-index="1">
+        <div class="stark-center">
+          <h1 id="s10-h1">ZERO CDP.</h1>
+        </div>
+      </div>
+
+      <!-- Shot 11 (12.975 - 13.950): Extreme 2.8x Macro Punch-In onto 2 Telemetry Lines -->
+      <div
+        id="scene-11"
+        class="clip"
+        data-start="12.975"
+        data-duration="0.975"
+        data-track-index="1"
+        data-layout-allow-overflow
+      >
+        <div id="s11-rig" class="camera-rig" data-layout-allow-overflow>
+          <div class="cdp-macro-card">
+            <div class="cdp-line">open_cdp_ports: <span class="cdp-val">[]</span></div>
+            <div class="cdp-line">native_os_input: <span class="cdp-val">true</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shot 13 (14.545 - 15.345): Single Clean Live Human Typing Bar + Typo Self-Fix -->
+      <div
+        id="scene-13"
+        class="clip"
+        data-start="14.545"
+        data-duration="0.8"
+        data-track-index="1"
+        data-layout-allow-overflow
+      >
+        <div id="s13-rig" class="camera-rig" data-layout-allow-overflow>
+          <div class="type-macro-wrap">
+            <div class="type-bar">
+              <div class="type-txt-row">
+                <span id="s13-main">Real hum</span><span id="s13-typo">na</span><span class="type-caret"></span>
+              </div>
+              <span id="s13-bs-pill">[Backspace]</span>
+            </div>
+            <span class="type-sub">NATURAL TYPING RHYTHM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PHASE 3: FINALE SLAM (17.860 - 21.200s) ==================== -->
+      <div
+        id="scene-15"
+        class="clip"
+        data-start="17.86"
+        data-duration="3.34"
+        data-track-index="2"
+        data-layout-allow-caption-zone
+      >
+        <div id="s15-lockup">
+          <h1 id="s15-h1">Human Mouse Kinematics.</h1>
+          <p id="s15-sub">Free. Public.</p>
+          <div id="s15-rule"></div>
+          <div id="s15-cta">Want the full private system? DM me.</div>
+        </div>
+      </div>
+
+      <!-- Stateless Pure-White Specular Beat Shutter -->
+      <div id="beat-flash" data-layout-allow-overflow data-layout-ignore></div>
+    </div>
+
+    <script>
+      // Native vector rasterization during 2.8x macro zooms
+      gsap.config({ force3D: false });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // ========== PHASE 1: CLEAN BUILD (0.000 - 8.650s) ==========
+      // Shot 1 (0.000 - 2.495): Kick 0.085 entrance + Kick 1.520 punch
+      tl.fromTo("#s1-h1", { y: 28, scale: 0.91, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.36, ease: "expo.out" }, 0.085);
+      tl.to("#s1-h1", { scale: 1.08, duration: 0.22, ease: "expo.out" }, 1.52);
+      tl.to("#s1-h1", { scale: 1.11, duration: 0.72, ease: "none" }, 1.74);
+
+      // Shot 2 (2.495 - 4.445): Every bot looks fake. (appears cleanly on Jitter kick 3.655)
+      tl.fromTo("#s2-headline", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "expo.out" }, 3.655);
+
+      // Shot 4A (6.495 - 7.670): "So we built a real hand." (Kick 6.495 + subtle push 6.965)
+      tl.fromTo("#s4a-h1", { y: 24, scale: 0.94, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.26, ease: "expo.out" }, 6.495);
+      tl.to("#s4a-h1", { scale: 1.05, duration: 0.24, ease: "power2.out" }, 6.965);
+
+      // Shot 4B (7.670 - 8.650): "Free. Public." (Kick 7.670) -> Snap-Shrink (8.130 -> 8.650)
+      tl.fromTo("#s4b-wrap", { scale: 0.9, opacity: 0 }, { scale: 1.06, opacity: 1, duration: 0.26, ease: "expo.out" }, 7.67);
+      tl.to("#s4b-wrap", { scale: 0.7, duration: 0.5, ease: "expo.in" }, 8.13);
+
+      // ========== PHASE 2: INTERSTELLAR DROP (8.650 - 15.345s) ==========
+      // Shot 5 & 6 (8.650 - 10.035): Drop slam on 8.650 -> Real Human overlay on 9.480
+      tl.fromTo("#s5-stage", { scale: 1.08 }, { scale: 1.0, duration: 0.24, ease: "expo.out" }, 8.65);
+      tl.fromTo("#s5-human-pill", { y: -12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.16, ease: "expo.out" }, 9.48);
+      tl.fromTo("#s5-caption", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 9.48);
+
+      // Shot 7 (10.035 - 10.880): EXTREME 2.8x VECTOR MACRO PUNCH-IN ON 93.7 / 100!
+      // Card 350x210 centered at (540, 960): scale 2.75 -> 962x577px razor-sharp dead-center!
+      tl.fromTo("#s7-rig", { scale: 1.05 }, { scale: 2.72, duration: 0.15, ease: "expo.out" }, 10.035);
+      tl.to("#s7-rig", { scale: 2.86, duration: 0.68, ease: "none" }, 10.185);
+
+      // Shot 9 (11.430 - 12.130): Velocity Bell Wave Punch
+      tl.fromTo("#s9-stage", { scale: 1.1 }, { scale: 1.01, duration: 0.2, ease: "expo.out" }, 11.43);
+
+      // Shot 10 (12.130 - 12.975): Stark Slam "ZERO CDP."
+      tl.fromTo("#s10-h1", { scale: 1.24, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.18, ease: "expo.out" }, 12.13);
+      tl.to("#s10-h1", { scale: 1.06, duration: 0.65, ease: "none" }, 12.31);
+
+      // Shot 11 (12.975 - 13.950): EXTREME 2.65x MACRO PUNCH-IN ON 2 TELEMETRY LINES!
+      // Card 370x190 centered at (540, 960): scale 2.62 -> 969x498px dead-center!
+      tl.fromTo("#s11-rig", { scale: 1.05 }, { scale: 2.6, duration: 0.15, ease: "expo.out" }, 12.975);
+      tl.to("#s11-rig", { scale: 2.72, duration: 0.81, ease: "none" }, 13.125);
+
+      // Shot 13 (14.545 - 15.345): Clean 1.92x Macro Punch-In onto Single Live Human Typing Bar
+      tl.fromTo("#s13-rig", { scale: 1.08 }, { scale: 1.9, duration: 0.15, ease: "expo.out" }, 14.545);
+      tl.to("#s13-rig", { scale: 2.0, duration: 0.64, ease: "none" }, 14.695);
+
+      // ========== PHASE 3: FINALE SLAM (15.345 - 21.200s) ==========
+      // Crisp Star Crest beat pulses on 15.345, 15.910, 17.020 -> Smooth lift into finale @ 17.860!
+      tl.fromTo("#fleet-stage-wrap", { y: 0, scale: 1.16 }, { y: 0, scale: 1.0, duration: 0.22, ease: "expo.out" }, 15.345);
+      tl.to("#fleet-stage-wrap", { scale: 1.08, duration: 0.14, ease: "expo.out" }, 15.91);
+      tl.to("#fleet-stage-wrap", { scale: 1.02, duration: 0.4, ease: "power2.out" }, 16.05);
+      tl.to("#fleet-stage-wrap", { scale: 1.1, duration: 0.14, ease: "expo.out" }, 17.02);
+      tl.to("#fleet-stage-wrap", { y: -395, scale: 0.8, duration: 0.52, ease: "power3.inOut" }, 17.54);
+      // Subtle breath pulse on massive 18.985s kick (strength 1.0)
+      tl.to("#fleet-stage-wrap", { scale: 0.835, duration: 0.14, ease: "power2.out" }, 18.985);
+      tl.to("#fleet-stage-wrap", { scale: 0.8, duration: 0.42, ease: "power2.inOut" }, 19.125);
+
+      tl.fromTo("#s15-h1", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "expo.out" }, 17.86);
+      tl.fromTo("#s15-sub", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "expo.out" }, 17.92);
+      tl.fromTo("#s15-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.34, ease: "power2.out" }, 17.96);
+      tl.fromTo("#s15-cta", { y: 16, scale: 0.96, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.34, ease: "expo.out" }, 18.0);
+      // Subtle CTA breath pulse on massive 18.985s kick
+      tl.to("#s15-cta", { scale: 1.04, duration: 0.14, ease: "power2.out" }, 18.985);
+      tl.to("#s15-cta", { scale: 1.0, duration: 0.42, ease: "power2.inOut" }, 19.125);
+
+      tl.to({}, { duration: 0.05 }, 21.12);
+
+      window.__timelines["edit05-9x16"] = tl;
+    </script>
+
+    <script type="module">
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      let resolveReady;
+      window.__hf.buildReady["edit05-9x16-3d"] = new Promise((resolve) => {
+        resolveReady = resolve;
+      });
+
+      import * as THREE from "./lib/three.module.js";
+      import { createScene as createFleet } from "./lib/scene_fleet_constellation.js";
+
+      const W = 1080;
+      const H = 1920;
+
+      const fleetCanvas = document.getElementById("canvas-fleet");
+      const beatFlashEl = document.getElementById("beat-flash");
+
+      // Shot 2 elements (Linear -> Sine -> Jitter)
+      const s2TagEl = document.getElementById("s2-tag");
+      const pathLinear = document.getElementById("path-linear");
+      const pathSine = document.getElementById("path-sine");
+      const pathJitter = document.getElementById("path-jitter");
+
+      // Shot 5/6 elements (Ours -> Real Human overlay)
+      const pathOurs = document.getElementById("path-ours");
+      const pathRealHuman = document.getElementById("path-real-human");
+
+      // Shot 13 elements (Single Live Human Typing Bar)
+      const s13Main = document.getElementById("s13-main");
+      const s13Typo = document.getElementById("s13-typo");
+      const s13Bs = document.getElementById("s13-bs-pill");
+
+      // Monochrome + Slate Blue 3D TubeAPI Star Crest Monolith (0 green/red!)
+      const fleetScene = createFleet(THREE, fleetCanvas, W, H, {
+        theme: "light",
+        mode: "monolith_only",
+        emblem: "tubeapi_crest",
+        duration: 5.855,
+        cameraOffset: [0.0, 0.16, 7.2],
+      });
+
+      // Exact measured drop kick flashes from exact_transients.json (edit05_kicks)
+      const FLASH_BEATS = [
+        [8.65, 0.62],
+        [9.48, 0.42],
+        [10.035, 0.48],
+        [10.88, 0.36],
+        [11.43, 0.42],
+        [12.13, 0.54],
+        [12.975, 0.52],
+        [13.95, 0.36],
+        [14.545, 0.44],
+        [15.345, 0.6],
+        [15.91, 0.24],
+        [17.02, 0.24],
+        [17.86, 0.36],
+      ];
+
+      function renderAllAt(time) {
+        const t = Number.isFinite(time) ? time : 0;
+
+        // Stateless pure-white transient shutter flash
+        let flashOp = 0;
+        for (let i = 0; i < FLASH_BEATS.length; i++) {
+          const dt = t - FLASH_BEATS[i][0];
+          if (dt >= 0 && dt < 0.1) {
+            const u = 1 - dt / 0.1;
+            const val = FLASH_BEATS[i][1] * u * u;
+            if (val > flashOp) flashOp = val;
+          }
+        }
+        beatFlashEl.style.opacity = flashOp.toFixed(4);
+
+        // Shot 2 (2.495 - 4.445): Linear -> Sine (3.195) -> Jitter (3.655)
+        if (t >= 2.495 && t < 4.445) {
+          if (t < 3.195) {
+            s2TagEl.textContent = "Linear";
+            const u = Math.max(0, Math.min(1, (t - 2.495) / 0.35));
+            pathLinear.setAttribute("stroke-dashoffset", (820 * (1 - u)).toFixed(1));
+            pathLinear.setAttribute("opacity", "1");
+            pathSine.setAttribute("opacity", "0");
+            pathJitter.setAttribute("opacity", "0");
+          } else if (t < 3.655) {
+            s2TagEl.textContent = "Sine";
+            pathLinear.setAttribute("stroke-dashoffset", "0");
+            pathLinear.setAttribute("opacity", "0.22");
+            pathSine.setAttribute("opacity", "1");
+            pathJitter.setAttribute("opacity", "0");
+          } else {
+            s2TagEl.textContent = "Jitter";
+            pathLinear.setAttribute("stroke-dashoffset", "0");
+            pathLinear.setAttribute("opacity", "0.18");
+            pathSine.setAttribute("opacity", "0.22");
+            pathJitter.setAttribute("opacity", "1");
+          }
+        }
+
+        // Shot 5 & 6 (8.650 - 10.035): Slate-Blue Ours sweeps (8.650) -> Real Human overlays cleanly (9.480)
+        if (t >= 8.65 && t < 10.035) {
+          const uOurs = Math.max(0, Math.min(1, (t - 8.65) / 0.52));
+          const easedOurs = 1 - Math.pow(1 - uOurs, 3);
+          pathOurs.setAttribute("stroke-dashoffset", (880 * (1 - easedOurs)).toFixed(1));
+
+          if (t >= 9.48) {
+            const uHum = Math.max(0, Math.min(1, (t - 9.48) / 0.28));
+            const easedHum = 1 - Math.pow(1 - uHum, 3);
+            pathRealHuman.setAttribute("stroke-dashoffset", (880 * (1 - easedHum)).toFixed(1));
+          } else {
+            pathRealHuman.setAttribute("stroke-dashoffset", "880");
+          }
+        } else {
+          pathOurs.setAttribute("stroke-dashoffset", "0");
+          pathRealHuman.setAttribute("stroke-dashoffset", "0");
+        }
+
+        // Shot 13 (14.545 - 15.345): Single Live Human Typing Bar (typo -> [Backspace] -> clean fix)
+        if (t >= 14.545 && t < 15.345) {
+          const dt = t - 14.545;
+          if (dt < 0.24) {
+            s13Main.textContent = "Real hum";
+            s13Typo.textContent = "na";
+            s13Typo.style.display = "inline-block";
+            s13Bs.textContent = "TYPO";
+            s13Bs.style.background = "#EEF2F6";
+            s13Bs.style.color = "#4F6782";
+          } else if (dt < 0.5) {
+            s13Main.textContent = "Real hum";
+            s13Typo.textContent = "";
+            s13Typo.style.display = "none";
+            s13Bs.textContent = "[Backspace]";
+            s13Bs.style.background = "#22303F";
+            s13Bs.style.color = "#FFFFFF";
+          } else {
+            s13Main.textContent = "Real human";
+            s13Typo.textContent = "";
+            s13Typo.style.display = "none";
+            s13Bs.textContent = "FIXED";
+            s13Bs.style.background = "#EEF2F6";
+            s13Bs.style.color = "#22303F";
+          }
+        }
+
+        // Phase 3 (15.345 - 21.200): 3D Brushed Slate-Blue TubeAPI Star Crest Monolith
+        if (t >= 15.345) {
+          fleetCanvas.style.opacity = "1";
+          const localT = Math.max(0, Math.min(5.855, t - 15.345));
+          fleetScene.renderAt(localT);
+        } else {
+          fleetCanvas.style.opacity = "0";
+        }
+      }
+
+      window.addEventListener("hf-seek", (event) => {
+        renderAllAt(event.detail.time);
+      });
+
+      renderAllAt(window.__hfThreeTime || 0);
+      resolveReady();
+    </script>
+  </body>
+</html>

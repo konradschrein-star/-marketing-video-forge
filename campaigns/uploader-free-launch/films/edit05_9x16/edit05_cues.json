@@ -1,0 +1,20 @@
+[
+  { "time_s": 0.140, "sfx_name": "sfx_whoosh_deep", "gain_db": -12.0 },
+  { "time_s": 2.740, "sfx_name": "sfx_whoosh_deep", "gain_db": -9.0, "max_dur_s": 0.90 },
+  { "time_s": 4.464, "sfx_name": "sfx_ui_click_crisp", "gain_db": -8.0 },
+  { "time_s": 6.806, "sfx_name": "sfx_riser_payoff", "gain_db": -6.5 },
+  { "time_s": 8.384, "sfx_name": "sfx_ui_toggle_lock", "gain_db": -6.5 },
+  { "time_s": 8.950, "sfx_name": "sfx_whoosh_deep", "gain_db": -5.5 },
+  { "time_s": 10.064, "sfx_name": "sfx_ui_toggle_lock", "gain_db": -5.0 },
+  { "time_s": 10.624, "sfx_name": "sfx_whoosh_deep", "gain_db": -8.5, "max_dur_s": 0.85 },
+  { "time_s": 11.739, "sfx_name": "sfx_whoosh_deep", "gain_db": -7.5, "max_dur_s": 0.85 },
+  { "time_s": 12.852, "sfx_name": "sfx_scan_lock", "gain_db": -5.5 },
+  { "time_s": 13.409, "sfx_name": "sfx_ui_click_crisp", "gain_db": -6.5 },
+  { "time_s": 14.010, "sfx_name": "sfx_key_tap_1", "gain_db": -7.0, "pan": -0.14 },
+  { "time_s": 14.150, "sfx_name": "sfx_key_tap_2", "gain_db": -7.0, "pan": 0.04 },
+  { "time_s": 14.290, "sfx_name": "sfx_key_tap_3", "gain_db": -6.5, "pan": 0.12 },
+  { "time_s": 14.523, "sfx_name": "sfx_whoosh_deep", "gain_db": -8.0, "max_dur_s": 0.65 },
+  { "time_s": 15.102, "sfx_name": "sfx_ui_toggle_lock", "gain_db": -6.5 },
+  { "time_s": 15.681, "sfx_name": "sfx_whoosh_deep", "gain_db": -6.0 },
+  { "time_s": 17.910, "sfx_name": "sfx_verify_chime", "gain_db": -5.0 }
+]

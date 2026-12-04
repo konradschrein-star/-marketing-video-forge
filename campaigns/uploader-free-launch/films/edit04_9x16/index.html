@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Edit 04 v3 — We're Doing It (9x16 Vertical)</title>
+    <script src="./lib/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/Inter.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "GeistMono";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        color: #0a0a0b;
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mono {
+        font-family: "GeistMono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Full-bleed untimed topical slow-mo footage stage (ONLY mouse & keyboard!) */
+      #video-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 15;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .vid-slot {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .vid-slot video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      #vid-sm01 { object-position: 52% 52%; }
+      #vid-sm09 { object-position: 50% 52%; }
+      #vid-sm03 { object-position: 56% 52%; }
+      #vid-sm10 { object-position: 46% 54%; }
+
+      /* 3D Brushed Slate-Blue TubeAPI Star Crest Stage (11.665s - 15.150s) */
+      #webgl-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      #webgl-bg-plate {
+        position: absolute;
+        inset: 0;
+        background: #fcfcfc;
+        opacity: 0;
+      }
+
+      #wrap-monolith {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+      }
+
+      #canvas-monolith {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Shared full-screen stark gallery plates */
+      .beat-plate {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 276px 140px 444px 140px;
+        text-align: center;
+      }
+
+      .beat-plate.transparent {
+        background: transparent;
+      }
+
+      /* =====================================================================
+         OPENER (0.000s - 2.075s): EXPLOSIVE ENTHUSIASTIC VOICE TYPOGRAPHY
+         ===================================================================== */
+      .shout-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+      }
+
+      .shout-word {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 162px;
+        font-weight: 900;
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+        color: #0a0a0b;
+        display: block;
+      }
+
+      .shout-word.xl {
+        font-size: 184px;
+      }
+
+      .shout-word.mega {
+        font-size: 224px;
+        color: #4f6782;
+      }
+
+      .shout-word.slate {
+        color: #4f6782;
+      }
+
+      /* =====================================================================
+         1-BEAT GIANT TYPOGRAPHY CARDS
+         ===================================================================== */
+      .giant-word {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 166px;
+        font-weight: 900;
+        line-height: 0.94;
+        letter-spacing: -0.055em;
+        color: #0a0a0b;
+      }
+
+      .giant-word.two-line {
+        font-size: 142px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .giant-word.slate {
+        color: #4f6782;
+      }
+
+      .giant-word.muted {
+        color: #6c6c72;
+      }
+
+      .giant-num {
+        margin: 0;
+        font-family: "GeistMono", monospace;
+        font-size: 158px;
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.055em;
+        color: #22303f;
+      }
+
+      .giant-mono {
+        margin: 0;
+        font-family: "GeistMono", monospace;
+        font-size: 80px;
+        font-weight: 800;
+        line-height: 1.0;
+        letter-spacing: -0.03em;
+        color: #4f6782;
+      }
+
+      .giant-mono .ink {
+        color: #0a0a0b;
+      }
+
+      /* =====================================================================
+         DIRECT VISUAL CURVE PROOF (Kicks 4-8: LINEAR / SINE / JITTER / OURS / SAME CURVE)
+         ===================================================================== */
+      .curve-stage {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 44px;
+      }
+
+      .curve-svg-box {
+        width: 100%;
+        height: 440px;
+      }
+
+      .curve-label {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 112px;
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        color: #6c6c72;
+      }
+
+      .curve-label.ink {
+        color: #0a0a0b;
+      }
+
+      .curve-label.slate {
+        color: #22303f;
+      }
+
+      .overlap-tag-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        font-family: "GeistMono", monospace;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .ov-pill-slate {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #4f6782;
+      }
+
+      .ov-pill-ink {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #0a0a0b;
+      }
+
+      .ov-swatch {
+        width: 28px;
+        height: 8px;
+        border-radius: 999px;
+        background: #4f6782;
+      }
+
+      .ov-swatch.ink {
+        height: 4px;
+        background: #0a0a0b;
+      }
+
+      /* =====================================================================
+         KICK 14: GIANT CLEAN SINGLE TYPING BAR WITH SELF-CORRECTED TYPO
+         ===================================================================== */
+      .type-hero-wrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .type-bar-clean {
+        width: 100%;
+        padding: 36px 34px;
+        border-radius: 20px;
+        background: #fcfcfc;
+        border: 2px solid #22303f;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .type-bar-text {
+        font-family: "GeistMono", monospace;
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #0a0a0b;
+        display: flex;
+        align-items: center;
+      }
+
+      .type-bar-typo {
+        background: #eef2f6;
+        color: #4f6782;
+        padding: 2px 8px;
+        border-radius: 8px;
+      }
+
+      .type-caret {
+        display: inline-block;
+        width: 5px;
+        height: 58px;
+        margin-left: 6px;
+        background: #22303f;
+      }
+
+      .bs-key-cap {
+        padding: 14px 24px;
+        border-radius: 12px;
+        background: #eef2f6;
+        border: 1.5px solid #4f6782;
+        font-family: "GeistMono", monospace;
+        font-size: 32px;
+        font-weight: 800;
+        color: #22303f;
+        flex-shrink: 0;
+      }
+
+      .bs-key-cap.pressed {
+        background: #22303f;
+        border-color: #22303f;
+        color: #ffffff;
+      }
+
+      /* =====================================================================
+         KICK 18: MINIMALIST 2-BAR COMPARISON (Bots 19 vs Ours 94)
+         ===================================================================== */
+      .bars-wrap {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 44px;
+      }
+
+      .bar-row {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+
+      .bar-meta {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .bar-name {
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #6c6c72;
+      }
+
+      .bar-row.ours .bar-name {
+        color: #0a0a0b;
+      }
+
+      .bar-val {
+        font-family: "GeistMono", monospace;
+        font-size: 62px;
+        font-weight: 800;
+        color: #6c6c72;
+      }
+
+      .bar-row.ours .bar-val {
+        color: #22303f;
+      }
+
+      .bar-track {
+        width: 100%;
+        height: 52px;
+        border-radius: 12px;
+        background: #f4f4f5;
+        overflow: hidden;
+      }
+
+      .bar-fill-bot {
+        width: 19%;
+        height: 100%;
+        border-radius: 12px;
+        background: #9b9ba1;
+        transform-origin: left center;
+      }
+
+      .bar-fill-ours {
+        width: 94%;
+        height: 100%;
+        border-radius: 12px;
+        background: #22303f;
+        transform-origin: left center;
+      }
+
+      /* =====================================================================
+         CLOSER (13.115s - 15.150s): STARK GALLERY-WHITE CLOSER UNDER 3D CREST
+         ===================================================================== */
+      #plate-closer {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 276px 140px 444px 140px;
+        pointer-events: none;
+      }
+
+      #closer-stack {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 28px;
+      }
+
+      .closer-title {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+        color: #0a0a0b;
+      }
+
+      .closer-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 48px;
+        border-radius: 999px;
+        background: #22303f;
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        box-shadow: 0 16px 40px rgba(34, 48, 63, 0.24);
+      }
+
+      /* 1-to-2 frame deep slate-ink kinetic beat flash (#22303F ONLY) */
+      #slate-flash {
+        position: absolute;
+        inset: 0;
+        z-index: 80;
+        background: #22303f;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="edit04-v3-9x16"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-duration="15.15"
+      data-fps="30"
+    >
+      <!-- Full-bleed topical slow-mo footage (ONLY mouse & keyboard — ZERO text over footage!) -->
+      <div id="video-stage" data-layout-allow-overflow>
+        <div id="vz-sm01" class="vid-slot">
+          <video
+            id="vid-sm01"
+            src="assets/clips/sm01_human_hand_mouse_slowmo.mp4"
+            data-start="3.015"
+            data-duration="0.420"
+            data-media-start="2.4"
+            data-track-index="0"
+            muted
+            playsinline
+          ></video>
+        </div>
+        <div id="vz-sm09" class="vid-slot">
+          <video
+            id="vid-sm09"
+            src="assets/clips/sm09_overhead_mouse_arc_slowmo.mp4"
+            data-start="6.395"
+            data-duration="0.460"
+            data-media-start="3.2"
+            data-track-index="0"
+            muted
+            playsinline
+          ></video>
+        </div>
+        <div id="vz-sm03" class="vid-slot">
+          <video
+            id="vid-sm03"
+            src="assets/clips/sm03_mechanical_keys_slowmo.mp4"
+            data-start="7.825"
+            data-duration="0.480"
+            data-media-start="3.2"
+            data-track-index="0"
+            muted
+            playsinline
+          ></video>
+        </div>
+        <div id="vz-sm10" class="vid-slot">
+          <video
+            id="vid-sm10"
+            src="assets/clips/sm10_mouse_click_profile_slowmo.mp4"
+            data-start="9.735"
+            data-duration="0.500"
+            data-media-start="2.5"
+            data-track-index="0"
+            muted
+            playsinline
+          ></video>
+        </div>
+      </div>
+
+      <!-- 3D Brushed Slate-Blue TubeAPI Star Crest Stage (11.665s - 15.150s) -->
+      <div id="webgl-stage" data-layout-allow-overflow>
+        <div id="webgl-bg-plate"></div>
+        <div id="wrap-monolith">
+          <canvas id="canvas-monolith" data-layout-allow-overflow></canvas>
+        </div>
+      </div>
+
+      <!-- OPENER PART 1 (0.000s - 0.980s): "WE'RE / DOING / IT!" -->
+      <div id="plate-open-1" class="clip beat-plate" data-start="0" data-duration="0.980" data-track-index="2">
+        <div id="shout-1" class="shout-stack">
+          <span id="sw-1" class="shout-word">WE'RE</span>
+          <span id="sw-2" class="shout-word">DOING</span>
+          <span id="sw-3" class="shout-word slate">IT!</span>
+        </div>
+      </div>
+
+      <!-- OPENER PART 2 (0.980s - 2.075s): BIGGER SECOND SCREAM "WE'RE / DOING / IT!!" + SNAP-SHRINK -->
+      <div id="plate-open-2" class="clip beat-plate" data-start="0.980" data-duration="1.095" data-track-index="2">
+        <div id="shout-2" class="shout-stack">
+          <span id="sw-4" class="shout-word xl">WE'RE</span>
+          <span id="sw-5" class="shout-word xl">DOING</span>
+          <span id="sw-6" class="shout-word mega">IT!!</span>
+        </div>
+      </div>
+
+      <!-- KICK 1 (2.075s - 2.555s): HUMAN -->
+      <div id="plate-k01" class="clip beat-plate" data-start="2.075" data-duration="0.480" data-track-index="2">
+        <h1 id="k01-txt" class="giant-word">HUMAN</h1>
+      </div>
+
+      <!-- KICK 2 (2.555s - 3.015s): MOUSE. -->
+      <div id="plate-k02" class="clip beat-plate" data-start="2.555" data-duration="0.460" data-track-index="2">
+        <h1 id="k02-txt" class="giant-word slate">MOUSE.</h1>
+      </div>
+
+      <!-- KICK 4 (3.435s - 3.910s): LINEAR -->
+      <div id="plate-k04" class="clip beat-plate" data-start="3.435" data-duration="0.475" data-track-index="2">
+        <div id="k04-inner" class="curve-stage">
+          <div class="curve-svg-box">
+            <svg width="100%" height="100%" viewBox="0 0 800 440" fill="none">
+              <circle cx="72" cy="310" r="10" fill="#FFFFFF" stroke="#9B9BA1" stroke-width="4" />
+              <circle cx="728" cy="130" r="18" fill="none" stroke="#D4D4D8" stroke-width="3" stroke-dasharray="8 6" />
+              <path id="path-linear" d="M 72 310 L 728 130" stroke="#9B9BA1" stroke-width="7" stroke-dasharray="14 10" stroke-linecap="round" />
+              <rect id="cur-linear" x="64" y="302" width="18" height="18" rx="2" fill="#6C6C72" />
+            </svg>
+          </div>
+          <h2 class="curve-label">LINEAR</h2>
+        </div>
+      </div>
+
+      <!-- KICK 5 (3.910s - 4.465s): SINE -->
+      <div id="plate-k05" class="clip beat-plate" data-start="3.910" data-duration="0.555" data-track-index="2">
+        <div id="k05-inner" class="curve-stage">
+          <div class="curve-svg-box">
+            <svg width="100%" height="100%" viewBox="0 0 800 440" fill="none">
+              <circle cx="72" cy="300" r="10" fill="#FFFFFF" stroke="#9B9BA1" stroke-width="4" />
+              <circle cx="728" cy="140" r="18" fill="none" stroke="#D4D4D8" stroke-width="3" stroke-dasharray="8 6" />
+              <path id="path-sine" d="M 72 300 C 236 60, 564 60, 728 140" stroke="#9B9BA1" stroke-width="7" stroke-linecap="round" fill="none" />
+              <circle id="cur-sine" cx="72" cy="300" r="11" fill="#6C6C72" />
+            </svg>
+          </div>
+          <h2 class="curve-label">SINE</h2>
+        </div>
+      </div>
+
+      <!-- KICK 6 (4.465s - 4.870s): JITTER -->
+      <div id="plate-k06" class="clip beat-plate" data-start="4.465" data-duration="0.405" data-track-index="2">
+        <div id="k06-inner" class="curve-stage">
+          <div class="curve-svg-box">
+            <svg width="100%" height="100%" viewBox="0 0 800 440" fill="none">
+              <circle cx="72" cy="300" r="10" fill="#FFFFFF" stroke="#9B9BA1" stroke-width="4" />
+              <circle cx="728" cy="140" r="18" fill="none" stroke="#D4D4D8" stroke-width="3" stroke-dasharray="8 6" />
+              <path
+                id="path-jitter"
+                d="M 72 300 L 130 245 L 184 295 L 242 196 L 298 258 L 358 148 L 416 226 L 478 128 L 538 206 L 598 118 L 660 176 L 728 140"
+                stroke="#9B9BA1"
+                stroke-width="6"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <circle id="cur-jitter" cx="72" cy="300" r="11" fill="#6C6C72" />
+            </svg>
+          </div>
+          <h2 class="curve-label">JITTER</h2>
+        </div>
+      </div>
+
+      <!-- KICK 7 (4.870s - 5.425s): BIG SLAM -> OURS. -->
+      <div id="plate-k07" class="clip beat-plate" data-start="4.870" data-duration="0.555" data-track-index="2">
+        <div id="k07-inner" class="curve-stage">
+          <div class="curve-svg-box">
+            <svg width="100%" height="100%" viewBox="0 0 800 440" fill="none">
+              <defs>
+                <linearGradient id="ours-grad-9x16" x1="72" y1="312" x2="728" y2="148" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A3B6CB" />
+                  <stop offset="48%" stop-color="#4F6782" />
+                  <stop offset="100%" stop-color="#22303F" />
+                </linearGradient>
+              </defs>
+              <circle cx="72" cy="312" r="11" fill="#EEF2F6" stroke="#4F6782" stroke-width="4" />
+              <circle cx="728" cy="148" r="24" fill="#EEF2F6" stroke="#4F6782" stroke-width="3" stroke-dasharray="7 5" />
+              <path
+                id="path-ours"
+                d="M 72 312 C 188 144, 434 78, 728 148"
+                stroke="url(#ours-grad-9x16)"
+                stroke-width="11"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <g id="cur-ours">
+                <path d="M0 0 L0 36 L9 27 L17 42 L23 38 L15 23 L28 23 Z" fill="#0A0A0B" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+          <h2 class="curve-label ink">OURS.</h2>
+        </div>
+      </div>
+
+      <!-- KICK 8 (5.425s - 5.835s): REAL HUMAN OVERLAID DIRECTLY ON OURS -> SAME CURVE. -->
+      <div id="plate-k08" class="clip beat-plate" data-start="5.425" data-duration="0.410" data-track-index="2">
+        <div id="k08-inner" class="curve-stage">
+          <div class="overlap-tag-row">
+            <span class="ov-pill-slate"><span class="ov-swatch"></span> OURS</span>
+            <span class="ov-pill-ink"><span class="ov-swatch ink"></span> REAL HUMAN</span>
+          </div>
+          <div class="curve-svg-box">
+            <svg width="100%" height="100%" viewBox="0 0 800 440" fill="none">
+              <circle cx="72" cy="312" r="11" fill="#EEF2F6" stroke="#4F6782" stroke-width="4" />
+              <circle cx="728" cy="148" r="26" fill="#EEF2F6" stroke="#22303F" stroke-width="3.5" />
+              <!-- Thick Slate-Blue Ours Curve -->
+              <path d="M 72 312 C 188 144, 434 78, 728 148" stroke="#7A94B0" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.65" />
+              <!-- Crisp Obsidian Real Human Curve Directly Overlaid -->
+              <path id="path-human-overlay" d="M 72 312 C 190 142, 432 80, 728 148" stroke="#0A0A0B" stroke-width="5" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+          <h2 class="curve-label slate">SAME CURVE.</h2>
+        </div>
+      </div>
+
+      <!-- KICK 9 (5.835s - 6.395s): GIANT MACRO NUMBER 94 / 100 -->
+      <div id="plate-k09" class="clip beat-plate" data-start="5.835" data-duration="0.560" data-track-index="2">
+        <div id="k09-num" class="giant-num tnum">94 / 100</div>
+      </div>
+
+      <!-- KICK 11 (6.855s - 7.275s): ZERO CDP. -->
+      <div id="plate-k11" class="clip beat-plate" data-start="6.855" data-duration="0.420" data-track-index="2">
+        <h1 id="k11-txt" class="giant-word two-line">
+          <span>ZERO</span>
+          <span>CDP.</span>
+        </h1>
+      </div>
+
+      <!-- KICK 12 (7.275s - 7.825s): cdp_ports: [] -->
+      <div id="plate-k12" class="clip beat-plate" data-start="7.275" data-duration="0.550" data-track-index="2">
+        <div id="k12-txt" class="giant-mono">cdp_ports: <span class="ink">[]</span></div>
+      </div>
+
+      <!-- KICK 14 (8.305s - 8.835s): GIANT SINGLE TYPING BAR SELF-CORRECTING 1 TYPO -->
+      <div id="plate-k14" class="clip beat-plate" data-start="8.305" data-duration="0.530" data-track-index="2">
+        <div id="k14-inner" class="type-hero-wrap">
+          <div class="type-bar-clean">
+            <div class="type-bar-text">
+              <span id="tb-main">hum</span><span id="tb-typo" class="type-bar-typo">na</span><span class="type-caret"></span>
+            </div>
+            <div id="tb-bs" class="bs-key-cap">[←]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KICK 15 (8.835s - 9.265s): REAL MOUSE. -->
+      <div id="plate-k15" class="clip beat-plate" data-start="8.835" data-duration="0.430" data-track-index="2">
+        <h1 id="k15-txt" class="giant-word two-line">
+          <span>REAL</span>
+          <span>MOUSE.</span>
+        </h1>
+      </div>
+
+      <!-- KICK 16 (9.265s - 9.735s): REAL HAND. -->
+      <div id="plate-k16" class="clip beat-plate" data-start="9.265" data-duration="0.470" data-track-index="2">
+        <h1 id="k16-txt" class="giant-word two-line slate">
+          <span>REAL</span>
+          <span>HAND.</span>
+        </h1>
+      </div>
+
+      <!-- KICK 18 (10.235s - 10.635s): MINIMALIST 2-BAR COMPARISON (Bots 19 vs Ours 94) -->
+      <div id="plate-k18" class="clip beat-plate" data-start="10.235" data-duration="0.400" data-track-index="2">
+        <div id="k18-inner" class="bars-wrap">
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Bots</span>
+              <span class="bar-val tnum">19</span>
+            </div>
+            <div class="bar-track">
+              <div id="bar-bots" class="bar-fill-bot"></div>
+            </div>
+          </div>
+          <div class="bar-row ours">
+            <div class="bar-meta">
+              <span class="bar-name">Ours</span>
+              <span class="bar-val tnum">94</span>
+            </div>
+            <div class="bar-track">
+              <div id="bar-ours" class="bar-fill-ours"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KICK 19 (10.635s - 11.185s): FREE. -->
+      <div id="plate-k19" class="clip beat-plate" data-start="10.635" data-duration="0.550" data-track-index="2">
+        <h1 id="k19-txt" class="giant-word">FREE.</h1>
+      </div>
+
+      <!-- KICK 20 (11.185s - 11.665s): PUBLIC. -->
+      <div id="plate-k20" class="clip beat-plate" data-start="11.185" data-duration="0.480" data-track-index="2">
+        <h1 id="k20-txt" class="giant-word slate">PUBLIC.</h1>
+      </div>
+
+      <!-- CLOSER (13.115s - 15.150s): 3D CREST + FREE. PUBLIC. + WANT MORE? DM ME. -->
+      <div id="plate-closer" class="clip" data-start="13.115" data-duration="2.035" data-track-index="2">
+        <div id="closer-stack">
+          <h1 class="closer-title">Free. Public.</h1>
+          <div id="closer-cta" class="closer-cta">Want more? DM me.</div>
+        </div>
+      </div>
+
+      <!-- Pure Slate-Ink Kinetic Beat Flash (#22303F ONLY) -->
+      <div id="slate-flash" data-layout-ignore></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      function slateFlash(time, peakOpacity, dur) {
+        tl.fromTo(
+          "#slate-flash",
+          { opacity: peakOpacity },
+          { opacity: 0, duration: dur, ease: "power3.out", immediateRender: false },
+          time
+        );
+      }
+
+      // =====================================================================
+      // OPENER (0.000s - 2.075s): EXPLOSIVE ENTHUSIASTIC VOICE TYPOGRAPHY
+      // =====================================================================
+      // First scream: WE'RE (0.000) -> DOING (0.500) -> IT! (0.640)
+      tl.fromTo("#sw-1", { scale: 0.45, opacity: 0, rotation: -3.5, y: 24 }, { scale: 1.0, opacity: 1, rotation: 0, y: 0, duration: 0.16, ease: "back.out(2.4)" }, 0.0);
+      tl.fromTo("#sw-2", { scale: 0.42, opacity: 0, rotation: 3.5, y: 26 }, { scale: 1.0, opacity: 1, rotation: 0, y: 0, duration: 0.14, ease: "back.out(2.5)" }, 0.500);
+      tl.fromTo("#sw-3", { scale: 0.35, opacity: 0, rotation: -4.0, y: 28 }, { scale: 1.05, opacity: 1, rotation: 0, y: 0, duration: 0.16, ease: "back.out(2.8)" }, 0.640);
+      tl.to("#shout-1", { scale: 1.06, duration: 0.08, ease: "power2.out" }, 0.640);
+      tl.to("#shout-1", { scale: 1.0, duration: 0.18, ease: "power2.out" }, 0.720);
+
+      // Second scream (BIGGER + HARDER): WE'RE (0.980) -> DOING (1.200) -> IT!! (1.480)
+      tl.fromTo("#sw-4", { scale: 0.42, opacity: 0, rotation: 4.0, y: 26 }, { scale: 1.0, opacity: 1, rotation: 0, y: 0, duration: 0.14, ease: "back.out(2.6)" }, 0.980);
+      tl.fromTo("#sw-5", { scale: 0.40, opacity: 0, rotation: -4.0, y: 26 }, { scale: 1.0, opacity: 1, rotation: 0, y: 0, duration: 0.14, ease: "back.out(2.6)" }, 1.200);
+      tl.fromTo("#sw-6", { scale: 0.30, opacity: 0, rotation: 4.5, y: 30 }, { scale: 1.08, opacity: 1, rotation: 0, y: 0, duration: 0.16, ease: "back.out(3.0)" }, 1.480);
+      // Electric excitement vibration on "IT!!" (1.50 -> 1.76)
+      tl.to("#shout-2", { x: -7, scale: 1.06, duration: 0.05, ease: "power1.inOut" }, 1.500);
+      tl.to("#shout-2", { x: 7, scale: 1.03, duration: 0.05, ease: "power1.inOut" }, 1.550);
+      tl.to("#shout-2", { x: -5, scale: 1.07, duration: 0.05, ease: "power1.inOut" }, 1.600);
+      tl.to("#shout-2", { x: 4, scale: 1.04, duration: 0.05, ease: "power1.inOut" }, 1.650);
+      tl.to("#shout-2", { x: 0, scale: 1.06, duration: 0.06, ease: "power1.out" }, 1.700);
+      // Iconic pre-drop aggressive snap-shrink (1.780 -> 2.075)
+      tl.to("#shout-2", { scale: 0.08, rotation: -7, opacity: 0, duration: 0.285, ease: "power4.in" }, 1.780);
+
+      // =====================================================================
+      // 1-BEAT HARD KICK CUTS (EXACT 5ms-MEASURED exact_transients.json!)
+      // =====================================================================
+      // Kick 1 (2.075): HUMAN
+      slateFlash(2.075, 0.88, 0.065);
+      tl.fromTo("#k01-txt", { scale: 1.28, opacity: 0.2 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 2.075);
+
+      // Kick 2 (2.555): MOUSE.
+      tl.fromTo("#k02-txt", { scale: 1.28, opacity: 0.2 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 2.555);
+
+      // Kick 3 (3.015): Full-bleed sm01 hand on mouse
+      tl.fromTo("#vz-sm01", { scale: 1.12 }, { scale: 1.02, duration: 0.420, ease: "power3.out" }, 3.015);
+
+      // Kick 4 (3.435): LINEAR
+      tl.fromTo("#k04-inner", { scale: 1.07 }, { scale: 1.0, duration: 0.14, ease: "power3.out" }, 3.435);
+
+      // Kick 5 (3.910): SINE
+      tl.fromTo("#k05-inner", { scale: 1.07 }, { scale: 1.0, duration: 0.14, ease: "power3.out" }, 3.910);
+
+      // Kick 6 (4.465): JITTER (strength 1.0!)
+      slateFlash(4.465, 0.35, 0.045);
+      tl.fromTo("#k06-inner", { scale: 1.08 }, { scale: 1.0, duration: 0.14, ease: "power3.out" }, 4.465);
+
+      // Kick 7 (4.870): BIG SLAM -> OURS.
+      slateFlash(4.870, 0.86, 0.065);
+      tl.fromTo("#k07-inner", { scale: 1.14, opacity: 0.3 }, { scale: 1.0, opacity: 1, duration: 0.18, ease: "power4.out" }, 4.870);
+
+      // Kick 8 (5.425): SAME CURVE. (REAL HUMAN directly over OURS)
+      tl.fromTo("#k08-inner", { scale: 1.12, opacity: 0.4 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 5.425);
+
+      // Kick 9 (5.835): GIANT 94 / 100
+      slateFlash(5.835, 0.72, 0.055);
+      tl.fromTo("#k09-num", { scale: 1.32, opacity: 0.2 }, { scale: 1.0, opacity: 1, duration: 0.18, ease: "power4.out" }, 5.835);
+      tl.to("#k09-num", { scale: 1.05, duration: 0.38, ease: "none" }, 6.015);
+
+      // Kick 10 (6.395): Full-bleed sm09 overhead mouse arc
+      tl.fromTo("#vz-sm09", { scale: 1.12 }, { scale: 1.02, duration: 0.460, ease: "power3.out" }, 6.395);
+
+      // Kick 11 (6.855): ZERO CDP.
+      slateFlash(6.855, 0.70, 0.055);
+      tl.fromTo("#k11-txt", { scale: 1.24, opacity: 0.2 }, { scale: 1.0, opacity: 1, duration: 0.15, ease: "power4.out" }, 6.855);
+
+      // Kick 12 (7.275): cdp_ports: []
+      tl.fromTo("#k12-txt", { scale: 1.16, opacity: 0.2 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 7.275);
+
+      // Kick 13 (7.825): Full-bleed sm03 mechanical keys
+      tl.fromTo("#vz-sm03", { scale: 1.12 }, { scale: 1.02, duration: 0.480, ease: "power3.out" }, 7.825);
+
+      // Kick 14 (8.305): Giant clean typing bar self-fixing 1 typo
+      slateFlash(8.305, 0.50, 0.050);
+      tl.fromTo("#k14-inner", { scale: 1.12 }, { scale: 1.0, duration: 0.14, ease: "power4.out" }, 8.305);
+
+      // Kick 15 (8.835): REAL MOUSE.
+      slateFlash(8.835, 0.72, 0.055);
+      tl.fromTo("#k15-txt", { scale: 1.24, opacity: 0.2 }, { scale: 1.0, opacity: 1, duration: 0.15, ease: "power4.out" }, 8.835);
+
+      // Kick 16 (9.265): REAL HAND.
+      tl.fromTo("#k16-txt", { scale: 1.24, opacity: 0.2 }, { scale: 1.0, opacity: 1, duration: 0.15, ease: "power4.out" }, 9.265);
+
+      // Kick 17 (9.735): Full-bleed sm10 finger click profile
+      tl.fromTo("#vz-sm10", { scale: 1.12 }, { scale: 1.02, duration: 0.500, ease: "power3.out" }, 9.735);
+
+      // Kick 18 (10.235): Minimalist 2-bar comparison (Bots 19 vs Ours 94)
+      tl.fromTo("#bar-bots", { scaleX: 0.1 }, { scaleX: 1.0, duration: 0.18, ease: "power3.out" }, 10.235);
+      tl.fromTo("#bar-ours", { scaleX: 0.1 }, { scaleX: 1.0, duration: 0.22, ease: "power4.out" }, 10.255);
+
+      // Kick 19 (10.635): FREE.
+      slateFlash(10.635, 0.78, 0.055);
+      tl.fromTo("#k19-txt", { scale: 1.32, opacity: 0.2 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 10.635);
+
+      // Kick 20 (11.185): PUBLIC.
+      tl.fromTo("#k20-txt", { scale: 1.32, opacity: 0.2 }, { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 11.185);
+
+      // Kicks 21-23 (11.665 / 12.145 / 12.675): 3D Brushed Slate-Blue Star Crest Beat Zooms
+      slateFlash(11.665, 0.80, 0.065);
+      tl.fromTo("#wrap-monolith", { scale: 0.90 }, { scale: 1.0, duration: 0.18, ease: "power4.out" }, 11.665);
+
+      slateFlash(12.145, 0.40, 0.050);
+      tl.to("#wrap-monolith", { scale: 1.15, duration: 0.10, ease: "power4.out" }, 12.145);
+
+      slateFlash(12.675, 0.56, 0.060);
+      tl.to("#wrap-monolith", { scale: 1.0, duration: 0.16, ease: "power4.out" }, 12.675);
+
+      // Closer (13.115 - 15.150): Clean 2.035s hold
+      tl.fromTo("#closer-stack", { y: 16, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.10, ease: "power3.out" }, 13.115);
+      tl.to("#closer-cta", { scale: 1.018, duration: 1.85, ease: "sine.inOut" }, 13.250);
+
+      window.__timelines["edit04-v3-9x16"] = tl;
+    </script>
+
+    <script type="module">
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      let resolveReady;
+      window.__hf.buildReady["edit04-v3-9x16-3d"] = new Promise((resolve) => {
+        resolveReady = resolve;
+      });
+
+      import * as THREE from "./lib/three.module.js";
+      import { createScene as createFleet } from "./lib/scene_fleet_constellation.js";
+
+      const W = 1080;
+      const H = 1920;
+
+      const bgPlate = document.getElementById("webgl-bg-plate");
+      const monoWrap = document.getElementById("wrap-monolith");
+
+      const monolithScene = createFleet(THREE, document.getElementById("canvas-monolith"), W, H, {
+        theme: "light",
+        mode: "monolith_only",
+        emblem: "tubeapi_crest",
+        duration: 3.5,
+        cameraOffset: [0.0, -1.12, 9.6],
+      });
+
+      // Deterministic SVG path progress helpers
+      const pLinear = document.getElementById("path-linear");
+      const cLinear = document.getElementById("cur-linear");
+      const pSine = document.getElementById("path-sine");
+      const cSine = document.getElementById("cur-sine");
+      const lenSine = pSine.getTotalLength();
+      pSine.setAttribute("stroke-dasharray", String(lenSine));
+
+      const pJitter = document.getElementById("path-jitter");
+      const cJitter = document.getElementById("cur-jitter");
+      const lenJitter = pJitter.getTotalLength();
+      pJitter.setAttribute("stroke-dasharray", String(lenJitter));
+
+      const pOurs = document.getElementById("path-ours");
+      const cOurs = document.getElementById("cur-ours");
+      const lenOurs = pOurs.getTotalLength();
+      pOurs.setAttribute("stroke-dasharray", String(lenOurs));
+
+      const pHumanOv = document.getElementById("path-human-overlay");
+      const lenHumanOv = pHumanOv.getTotalLength();
+      pHumanOv.setAttribute("stroke-dasharray", String(lenHumanOv));
+
+      const tbMain = document.getElementById("tb-main");
+      const tbTypo = document.getElementById("tb-typo");
+      const tbBs = document.getElementById("tb-bs");
+
+      function humanEase(u) {
+        const c = Math.max(0, Math.min(1, u));
+        return 1 - Math.pow(1 - c, 2.7) * (1 + 0.35 * c);
+      }
+
+      function renderAllAt(time) {
+        const t = Number.isFinite(time) ? time : 0;
+
+        // Kick 4: Linear
+        if (t >= 3.435 && t < 3.910) {
+          const u = Math.max(0, Math.min(1, (t - 3.45) / 0.38));
+          const x = 72 + (728 - 72) * u;
+          const y = 310 + (130 - 310) * u;
+          cLinear.setAttribute("x", (x - 9).toFixed(1));
+          cLinear.setAttribute("y", (y - 9).toFixed(1));
+        }
+
+        // Kick 5: Sine
+        if (t >= 3.910 && t < 4.465) {
+          const u = Math.max(0, Math.min(1, (t - 3.92) / 0.44));
+          pSine.setAttribute("stroke-dashoffset", (lenSine * (1 - u)).toFixed(2));
+          const pt = pSine.getPointAtLength(lenSine * u);
+          cSine.setAttribute("cx", pt.x.toFixed(1));
+          cSine.setAttribute("cy", pt.y.toFixed(1));
+        }
+
+        // Kick 6: Jitter
+        if (t >= 4.465 && t < 4.870) {
+          const u = Math.max(0, Math.min(1, (t - 4.475) / 0.34));
+          pJitter.setAttribute("stroke-dashoffset", (lenJitter * (1 - u)).toFixed(2));
+          const pt = pJitter.getPointAtLength(lenJitter * u);
+          cJitter.setAttribute("cx", pt.x.toFixed(1));
+          cJitter.setAttribute("cy", pt.y.toFixed(1));
+        }
+
+        // Kick 7: Ours (silky human ease)
+        if (t >= 4.870 && t < 5.425) {
+          const u = humanEase((t - 4.88) / 0.44);
+          pOurs.setAttribute("stroke-dashoffset", (lenOurs * (1 - u)).toFixed(2));
+          const pt = pOurs.getPointAtLength(lenOurs * u);
+          cOurs.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        }
+
+        // Kick 8: Real Human curve directly overlaid on Ours
+        if (t >= 5.425 && t < 5.835) {
+          const u = humanEase((t - 5.43) / 0.30);
+          pHumanOv.setAttribute("stroke-dashoffset", (lenHumanOv * (1 - u)).toFixed(2));
+        }
+
+        // Kick 14: Clean single typing bar self-fixing 1 real typo
+        if (t >= 8.305 && t < 8.835) {
+          const dt = t - 8.305;
+          if (dt < 0.14) {
+            tbMain.textContent = "hum";
+            tbTypo.textContent = "na";
+            tbTypo.style.display = "inline";
+            tbBs.className = "bs-key-cap";
+          } else if (dt < 0.28) {
+            tbMain.textContent = "hum";
+            tbTypo.textContent = "n";
+            tbTypo.style.display = "inline";
+            tbBs.className = "bs-key-cap pressed";
+          } else if (dt < 0.38) {
+            tbMain.textContent = "huma";
+            tbTypo.textContent = "";
+            tbTypo.style.display = "none";
+            tbBs.className = "bs-key-cap";
+          } else {
+            tbMain.textContent = "human";
+            tbTypo.textContent = "";
+            tbTypo.style.display = "none";
+            tbBs.className = "bs-key-cap";
+          }
+        }
+
+        // Kicks 21-24 + Closer: 3D Brushed Slate-Blue TubeAPI Star Crest
+        if (t >= 11.665) {
+          bgPlate.style.opacity = "1";
+          monoWrap.style.opacity = "1";
+          const u = Math.min(1, (t - 11.665) / 3.485);
+          monolithScene.renderAt(0.32 + u * 3.18);
+        } else {
+          bgPlate.style.opacity = "0";
+          monoWrap.style.opacity = "0";
+        }
+      }
+
+      window.addEventListener("hf-seek", (event) => {
+        renderAllAt(event.detail.time);
+      });
+
+      renderAllAt(window.__hfThreeTime || 0);
+      resolveReady();
+    </script>
+  </body>
+</html>

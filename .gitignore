@@ -20,6 +20,13 @@ campaigns/**/qa*/
 campaigns/**/assets/
 campaigns/**/builds*/
 campaigns/**/clips*/
+campaigns/**/ref_media/
+campaigns/**/films/*/assets/
+campaigns/**/films/*/lib/three.module.js
+campaigns/**/films/*/lib/gsap.min.js
+.hyperframes/
+*.hf-transaction-*
+*.woff2
 campaigns/**/_work_*/
 campaigns/**/_asset_cache*/
 campaigns/**/_dense_cache*/

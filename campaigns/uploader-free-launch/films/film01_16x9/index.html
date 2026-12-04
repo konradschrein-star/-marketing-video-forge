@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Human Mouse Kinematics · Official Launch Film (16:9)</title>
+    <script src="./lib/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/Inter.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "GeistMono";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      }
+
+      :root {
+        --bg: #fcfcfc;
+        --s1: #f4f4f5;
+        --s2: #ffffff;
+        --s3: #ececee;
+        --line: rgba(0, 0, 0, 0.08);
+        --line2: rgba(0, 0, 0, 0.14);
+        --fg: #0a0a0b;
+        --fg2: #2c2c2f;
+        --mut: #6c6c72;
+        --mut2: #9b9ba1;
+        --acc: #4f6782;
+        --acc-main: #7a94b0;
+        --acc-dark: #22303f;
+        --acc-pale: #c3d0de;
+        --acc-soft: #eef2f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+        overflow: hidden;
+      }
+
+      .mono {
+        font-family: "GeistMono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .webgl-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .stage-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      .stage-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Full-bleed non-timed slow-mo video wrappers (prevents video_nested_in_timed_element) */
+      .fullbleed-video-wrap {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 15;
+        opacity: 0;
+        pointer-events: none;
+        background: var(--bg);
+      }
+
+      .fullbleed-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .video-bottom-scrim {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 240px;
+        background: linear-gradient(
+          180deg,
+          rgba(252, 252, 252, 0) 0%,
+          rgba(252, 252, 252, 0.78) 58%,
+          rgba(252, 252, 252, 0.94) 100%
+        );
+        pointer-events: none;
+      }
+
+      /* ===================== CURVE STAGE (PHRASES 1, 2, 4) ===================== */
+      .curve-topbar {
+        position: absolute;
+        top: 64px;
+        left: 112px;
+        right: 112px;
+        height: 116px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .curve-headline-slot {
+        position: relative;
+        height: 110px;
+        width: 820px;
+      }
+
+      .curve-h1 {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        margin: 0;
+        font-size: 68px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+        color: var(--fg);
+        white-space: nowrap;
+      }
+
+      .curve-sub {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+        font-family: "GeistMono", monospace;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mut);
+      }
+
+      .curve-legend {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 10px;
+      }
+
+      .legend-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: var(--s2);
+        border: 1px solid var(--line2);
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--fg2);
+        white-space: nowrap;
+        flex-shrink: 0;
+        opacity: 0;
+      }
+
+      .legend-chip.slate {
+        background: var(--acc-soft);
+        border-color: rgba(79, 103, 130, 0.36);
+        color: var(--acc-dark);
+      }
+
+      .legend-chip.obsidian {
+        background: var(--fg);
+        border-color: var(--fg);
+        color: #ffffff;
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+
+      .curve-canvas-card {
+        position: absolute;
+        top: 204px;
+        left: 112px;
+        width: 1696px;
+        height: 556px;
+        border-radius: 20px;
+        background: var(--s2);
+        border: 1px solid var(--line);
+        box-shadow: 0 22px 60px rgba(10, 10, 11, 0.045);
+        overflow: hidden;
+      }
+
+      .curve-center-question {
+        position: absolute;
+        top: 44px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: -0.038em;
+        color: var(--fg);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .speed-strip-card {
+        position: absolute;
+        top: 786px;
+        left: 112px;
+        width: 1696px;
+        height: 214px;
+        border-radius: 18px;
+        background: var(--s2);
+        border: 1px solid var(--line);
+        box-shadow: 0 14px 36px rgba(10, 10, 11, 0.035);
+        padding: 18px 28px 16px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .speed-strip-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .speed-strip-label {
+        font-family: "GeistMono", monospace;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mut);
+      }
+
+      .speed-strip-note {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--acc-dark);
+      }
+
+      /* ===================== PHRASE 3 (REAL HAND WHISPER) ===================== */
+      .hand-whisper {
+        position: absolute;
+        left: 112px;
+        bottom: 72px;
+        margin: 0;
+        font-size: 48px;
+        font-weight: 700;
+        letter-spacing: -0.032em;
+        color: var(--fg);
+        z-index: 20;
+      }
+
+      /* ===================== PHRASE 5A (KEYBOARD TYPING BAR) ===================== */
+      .typing-dock {
+        position: absolute;
+        left: 580px;
+        width: 760px;
+        bottom: 68px;
+        padding: 24px 34px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid var(--line2);
+        box-shadow: 0 24px 56px rgba(10, 10, 11, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 22;
+      }
+
+      .typing-line {
+        font-size: 36px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: var(--fg);
+        display: flex;
+        align-items: center;
+      }
+
+      .typing-caret {
+        display: inline-block;
+        width: 3px;
+        height: 36px;
+        background: var(--acc);
+        margin-left: 3px;
+      }
+
+      .typing-pill {
+        font-family: "GeistMono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: var(--acc-soft);
+        color: var(--acc-dark);
+      }
+
+      /* ===================== PHRASE 5B (NO BROWSER HOOKS) ===================== */
+      .hooks-wrap {
+        position: absolute;
+        inset: 0;
+        padding: 82px 112px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .hooks-h1 {
+        margin: 0;
+        text-align: center;
+        font-size: 64px;
+        font-weight: 700;
+        letter-spacing: -0.038em;
+        color: var(--fg);
+      }
+
+      .hooks-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        height: 700px;
+      }
+
+      .hooks-card {
+        border-radius: 22px;
+        padding: 36px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .hooks-card.bad {
+        background: var(--s1);
+        border: 1.5px solid #d4d4d8;
+      }
+
+      .hooks-card.good {
+        background: var(--s2);
+        border: 2.5px solid var(--acc-dark);
+        box-shadow: 0 26px 64px rgba(34, 48, 63, 0.11);
+      }
+
+      .hooks-card-label {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+
+      .hooks-card.bad .hooks-card-label {
+        color: var(--mut);
+      }
+
+      .hooks-card.good .hooks-card-label {
+        color: var(--acc-dark);
+      }
+
+      .hooks-card-tag {
+        font-family: "GeistMono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 7px 14px;
+        border-radius: 999px;
+      }
+
+      /* ===================== PHRASE 6 (SWISS SCOREBOARD) ===================== */
+      .score-wrap {
+        position: absolute;
+        inset: 0;
+        padding: 104px 180px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .score-h1 {
+        margin: 0;
+        font-size: 62px;
+        font-weight: 700;
+        letter-spacing: -0.038em;
+        color: var(--fg);
+      }
+
+      .bars-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 290px 1fr 120px;
+        align-items: center;
+        gap: 36px;
+        padding: 20px 28px;
+        border-radius: 16px;
+        background: var(--s2);
+        border: 1px solid var(--line);
+      }
+
+      .bar-row.slate-row {
+        background: var(--acc-soft);
+        border-color: rgba(79, 103, 130, 0.36);
+      }
+
+      .bar-row.human-row {
+        background: var(--s2);
+        border-color: rgba(10, 10, 11, 0.24);
+      }
+
+      .bar-name {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--mut);
+      }
+
+      .bar-row.slate-row .bar-name {
+        color: var(--acc-dark);
+      }
+
+      .bar-row.human-row .bar-name {
+        color: var(--fg);
+      }
+
+      .bar-track {
+        height: 22px;
+        border-radius: 999px;
+        background: var(--s1);
+        overflow: hidden;
+      }
+
+      .bar-row.slate-row .bar-track {
+        background: #ffffff;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        width: 0%;
+      }
+
+      .bar-val {
+        text-align: right;
+        font-family: "GeistMono", monospace;
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .score-foot {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--mut);
+      }
+
+      /* ===================== FINALE (35.93 - 40.00) ===================== */
+      .finale-lockup {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        bottom: 84px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .finale-h1 {
+        margin: 0;
+        font-size: 72px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+        color: var(--fg);
+      }
+
+      .finale-h2 {
+        margin: 12px 0 0 0;
+        font-size: 42px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--acc);
+      }
+
+      .finale-cta {
+        margin-top: 32px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 36px;
+        border-radius: 999px;
+        background: var(--acc-dark);
+        color: #ffffff;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        box-shadow: 0 18px 44px rgba(34, 48, 63, 0.24);
+      }
+
+      .finale-cta.chord-hit {
+        box-shadow: 0 24px 58px rgba(34, 48, 63, 0.34);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="film01-16x9"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="40"
+    >
+      <!-- Pure Monochrome + Slate Blue 3D Crest for Finale ONLY -->
+      <canvas id="canvas-crest" class="webgl-layer" data-layout-allow-overflow></canvas>
+
+      <!-- =====================================================================
+           PHRASES 1, 2, 4: THE SIGNATURE MINIMALIST CURSOR CURVES STAGE
+      ====================================================================== -->
+      <section
+        id="curve-stage"
+        class="stage-layer"
+        style="opacity:1;"
+        data-layout-allow-overlap
+      >
+        <div id="curve-stage-inner" class="stage-inner">
+          <div class="curve-topbar">
+            <div class="curve-headline-slot">
+              <p id="curve-sub-p1" class="curve-sub" style="opacity:0;">STRAIGHT · FLAT · ARTIFICIAL</p>
+              <h1 id="h1-p1" class="curve-h1">How bots move.</h1>
+              <h1 id="h1-p2" class="curve-h1" style="opacity:0;">Fake curves still fail.</h1>
+              <h1 id="h1-p4" class="curve-h1" style="opacity:0;">Our engine. Real human.</h1>
+            </div>
+
+            <div class="curve-legend">
+              <div id="leg-linear" class="legend-chip">
+                <span class="dot" style="background:#9B9BA1;"></span>
+                <span>Linear</span>
+              </div>
+              <div id="leg-sine" class="legend-chip">
+                <span class="dot" style="background:#6C6C72;"></span>
+                <span>Sine Curve</span>
+              </div>
+              <div id="leg-jitter" class="legend-chip">
+                <span class="dot" style="background:#6C6C72;"></span>
+                <span>Gaussian Jitter</span>
+              </div>
+              <div id="leg-engine" class="legend-chip slate">
+                <span class="dot" style="background:#4F6782;"></span>
+                <span>Our Engine</span>
+              </div>
+              <div id="leg-human" class="legend-chip obsidian">
+                <span class="dot" style="background:#FFFFFF;"></span>
+                <span>Real Human</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="curve-canvas-card">
+            <div id="p4-question" class="curve-center-question">
+              Can you tell which is human?
+            </div>
+
+            <svg id="cursor-svg" viewBox="0 0 1696 556" width="1696" height="556" fill="none">
+              <defs>
+                <linearGradient id="engineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7A94B0" />
+                  <stop offset="52%" stop-color="#4F6782" />
+                  <stop offset="100%" stop-color="#22303F" />
+                </linearGradient>
+              </defs>
+
+              <!-- Hairline gallery coordinate grid -->
+              <g stroke="#F1F1F3" stroke-width="1">
+                <line x1="0" y1="112" x2="1696" y2="112" />
+                <line x1="0" y1="224" x2="1696" y2="224" />
+                <line x1="0" y1="336" x2="1696" y2="336" />
+                <line x1="0" y1="448" x2="1696" y2="448" />
+                <line x1="212" y1="0" x2="212" y2="556" />
+                <line x1="424" y1="0" x2="424" y2="556" />
+                <line x1="636" y1="0" x2="636" y2="556" />
+                <line x1="848" y1="0" x2="848" y2="556" />
+                <line x1="1060" y1="0" x2="1060" y2="556" />
+                <line x1="1272" y1="0" x2="1272" y2="556" />
+                <line x1="1484" y1="0" x2="1484" y2="556" />
+              </g>
+
+              <!-- Start Circle (Left) -->
+              <g id="node-start">
+                <circle cx="150" cy="340" r="24" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.8" />
+                <circle cx="150" cy="340" r="6" fill="#6C6C72" />
+                <text x="150" y="392" text-anchor="middle" fill="#6C6C72" font-family="GeistMono, monospace" font-size="13" font-weight="600" letter-spacing="1.4">START</text>
+              </g>
+
+              <!-- Target Aperture (Right) -->
+              <g id="node-target">
+                <circle id="target-ring-outer" cx="1546" cy="276" r="44" fill="#EEF2F6" stroke="#C3D0DE" stroke-width="1.8" stroke-dasharray="6 5" />
+                <circle id="target-ring-mid" cx="1546" cy="276" r="22" fill="#FFFFFF" stroke="#4F6782" stroke-width="2.2" />
+                <circle cx="1546" cy="276" r="6" fill="#22303F" />
+                <text x="1546" y="352" text-anchor="middle" fill="#4F6782" font-family="GeistMono, monospace" font-size="13" font-weight="600" letter-spacing="1.4">TARGET</text>
+              </g>
+
+              <!-- 5 Deterministic Trajectories -->
+              <path id="path-linear" stroke="#9B9BA1" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path id="path-sine" stroke="#6C6C72" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path id="path-jitter" stroke="#6C6C72" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path id="path-engine" stroke="url(#engineGrad)" stroke-width="6.5" stroke-linecap="round" fill="none" />
+              <path id="path-human" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" fill="none" />
+
+              <!-- Crisp inline path callouts -->
+              <text id="lbl-linear" x="848" y="344" text-anchor="middle" fill="#6C6C72" font-family="GeistMono, monospace" font-size="14" font-weight="600" opacity="0">LINEAR</text>
+              <text id="lbl-sine" x="848" y="158" text-anchor="middle" fill="#6C6C72" font-family="GeistMono, monospace" font-size="14" font-weight="600" opacity="0">SINE CURVE</text>
+              <text id="lbl-jitter" x="1080" y="454" text-anchor="middle" fill="#6C6C72" font-family="GeistMono, monospace" font-size="14" font-weight="600" opacity="0">GAUSSIAN JITTER</text>
+
+              <!-- Active Pointer Halo + Vector Cursor -->
+              <circle id="active-halo" cx="150" cy="340" r="20" fill="rgba(79,103,130,0.14)" stroke="#4F6782" stroke-width="1.8" opacity="0" />
+              <g id="active-cursor" opacity="0">
+                <path
+                  id="active-cursor-shape"
+                  d="M0 0 L0 30 L7.8 23.5 L13.5 34.5 L18.2 32 L12.5 21 L22.5 21 Z"
+                  fill="#0A0A0B"
+                  stroke="#FFFFFF"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Synchronized Live Speed Profile Strip -->
+          <div class="speed-strip-card">
+            <div class="speed-strip-header">
+              <span class="speed-strip-label">MOVEMENT SPEED PROFILE</span>
+              <span id="speed-strip-note" class="speed-strip-note">Constant velocity · Zero acceleration</span>
+            </div>
+            <svg id="speed-svg" viewBox="0 0 1640 138" width="1640" height="138" fill="none">
+              <rect id="speed-human-band" x="456" y="4" width="368" height="130" rx="8" fill="#EEF2F6" opacity="0" />
+              <line x1="0" y1="126" x2="1640" y2="126" stroke="#ECECEE" stroke-width="1.5" />
+              <line x1="0" y1="68" x2="1640" y2="68" stroke="#F4F4F5" stroke-width="1" />
+              <path id="vel-engine-area" fill="rgba(79,103,130,0.12)" />
+              <path id="vel-linear" stroke="#9B9BA1" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round" />
+              <path id="vel-sine" stroke="#9B9BA1" stroke-width="2.6" stroke-linecap="round" />
+              <path id="vel-jitter" stroke="#6C6C72" stroke-width="2.4" stroke-linejoin="round" />
+              <path id="vel-engine" stroke="#4F6782" stroke-width="4.5" stroke-linecap="round" />
+              <path id="vel-human" stroke="#0A0A0B" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHRASE 3 (12.60s - 16.61s): FULL-BLEED REAL HUMAN HAND ON MOUSE
+      ====================================================================== -->
+      <div id="p3-video-wrap" class="fullbleed-video-wrap" data-layout-allow-overlap>
+        <video
+          id="hand-video"
+          class="clip fullbleed-video"
+          src="assets/clips/sm01_human_hand_mouse_slowmo.mp4"
+          data-start="12.6"
+          data-duration="4.01"
+          data-track-index="1"
+          muted
+          playsinline
+        ></video>
+        <div class="video-bottom-scrim"></div>
+        <h2 id="p3-whisper" class="hand-whisper">Real hands don't move in formulas.</h2>
+      </div>
+
+      <!-- =====================================================================
+           PHRASE 5A (22.52s - 26.22s): FULL-BLEED REAL HUMAN FINGERTIPS TYPING
+      ====================================================================== -->
+      <div id="p5a-video-wrap" class="fullbleed-video-wrap" data-layout-allow-overlap>
+        <video
+          id="keys-video"
+          class="clip fullbleed-video"
+          src="assets/clips/sm03_mechanical_keys_slowmo.mp4"
+          data-start="22.52"
+          data-duration="3.7"
+          data-track-index="2"
+          muted
+          playsinline
+        ></video>
+        <div id="p5a-typing-dock" class="typing-dock">
+          <div class="typing-line">
+            <span id="p5a-typed"></span>
+            <span id="p5a-caret" class="typing-caret"></span>
+          </div>
+          <span class="typing-pill">NATURAL PACE</span>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PHRASE 5B (26.22s - 30.24s): NO BROWSER HOOKS · REAL OS MOUSE
+      ====================================================================== -->
+      <section
+        id="p5b-stage"
+        class="clip stage-layer"
+        data-start="26.22"
+        data-duration="4.02"
+        data-track-index="3"
+      >
+        <div id="p5b-inner" class="stage-inner">
+          <div class="hooks-wrap">
+            <h1 id="p5b-h1" class="hooks-h1">No browser hooks. Real OS mouse.</h1>
+
+            <div class="hooks-grid">
+              <!-- Left: Muted Grey Backdoor Open -->
+              <div id="p5b-card-bad" class="hooks-card bad">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span class="hooks-card-label">Browser backdoor open</span>
+                  <span class="hooks-card-tag" style="background:#E4E4E7; color:#52525B;">DETECTABLE BRIDGE</span>
+                </div>
+
+                <svg viewBox="0 0 700 440" width="700" height="440" fill="none" style="width:100%; height:auto;">
+                  <!-- Muted grey browser outline -->
+                  <rect x="170" y="64" width="466" height="312" rx="18" fill="#FFFFFF" stroke="#9B9BA1" stroke-width="2.5" />
+                  <line x1="170" y1="122" x2="636" y2="122" stroke="#D4D4D8" stroke-width="2" />
+                  <circle cx="204" cy="93" r="6" fill="#D4D4D8" />
+                  <circle cx="226" cy="93" r="6" fill="#D4D4D8" />
+                  <circle cx="248" cy="93" r="6" fill="#D4D4D8" />
+                  <rect x="284" y="81" width="240" height="24" rx="12" fill="#F4F4F5" />
+                  <!-- Plugged dashed debug wire -->
+                  <path id="p5b-bad-wire" d="M24 228 L170 228" stroke="#6C6C72" stroke-width="4" stroke-dasharray="12 8" stroke-linecap="round" />
+                  <rect x="148" y="206" width="44" height="44" rx="10" fill="#2C2C2F" />
+                  <circle cx="170" cy="228" r="7" fill="#FFFFFF" />
+                  <rect x="24" y="182" width="108" height="30" rx="8" fill="#E4E4E7" />
+                  <text x="78" y="202" text-anchor="middle" fill="#52525B" font-family="GeistMono, monospace" font-size="12" font-weight="700">HOOK WIRE</text>
+                  <!-- Fake wireframe bars -->
+                  <rect x="228" y="166" width="210" height="22" rx="6" fill="#F4F4F5" />
+                  <rect x="228" y="206" width="330" height="16" rx="6" fill="#F4F4F5" />
+                  <rect x="228" y="236" width="280" height="16" rx="6" fill="#F4F4F5" />
+                  <rect x="228" y="286" width="150" height="46" rx="10" fill="#ECECEE" stroke="#D4D4D8" stroke-width="1.5" />
+                </svg>
+
+                <div class="mono" style="font-size:15px; color:#6C6C72;">Exposed automation port plugged into browser</div>
+              </div>
+
+              <!-- Right: Clean Normal Browser + Real OS Mouse -->
+              <div id="p5b-card-good" class="hooks-card good">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span class="hooks-card-label">Real OS mouse</span>
+                  <span class="hooks-card-tag" style="background:#EEF2F6; color:#22303F;">ZERO PORTS OPEN</span>
+                </div>
+
+                <svg viewBox="0 0 700 440" width="700" height="440" fill="none" style="width:100%; height:auto;">
+                  <!-- Clean untouched normal browser window -->
+                  <rect x="130" y="64" width="490" height="312" rx="18" fill="#FCFCFC" stroke="#22303F" stroke-width="2.5" />
+                  <line x1="130" y1="122" x2="620" y2="122" stroke="#E4E4E7" stroke-width="2" />
+                  <circle cx="164" cy="93" r="6" fill="#C3D0DE" />
+                  <circle cx="186" cy="93" r="6" fill="#C3D0DE" />
+                  <circle cx="208" cy="93" r="6" fill="#C3D0DE" />
+                  <rect x="246" y="81" width="260" height="24" rx="12" fill="#EEF2F6" />
+                  <rect x="192" y="166" width="230" height="22" rx="6" fill="#EEF2F6" />
+                  <rect x="192" y="206" width="340" height="16" rx="6" fill="#F4F4F5" />
+                  <rect x="192" y="236" width="276" height="16" rx="6" fill="#F4F4F5" />
+                  <!-- Target Button Inside Browser -->
+                  <rect id="p5b-btn" x="412" y="278" width="156" height="54" rx="12" fill="#4F6782" />
+                  <text x="490" y="311" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="600">Continue</text>
+                  <!-- Curved human cursor gliding IN from outside browser! -->
+                  <path id="p5b-mouse-arc" stroke="#4F6782" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                  <circle id="p5b-ripple" cx="490" cy="305" r="16" stroke="#22303F" stroke-width="2.2" fill="rgba(79,103,130,0.14)" opacity="0" />
+                  <g id="p5b-cursor" opacity="0">
+                    <path d="M0 0 L0 30 L7.8 23.5 L13.5 34.5 L18.2 32 L12.5 21 L22.5 21 Z" fill="#0A0A0B" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" />
+                  </g>
+                </svg>
+
+                <div class="mono" style="font-size:15px; color:#4F6782; font-weight:600;">Normal browser · Driven from outside like your hand</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHRASE 6 (30.24s - 35.93s): CLEAN SWISS SCOREBOARD
+      ====================================================================== -->
+      <section
+        id="p6-stage"
+        class="clip stage-layer"
+        data-start="30.24"
+        data-duration="5.69"
+        data-track-index="4"
+      >
+        <div id="p6-inner" class="stage-inner">
+          <div class="score-wrap">
+            <h1 id="p6-h1" class="score-h1">Human motion score.</h1>
+
+            <div class="bars-stack">
+              <div id="row-1" class="bar-row">
+                <div class="bar-name">Linear</div>
+                <div class="bar-track">
+                  <div id="sb-bar-1" class="bar-fill" style="background:#D4D4D8;"></div>
+                </div>
+                <div id="sb-val-1" class="bar-val" style="color:#9B9BA1;">0</div>
+              </div>
+
+              <div id="row-2" class="bar-row">
+                <div class="bar-name">Sine / Jitter</div>
+                <div class="bar-track">
+                  <div id="sb-bar-2" class="bar-fill" style="background:#9B9BA1;"></div>
+                </div>
+                <div id="sb-val-2" class="bar-val" style="color:#6C6C72;">0</div>
+              </div>
+
+              <div id="row-3" class="bar-row slate-row">
+                <div class="bar-name">Our Engine</div>
+                <div class="bar-track">
+                  <div id="sb-bar-3" class="bar-fill" style="background:linear-gradient(90deg, #7A94B0 0%, #4F6782 100%);"></div>
+                </div>
+                <div id="sb-val-3" class="bar-val" style="color:#22303F;">0</div>
+              </div>
+
+              <div id="row-4" class="bar-row human-row">
+                <div class="bar-name">Real Human</div>
+                <div class="bar-track">
+                  <div id="sb-bar-4" class="bar-fill" style="background:#0A0A0B;"></div>
+                </div>
+                <div id="sb-val-4" class="bar-val" style="color:#0A0A0B;">0</div>
+              </div>
+            </div>
+
+            <p id="p6-foot" class="score-foot">Measured against real human data.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           FINALE (35.93s - 40.00s): TUBEAPI CREST + FREE PUBLIC DROP
+      ====================================================================== -->
+      <section
+        id="p7-stage"
+        class="clip stage-layer"
+        data-start="35.93"
+        data-duration="4.07"
+        data-track-index="5"
+      >
+        <div id="p7-inner" class="stage-inner">
+          <div class="finale-lockup">
+            <h1 id="p7-h1" class="finale-h1">Human Mouse Kinematics.</h1>
+            <div id="p7-h2" class="finale-h2">Free. Public.</div>
+            <div id="p7-cta" class="finale-cta">
+              <span class="dot" style="background:#C3D0DE;"></span>
+              <span>Want the full private system? DM me.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module">
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      let resolveReady;
+      window.__hf.buildReady["film01-16x9-v3"] = new Promise((r) => {
+        resolveReady = r;
+      });
+
+      import * as THREE from "./lib/three.module.js";
+      import { computeSigmaLognormalProfile } from "./lib/scene_biomechanics_ribbon.js";
+      import { createScene as createFleet } from "./lib/scene_fleet_constellation.js";
+
+      const W = 1920;
+      const H = 1080;
+
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const clamp01 = (v) => clamp(v, 0, 1);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Single Finale 3D Crest (Pure Monochrome + Slate Blue)
+      const crestCanvas = document.getElementById("canvas-crest");
+      const crestScene = createFleet(THREE, crestCanvas, W, H, {
+        theme: "light",
+        mode: "monolith_only",
+        emblem: "tubeapi_crest",
+        duration: 4.07,
+        cameraOffset: [0, -0.92, 3.85],
+      });
+
+      // Exact geometry for the 1696x556 cursor stage
+      const X0 = 150;
+      const Y0 = 340;
+      const X1 = 1546;
+      const Y1 = 276;
+      const SAMPLES = 180;
+
+      // Speed SVG geometry (1640x138)
+      const SX0 = 28;
+      const SX1 = 1612;
+      const SYBase = 124;
+      const SYPeak = 18;
+
+      // 1. Linear Bot
+      const linPts = [];
+      const linVel = [];
+      for (let i = 0; i <= SAMPLES; i++) {
+        const u = i / SAMPLES;
+        linPts.push({ x: lerp(X0, X1, u), y: lerp(Y0, Y1, u) });
+        const v = u < 0.03 || u > 0.97 ? 0.02 : 0.44;
+        linVel.push({ x: lerp(SX0, SX1, u), y: lerp(SYBase, SYPeak, v) });
+      }
+
+      // 2. Sine Curve Bot (overly symmetrical textbook arc)
+      const sinePts = [];
+      const sineVel = [];
+      for (let i = 0; i <= SAMPLES; i++) {
+        const u = i / SAMPLES;
+        const arc = -Math.sin(u * Math.PI) * 145;
+        sinePts.push({ x: lerp(X0, X1, u), y: lerp(Y0, Y1, u) + arc });
+        const v = 0.04 + Math.sin(u * Math.PI) * 0.56;
+        sineVel.push({ x: lerp(SX0, SX1, u), y: lerp(SYBase, SYPeak, v) });
+      }
+
+      // 3. Gaussian Jitter Bot (artificial noisy wobble)
+      const rngJ = mulberry32(44109);
+      const jitPts = [];
+      const jitVel = [];
+      for (let i = 0; i <= SAMPLES; i++) {
+        const u = i / SAMPLES;
+        const env = Math.sin(u * Math.PI);
+        const wobble =
+          (Math.sin(u * Math.PI * 19) * 26 + (rngJ() - 0.5) * 44) * env;
+        const bend = Math.sin(u * Math.PI) * 78;
+        jitPts.push({ x: lerp(X0, X1, u), y: lerp(Y0, Y1, u) + bend + wobble });
+        const v =
+          (0.28 +
+            0.24 * Math.abs(Math.sin(u * Math.PI * 14)) +
+            0.22 * rngJ()) *
+          env;
+        jitVel.push({ x: lerp(SX0, SX1, u), y: lerp(SYBase, SYPeak, clamp01(v)) });
+      }
+
+      // 4. Our Engine (classic right-skewed human bell curve peaking at u = 0.39 + tiny corrective settle!)
+      function evalHumanBell(u, peakAt, bumpAt, bumpAmp) {
+        if (u <= 0.002 || u >= 0.998) return 0.01;
+        const primary =
+          Math.exp(-0.5 * Math.pow((Math.log(u + 0.04) - Math.log(peakAt + 0.04)) / 0.44, 2)) /
+          (u + 0.14);
+        const normPeak =
+          Math.exp(0) / (peakAt + 0.14);
+        const v1 = primary / normPeak;
+        const v2 = bumpAmp * Math.exp(-0.5 * Math.pow((u - bumpAt) / 0.075, 2));
+        return clamp01((v1 * 0.92 + v2) * Math.sin(clamp01(u) * Math.PI) ** 0.35);
+      }
+
+      const engineRaw = computeSigmaLognormalProfile(SAMPLES, {
+        seed: 92419,
+        tremorAmp: 0.012,
+      });
+      const engPts = [];
+      const engVel = [];
+      let engS = 0;
+      const engRawV = [];
+      for (let i = 0; i <= SAMPLES; i++) {
+        const u = i / SAMPLES;
+        const v = evalHumanBell(u, 0.385, 0.78, 0.12);
+        engRawV.push(v);
+        if (i > 0) engS += 0.5 * (engRawV[i - 1] + v) * (1 / SAMPLES);
+      }
+      let engAcc = 0;
+      for (let i = 0; i <= SAMPLES; i++) {
+        const u = i / SAMPLES;
+        if (i > 0) engAcc += 0.5 * (engRawV[i - 1] + engRawV[i]) * (1 / SAMPLES);
+        const prog = clamp01(engAcc / Math.max(1e-5, engS));
+        const x = lerp(X0, X1, prog);
+        const bow = -Math.sin(prog * Math.PI) * 116;
+        const micro = engineRaw[i].tremor * 220;
+        const y = lerp(Y0, Y1, prog) + bow + micro;
+        engPts.push({ x, y });
+        engVel.push({ x: lerp(SX0, SX1, u), y: lerp(SYBase, SYPeak, engRawV[i]) });
+      }
+
+      // 5. Real Human (overlapping directly on Our Engine — visually indistinguishable!)
+      const humanRaw = computeSigmaLognormalProfile(SAMPLES, {
+        seed: 92488,
+        tremorAmp: 0.015,
+      });
+      const humPts = [];
+      const humVel = [];
+      let humS = 0;
+      const humRawV = [];
+      for (let i = 0; i <= SAMPLES; i++) {
+        const u = i / SAMPLES;
+        const v = evalHumanBell(u, 0.395, 0.79, 0.135);
+        humRawV.push(v);
+        if (i > 0) humS += 0.5 * (humRawV[i - 1] + v) * (1 / SAMPLES);
+      }
+      let humAcc = 0;
+      for (let i = 0; i <= SAMPLES; i++) {
+        const u = i / SAMPLES;
+        if (i > 0) humAcc += 0.5 * (humRawV[i - 1] + humRawV[i]) * (1 / SAMPLES);
+        const prog = clamp01(humAcc / Math.max(1e-5, humS));
+        const x = lerp(X0, X1, prog);
+        const bow =
+          -Math.sin(prog * Math.PI) * 119 +
+          Math.sin(prog * Math.PI * 2.1) * 3.2;
+        const micro = humanRaw[i].tremor * 210;
+        const y = lerp(Y0, Y1, prog) + bow + micro;
+        humPts.push({ x, y });
+        humVel.push({ x: lerp(SX0, SX1, u), y: lerp(SYBase, SYPeak, humRawV[i]) });
+      }
+
+      function slicePath(pts, frac) {
+        const f = clamp01(frac);
+        if (f <= 0.001) return { d: "", tip: pts[0] };
+        const n = Math.max(2, Math.floor(f * (pts.length - 1)) + 1);
+        let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 1; i < n; i++) {
+          d += ` L ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`;
+        }
+        return { d, tip: pts[n - 1] };
+      }
+
+      // Phrase 5A deterministic natural human typing + quick Backspace typo fix
+      // "Real typing rhythm." (22.75s -> 25.55s)
+      const p5aTyping = [
+        [22.78, "R"],
+        [22.90, "Re"],
+        [23.01, "Rea"],
+        [23.11, "Real"],
+        [23.22, "Real "],
+        [23.33, "Real t"],
+        [23.44, "Real ty"],
+        [23.56, "Real typ"],
+        [23.67, "Real typi"],
+        [23.77, "Real typig"], // tiny typo!
+        [23.87, "Real typign"], // tiny typo!
+        [24.06, "Real typig"], // Backspace 1
+        [24.16, "Real typi"], // Backspace 2
+        [24.28, "Real typin"],
+        [24.38, "Real typing"],
+        [24.49, "Real typing "],
+        [24.61, "Real typing r"],
+        [24.72, "Real typing rh"],
+        [24.83, "Real typing rhy"],
+        [24.94, "Real typing rhyt"],
+        [25.04, "Real typing rhyth"],
+        [25.14, "Real typing rhythm"],
+        [25.26, "Real typing rhythm."],
+      ];
+
+      // Phrase 5B real OS mouse arc gliding from outside browser -> Continue button (490, 305)
+      const osArc = [];
+      for (let i = 0; i <= 80; i++) {
+        const u = i / 80;
+        const s = easeInOutCubic(u);
+        const x = lerp(22, 490, s);
+        const y = lerp(375, 305, s) - Math.sin(s * Math.PI) * 95;
+        osArc.push({ x, y });
+      }
+
+      // DOM Handles
+      const elCurveStage = document.getElementById("curve-stage");
+      const elPathLin = document.getElementById("path-linear");
+      const elPathSin = document.getElementById("path-sine");
+      const elPathJit = document.getElementById("path-jitter");
+      const elPathEng = document.getElementById("path-engine");
+      const elPathHum = document.getElementById("path-human");
+
+      const elVelLin = document.getElementById("vel-linear");
+      const elVelSin = document.getElementById("vel-sine");
+      const elVelJit = document.getElementById("vel-jitter");
+      const elVelEng = document.getElementById("vel-engine");
+      const elVelEngArea = document.getElementById("vel-engine-area");
+      const elVelHum = document.getElementById("vel-human");
+      const elSpeedBand = document.getElementById("speed-human-band");
+      const elSpeedNote = document.getElementById("speed-strip-note");
+
+      const elLblLin = document.getElementById("lbl-linear");
+      const elLblSin = document.getElementById("lbl-sine");
+      const elLblJit = document.getElementById("lbl-jitter");
+
+      const elCursorG = document.getElementById("active-cursor");
+      const elCursorShape = document.getElementById("active-cursor-shape");
+      const elHalo = document.getElementById("active-halo");
+      const elTargetOuter = document.getElementById("target-ring-outer");
+
+      const elP5aTyped = document.getElementById("p5a-typed");
+      const elP5aCaret = document.getElementById("p5a-caret");
+      const elP5bArc = document.getElementById("p5b-mouse-arc");
+      const elP5bCursor = document.getElementById("p5b-cursor");
+      const elP5bRipple = document.getElementById("p5b-ripple");
+      const elP5bBtn = document.getElementById("p5b-btn");
+
+      const elBar1 = document.getElementById("sb-bar-1");
+      const elBar2 = document.getElementById("sb-bar-2");
+      const elBar3 = document.getElementById("sb-bar-3");
+      const elBar4 = document.getElementById("sb-bar-4");
+      const elVal1 = document.getElementById("sb-val-1");
+      const elVal2 = document.getElementById("sb-val-2");
+      const elVal3 = document.getElementById("sb-val-3");
+      const elVal4 = document.getElementById("sb-val-4");
+
+      const elFinaleCta = document.getElementById("p7-cta");
+
+      function renderDeterministicAt(rawT) {
+        const t = Number.isFinite(rawT) ? clamp(rawT, 0, 40) : 0;
+
+        // Subtle 3/4 waltz pulse synced to Boccherini ~0.65s beat (92.3 BPM)
+        const waltzBreath = 0.5 + 0.5 * Math.sin(((t - 0.23) / 1.95) * Math.PI * 2);
+
+        // Finale 3D Crest visibility (35.93s - 40.00s)
+        const showCrest = t >= 35.93;
+        crestCanvas.style.opacity = showCrest
+          ? String(clamp01((t - 35.93) / 0.45))
+          : "0";
+        if (showCrest) {
+          crestScene.renderAt(t - 35.93);
+        }
+
+        // Main Cursor Stage visibility: Phrases 1 & 2 (0 -> 12.60) and Phrase 4 (16.61 -> 22.52)
+        const stageVis =
+          t < 12.6
+            ? 1 - clamp01((t - 12.22) / 0.38)
+            : t >= 16.61 && t < 22.52
+              ? clamp01((t - 16.61) / 0.34) * (1 - clamp01((t - 22.18) / 0.34))
+              : 0;
+        elCurveStage.style.opacity = String(stageVis);
+
+        // Target subtle musical waltz breath
+        elTargetOuter.setAttribute("r", (42 + waltzBreath * 4.5).toFixed(1));
+
+        // Collapse bot legend pills cleanly during Phrase 4 so Our Engine + Real Human align flush right
+        const showBotLegends = t < 13.0;
+        document.getElementById("leg-linear").style.display = showBotLegends ? "inline-flex" : "none";
+        document.getElementById("leg-sine").style.display = showBotLegends ? "inline-flex" : "none";
+        document.getElementById("leg-jitter").style.display = showBotLegends ? "inline-flex" : "none";
+        document.getElementById("leg-engine").style.display = showBotLegends ? "none" : "inline-flex";
+        document.getElementById("leg-human").style.display = showBotLegends ? "none" : "inline-flex";
+
+        // ---- PHRASES 1, 2, 4 CURVE DRAWING ----
+        if (stageVis > 0.001) {
+          const linU = clamp01((t - 1.85) / 2.61); // 1.85 -> 4.46
+          const sinU = clamp01((t - 7.1) / 2.1); // 7.10 -> 9.20
+          const jitU = clamp01((t - 9.37) / 2.5); // 9.37 -> 11.87
+          const engU = clamp01((t - 16.61) / 2.42); // 16.61 -> 19.03
+          const humU = clamp01((t - 19.23) / 1.9); // 19.23 -> 21.13
+
+          const pLin = slicePath(linPts, linU);
+          const pSin = slicePath(sinePts, sinU);
+          const pJit = slicePath(jitPts, jitU);
+          const pEng = slicePath(engPts, engU);
+          const pHum = slicePath(humPts, humU);
+
+          elPathLin.setAttribute("d", pLin.d);
+          elPathSin.setAttribute("d", pSin.d);
+          elPathJit.setAttribute("d", pJit.d);
+          elPathEng.setAttribute("d", pEng.d);
+          elPathHum.setAttribute("d", pHum.d);
+
+          // Ghost older bot paths cleanly into light neutral grey
+          const inP4 = t >= 16.5;
+          elPathLin.setAttribute("opacity", inP4 ? "0.22" : t >= 7.1 ? "0.38" : "1");
+          elPathSin.setAttribute("opacity", inP4 ? "0.22" : t >= 9.37 ? "0.45" : "1");
+          elPathJit.setAttribute("opacity", inP4 ? "0.22" : "1");
+          elPathEng.setAttribute("opacity", inP4 ? "1" : "0");
+          elPathHum.setAttribute("opacity", t >= 19.23 ? "1" : "0");
+
+          // Subtle inline labels
+          elLblLin.setAttribute("opacity", t >= 2.8 && t < 12.6 ? (t >= 7.1 ? "0.4" : "1") : "0");
+          elLblSin.setAttribute("opacity", t >= 7.9 && t < 12.6 ? (t >= 9.37 ? "0.45" : "1") : "0");
+          elLblJit.setAttribute("opacity", t >= 10.3 && t < 12.6 ? "1" : "0");
+
+          // Speed profile curves
+          const vLin = slicePath(linVel, t < 16.5 ? linU : 0);
+          const vSin = slicePath(sineVel, t >= 7.1 && t < 16.5 ? sinU : 0);
+          const vJit = slicePath(jitVel, t >= 9.37 && t < 16.5 ? jitU : 0);
+          const vEng = slicePath(engVel, engU);
+          const vHum = slicePath(humVel, humU);
+
+          elVelLin.setAttribute("d", vLin.d);
+          elVelLin.setAttribute("opacity", t >= 7.1 ? "0.35" : "1");
+          elVelSin.setAttribute("d", vSin.d);
+          elVelSin.setAttribute("opacity", t >= 9.37 ? "0.4" : "1");
+          elVelJit.setAttribute("d", vJit.d);
+          elVelEng.setAttribute("d", inP4 ? vEng.d : "");
+          elVelEngArea.setAttribute(
+            "d",
+            inP4 && vEng.d
+              ? `${vEng.d} L ${vEng.tip.x.toFixed(1)} ${SYBase} L ${SX0} ${SYBase} Z`
+              : ""
+          );
+          elVelHum.setAttribute("d", t >= 19.23 ? vHum.d : "");
+          elSpeedBand.setAttribute("opacity", inP4 ? "1" : "0");
+
+          if (t < 7.1) {
+            elSpeedNote.textContent = "Flat speed · Robotic straight line";
+          } else if (t < 9.37) {
+            elSpeedNote.textContent = "Textbook symmetry · Still artificial";
+          } else if (t < 16.5) {
+            elSpeedNote.textContent = "Artificial jitter · Spiky synthetic noise";
+          } else if (t < 19.23) {
+            elSpeedNote.textContent = "Our Engine · Natural launch, arc, and braking";
+          } else {
+            elSpeedNote.textContent = "Our Engine vs. Real Human · Nearly identical";
+          }
+
+          // Active cursor placement & color
+          let tip = null;
+          let isSlate = false;
+          let isObsidian = false;
+          if (t >= 1.85 && t < 6.8) {
+            tip = pLin.tip;
+          } else if (t >= 7.1 && t < 9.37) {
+            tip = pSin.tip;
+          } else if (t >= 9.37 && t < 12.6) {
+            tip = pJit.tip;
+          } else if (t >= 16.61 && t < 19.23) {
+            tip = pEng.tip;
+            isSlate = true;
+          } else if (t >= 19.23 && t < 22.52) {
+            tip = pHum.tip;
+            isObsidian = true;
+          }
+
+          if (tip) {
+            elCursorG.setAttribute("opacity", "1");
+            elCursorG.setAttribute("transform", `translate(${tip.x.toFixed(1)}, ${tip.y.toFixed(1)})`);
+            elCursorShape.setAttribute(
+              "fill",
+              isObsidian ? "#0A0A0B" : isSlate ? "#22303F" : "#6C6C72"
+            );
+            elHalo.setAttribute("opacity", isSlate || isObsidian ? "1" : "0");
+            elHalo.setAttribute("cx", tip.x.toFixed(1));
+            elHalo.setAttribute("cy", tip.y.toFixed(1));
+            elHalo.setAttribute("r", (18 + waltzBreath * 6).toFixed(1));
+          } else {
+            elCursorG.setAttribute("opacity", "0");
+            elHalo.setAttribute("opacity", "0");
+          }
+        }
+
+        // ---- PHRASE 5A TYPING RHYTHM (22.52 - 26.22) ----
+        if (t >= 22.4 && t <= 26.35) {
+          let typed = "";
+          for (let i = 0; i < p5aTyping.length; i++) {
+            if (t >= p5aTyping[i][0]) typed = p5aTyping[i][1];
+          }
+          elP5aTyped.textContent = typed;
+          elP5aCaret.style.opacity = Math.floor(t * 2.5) % 2 === 0 ? "1" : "0";
+        }
+
+        // ---- PHRASE 5B CLEAN OS MOUSE GLIDING IN (26.22 - 30.24) ----
+        if (t >= 26.2 && t <= 30.3) {
+          const mU = clamp01((t - 26.85) / 1.95); // 26.85 -> 28.80
+          const res = slicePath(osArc, mU);
+          elP5bArc.setAttribute("d", res.d);
+          if (mU > 0.01) {
+            elP5bCursor.setAttribute("opacity", "1");
+            elP5bCursor.setAttribute(
+              "transform",
+              `translate(${res.tip.x.toFixed(1)}, ${res.tip.y.toFixed(1)})`
+            );
+          } else {
+            elP5bCursor.setAttribute("opacity", "0");
+          }
+          if (t >= 28.8) {
+            const rU = clamp01((t - 28.8) / 0.75);
+            elP5bRipple.setAttribute("opacity", (1 - rU).toFixed(2));
+            elP5bRipple.setAttribute("r", (14 + rU * 34).toFixed(1));
+            elP5bBtn.setAttribute("fill", "#22303F");
+          } else {
+            elP5bRipple.setAttribute("opacity", "0");
+            elP5bBtn.setAttribute("fill", "#4F6782");
+          }
+        }
+
+        // ---- PHRASE 6 SWISS SCOREBOARD RISING ON 3/4 DOWNBEATS (30.24 - 35.93) ----
+        if (t >= 30.2 && t <= 36.0) {
+          const u1 = easeOutCubic(clamp01((t - 30.28) / 0.85));
+          const u2 = easeOutCubic(clamp01((t - 30.95) / 0.95));
+          const u3 = easeOutCubic(clamp01((t - 31.65) / 1.05));
+          const u4 = easeOutCubic(clamp01((t - 32.35) / 1.05));
+
+          const v1 = Math.round(19 * u1);
+          const v2 = Math.round(47 * u2);
+          const v3 = Math.round(94 * u3);
+          const v4 = Math.round(95 * u4);
+
+          elBar1.style.width = `${v1}%`;
+          elBar2.style.width = `${v2}%`;
+          elBar3.style.width = `${v3}%`;
+          elBar4.style.width = `${v4}%`;
+
+          elVal1.textContent = String(v1);
+          elVal2.textContent = String(v2);
+          elVal3.textContent = String(v3);
+          elVal4.textContent = String(v4);
+        }
+
+        // ---- FINALE FINAL CHORD PUNCTUATION (38.81s) ----
+        elFinaleCta.classList.toggle("chord-hit", t >= 38.81);
+      }
+
+      // Master Paused GSAP Timeline synced to Boccherini's EXACT 3/4 downbeats!
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => renderDeterministicAt(tl.time()),
+      });
+
+      // Phrase 1 (0.00 - 7.10): 0.23, 1.85, 3.82
+      tl.fromTo("#h1-p1", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.23);
+      tl.fromTo("#leg-linear", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 1.85);
+      tl.fromTo("#curve-sub-p1", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power2.out" }, 3.82);
+
+      // Phrase 2 (7.10 - 12.60): 7.10, 9.37
+      tl.to(["#h1-p1", "#curve-sub-p1"], { y: -12, opacity: 0, duration: 0.35, ease: "power2.in" }, 6.85);
+      tl.fromTo("#h1-p2", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 7.1);
+      tl.fromTo("#leg-sine", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 7.1);
+      tl.fromTo("#leg-jitter", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 9.37);
+      tl.to(["#h1-p2", "#leg-linear", "#leg-sine", "#leg-jitter"], { opacity: 0, duration: 0.34, ease: "power2.in" }, 12.25);
+
+      // Phrase 3 (12.60 - 16.61): Full-bleed slow-mo real hand
+      tl.fromTo("#p3-video-wrap", { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "power2.out" }, 12.6);
+      tl.fromTo("#p3-whisper", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 13.05);
+      tl.to("#p3-video-wrap", { opacity: 0, duration: 0.36, ease: "power2.in" }, 16.25);
+
+      // Phrase 4 (16.61 - 22.52): 16.61 Our Engine -> 19.23 Real Human -> 21.21 Question
+      tl.fromTo("#h1-p4", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 16.61);
+      tl.fromTo("#leg-engine", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 16.61);
+      tl.fromTo("#leg-human", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 19.23);
+      tl.fromTo("#p4-question", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 20.78);
+      tl.to(["#h1-p4", "#leg-engine", "#leg-human", "#p4-question"], { opacity: 0, duration: 0.32, ease: "power2.in" }, 22.18);
+
+      // Phrase 5A (22.52 - 26.22): Full-bleed slow-mo mechanical keys + sleek typing strip
+      tl.fromTo("#p5a-video-wrap", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 22.52);
+      tl.fromTo("#p5a-typing-dock", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 22.72);
+      tl.to("#p5a-video-wrap", { opacity: 0, duration: 0.36, ease: "power2.in" }, 25.86);
+
+      // Phrase 5B (26.22 - 30.24): No browser hooks · Real OS mouse
+      tl.fromTo("#p5b-inner", { opacity: 0 }, { opacity: 1, duration: 0.36, ease: "power2.out" }, 26.22);
+      tl.fromTo("#p5b-h1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 26.28);
+      tl.fromTo("#p5b-card-bad", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 26.42);
+      tl.fromTo("#p5b-card-good", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 26.68);
+      tl.to("#p5b-inner", { opacity: 0, duration: 0.34, ease: "power2.in" }, 29.88);
+
+      // Phrase 6 (30.24 - 35.93): Swiss scoreboard rising on 3/4 downbeats
+      tl.fromTo("#p6-inner", { opacity: 0 }, { opacity: 1, duration: 0.36, ease: "power2.out" }, 30.24);
+      tl.fromTo("#p6-h1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 30.24);
+      tl.fromTo("#row-1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 30.32);
+      tl.fromTo("#row-2", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 31.1);
+      tl.fromTo("#row-3", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, 32.05);
+      tl.fromTo("#row-4", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, 32.71);
+      tl.fromTo("#p6-foot", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 33.15);
+      tl.to("#p6-inner", { opacity: 0, duration: 0.34, ease: "power2.in" }, 35.58);
+
+      // Finale (35.93 - 40.00): Lands squarely on final chord 38.81-38.95s!
+      tl.fromTo("#p7-inner", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 35.93);
+      tl.fromTo("#p7-h1", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.58, ease: "power3.out" }, 36.35);
+      tl.fromTo("#p7-h2", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 37.2);
+      tl.fromTo("#p7-cta", { y: 18, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.52, ease: "power3.out" }, 38.15);
+      tl.fromTo("#p7-cta", { scale: 1 }, { scale: 1.03, duration: 0.16, ease: "power2.out", immediateRender: false }, 38.81);
+      tl.to("#p7-cta", { scale: 1, duration: 0.38, ease: "power2.out" }, 38.97);
+      tl.set("#p7-inner", { opacity: 1 }, 40.0);
+
+      window.__timelines["film01-16x9"] = tl;
+
+      window.addEventListener("hf-seek", (event) => {
+        renderDeterministicAt(event.detail?.time ?? 0);
+      });
+
+      renderDeterministicAt(window.__hfThreeTime || 0);
+      resolveReady();
+    </script>
+  </body>
+</html>

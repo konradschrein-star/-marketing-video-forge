@@ -1,0 +1,20 @@
+[
+  { "time_s": 0.15, "sfx_name": "sfx_whoosh_deep", "gain_db": -7.0 },
+  { "time_s": 1.80, "sfx_name": "sfx_error_glitch", "gain_db": -4.5 },
+  { "time_s": 2.834, "sfx_name": "sfx_ui_toggle_lock", "gain_db": -3.0 },
+
+  { "time_s": 6.20, "sfx_name": "sfx_whoosh_deep", "gain_db": -6.5 },
+  { "time_s": 6.92, "sfx_name": "sfx_ui_click_crisp", "gain_db": -6.0 },
+  { "time_s": 8.084, "sfx_name": "sfx_error_glitch", "gain_db": -3.5 },
+
+  { "time_s": 9.20, "sfx_name": "sfx_whoosh_deep", "gain_db": -5.5 },
+  { "time_s": 11.45, "sfx_name": "sfx_scan_lock", "gain_db": -4.5 },
+  { "time_s": 12.484, "sfx_name": "sfx_ui_click_crisp", "gain_db": -3.5 },
+
+  { "time_s": 13.52, "sfx_name": "sfx_whoosh_deep", "gain_db": -6.5 },
+  { "time_s": 14.12, "sfx_name": "sfx_scan_lock", "gain_db": -5.0 },
+  { "time_s": 15.834, "sfx_name": "sfx_verify_chime", "gain_db": -3.5 },
+
+  { "time_s": 17.85, "sfx_name": "sfx_riser_payoff", "gain_db": -6.5 },
+  { "time_s": 19.584, "sfx_name": "sfx_verify_chime", "gain_db": -3.5 }
+]

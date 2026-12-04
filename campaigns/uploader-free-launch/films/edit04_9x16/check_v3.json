@@ -1,0 +1,989 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 21,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 576 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 19 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-open-1\"> is a timeline element that contains nested <div id=\"shout-1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-open-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-open-1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-open-2\"> is a timeline element that contains nested <div id=\"shout-2\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-open-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-open-2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k01\"> is a timeline element that contains nested <h1 id=\"k01-txt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k01",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k01\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k02\"> is a timeline element that contains nested <h1 id=\"k02-txt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k02",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k02\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k04\"> is a timeline element that contains nested <div id=\"k04-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k04",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k04\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k05\"> is a timeline element that contains nested <div id=\"k05-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k05",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k05\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k06\"> is a timeline element that contains nested <div id=\"k06-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k06",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k06\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k07\"> is a timeline element that contains nested <div id=\"k07-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k07",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k07\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k08\"> is a timeline element that contains nested <div id=\"k08-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k08",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k08\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k09\"> is a timeline element that contains nested <div id=\"k09-num\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k09",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k09\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k11\"> is a timeline element that contains nested <h1 id=\"k11-txt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k11",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k12\"> is a timeline element that contains nested <div id=\"k12-txt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k12",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k14\"> is a timeline element that contains nested <div id=\"k14-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k14",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k14\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k15\"> is a timeline element that contains nested <h1 id=\"k15-txt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k15",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k15\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k16\"> is a timeline element that contains nested <h1 id=\"k16-txt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k16",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k16\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k18\"> is a timeline element that contains nested <div id=\"k18-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k18",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k18\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k19\"> is a timeline element that contains nested <h1 id=\"k19-txt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k19",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k19\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-k20\"> is a timeline element that contains nested <h1 id=\"k20-txt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-k20",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-k20\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"plate-closer\"> is a timeline element that contains nested <div id=\"closer-stack\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#plate-closer",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"plate-closer\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.WebGLProgram: Program Info Log: (221,91-147): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "edit04-v3-9x16",
+          "data-start": "0",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-duration": "15.15",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:54158/lib/three.module.js",
+        "line": 6
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#sw-2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 293.18,
+          "y": 777.19,
+          "width": 493.64,
+          "height": 196.59
+        },
+        "time": 0.842,
+        "rect": {
+          "left": 293.18,
+          "top": 777.19,
+          "right": 786.82,
+          "bottom": 973.78,
+          "width": 493.64,
+          "height": 196.59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DOING",
+        "message": "<span> \"DOING\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.842,
+        "lastSeen": 0.842,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.842
+        ]
+      },
+      {
+        "selector": "#k01-txt",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 231.47,
+          "y": 774.98,
+          "width": 617.06,
+          "height": 201
+        },
+        "time": 2.525,
+        "rect": {
+          "left": 231.47,
+          "top": 774.98,
+          "right": 848.53,
+          "bottom": 975.98,
+          "width": 617.06,
+          "height": 201
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HUMAN",
+        "message": "<h1> \"HUMAN\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.525,
+        "lastSeen": 2.525,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.525
+        ]
+      },
+      {
+        "selector": "#k09-num",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 153.66,
+          "y": 760.42,
+          "width": 772.66,
+          "height": 231.05
+        },
+        "time": 5.892,
+        "rect": {
+          "left": 153.66,
+          "top": 760.42,
+          "right": 926.32,
+          "bottom": 991.47,
+          "width": 772.66,
+          "height": 231.05
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "94 / 100",
+        "message": "<div> \"94 / 100\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.892,
+        "lastSeen": 5.892,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.892
+        ]
+      },
+      {
+        "selector": "#k12-txt",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 243.59,
+          "y": 824,
+          "width": 592.82,
+          "height": 104
+        },
+        "time": 7.575,
+        "rect": {
+          "left": 243.59,
+          "top": 824,
+          "right": 836.41,
+          "bottom": 928,
+          "width": 592.82,
+          "height": 104
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "cdp_ports: []",
+        "message": "<div> \"cdp_ports: []\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.575,
+        "lastSeen": 7.575,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.575
+        ]
+      },
+      {
+        "selector": "#k15-txt > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 271.97,
+          "y": 856,
+          "width": 536.06,
+          "height": 172
+        },
+        "time": 9.258,
+        "rect": {
+          "left": 271.97,
+          "top": 856,
+          "right": 808.03,
+          "bottom": 1028,
+          "width": 536.06,
+          "height": 172
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MOUSE.",
+        "message": "<span> \"MOUSE.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.258,
+        "lastSeen": 9.258,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.258
+        ]
+      },
+      {
+        "selector": "h1.closer-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 280.66,
+          "y": 1259.84,
+          "width": 518.67,
+          "height": 111
+        },
+        "time": 14.308,
+        "rect": {
+          "left": 280.66,
+          "top": 1259.84,
+          "right": 799.33,
+          "bottom": 1370.84,
+          "width": 518.67,
+          "height": 111
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Free. Public.",
+        "message": "<h1> \"Free. Public.\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.308,
+        "lastSeen": 14.308,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.308
+        ]
+      },
+      {
+        "selector": "#closer-cta",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 385.29,
+          "y": 1412.79,
+          "width": 309.41,
+          "height": 39.42
+        },
+        "time": 14.308,
+        "rect": {
+          "left": 385.29,
+          "top": 1412.79,
+          "right": 694.7,
+          "bottom": 1452.21,
+          "width": 309.41,
+          "height": 39.42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Want more? DM me.",
+        "message": "<div> \"Want more? DM me.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.308,
+        "lastSeen": 14.308,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.308
+        ]
+      }
+    ],
+    "duration": 15.15,
+    "samples": [
+      0.842,
+      2.525,
+      4.208,
+      5.892,
+      7.575,
+      9.258,
+      10.942,
+      12.625,
+      14.308
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 7,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.842,
+      4.208,
+      7.575,
+      10.942,
+      14.308
+    ],
+    "checked": 9,
+    "passed": 9
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 15 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"IT!\" (1 word) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "IT!",
+        "selector": "#sw-3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 416.89,
+          "y": 904.71,
+          "width": 246.24,
+          "height": 249.51999999999998
+        },
+        "time": 0.668,
+        "words": 1,
+        "seconds": 0.333,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 0.373,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.497,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.621,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.745,
+            "opacity": 1,
+            "heightPx": 250
+          },
+          {
+            "time": 0.869,
+            "opacity": 1,
+            "heightPx": 206
+          },
+          {
+            "time": 0.993,
+            "opacity": 1,
+            "heightPx": 206
+          },
+          {
+            "time": 1.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.366,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"OURS\" (1 word) is on screen 0.03 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "OURS",
+        "selector": "span.ov-pill-slate",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 413.73,
+          "y": 514.39,
+          "width": 63.420000000000016,
+          "height": 30.57000000000005
+        },
+        "time": 5.441,
+        "words": 1,
+        "seconds": 0.031,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 5.091,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.216,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.34,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.464,
+            "opacity": 0.54,
+            "heightPx": 31
+          },
+          {
+            "time": 5.588,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 5.712,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 5.836,
+            "opacity": 1,
+            "heightPx": 28
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"REAL HUMAN\" (2 words) is on screen 0.03 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "REAL HUMAN",
+        "selector": "span.ov-pill-ink",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 549.21,
+          "y": 514.39,
+          "width": 158.52999999999997,
+          "height": 30.57000000000005
+        },
+        "time": 5.441,
+        "words": 2,
+        "seconds": 0.031,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 5.091,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.216,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.34,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.464,
+            "opacity": 0.54,
+            "heightPx": 31
+          },
+          {
+            "time": 5.588,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 5.712,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 5.836,
+            "opacity": 1,
+            "heightPx": 28
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"na\" (1 word) is on screen 0.27 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "na",
+        "selector": "#tb-typo",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 281.45,
+          "y": 839.5,
+          "width": 64.96999999999997,
+          "height": 73
+        },
+        "time": 8.336,
+        "words": 1,
+        "seconds": 0.272,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 8.072,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.196,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.32,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.444,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 8.568,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 8.693,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.817,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.941,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.12400000000000055,
+    "samples": 122
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "a84b0589-4a89-4a45-8eff-58f4469860cf",
+    "revision": "2703238c-e4b3-4cdf-9a7e-948336532a4d",
+    "report": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit04_9x16\\.hyperframes\\artifacts\\checks\\a84b0589-4a89-4a45-8eff-58f4469860cf.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.11",
+    "latestVersion": "0.10.11",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-03T23:16:13.152Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}

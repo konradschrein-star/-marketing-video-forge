@@ -1,0 +1,252 @@
+{
+  "sfx_count": 12,
+  "bed_count": 5,
+  "all_sfx_qc_pass": true,
+  "all_beds_qc_pass": true,
+  "sfx": {
+    "sfx_glass_shatter_impact.wav": {
+      "duration_s": 1.75,
+      "rms_dbfs": -20.47,
+      "sample_peak_dbfs": -3.5,
+      "t0_15ms_peak": 0.000183,
+      "integrated_lufs": -19.24,
+      "true_peak_dbtp": -3.29,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_whoosh_deep.wav": {
+      "duration_s": 1.15,
+      "rms_dbfs": -20.33,
+      "sample_peak_dbfs": -4.5,
+      "t0_15ms_peak": 9.2e-05,
+      "integrated_lufs": -18.14,
+      "true_peak_dbtp": -4.49,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_ui_click_crisp.wav": {
+      "duration_s": 0.14,
+      "rms_dbfs": -27.71,
+      "sample_peak_dbfs": -5.0,
+      "t0_15ms_peak": 0.000366,
+      "integrated_lufs": -27.71,
+      "true_peak_dbtp": -4.98,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_ui_toggle_lock.wav": {
+      "duration_s": 0.3,
+      "rms_dbfs": -23.72,
+      "sample_peak_dbfs": -4.5,
+      "t0_15ms_peak": 0.0,
+      "integrated_lufs": -23.72,
+      "true_peak_dbtp": -4.5,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_key_tap_1.wav": {
+      "duration_s": 0.13,
+      "rms_dbfs": -25.64,
+      "sample_peak_dbfs": -6.5,
+      "t0_15ms_peak": 0.000275,
+      "integrated_lufs": -25.64,
+      "true_peak_dbtp": -6.47,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_key_tap_2.wav": {
+      "duration_s": 0.13,
+      "rms_dbfs": -24.54,
+      "sample_peak_dbfs": -6.5,
+      "t0_15ms_peak": 0.000366,
+      "integrated_lufs": -24.54,
+      "true_peak_dbtp": -6.48,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_key_tap_3.wav": {
+      "duration_s": 0.13,
+      "rms_dbfs": -22.73,
+      "sample_peak_dbfs": -6.5,
+      "t0_15ms_peak": 0.000305,
+      "integrated_lufs": -22.73,
+      "true_peak_dbtp": -6.49,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_scan_lock.wav": {
+      "duration_s": 0.72,
+      "rms_dbfs": -17.68,
+      "sample_peak_dbfs": -5.5,
+      "t0_15ms_peak": 0.0,
+      "integrated_lufs": -14.7,
+      "true_peak_dbtp": -5.47,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_verify_chime.wav": {
+      "duration_s": 1.35,
+      "rms_dbfs": -18.96,
+      "sample_peak_dbfs": -4.5,
+      "t0_15ms_peak": 0.0,
+      "integrated_lufs": -15.36,
+      "true_peak_dbtp": -4.49,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_yield_stop.wav": {
+      "duration_s": 0.58,
+      "rms_dbfs": -18.19,
+      "sample_peak_dbfs": -5.5,
+      "t0_15ms_peak": 0.0,
+      "integrated_lufs": -14.79,
+      "true_peak_dbtp": -5.5,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_riser_payoff.wav": {
+      "duration_s": 2.4,
+      "rms_dbfs": -20.34,
+      "sample_peak_dbfs": -4.5,
+      "t0_15ms_peak": 0.0,
+      "integrated_lufs": -16.38,
+      "true_peak_dbtp": -4.5,
+      "non_silent": true,
+      "zero_pop_ok": true
+    },
+    "sfx_error_glitch.wav": {
+      "duration_s": 0.42,
+      "rms_dbfs": -16.6,
+      "sample_peak_dbfs": -5.5,
+      "t0_15ms_peak": 0.0,
+      "integrated_lufs": -14.55,
+      "true_peak_dbtp": -5.49,
+      "non_silent": true,
+      "zero_pop_ok": true
+    }
+  },
+  "beds": {
+    "film01_boccherini_bed.wav": {
+      "filename": "film01_boccherini_bed.wav",
+      "source": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\ref_media\\music_boccherini_minuet.mp3",
+      "source_window_s": [
+        180.45,
+        220.45
+      ],
+      "duration_s": 40.0,
+      "fade_in_s": 0.045,
+      "fade_out_s": 0.65,
+      "target_lufs": -14.0,
+      "role": "Film 01 \u2014 Flagship Launch Film (Boccherini Minuet Da Capo + real concert-hall final cadence)",
+      "metrics": {
+        "duration_s": 40.0,
+        "rms_dbfs": -17.46,
+        "sample_peak_dbfs": -2.5,
+        "t0_15ms_peak": 0.0,
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -2.35,
+        "non_silent": true,
+        "zero_pop_ok": true
+      }
+    },
+    "film02_minimal_pulse_bed.wav": {
+      "filename": "film02_minimal_pulse_bed.wav",
+      "source": "synthesized:swiss_lab_esus2_minimal_drone",
+      "source_window_s": [
+        0.0,
+        24.0
+      ],
+      "duration_s": 24.0,
+      "fade_in_s": 0.9,
+      "fade_out_s": 1.8,
+      "target_lufs": -16.5,
+      "role": "Film 02 \u2014 Biomechanics Deep-Dive (beat-free understated studio minimalism; SFX-first compatible)",
+      "metrics": {
+        "duration_s": 24.0,
+        "rms_dbfs": -18.31,
+        "sample_peak_dbfs": -7.15,
+        "t0_15ms_peak": 0.0,
+        "integrated_lufs": -16.5,
+        "true_peak_dbtp": -7.15,
+        "non_silent": true,
+        "zero_pop_ok": true
+      }
+    },
+    "film03_minimal_architect_bed.wav": {
+      "filename": "film03_minimal_architect_bed.wav",
+      "source": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\ref_media\\music_boccherini_minuet.mp3",
+      "source_window_s": [
+        118.2,
+        140.2
+      ],
+      "duration_s": 22.0,
+      "fade_in_s": 0.045,
+      "fade_out_s": 0.85,
+      "target_lufs": -14.0,
+      "role": "Film 03 \u2014 Coordinate-Free Brain (Boccherini String Quintet Trio variation \u2014 crisp chamber counterpoint)",
+      "metrics": {
+        "duration_s": 22.0,
+        "rms_dbfs": -17.22,
+        "sample_peak_dbfs": -2.5,
+        "t0_15ms_peak": 0.0,
+        "integrated_lufs": -13.93,
+        "true_peak_dbtp": -2.43,
+        "non_silent": true,
+        "zero_pop_ok": true
+      }
+    },
+    "edit04_it_begins_bed.wav": {
+      "filename": "edit04_it_begins_bed.wav",
+      "source": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\ref_media\\music_it_begins_palantir.mp3",
+      "source_window_s": [
+        0.0,
+        15.15
+      ],
+      "duration_s": 15.15,
+      "fade_in_s": 0.024,
+      "fade_out_s": 0.35,
+      "target_lufs": -14.0,
+      "role": "Edit 04 \u2014 Palantir / Architectural Brag Edit (full 'We're doing it!' -> 2.02s drop -> 123 BPM blitz)",
+      "metrics": {
+        "duration_s": 15.15,
+        "rms_dbfs": -14.89,
+        "sample_peak_dbfs": -3.83,
+        "t0_15ms_peak": 0.0,
+        "integrated_lufs": -14.04,
+        "true_peak_dbtp": -3.8,
+        "non_silent": true,
+        "zero_pop_ok": true
+      }
+    },
+    "edit05_interstellar_bed.wav": {
+      "filename": "edit05_interstellar_bed.wav",
+      "source": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\ref_media\\music_interstellar_edit.mp3",
+      "source_window_s": [
+        8.96,
+        30.16
+      ],
+      "duration_s": 21.2,
+      "fade_in_s": 0.032,
+      "fade_out_s": 0.45,
+      "target_lufs": -14.0,
+      "role": "Edit 05 \u2014 Interstellar / Biggest Free Drop Brag Edit (8.96s synth build -> massive drop -> clean hook)",
+      "metrics": {
+        "duration_s": 21.2,
+        "rms_dbfs": -14.72,
+        "sample_peak_dbfs": -5.8,
+        "t0_15ms_peak": 0.0,
+        "integrated_lufs": -14.0,
+        "true_peak_dbtp": -4.88,
+        "non_silent": true,
+        "zero_pop_ok": true
+      }
+    }
+  },
+  "beat_map_keys": [
+    "film01_boccherini_bed",
+    "film02_minimal_pulse_bed",
+    "film03_minimal_architect_bed",
+    "edit04_it_begins_bed",
+    "edit05_interstellar_bed"
+  ]
+}

@@ -1,0 +1,50 @@
+# Konrad's Permanent Video & Advertising Taste Rules (MANDATORY READ BEFORE ANY AD)
+
+> Synthesized verbatim from Konrad's direct reviews across TubeAPI & Mouse Kinematics launch campaigns (`2026-12-03` – `2026-12-04`). Violating ANY rule below is an automatic rejection.
+
+---
+
+## 1. Strict Color Purity — NEVER Invent Unbranded Colors
+- **TubeAPI Light (Look B) Palette ONLY:** Gallery White (`#FCFCFC` / `#FFFFFF` / `#F4F4F5`), Plain Neutral Black & Greys (`#0A0A0B`, `#2C2C2F`, `#6C6C72`, `#9B9BA1`, `#D4D4D8`), and **TubeAPI Slate Blue ONLY** (`#22303F`, `#4F6782`, `#7A94B0`, `#A3B6CB`, `#C3D0DE`, `#EEF2F6`).
+- **HARD BAN:** ZERO red, ZERO yellow/ochre, ZERO bright green, ZERO neon, ZERO cyan, ZERO purple. NEVER use "traffic light" red/yellow/green for good-vs-bad comparisons. Contrast comes from **lifeless flat light grey (bad/robotic)** vs **rich architectural Slate Blue & solid obsidian ink (ours/human)**.
+
+## 2. Simplicity & Zero-Confusion Visualizations
+- **If even a technical founder has to squint for 2 seconds to understand an animation, SCRAP IT.**
+- **NEVER use abstract 3D metaphors** (exploding blocks, floating 4-layer slabs, 24-cell occlusion grids) when a direct, unmistakable visual tells the truth in 0.2 seconds.
+- **Direct Visual Proof beats diagrams:** For mouse kinematics, literally show:
+  1. `Linear` (stiff straight line)
+  2. `Sine / Bézier` (artificial symmetrical textbook curve)
+  3. `Jitter` (fake chaotic noise)
+  4. `Our Engine` (organic human acceleration, curve, braking)
+  5. **`Real Human` overlaid directly on `Our Engine` -> visually indistinguishable.**
+
+## 3. 100% Topical Imagery — ZERO Unrelated "Aesthetic" B-Roll
+- **Every single clip must visually relate to the exact subject.**
+- NEVER insert unrelated "luxury" slow-mo clips (watchmaker gears, marble atriums, ink droplets, server hallways) into a mouse kinematics video — viewers immediately ask *"what does a watch have to do with a mouse?"*
+- For mouse/input kinematics, ONLY use real-world imagery directly showing **hands on a mouse, fingertips on a keyboard, real cursors, clean screens, and live cursor curves**.
+- Keep AI-generated footage **slow-motion, physically grounded, gallery-lit** — zero sci-fi holograms, zero glowing robots, zero AI-looking prompts.
+
+## 4. Cut Text By 70% — Nobody Reads Paragraphs In Ads
+- **MAX 2–5 big bold words per beat** (or a single huge focal number like `94 / 100`).
+- **NEVER** put mini-articles, 4-column spec sheets with fine print, multi-line JSON walls, or dense floating pill boxes into fast edits.
+- **ZERO overly-technical jargon on screen** (never write `Plamondon`, `Sigma-Lognormal`, `ISO 9241-9`, `Fitts R²`, `t_peak`, `UIA`, `Win32 SendInput`, `RBAC`, `PolyForm`, `Voss-McCartney`, `blake2b`). Visualizations can be mathematically deep; every single on-screen word must be plain English anyone understands instantaneously.
+
+## 5. True Musicality — Feel The Voice, Melody, Swing, and Beat!
+- **Classical / Official Launch Videos (e.g., Luigi Boccherini Minuet — 3/4 waltz):**
+  - The **swing, pacing, and transitions MUST match the melody and 3/4 phrase rhythm** — never robotic fixed-interval cuts!
+  - **DO NOT layer weird synthetic whooshes, glass shatters, or sci-fi SFX over classical string music.** Let the music breathe cleanly.
+- **Voice-Synced Openers (e.g., `"We're doing it, we're doing it!"`):**
+  - **FEEL THE EMOTION & ENTHUSIASM OF THE VOICE!** When the voice screams excitedly, giant bold typography MUST physically explode with energy (elastic slam, scale punch, kinetic motion) synced to the exact syllable — NEVER static polite small text!
+- **Beat-Synced High-Aura Edits (e.g., Palantir `123 BPM`, Interstellar `108 BPM`):**
+  - **Cut ON EVERY SINGLE BEAT (`beat, beat, beat, beat` — 1-beat hits, verified to exact transient peaks within `±15ms`!)**, NOT sluggish 2-beat holds or off-beat drifts!
+  - Fast pace ONLY works when every single beat is **one ultra-simple, instantly readable, 100% relevant visual** (zero clutter, zero paragraphs!).
+  - **Reference Aura Grammar:** Aggressive velocity whip-pans & macro punch-ins onto real artifacts/numbers + full-bleed relevant proof + confident (non-taunting) demonstration of why our product surpasses everything else on the market.
+
+## 6. Respect Exact Strategic Positioning
+- **Market what the founder wants marketed — leave the implied community context unsaid when instructed.**
+- For the Free Public Drop: market it cleanly as **the best Human Mouse Kinematics engine (free & public)** — DO NOT plaster "YouTube Uploader" or YouTube Studio mockups all over it! The YTA community immediately knows what this unlocks; hint subtly at the end: **`Want the full private system? DM me.`**
+- **NEVER claim `"undetectable"` or `"unbannable"`** — show measured human parity instead.
+
+## 7. Broadcast & Craft Invariants (Never Regress)
+- Zero startup audio pops (`t0_15ms_peak < 0.005`), `-14.0 LUFS ± 1.0`, `TP <= -1.0 dBTP`, 48kHz AAC stereo, `+faststart`.
+- Never use FFmpeg `zoompan` (blocky!), never use `mix-blend-mode: difference` over footage, never cut off spoken words, always visually inspect decoded final MP4 frames before showing Konrad.

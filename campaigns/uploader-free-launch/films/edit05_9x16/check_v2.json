@@ -1,0 +1,3794 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 695 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-1\"> is a timeline element that contains nested <div id=\"s1-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-2\"> is a timeline element that contains nested <div id=\"s2-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-4a\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-4a",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-4a\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-4b\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-4b",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-4b\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-5\"> is a timeline element that contains nested <div id=\"s5-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-5",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-7\"> is a timeline element that contains nested <div id=\"s7-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-7",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-12\"> is a timeline element that contains nested <div id=\"s12-lockup\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-12",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.WebGLProgram: Program Info Log: (221,91-147): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "edit05-9x16",
+          "data-start": "0",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-duration": "21.2",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:52494/lib/three.module.js",
+        "line": 6
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 55,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#s1-h1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 135.04,
+          "y": 903.09,
+          "width": 809.91,
+          "height": 192.02
+        },
+        "time": 1.178,
+        "rect": {
+          "left": 135.04,
+          "top": 903.09,
+          "right": 944.95,
+          "bottom": 1095.11,
+          "width": 809.91,
+          "height": 192.02
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Nothing else on the market comes close.",
+        "message": "<h1> \"Nothing else on the market comes close.\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.178,
+        "lastSeen": 1.178,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.178
+        ]
+      },
+      {
+        "selector": "span.comp-top-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -925.05,
+          "y": 224.06,
+          "width": 876.05,
+          "height": 35.39
+        },
+        "time": 3.533,
+        "rect": {
+          "left": -925.05,
+          "top": 224.06,
+          "right": -49,
+          "bottom": 259.45,
+          "width": 876.05,
+          "height": 35.39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ARCHITECTURE BENCHMARK · YOUTUBE AUTOMATION",
+        "message": "<span> \"ARCHITECTURE BENCHMARK · YOUTUBE AUTOMATION\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "span.comp-top-tag",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 781.08,
+          "y": 225.04,
+          "width": 199.41,
+          "height": 33.43
+        },
+        "time": 3.533,
+        "rect": {
+          "left": 781.08,
+          "top": 225.04,
+          "right": 980.49,
+          "bottom": 258.47,
+          "width": 199.41,
+          "height": 33.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PUBLIC ENGINE",
+        "message": "<span> \"PUBLIC ENGINE\" is outside the safe area: TikTok (top and right edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "span.comp-col-eyebrow.bot-eyebrow",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -913.25,
+          "y": 382.36,
+          "width": 321.62,
+          "height": 33.43
+        },
+        "time": 3.533,
+        "rect": {
+          "left": -913.25,
+          "top": 382.36,
+          "right": -591.63,
+          "bottom": 415.79,
+          "width": 321.62,
+          "height": 33.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "LEGACY AUTOMATION",
+        "message": "<span> \"LEGACY AUTOMATION\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "h2.comp-col-name.bot-name",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -913.25,
+          "y": 427.59,
+          "width": 403.32,
+          "height": 86.53
+        },
+        "time": 3.533,
+        "rect": {
+          "left": -913.25,
+          "top": 427.59,
+          "right": -509.93,
+          "bottom": 514.12,
+          "width": 403.32,
+          "height": 86.53
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Typical Bots",
+        "message": "<h2> \"Typical Bots\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "div.comp-col.comp-col-bot > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -869.98,
+          "y": 594.74,
+          "width": 451.77,
+          "height": 59
+        },
+        "time": 3.533,
+        "rect": {
+          "left": -869.98,
+          "top": 594.74,
+          "right": -418.21,
+          "bottom": 653.74,
+          "width": 451.77,
+          "height": 59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Straight cursor lines",
+        "message": "<span> \"Straight cursor lines\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "div.comp-col.comp-col-bot > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -869.98,
+          "y": 722.57,
+          "width": 575.97,
+          "height": 58.99
+        },
+        "time": 3.533,
+        "rect": {
+          "left": -869.98,
+          "top": 722.57,
+          "right": -294.01,
+          "bottom": 781.56,
+          "width": 575.97,
+          "height": 58.99
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Browser debug port open",
+        "message": "<span> \"Browser debug port open\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "div.comp-col.comp-col-bot > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -869.98,
+          "y": 850.39,
+          "width": 480.19,
+          "height": 58.99
+        },
+        "time": 3.533,
+        "rect": {
+          "left": -869.98,
+          "top": 850.39,
+          "right": -389.79,
+          "bottom": 909.38,
+          "width": 480.19,
+          "height": 58.99
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Breaks on UI updates",
+        "message": "<span> \"Breaks on UI updates\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "span.comp-score-lbl.bot-eyebrow",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -868.02,
+          "y": 1039.17,
+          "width": 386.54,
+          "height": 33.43
+        },
+        "time": 3.533,
+        "rect": {
+          "left": -868.02,
+          "top": 1039.17,
+          "right": -481.48,
+          "bottom": 1072.6,
+          "width": 386.54,
+          "height": 33.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MEASURED MOTION SCORE",
+        "message": "<span> \"MEASURED MOTION SCORE\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "span.comp-score-val.val-bot",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -868.02,
+          "y": 1068.67,
+          "width": 412.51,
+          "height": 117.99
+        },
+        "time": 3.533,
+        "rect": {
+          "left": -868.02,
+          "top": 1068.67,
+          "right": -455.51,
+          "bottom": 1186.66,
+          "width": 412.51,
+          "height": 117.99
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "19 / 100",
+        "message": "<span> \"19 / 100\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "span.comp-col-eyebrow.ours-eyebrow",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 107.37,
+          "y": 388.26,
+          "width": 321.61,
+          "height": 33.43
+        },
+        "time": 3.533,
+        "rect": {
+          "left": 107.37,
+          "top": 388.26,
+          "right": 428.98,
+          "bottom": 421.69,
+          "width": 321.61,
+          "height": 33.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "TUBEAPI FREE CORE",
+        "message": "<span> \"TUBEAPI FREE CORE\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "h2.comp-col-name.ours-name",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 107.37,
+          "y": 433.49,
+          "width": 363.18,
+          "height": 86.53
+        },
+        "time": 3.533,
+        "rect": {
+          "left": 107.37,
+          "top": 433.49,
+          "right": 470.55,
+          "bottom": 520.02,
+          "width": 363.18,
+          "height": 86.53
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Our Engine",
+        "message": "<h2> \"Our Engine\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "#s4b-h1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 230.7,
+          "y": 864.09,
+          "width": 618.6,
+          "height": 136.71
+        },
+        "time": 8.244,
+        "rect": {
+          "left": 230.7,
+          "top": 864.09,
+          "right": 849.3,
+          "bottom": 1000.8,
+          "width": 618.6,
+          "height": 136.71
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Public. Free.",
+        "message": "<h1> \"Public. Free.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.244,
+        "lastSeen": 8.244,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.244
+        ]
+      },
+      {
+        "selector": "span.mlab-brand-name",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1305.51,
+          "y": -1191.56,
+          "width": 419.47,
+          "height": 57.35
+        },
+        "time": 10.6,
+        "rect": {
+          "left": -1305.51,
+          "top": -1191.56,
+          "right": -886.04,
+          "bottom": -1134.21,
+          "width": 419.47,
+          "height": 57.35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "human-kinematics",
+        "message": "<span> \"human-kinematics\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "span.mlab-brand-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -853.27,
+          "y": -1186.1,
+          "width": 344.21,
+          "height": 46.43
+        },
+        "time": 10.6,
+        "rect": {
+          "left": -853.27,
+          "top": -1186.1,
+          "right": -509.06,
+          "bottom": -1139.67,
+          "width": 344.21,
+          "height": 46.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Human Motion Lab",
+        "message": "<span> \"Human Motion Lab\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "span.mlab-tab.mlab-tab-active",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 214.43,
+          "y": -1183.36,
+          "width": 231.69,
+          "height": 40.96
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 214.43,
+          "top": -1183.36,
+          "right": 446.12,
+          "bottom": -1142.4,
+          "width": 231.69,
+          "height": 40.96
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Pointer Motion",
+        "message": "<span> \"Pointer Motion\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "div.mlab-tabs > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 525.32,
+          "y": -1186.1,
+          "width": 238.64,
+          "height": 40.97
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 525.32,
+          "top": -1186.1,
+          "right": 763.96,
+          "bottom": -1145.13,
+          "width": 238.64,
+          "height": 40.97
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Typing Rhythm",
+        "message": "<span> \"Typing Rhythm\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "div.mlab-tabs > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 840.43,
+          "y": -1186.1,
+          "width": 180.7,
+          "height": 40.97
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 840.43,
+          "top": -1186.1,
+          "right": 1021.13,
+          "bottom": -1145.13,
+          "width": 180.7,
+          "height": 40.97
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Benchmark",
+        "message": "<span> \"Benchmark\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "span.mlab-coords",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1368.32,
+          "y": -978.55,
+          "width": 894.63,
+          "height": 46.42
+        },
+        "time": 10.6,
+        "rect": {
+          "left": -1368.32,
+          "top": -978.55,
+          "right": -473.69,
+          "bottom": -932.13,
+          "width": 894.63,
+          "height": 46.42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "(128, 392) -> (776, 126) · 700 px · 500 Hz",
+        "message": "<span> \"(128, 392) -> (776, 126) · 700 px · 500 Hz\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "div.mlab-legend > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 479.32,
+          "y": -977.19,
+          "width": 235.96,
+          "height": 43.69
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 479.32,
+          "top": -977.19,
+          "right": 715.28,
+          "bottom": -933.5,
+          "width": 235.96,
+          "height": 43.69
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Straight Bot",
+        "message": "<span> \"Straight Bot\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "div.mlab-legend > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 816.32,
+          "y": -977.19,
+          "width": 196.62,
+          "height": 43.69
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 816.32,
+          "top": -977.19,
+          "right": 1012.94,
+          "bottom": -933.5,
+          "width": 196.62,
+          "height": 43.69
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Our Engine",
+        "message": "<span> \"Our Engine\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "svg.mlab-svg > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1138.93,
+          "y": 242.11,
+          "width": 127.83,
+          "height": 46.43
+        },
+        "time": 10.6,
+        "rect": {
+          "left": -1138.93,
+          "top": 242.11,
+          "right": -1011.1,
+          "bottom": 288.54,
+          "width": 127.83,
+          "height": 46.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ORIGIN",
+        "message": "<text> \"ORIGIN\" is outside the safe area: TikTok (left edge), Instagram Reels (left and top edges), YouTube Shorts (left and top edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "svg.mlab-svg > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 559.62,
+          "y": -724.59,
+          "width": 319.51,
+          "height": 46.42
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 559.62,
+          "top": -724.59,
+          "right": 879.13,
+          "bottom": -678.17,
+          "width": 319.51,
+          "height": 46.42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "TARGET · LOCKED",
+        "message": "<text> \"TARGET · LOCKED\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "span.mlab-card-h",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1362.86,
+          "y": 632.62,
+          "width": 315.92,
+          "height": 46.42
+        },
+        "time": 10.6,
+        "rect": {
+          "left": -1362.86,
+          "top": 632.62,
+          "right": -1046.94,
+          "bottom": 679.04,
+          "width": 315.92,
+          "height": 46.42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Speed Curve v(t)",
+        "message": "<span> \"Speed Curve v(t)\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "span.mlab-card-meta",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -491.14,
+          "y": 633.98,
+          "width": 412.91,
+          "height": 43.7
+        },
+        "time": 10.6,
+        "rect": {
+          "left": -491.14,
+          "top": 633.98,
+          "right": -78.23,
+          "bottom": 677.68,
+          "width": 412.91,
+          "height": 43.7
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NATURAL ACCEL & BRAKE",
+        "message": "<span> \"NATURAL ACCEL & BRAKE\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "svg.vel-svg > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -944.47,
+          "y": 769.16,
+          "width": 270.35,
+          "height": 38.23
+        },
+        "time": 10.6,
+        "rect": {
+          "left": -944.47,
+          "top": 769.16,
+          "right": -674.12,
+          "bottom": 807.39,
+          "width": 270.35,
+          "height": 38.23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HUMAN PEAK ZONE",
+        "message": "<text> \"HUMAN PEAK ZONE\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "span.msh-kicker",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 107.46,
+          "y": 735.28,
+          "width": 533.53,
+          "height": 38.23
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 107.46,
+          "top": 735.28,
+          "right": 640.99,
+          "bottom": 773.51,
+          "width": 533.53,
+          "height": 38.23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HUMAN-LIKENESS BENCHMARK",
+        "message": "<span> \"HUMAN-LIKENESS BENCHMARK\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "#s5-score-val",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 107.46,
+          "y": 768.05,
+          "width": 391.53,
+          "height": 226.65
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 107.46,
+          "top": 768.05,
+          "right": 498.99,
+          "bottom": 994.7,
+          "width": 391.53,
+          "height": 226.65
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "93.7",
+        "message": "<span> \"93.7\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "div.msh-label",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 107.46,
+          "y": 994.15,
+          "width": 440.3,
+          "height": 65.54
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 107.46,
+          "top": 994.15,
+          "right": 547.76,
+          "bottom": 1059.69,
+          "width": 440.3,
+          "height": 65.54
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HUMAN SCORE",
+        "message": "<div> \"HUMAN SCORE\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "div.msh-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 107.46,
+          "y": 1111.57,
+          "width": 666.87,
+          "height": 38.23
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 107.46,
+          "top": 1111.57,
+          "right": 774.33,
+          "bottom": 1149.8,
+          "width": 666.87,
+          "height": 38.23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "VS LINEAR BOT 19.0 · BASIC CURVE 47.0",
+        "message": "<div> \"VS LINEAR BOT 19.0 · BASIC CURVE 47.0\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "div.term-window > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -392.01,
+          "y": 487.88,
+          "width": 680.04,
+          "height": 41.17
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -392.01,
+          "top": 487.88,
+          "right": 288.03,
+          "bottom": 529.05,
+          "width": 680.04,
+          "height": 41.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "UploaderNode.cmd · Local Node Health",
+        "message": "<span> \"UploaderNode.cmd · Local Node Health\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-window > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 924.68,
+          "y": 487.88,
+          "width": 151.12,
+          "height": 41.17
+        },
+        "time": 12.956,
+        "rect": {
+          "left": 924.68,
+          "top": 487.88,
+          "right": 1075.8,
+          "bottom": 529.05,
+          "width": 151.12,
+          "height": 41.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ZERO CDP",
+        "message": "<span> \"ZERO CDP\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-cmd",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1127.94,
+          "y": 633.18,
+          "width": 697.45,
+          "height": 46.01
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1127.94,
+          "top": 633.18,
+          "right": -430.49,
+          "bottom": 679.19,
+          "width": 697.45,
+          "height": 46.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$ UploaderNode.cmd health --json",
+        "message": "<div> \"$ UploaderNode.cmd health --json\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-left > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1127.94,
+          "y": 747.6,
+          "width": 21.79,
+          "height": 46.02
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1127.94,
+          "top": 747.6,
+          "right": -1106.15,
+          "bottom": 793.62,
+          "width": 21.79,
+          "height": 46.02
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "{",
+        "message": "<div> \"{\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-left > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1127.94,
+          "y": 811.17,
+          "width": 544.88,
+          "height": 46.02
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1127.94,
+          "top": 811.17,
+          "right": -583.06,
+          "bottom": 857.19,
+          "width": 544.88,
+          "height": 46.02
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "\"node\": \"studio-pc-01\",",
+        "message": "<div> \"\"node\": \"studio-pc-01\",\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-left > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1127.94,
+          "y": 874.74,
+          "width": 675.65,
+          "height": 46.02
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1127.94,
+          "top": 874.74,
+          "right": -452.29,
+          "bottom": 920.76,
+          "width": 675.65,
+          "height": 46.02
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "\"browser\": \"Chrome (Signed)\",",
+        "message": "<div> \"\"browser\": \"Chrome (Signed)\",\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-left > div:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1127.94,
+          "y": 938.31,
+          "width": 501.29,
+          "height": 46.02
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1127.94,
+          "top": 938.31,
+          "right": -626.65,
+          "bottom": 984.33,
+          "width": 501.29,
+          "height": 46.02
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "\"open_cdp_ports\": [],",
+        "message": "<div> \"\"open_cdp_ports\": [],\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-left > div:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1127.94,
+          "y": 1001.88,
+          "width": 566.68,
+          "height": 46.01
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1127.94,
+          "top": 1001.88,
+          "right": -561.26,
+          "bottom": 1047.89,
+          "width": 566.68,
+          "height": 46.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "\"native_os_input\": true,",
+        "message": "<div> \"\"native_os_input\": true,\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-left > div:nth-of-type(7)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1127.94,
+          "y": 1065.45,
+          "width": 741.04,
+          "height": 46.01
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1127.94,
+          "top": 1065.45,
+          "right": -386.9,
+          "bottom": 1111.46,
+          "width": 741.04,
+          "height": 46.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "\"visibility_default\": \"private\",",
+        "message": "<div> \"\"visibility_default\": \"private\",\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-left > div:nth-of-type(8)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1127.94,
+          "y": 1129.02,
+          "width": 762.83,
+          "height": 46.01
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1127.94,
+          "top": 1129.02,
+          "right": -365.11,
+          "bottom": 1175.03,
+          "width": 762.83,
+          "height": 46.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "\"readback\": \"Verified on YouTube\"",
+        "message": "<div> \"\"readback\": \"Verified on YouTube\"\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.term-left > div:nth-of-type(9)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1127.94,
+          "y": 1192.59,
+          "width": 21.79,
+          "height": 46.01
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1127.94,
+          "top": 1192.59,
+          "right": -1106.15,
+          "bottom": 1238.6,
+          "width": 21.79,
+          "height": 46.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "}",
+        "message": "<div> \"}\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "span.proof-kicker",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 111.82,
+          "y": 720.06,
+          "width": 430.11,
+          "height": 31.48
+        },
+        "time": 12.956,
+        "rect": {
+          "left": 111.82,
+          "top": 720.06,
+          "right": 541.93,
+          "bottom": 751.54,
+          "width": 430.11,
+          "height": 31.48
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "LIVE PREFLIGHT TELEMETRY",
+        "message": "<span> \"LIVE PREFLIGHT TELEMETRY\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.fc-card > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -401.43,
+          "y": 1406.31,
+          "width": 491.15,
+          "height": 41.17
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -401.43,
+          "top": 1406.31,
+          "right": 89.72,
+          "bottom": 1447.48,
+          "width": 491.15,
+          "height": 41.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Fleet console · Upload Bay",
+        "message": "<span> \"Fleet console · Upload Bay\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.fc-card > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 716.9,
+          "y": 1406.31,
+          "width": 358.9,
+          "height": 41.17
+        },
+        "time": 12.956,
+        "rect": {
+          "left": 716.9,
+          "top": 1406.31,
+          "right": 1075.8,
+          "bottom": 1447.48,
+          "width": 358.9,
+          "height": 41.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "LOCAL CONTROL PLANE",
+        "message": "<span> \"LOCAL CONTROL PLANE\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.fc-name",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1050.45,
+          "y": 1544.34,
+          "width": 542.54,
+          "height": 58.12
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1050.45,
+          "top": 1544.34,
+          "right": -507.91,
+          "bottom": 1602.46,
+          "width": 542.54,
+          "height": 58.12
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "YouTube Studio · YT 01",
+        "message": "<div> \"YouTube Studio · YT 01\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.fc-meta",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1050.45,
+          "y": 1602.46,
+          "width": 717.81,
+          "height": 41.17
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1050.45,
+          "top": 1602.46,
+          "right": -332.64,
+          "bottom": 1643.63,
+          "width": 717.81,
+          "height": 41.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Chrome · Edge · AliasMode · Multilogin",
+        "message": "<div> \"Chrome · Edge · AliasMode · Multilogin\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "span.fc-pill-slate > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 758.56,
+          "y": 1574.61,
+          "width": 261.55,
+          "height": 38.75
+        },
+        "time": 12.956,
+        "rect": {
+          "left": 758.56,
+          "top": 1574.61,
+          "right": 1020.11,
+          "bottom": 1613.36,
+          "width": 261.55,
+          "height": 38.75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PRIVATE DEFAULT",
+        "message": "<span> \"PRIVATE DEFAULT\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "span.fc-name",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1077.09,
+          "y": 1733.24,
+          "width": 569.67,
+          "height": 50.85
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1077.09,
+          "top": 1733.24,
+          "right": -507.42,
+          "bottom": 1784.09,
+          "width": 569.67,
+          "height": 50.85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ep14_channel_launch.mp4",
+        "message": "<span> \"ep14_channel_launch.mp4\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.fc-upload-box > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 722.24,
+          "y": 1738.08,
+          "width": 283.34,
+          "height": 41.17
+        },
+        "time": 12.956,
+        "rect": {
+          "left": 722.24,
+          "top": 1738.08,
+          "right": 1005.58,
+          "bottom": 1779.25,
+          "width": 283.34,
+          "height": 41.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "100% · 231.5 MB",
+        "message": "<span> \"100% · 231.5 MB\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.fc-rb-title > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1004.44,
+          "y": 1968.14,
+          "width": 475.94,
+          "height": 58.12
+        },
+        "time": 12.956,
+        "rect": {
+          "left": -1004.44,
+          "top": 1968.14,
+          "right": -528.5,
+          "bottom": 2026.26,
+          "width": 475.94,
+          "height": 58.12
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Verified on YouTube",
+        "message": "<span> \"Verified on YouTube\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "div.fc-readback > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 382.21,
+          "y": 1976.62,
+          "width": 623.37,
+          "height": 41.17
+        },
+        "time": 12.956,
+        "rect": {
+          "left": 382.21,
+          "top": 1976.62,
+          "right": 1005.58,
+          "bottom": 2017.79,
+          "width": 623.37,
+          "height": 41.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ID yt_dQw9xK4m2Pq · 0 CDP Sockets",
+        "message": "<span> \"ID yt_dQw9xK4m2Pq · 0 CDP Sockets\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "#s12-h1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 154.48,
+          "y": 1013,
+          "width": 771.04,
+          "height": 157.8
+        },
+        "time": 20.022,
+        "rect": {
+          "left": 154.48,
+          "top": 1013,
+          "right": 925.52,
+          "bottom": 1170.8,
+          "width": 771.04,
+          "height": 157.8
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "The Biggest Free Drop in YTA.",
+        "message": "<h1> \"The Biggest Free Drop in YTA.\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.022,
+        "lastSeen": 20.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.022
+        ]
+      },
+      {
+        "selector": "#s12-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 144.09,
+          "y": 1188.59,
+          "width": 791.8,
+          "height": 36
+        },
+        "time": 20.022,
+        "rect": {
+          "left": 144.09,
+          "top": 1188.59,
+          "right": 935.89,
+          "bottom": 1224.59,
+          "width": 791.8,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Best human mouse engine + free core YouTube uplo",
+        "message": "<p> \"Best human mouse engine + free core YouTube uplo\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.022,
+        "lastSeen": 20.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.022
+        ]
+      },
+      {
+        "selector": "#s12-cta",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 247.78,
+          "y": 1304.59,
+          "width": 584.42,
+          "height": 28
+        },
+        "time": 20.022,
+        "rect": {
+          "left": 247.78,
+          "top": 1304.59,
+          "right": 832.2,
+          "bottom": 1332.59,
+          "width": 584.42,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "This is just the free version. DM me for the ful",
+        "message": "<div> \"This is just the free version. DM me for the ful\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.022,
+        "lastSeen": 20.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.022
+        ]
+      },
+      {
+        "selector": "#s12-brand-row > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 352.19,
+          "y": 1388.59,
+          "width": 405.61,
+          "height": 21
+        },
+        "time": 20.022,
+        "rect": {
+          "left": 352.19,
+          "top": 1388.59,
+          "right": 757.8,
+          "bottom": 1409.59,
+          "width": 405.61,
+          "height": 21
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "TubeAPI.io · Local · Private · Zero CDP",
+        "message": "<span> \"TubeAPI.io · Local · Private · Zero CDP\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.022,
+        "lastSeen": 20.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.022
+        ]
+      }
+    ],
+    "duration": 21.2,
+    "samples": [
+      1.178,
+      3.533,
+      5.889,
+      8.244,
+      10.6,
+      12.956,
+      15.311,
+      17.667,
+      20.022
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 55,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.178,
+      5.889,
+      10.6,
+      15.311,
+      20.022
+    ],
+    "checked": 12,
+    "passed": 12
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 20,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 21 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ARCHITECTURE BENCHMARK · YOUTUBE AUTOMATION\" (4 words) is on screen 1.04 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ARCHITECTURE BENCHMARK · YOUTUBE AUTOMATION",
+        "selector": "span.comp-top-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90.53,
+          "y": 257.86,
+          "width": 837.46,
+          "height": 33.84000000000003
+        },
+        "time": 2.268,
+        "words": 4,
+        "seconds": 1.036,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 1.995,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.12,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.245,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.369,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 2.494,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 2.619,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 2.744,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 2.868,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 2.993,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 3.118,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 3.242,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 3.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.492,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.616,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Straight cursor lines\" (3 words) is on screen 0.90 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Straight cursor lines",
+        "selector": "div.comp-col.comp-col-bot > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 143.16,
+          "y": 612.22,
+          "width": 431.88,
+          "height": 56.39999999999998
+        },
+        "time": 2.268,
+        "words": 3,
+        "seconds": 0.904,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 1.995,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.12,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.245,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.369,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 2.494,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.619,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.744,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.868,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.993,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.118,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.492,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Browser debug port open\" (4 words) is on screen 0.90 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Browser debug port open",
+        "selector": "div.comp-col.comp-col-bot > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 143.16,
+          "y": 734.41,
+          "width": 550.61,
+          "height": 56.39999999999998
+        },
+        "time": 2.268,
+        "words": 4,
+        "seconds": 0.904,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 1.995,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.12,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.245,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.369,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 2.494,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.619,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.744,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.868,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.993,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.118,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.492,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Breaks on UI updates\" (4 words) is on screen 0.90 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Breaks on UI updates",
+        "selector": "div.comp-col.comp-col-bot > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 143.16,
+          "y": 856.61,
+          "width": 459.05000000000007,
+          "height": 56.389999999999986
+        },
+        "time": 2.268,
+        "words": 4,
+        "seconds": 0.904,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 1.995,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.12,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.245,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.369,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 2.494,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.619,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.744,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.868,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.993,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.118,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.492,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"MEASURED MOTION SCORE\" (3 words) is on screen 0.87 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "MEASURED MOTION SCORE",
+        "selector": "span.comp-score-lbl.bot-eyebrow",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 145.04,
+          "y": 1037.08,
+          "width": 369.52,
+          "height": 31.950000000000045
+        },
+        "time": 2.268,
+        "words": 3,
+        "seconds": 0.865,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 1.995,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.12,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.245,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.369,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 2.494,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 2.619,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 2.744,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 2.868,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 2.993,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 3.118,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 3.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.492,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"The core mouse engine.\" (4 words) is on screen 0.74 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "The core mouse engine.",
+        "selector": "#s4a-h1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90.14,
+          "y": 916.29,
+          "width": 899.72,
+          "height": 99.55999999999995
+        },
+        "time": 6.867,
+        "words": 4,
+        "seconds": 0.74,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 6.609,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.734,
+            "opacity": 0.06,
+            "heightPx": 95
+          },
+          {
+            "time": 6.859,
+            "opacity": 0.45,
+            "heightPx": 98
+          },
+          {
+            "time": 6.984,
+            "opacity": 0.76,
+            "heightPx": 100
+          },
+          {
+            "time": 7.108,
+            "opacity": 0.92,
+            "heightPx": 100
+          },
+          {
+            "time": 7.233,
+            "opacity": 0.97,
+            "heightPx": 101
+          },
+          {
+            "time": 7.358,
+            "opacity": 1,
+            "heightPx": 101
+          },
+          {
+            "time": 7.482,
+            "opacity": 1,
+            "heightPx": 101
+          },
+          {
+            "time": 7.607,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.732,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.856,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"NATURAL ACCEL & BRAKE\" (3 words) is on screen 0.07 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "NATURAL ACCEL & BRAKE",
+        "selector": "span.mlab-card-meta",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 804.71,
+          "width": 204.18,
+          "height": 31.539999999999964
+        },
+        "time": 10.101,
+        "words": 3,
+        "seconds": 0.07,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 9.727,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 9.852,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 9.976,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 10.101,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 10.226,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.351,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.475,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"HUMAN-LIKENESS BENCHMARK\" (3 words) is on screen 0.53 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "HUMAN-LIKENESS BENCHMARK",
+        "selector": "span.msh-kicker",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 124.38,
+          "y": 744.75,
+          "width": 511.40999999999997,
+          "height": 36.639999999999986
+        },
+        "time": 10.14,
+        "words": 3,
+        "seconds": 0.53,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 9.852,
+            "opacity": 1,
+            "heightPx": 15
+          },
+          {
+            "time": 9.976,
+            "opacity": 1,
+            "heightPx": 15
+          },
+          {
+            "time": 10.101,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 10.226,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 10.351,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 10.475,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 10.6,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 10.725,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.849,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.974,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"VS LINEAR BOT 19.0 · BASIC CURVE 47.0\" (7 words) is on screen 0.53 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "VS LINEAR BOT 19.0 · BASIC CURVE 47.0",
+        "selector": "div.msh-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 124.38,
+          "y": 1105.44,
+          "width": 639.22,
+          "height": 36.65000000000009
+        },
+        "time": 10.14,
+        "words": 7,
+        "seconds": 0.53,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 9.852,
+            "opacity": 1,
+            "heightPx": 15
+          },
+          {
+            "time": 9.976,
+            "opacity": 1,
+            "heightPx": 15
+          },
+          {
+            "time": 10.101,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 10.226,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 10.351,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 10.475,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 10.6,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 10.725,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.849,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.974,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 50 text elements stay under it for 0.5 s or more, the smallest \"LIVE PREFLIGHT TELEMETRY\" at 11 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "LIVE PREFLIGHT TELEMETRY",
+        "selector": "span.proof-kicker",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 573.77,
+          "y": 449.41,
+          "width": 190.59,
+          "height": 13.95
+        },
+        "time": 11.847,
+        "times": [
+          0.249,
+          2.369,
+          2.369,
+          2.369,
+          2.993,
+          3.118,
+          3.242,
+          7.856,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          9.104,
+          9.104,
+          9.104,
+          9.104,
+          9.104,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          18.207,
+          18.332
+        ],
+        "fontPx": 10.5,
+        "floorPx": 28,
+        "seconds": 1.622,
+        "elements": [
+          {
+            "selector": "span.proof-kicker",
+            "text": "LIVE PREFLIGHT TELEMETRY",
+            "fontPx": 10.5,
+            "time": 11.847,
+            "seconds": 1.622
+          },
+          {
+            "selector": "svg.vel-svg > text:nth-of-type(1)",
+            "text": "HUMAN PEAK ZONE",
+            "fontPx": 11.66,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "span.msh-kicker",
+            "text": "HUMAN-LIKENESS BENCHMARK",
+            "fontPx": 11.66,
+            "time": 8.979,
+            "seconds": 1.247
+          },
+          {
+            "selector": "div.msh-sub",
+            "text": "VS LINEAR BOT 19.0 · BASIC CURVE 47.0",
+            "fontPx": 11.66,
+            "time": 8.979,
+            "seconds": 1.247
+          },
+          {
+            "selector": "span.fc-pill-slate > span:nth-of-type(1)",
+            "text": "PRIVATE DEFAULT",
+            "fontPx": 12.6,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.mlab-tab.mlab-tab-active",
+            "text": "Pointer Motion",
+            "fontPx": 12.72,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "div.mlab-legend > span:nth-of-type(1)",
+            "text": "Straight Bot",
+            "fontPx": 12.72,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "span.mlab-card-meta",
+            "text": "NATURAL ACCEL & BRAKE",
+            "fontPx": 12.72,
+            "time": 8.979,
+            "seconds": 1.247
+          },
+          {
+            "selector": "div.mlab-tabs > span:nth-of-type(2)",
+            "text": "Typing Rhythm",
+            "fontPx": 12.72,
+            "time": 9.104,
+            "seconds": 0.997
+          },
+          {
+            "selector": "div.mlab-tabs > span:nth-of-type(3)",
+            "text": "Benchmark",
+            "fontPx": 12.72,
+            "time": 9.104,
+            "seconds": 0.997
+          },
+          {
+            "selector": "div.mlab-legend > span:nth-of-type(2)",
+            "text": "Our Engine",
+            "fontPx": 12.72,
+            "time": 9.104,
+            "seconds": 0.997
+          },
+          {
+            "selector": "div.term-window > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "UploaderNode.cmd · Local Node Health",
+            "fontPx": 13.65,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-window > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "ZERO CDP",
+            "fontPx": 13.65,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-card > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Fleet console · Upload Bay",
+            "fontPx": 13.65,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-card > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "LOCAL CONTROL PLANE",
+            "fontPx": 13.65,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-meta",
+            "text": "Chrome · Edge · AliasMode · Multilogin",
+            "fontPx": 13.65,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-upload-box > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "100% · 231.5 MB",
+            "fontPx": 13.65,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-readback > span:nth-of-type(1)",
+            "text": "ID yt_dQw9xK4m2Pq · 0 CDP Sockets",
+            "fontPx": 13.65,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.mlab-coords",
+            "text": "(128, 392) -> (776, 126) · 700 px · 500 Hz",
+            "fontPx": 13.78,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "svg.mlab-svg > text:nth-of-type(1)",
+            "text": "ORIGIN",
+            "fontPx": 13.78,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "svg.mlab-svg > text:nth-of-type(2)",
+            "text": "TARGET · LOCKED",
+            "fontPx": 13.78,
+            "time": 9.104,
+            "seconds": 0.997
+          },
+          {
+            "selector": "span.mlab-brand-sub",
+            "text": "Human Motion Lab",
+            "fontPx": 14.84,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "span.mlab-card-h",
+            "text": "Speed Curve v(t)",
+            "fontPx": 14.84,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "#s1-kicker",
+            "text": "TUBEAPI · PUBLIC RELEASE",
+            "fontPx": 15.48,
+            "time": 0.249,
+            "seconds": 2.121
+          },
+          {
+            "selector": "div.term-cmd",
+            "text": "$ UploaderNode.cmd health --json",
+            "fontPx": 15.75,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-left > div:nth-of-type(3)",
+            "text": "\"node\": \"studio-pc-01\",",
+            "fontPx": 15.75,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-left > div:nth-of-type(4)",
+            "text": "\"browser\": \"Chrome (Signed)\",",
+            "fontPx": 15.75,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-left > div:nth-of-type(5)",
+            "text": "\"open_cdp_ports\": [],",
+            "fontPx": 15.75,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-left > div:nth-of-type(6)",
+            "text": "\"native_os_input\": true,",
+            "fontPx": 15.75,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-left > div:nth-of-type(7)",
+            "text": "\"visibility_default\": \"private\",",
+            "fontPx": 15.75,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-left > div:nth-of-type(8)",
+            "text": "\"readback\": \"Verified on YouTube\"",
+            "fontPx": 15.75,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "#s12-brand-row > span:nth-of-type(1)",
+            "text": "TubeAPI.io · Local · Private · Zero CDP",
+            "fontPx": 16,
+            "time": 18.332,
+            "seconds": 2.868
+          },
+          {
+            "selector": "div.proof-verified-pill > span:nth-of-type(1)",
+            "text": "Verified on YouTube",
+            "fontPx": 16.8,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.mlab-brand-name",
+            "text": "human-kinematics",
+            "fontPx": 16.96,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "#s4b-sub",
+            "text": "OPEN RELEASE · 0.00 USD",
+            "fontPx": 17.51,
+            "time": 7.856,
+            "seconds": 1.123
+          },
+          {
+            "selector": "#s7-proof-cluster > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "open_cdp_ports:",
+            "fontPx": 17.85,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "#s7-proof-cluster > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "native_os_input:",
+            "fontPx": 17.85,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "#s7-proof-cluster > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "true",
+            "fontPx": 17.85,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.fc-name",
+            "text": "ep14_channel_launch.mp4",
+            "fontPx": 18.9,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-name",
+            "text": "YouTube Studio · YT 01",
+            "fontPx": 21,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-rb-title > span:nth-of-type(1)",
+            "text": "Verified on YouTube",
+            "fontPx": 21,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.msh-label",
+            "text": "HUMAN SCORE",
+            "fontPx": 21.2,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "#s12-cta",
+            "text": "This is just the free version. DM me for the full system.",
+            "fontPx": 22.86,
+            "time": 18.207,
+            "seconds": 2.993
+          },
+          {
+            "selector": "span.msh-denom",
+            "text": "/ 100",
+            "fontPx": 23.32,
+            "time": 9.104,
+            "seconds": 0.997
+          },
+          {
+            "selector": "span.comp-col-eyebrow.bot-eyebrow",
+            "text": "LEGACY AUTOMATION",
+            "fontPx": 24.44,
+            "time": 2.369,
+            "seconds": 0.874
+          },
+          {
+            "selector": "span.comp-score-lbl.bot-eyebrow",
+            "text": "MEASURED MOTION SCORE",
+            "fontPx": 24.44,
+            "time": 2.369,
+            "seconds": 0.874
+          },
+          {
+            "selector": "span.comp-col-eyebrow.ours-eyebrow",
+            "text": "TUBEAPI FREE CORE",
+            "fontPx": 24.44,
+            "time": 2.993,
+            "seconds": 1.372
+          },
+          {
+            "selector": "span.comp-score-lbl.ours-eyebrow",
+            "text": "MEASURED MOTION SCORE",
+            "fontPx": 25.17,
+            "time": 3.118,
+            "seconds": 1.247
+          },
+          {
+            "selector": "span.comp-top-tag",
+            "text": "PUBLIC ENGINE",
+            "fontPx": 25.42,
+            "time": 3.242,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.comp-top-title",
+            "text": "ARCHITECTURE BENCHMARK · YOUTUBE AUTOMATION",
+            "fontPx": 26.32,
+            "time": 2.369,
+            "seconds": 0.998
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"UploaderNode.cmd · Local Node Health\" (5 words) is on screen 0.53 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "UploaderNode.cmd · Local Node Health",
+        "selector": "div.term-window > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 491.79,
+          "width": 273.41,
+          "height": 42.05000000000001
+        },
+        "time": 12.907,
+        "words": 5,
+        "seconds": 0.53,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"open_cdp_ports: []\" (3 words) is on screen 0.53 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "open_cdp_ports: []",
+        "selector": "#s7-proof-cluster > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 125.58,
+          "y": 815.51,
+          "width": 454.16,
+          "height": 54.41999999999996
+        },
+        "time": 12.907,
+        "words": 3,
+        "seconds": 0.53,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 55
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"native_os_input: true\" (4 words) is on screen 0.53 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "native_os_input: true",
+        "selector": "#s7-proof-cluster > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 125.58,
+          "y": 952.17,
+          "width": 529.87,
+          "height": 54.41999999999996
+        },
+        "time": 12.907,
+        "words": 4,
+        "seconds": 0.53,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 55
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Verified on YouTube\" (3 words) is on screen 0.53 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Verified on YouTube",
+        "selector": "div.proof-verified-pill > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 194.84,
+          "y": 1096.26,
+          "width": 381.39,
+          "height": 49.47000000000003
+        },
+        "time": 12.907,
+        "words": 3,
+        "seconds": 0.53,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 22
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 50
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 51
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 51
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Fleet console · Upload Bay\" (4 words) is on screen 0.53 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Fleet console · Upload Bay",
+        "selector": "div.fc-card > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 1429.87,
+          "width": 70.86,
+          "height": 42.049999999999955
+        },
+        "time": 12.907,
+        "words": 4,
+        "seconds": 0.53,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"LOCAL CONTROL PLANE\" (3 words) is on screen 0.53 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "LOCAL CONTROL PLANE",
+        "selector": "div.fc-card > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 711.46,
+          "y": 1429.87,
+          "width": 366.5799999999999,
+          "height": 42.049999999999955
+        },
+        "time": 12.907,
+        "words": 3,
+        "seconds": 0.53,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"100% · 231.5 MB\" (3 words) is on screen 0.53 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "100% · 231.5 MB",
+        "selector": "div.fc-upload-box > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 716.91,
+          "y": 1768.74,
+          "width": 289.39,
+          "height": 42.049999999999955
+        },
+        "time": 12.907,
+        "words": 3,
+        "seconds": 0.53,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"LIVE PREFLIGHT TELEMETRY\" (3 words) is on screen 0.50 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "LIVE PREFLIGHT TELEMETRY",
+        "selector": "span.proof-kicker",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 93.43,
+          "y": 728.94,
+          "width": 439.32,
+          "height": 32.15999999999997
+        },
+        "time": 12.938,
+        "words": 3,
+        "seconds": 0.499,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 14
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 14
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 14
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 170
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "eeab8133-e7c7-4de0-b982-d12417440c5e",
+    "revision": "54a6aa63-71db-4b60-907b-b10141d0b015",
+    "report": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_9x16\\.hyperframes\\artifacts\\checks\\eeab8133-e7c7-4de0-b982-d12417440c5e.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.11",
+    "latestVersion": "0.10.11",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-03T23:16:13.152Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}

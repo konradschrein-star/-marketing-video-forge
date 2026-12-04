@@ -1,0 +1,1400 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 700 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-1\"> is a timeline element that contains nested <div id=\"s1-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-2\"> is a timeline element that contains nested <div id=\"s2-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-4a\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-4a",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-4a\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-4b\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-4b",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-4b\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-5\"> is a timeline element that contains nested <div id=\"s5-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-5",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-7\"> is a timeline element that contains nested <div id=\"s7-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-7",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-12\"> is a timeline element that contains nested <div id=\"s12-lockup\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-12",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.WebGLProgram: Program Info Log: (221,91-147): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "edit05-16x9",
+          "data-start": "0",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-duration": "21.2",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:49704/lib/three.module.js",
+        "line": 6
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 21.2,
+    "samples": [
+      1.178,
+      3.533,
+      5.889,
+      8.244,
+      10.6,
+      12.956,
+      15.311,
+      17.667,
+      20.022
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.178,
+      5.889,
+      10.6,
+      15.311,
+      20.022
+    ],
+    "checked": 12,
+    "passed": 12
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 21 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Straight cursor lines\" (3 words) is on screen 0.87 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Straight cursor lines",
+        "selector": "div.comp-col.comp-col-bot > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 398.29,
+          "y": 297.57,
+          "width": 435.50999999999993,
+          "height": 56.5
+        },
+        "time": 2.268,
+        "words": 3,
+        "seconds": 0.865,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 1.995,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.12,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.245,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.369,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.494,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.619,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.744,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.868,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.993,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 3.118,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 3.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.492,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Browser debug port open\" (4 words) is on screen 0.90 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Browser debug port open",
+        "selector": "div.comp-col.comp-col-bot > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 398.29,
+          "y": 410.58,
+          "width": 555.25,
+          "height": 56.50999999999999
+        },
+        "time": 2.268,
+        "words": 4,
+        "seconds": 0.904,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 1.995,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.12,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.245,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.369,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.494,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.619,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.744,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.868,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.993,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 3.118,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 3.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.492,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Breaks on UI updates\" (4 words) is on screen 0.90 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Breaks on UI updates",
+        "selector": "div.comp-col.comp-col-bot > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 398.29,
+          "y": 523.59,
+          "width": 462.91,
+          "height": 56.50999999999999
+        },
+        "time": 2.268,
+        "words": 4,
+        "seconds": 0.904,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 1.995,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.12,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.245,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.369,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.494,
+            "opacity": 1,
+            "heightPx": 57
+          },
+          {
+            "time": 2.619,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.744,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.868,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.993,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 3.118,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 3.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.492,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"The core mouse engine.\" (4 words) is on screen 0.74 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "The core mouse engine.",
+        "selector": "#s4a-h1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 433.33,
+          "y": 486.48,
+          "width": 1053.34,
+          "height": 116.65999999999997
+        },
+        "time": 6.867,
+        "words": 4,
+        "seconds": 0.74,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 6.609,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.734,
+            "opacity": 0.06,
+            "heightPx": 112
+          },
+          {
+            "time": 6.859,
+            "opacity": 0.45,
+            "heightPx": 114
+          },
+          {
+            "time": 6.984,
+            "opacity": 0.76,
+            "heightPx": 117
+          },
+          {
+            "time": 7.108,
+            "opacity": 0.92,
+            "heightPx": 118
+          },
+          {
+            "time": 7.233,
+            "opacity": 0.97,
+            "heightPx": 118
+          },
+          {
+            "time": 7.358,
+            "opacity": 1,
+            "heightPx": 118
+          },
+          {
+            "time": 7.482,
+            "opacity": 1,
+            "heightPx": 118
+          },
+          {
+            "time": 7.607,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.732,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.856,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 52 text elements stay under it for 0.5 s or more, the smallest \"HUMAN PEAK ZONE\" at 11 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "HUMAN PEAK ZONE",
+        "selector": "svg.vel-svg > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1717.53,
+          "y": 291.65,
+          "width": 115.07,
+          "height": 16.28
+        },
+        "time": 8.979,
+        "times": [
+          0.249,
+          2.369,
+          2.369,
+          2.369,
+          2.369,
+          7.856,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          8.979,
+          9.104,
+          9.104,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          11.847,
+          18.207,
+          18.332
+        ],
+        "fontPx": 11.29,
+        "floorPx": 28,
+        "seconds": 1.122,
+        "elements": [
+          {
+            "selector": "svg.vel-svg > text:nth-of-type(1)",
+            "text": "HUMAN PEAK ZONE",
+            "fontPx": 11.29,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "div.fc-stat-grid > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "CDP SOCKETS",
+            "fontPx": 11.44,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-stat-grid > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "STUDIO SCREENS",
+            "fontPx": 11.44,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-stat-grid > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "TELEMETRY",
+            "fontPx": 11.44,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.mlab-legend > span:nth-of-type(1)",
+            "text": "Straight Bot",
+            "fontPx": 12.48,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "div.mlab-legend > span:nth-of-type(2)",
+            "text": "Our Engine",
+            "fontPx": 12.48,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "span.mlab-card-meta",
+            "text": "NATURAL BELL PROFILE",
+            "fontPx": 12.48,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "span.fc-pill-slate > span:nth-of-type(1)",
+            "text": "PRIVATE DEFAULT",
+            "fontPx": 12.48,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.proof-kicker",
+            "text": "VERIFIED NODE TELEMETRY",
+            "fontPx": 12.48,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.mlab-tab.mlab-tab-active",
+            "text": "Pointer Motion",
+            "fontPx": 13.52,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "div.mlab-tabs > span:nth-of-type(2)",
+            "text": "Typing Rhythm",
+            "fontPx": 13.52,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "span.mlab-coords",
+            "text": "(128, 490) -> (846, 152) · 792 px · 500 Hz",
+            "fontPx": 13.52,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "span.msh-kicker",
+            "text": "HUMAN-LIKENESS BENCHMARK",
+            "fontPx": 13.52,
+            "time": 8.979,
+            "seconds": 1.247
+          },
+          {
+            "selector": "div.msh-sub",
+            "text": "VS LINEAR BOT 19.0 · BASIC CURVE 47.0",
+            "fontPx": 13.52,
+            "time": 8.979,
+            "seconds": 1.247
+          },
+          {
+            "selector": "div.mlab-tabs > span:nth-of-type(3)",
+            "text": "Benchmark",
+            "fontPx": 13.52,
+            "time": 9.104,
+            "seconds": 0.997
+          },
+          {
+            "selector": "div.fc-card > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Fleet console · Upload Bay",
+            "fontPx": 13.52,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-card > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "LOCAL CONTROL PLANE",
+            "fontPx": 13.52,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-meta",
+            "text": "Chrome · Edge · AliasMode · Multilogin",
+            "fontPx": 13.52,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-upload-box > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "100% · 231.5 MB · 1920x1080",
+            "fontPx": 13.52,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-readback > span:nth-of-type(1)",
+            "text": "ID yt_dQw9xK4m2Pq",
+            "fontPx": 13.52,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-window > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "UploaderNode.cmd · Local Node Health",
+            "fontPx": 13.52,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-window > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "ZERO CDP",
+            "fontPx": 13.52,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "svg.mlab-svg > text:nth-of-type(1)",
+            "text": "ORIGIN",
+            "fontPx": 13.63,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "svg.mlab-svg > text:nth-of-type(2)",
+            "text": "TARGET · LOCKED",
+            "fontPx": 13.63,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "#s1-kicker",
+            "text": "TUBEAPI · PUBLIC RELEASE",
+            "fontPx": 14.51,
+            "time": 0.249,
+            "seconds": 2.121
+          },
+          {
+            "selector": "span.mlab-brand-sub",
+            "text": "Human Motion Lab",
+            "fontPx": 14.56,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "#s12-brand-row > span:nth-of-type(1)",
+            "text": "TubeAPI.io · Local · Private · Zero CDP",
+            "fontPx": 15,
+            "time": 18.332,
+            "seconds": 2.868
+          },
+          {
+            "selector": "span.mlab-brand-name",
+            "text": "human-kinematics",
+            "fontPx": 16.64,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "span.mlab-card-h",
+            "text": "Speed Curve v(t)",
+            "fontPx": 16.64,
+            "time": 8.979,
+            "seconds": 1.122
+          },
+          {
+            "selector": "div.term-json-top > div:nth-of-type(2)",
+            "text": "\"node\": \"studio-pc-01\",",
+            "fontPx": 16.64,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-json-top > div:nth-of-type(3)",
+            "text": "\"browser\": \"Chrome (Signed)\",",
+            "fontPx": 16.64,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-json-top > div:nth-of-type(4)",
+            "text": "\"visibility_default\": \"private\",",
+            "fontPx": 16.64,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-json-top > div:nth-of-type(5)",
+            "text": "\"yield_on_human_mouse\": true,",
+            "fontPx": 16.64,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-json-top > div:nth-of-type(6)",
+            "text": "\"studio_readback\": \"matched\"",
+            "fontPx": 16.64,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "#s4b-sub",
+            "text": "OPEN RELEASE · 0.00 USD",
+            "fontPx": 17.51,
+            "time": 7.856,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.term-cmd",
+            "text": "$ UploaderNode.cmd health --json",
+            "fontPx": 17.68,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.fc-name",
+            "text": "ep14_channel_launch.mp4",
+            "fontPx": 19.76,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-stat-grid > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "0",
+            "fontPx": 20.8,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-stat-grid > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "41",
+            "fontPx": 20.8,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-stat-grid > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "LOCAL",
+            "fontPx": 20.8,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "#s12-cta",
+            "text": "This is just the free version. DM me for the full system.",
+            "fontPx": 22.86,
+            "time": 18.207,
+            "seconds": 2.993
+          },
+          {
+            "selector": "div.fc-name",
+            "text": "YouTube Studio · YT 01",
+            "fontPx": 22.88,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.fc-rb-title > span:nth-of-type(1)",
+            "text": "Verified on YouTube",
+            "fontPx": 22.88,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.proof-verified-pill > span:nth-of-type(1)",
+            "text": "Verified on YouTube",
+            "fontPx": 22.88,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.comp-col-eyebrow.bot-eyebrow",
+            "text": "LEGACY AUTOMATION",
+            "fontPx": 23.7,
+            "time": 2.369,
+            "seconds": 0.874
+          },
+          {
+            "selector": "span.comp-score-lbl.bot-eyebrow",
+            "text": "SCORE",
+            "fontPx": 23.7,
+            "time": 2.369,
+            "seconds": 0.749
+          },
+          {
+            "selector": "span.comp-col-eyebrow.ours-eyebrow",
+            "text": "TUBEAPI FREE CORE",
+            "fontPx": 23.7,
+            "time": 2.369,
+            "seconds": 1.622
+          },
+          {
+            "selector": "span.comp-score-lbl.ours-eyebrow",
+            "text": "SCORE",
+            "fontPx": 23.7,
+            "time": 2.369,
+            "seconds": 1.622
+          },
+          {
+            "selector": "#s7-proof-cluster > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "open_cdp_ports:",
+            "fontPx": 26,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "#s7-proof-cluster > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "native_os_input:",
+            "fontPx": 26,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "#s7-proof-cluster > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "true",
+            "fontPx": 26,
+            "time": 11.847,
+            "seconds": 1.123
+          },
+          {
+            "selector": "div.msh-label",
+            "text": "HUMAN SCORE",
+            "fontPx": 27.04,
+            "time": 9.104,
+            "seconds": 0.623
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"HUMAN-LIKENESS BENCHMARK\" (3 words) is on screen 0.57 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "HUMAN-LIKENESS BENCHMARK",
+        "selector": "span.msh-kicker",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 741.93,
+          "y": 433.42,
+          "width": 478.11,
+          "height": 35.19999999999999
+        },
+        "time": 10.101,
+        "words": 3,
+        "seconds": 0.569,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 9.727,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 9.852,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 9.976,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 10.101,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 10.226,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 10.351,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 10.475,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 10.6,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 10.725,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.849,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.974,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"VS LINEAR BOT 19.0 · BASIC CURVE 47.0\" (7 words) is on screen 0.57 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "VS LINEAR BOT 19.0 · BASIC CURVE 47.0",
+        "selector": "div.msh-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 741.93,
+          "y": 811.71,
+          "width": 597.63,
+          "height": 35.200000000000045
+        },
+        "time": 10.101,
+        "words": 7,
+        "seconds": 0.569,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 9.727,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 9.852,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 9.976,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 10.101,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 10.226,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 10.351,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 10.475,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 10.6,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 10.725,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.849,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.974,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"VERIFIED NODE TELEMETRY\" (3 words) is on screen 0.53 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "VERIFIED NODE TELEMETRY",
+        "selector": "span.proof-kicker",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 259.17,
+          "y": 222.93,
+          "width": 560.1199999999999,
+          "height": 43.879999999999995
+        },
+        "time": 12.907,
+        "words": 3,
+        "seconds": 0.53,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 45
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Verified on YouTube\" (3 words) is on screen 0.53 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Verified on YouTube",
+        "selector": "div.proof-verified-pill > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 401.77,
+          "y": 743.97,
+          "width": 581.37,
+          "height": 71.29999999999995
+        },
+        "time": 12.907,
+        "words": 3,
+        "seconds": 0.53,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 12.72,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 12.845,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 71
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 72
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 73
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 74
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 170
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "9a64766b-fab9-4b35-8c16-690bc9fafd7e",
+    "revision": "4e71868b-8d7b-4d26-95ed-55fa1a3e5fe4",
+    "report": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\films\\edit05_16x9\\.hyperframes\\artifacts\\checks\\9a64766b-fab9-4b35-8c16-690bc9fafd7e.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.11",
+    "latestVersion": "0.10.11",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-03T23:16:13.152Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>TubeAPI / Uploader 3D WebGL Proof Test (Look B Light)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #fcfcfc;
+        color: #0a0a0b;
+        font-family: system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #fcfcfc;
+        overflow: hidden;
+      }
+      .webgl-stage {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .hud-header {
+        position: absolute;
+        top: 52px;
+        left: 72px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        pointer-events: none;
+      }
+      .hud-kicker {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #4f6782;
+      }
+      .hud-title {
+        margin: 0;
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #0a0a0b;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="three-proof"
+      data-no-timeline
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="4"
+    >
+      <canvas id="canvas-shatter" class="webgl-stage" data-layout-allow-overflow></canvas>
+      <canvas id="canvas-bio" class="webgl-stage" data-layout-allow-overflow></canvas>
+      <canvas id="canvas-cdp" class="webgl-stage" data-layout-allow-overflow></canvas>
+      <canvas id="canvas-appmap" class="webgl-stage" data-layout-allow-overflow></canvas>
+      <canvas id="canvas-fleet" class="webgl-stage" data-layout-allow-overflow></canvas>
+
+      <div class="hud-header" data-layout-ignore>
+        <p id="hud-kicker" class="hud-kicker">01 / KINEMATICS</p>
+        <h1 id="hud-title" class="hud-title">TubeAPI 3D Hardware Proof</h1>
+      </div>
+    </div>
+
+    <script type="module">
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      let resolveReady;
+      window.__hf.buildReady["three-proof-scenes"] = new Promise((resolve) => {
+        resolveReady = resolve;
+      });
+
+      import * as THREE from "./lib/three.module.js";
+      import { createScene as createBiomechanics } from "./lib/scene_biomechanics_ribbon.js";
+      import { createScene as createZeroCdp } from "./lib/scene_zerocdp_stack.js";
+      import { createScene as createAppMap } from "./lib/scene_appmap_graph.js";
+      import { createScene as createFleet } from "./lib/scene_fleet_constellation.js";
+
+      const W = 1920;
+      const H = 1080;
+
+      const canvases = {
+        shatter: document.getElementById("canvas-shatter"),
+        bio: document.getElementById("canvas-bio"),
+        cdp: document.getElementById("canvas-cdp"),
+        appmap: document.getElementById("canvas-appmap"),
+        fleet: document.getElementById("canvas-fleet"),
+      };
+      const kickerEl = document.getElementById("hud-kicker");
+      const titleEl = document.getElementById("hud-title");
+
+      const scenes = {
+        shatter: createBiomechanics(THREE, canvases.shatter, W, H, {
+          theme: "light",
+          mode: "shatter_vs_flow",
+          shatterAt: 1.5,
+          duration: 4.5,
+        }),
+        bio: createBiomechanics(THREE, canvases.bio, W, H, {
+          theme: "light",
+          mode: "sigma_lognormal_ribbon",
+          compareThree: true,
+          duration: 4.5,
+        }),
+        cdp: createZeroCdp(THREE, canvases.cdp, W, H, {
+          theme: "light",
+          duration: 5.0,
+        }),
+        appmap: createAppMap(THREE, canvases.appmap, W, H, {
+          theme: "light",
+          phaseMode: "full",
+          duration: 5.5,
+        }),
+        fleet: createFleet(THREE, canvases.fleet, W, H, {
+          theme: "light",
+          mode: "constellation_to_monolith",
+          emblem: "tubeapi_crest",
+          duration: 5.5,
+        }),
+      };
+
+      const labels = {
+        shatter: ["01A / FIREWALL SHATTER", "36-Shard Fracture vs Sigma Flow"],
+        bio: ["01B / KINEMATICS", "Sigma-Lognormal 3-Way Race"],
+        cdp: ["02 / ZERO-CDP STACK", "Native OS Input & Blocked :9222"],
+        appmap: ["03 / APPMAP SOLVER", "41-Node Graph & Boolean Occlusion"],
+        fleet: ["04 / FLEET & CREST", "TubeAPI Star Crest Monolith"],
+      };
+
+      function showOnly(activeKey) {
+        for (const key of Object.keys(canvases)) {
+          canvases[key].style.opacity = key === activeKey ? "1" : "0";
+        }
+        kickerEl.textContent = labels[activeKey][0];
+        titleEl.textContent = labels[activeKey][1];
+      }
+
+      function renderAllAt(time) {
+        const t = Number.isFinite(time) ? time : 0;
+        if (t < 0.45) {
+          showOnly("shatter");
+          scenes.shatter.renderAt(1.65 + (t / 0.45) * 1.35);
+        } else if (t < 1.0) {
+          showOnly("bio");
+          scenes.bio.renderAt(1.8 + ((t - 0.45) / 0.55) * 2.4);
+        } else if (t < 2.0) {
+          showOnly("cdp");
+          scenes.cdp.renderAt(1.8 + (t - 1.0) * 2.9);
+        } else if (t < 3.0) {
+          showOnly("appmap");
+          scenes.appmap.renderAt(1.6 + (t - 2.0) * 3.5);
+        } else {
+          showOnly("fleet");
+          scenes.fleet.renderAt(1.5 + Math.min(1, t - 3.0) * 3.9);
+        }
+      }
+
+      window.addEventListener("hf-seek", (event) => {
+        renderAllAt(event.detail.time);
+      });
+
+      renderAllAt(window.__hfThreeTime || 0);
+      resolveReady();
+    </script>
+  </body>
+</html>

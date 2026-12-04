@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Human Mouse Kinematics - Four Curves Compared (9:16)</title>
+    <script src="./lib/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/Inter.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "GeistMono";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #fcfcfc;
+        color: #0a0a0b;
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #fcfcfc;
+        overflow: hidden;
+      }
+
+      .mono {
+        font-family: "GeistMono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .gallery-grid {
+        background-color: #fcfcfc;
+        background-image:
+          linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        background-size: 56px 56px;
+      }
+
+      /* ===================== LAB STAGE (0.0s - 19.2s) ===================== */
+      .lab-wrap {
+        width: 100%;
+        height: 100%;
+        padding: 120px 58px 156px 58px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .top-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-height: 204px;
+      }
+
+      .top-row-1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .kicker-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 15px;
+        border-radius: 999px;
+        background: #eef2f6;
+        border: 1px solid #c3d0de;
+        color: #22303f;
+        font-family: "GeistMono", monospace;
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .kicker-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4f6782;
+        display: block;
+      }
+
+      .score-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 18px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1.5px solid #d4d4d8;
+      }
+
+      .score-badge.slate-hero {
+        background: #22303f;
+        border-color: #22303f;
+      }
+
+      .score-lbl {
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #6c6c72;
+      }
+
+      .score-badge.slate-hero .score-lbl {
+        color: #c3d0de;
+      }
+
+      .score-num {
+        font-family: "GeistMono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 26px;
+        font-weight: 750;
+        color: #2c2c2f;
+      }
+
+      .score-badge.slate-hero .score-num {
+        color: #ffffff;
+      }
+
+      .stage-title {
+        margin: 0;
+        font-size: 62px;
+        font-weight: 790;
+        line-height: 1.04;
+        letter-spacing: -0.036em;
+        color: #0a0a0b;
+      }
+
+      .stage-sub {
+        margin: -6px 0 0 0;
+        font-size: 24px;
+        font-weight: 450;
+        color: #525258;
+      }
+
+      .overlay-legend {
+        display: none;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .legend-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1.5px solid #d4d4d8;
+        font-size: 16px;
+        font-weight: 650;
+        color: #0a0a0b;
+      }
+
+      .legend-chip.slate-chip {
+        background: #eef2f6;
+        border-color: #4f6782;
+        color: #22303f;
+      }
+
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: block;
+      }
+
+      /* Main 2D Cursor Curve Card */
+      .path-card {
+        flex: 1.45;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.09);
+        border-radius: 22px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 12px 34px rgba(10, 10, 11, 0.04);
+      }
+
+      #zoom-loupe {
+        position: absolute;
+        right: 26px;
+        bottom: 26px;
+        width: 230px;
+        height: 230px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 2.5px solid #4f6782;
+        box-shadow:
+          0 0 0 7px #eef2f6,
+          0 16px 36px rgba(34, 48, 63, 0.14);
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Live Speed Card */
+      .speed-card {
+        flex: 0.72;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.09);
+        border-radius: 20px;
+        padding: 20px 24px 16px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 10px 28px rgba(10, 10, 11, 0.035);
+      }
+
+      .speed-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .speed-title {
+        font-family: "GeistMono", monospace;
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #525258;
+      }
+
+      .speed-readout {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #f4f4f5;
+        border: 1px solid #d4d4d8;
+        font-family: "GeistMono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 15px;
+        font-weight: 650;
+        color: #2c2c2f;
+      }
+
+      .speed-readout.slate-active {
+        background: #eef2f6;
+        border-color: #c3d0de;
+        color: #22303f;
+      }
+
+      /* 2x2 Compact Stage Stepper */
+      .stage-stepper {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .step-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        font-size: 16px;
+        font-weight: 600;
+        color: #6c6c72;
+      }
+
+      .step-bar.active {
+        background: #f4f4f5;
+        border-color: #6c6c72;
+        color: #0a0a0b;
+      }
+
+      .step-bar.slate-step {
+        background: #eef2f6;
+        border-color: #4f6782;
+        color: #22303f;
+      }
+
+      .step-bar.obsidian-step {
+        background: #22303f;
+        border-color: #22303f;
+        color: #ffffff;
+      }
+
+      /* ===================== END CARD (19.2s - 24.0s) ===================== */
+      .end-stage {
+        width: 100%;
+        height: 100%;
+        padding: 140px 64px 170px 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+        text-align: center;
+      }
+
+      .end-crest {
+        width: 112px;
+        height: 112px;
+        display: block;
+      }
+
+      .end-score-strip {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 720px;
+        padding: 14px;
+        border-radius: 18px;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.09);
+        box-shadow: 0 12px 30px rgba(10, 10, 11, 0.05);
+      }
+
+      .end-chip-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 20px;
+        border-radius: 12px;
+        background: #f4f4f5;
+        font-size: 21px;
+        font-weight: 600;
+        color: #525258;
+      }
+
+      .end-chip-row.winner {
+        background: #22303f;
+        color: #ffffff;
+        padding: 15px 22px;
+      }
+
+      .swatch-sq {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        display: block;
+      }
+
+      .end-headline {
+        margin: 0;
+        font-size: 74px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.038em;
+        color: #0a0a0b;
+      }
+
+      .end-subline {
+        margin: -18px 0 0 0;
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: #4f6782;
+      }
+
+      .end-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 38px;
+        border-radius: 999px;
+        background: #22303f;
+        color: #ffffff;
+        font-size: 25px;
+        font-weight: 650;
+        box-shadow: 0 12px 28px rgba(34, 48, 63, 0.16);
+      }
+
+      .end-foot {
+        font-family: "GeistMono", monospace;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #6c6c72;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="film02-9x16"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-duration="24"
+    >
+      <!-- ================= STAGE 1-4: CONTINUOUS 4-CURVES LAB (0.0s - 19.2s) ================= -->
+      <section id="stage-lab" class="scene gallery-grid clip" data-start="0" data-duration="19.2">
+        <div class="lab-wrap">
+          <div id="lab-header" class="top-bar">
+            <div class="top-row-1">
+              <span class="kicker-pill"><span class="kicker-dot"></span><span id="kicker-text">01 / LINEAR</span></span>
+
+              <div id="score-badge" class="score-badge">
+                <span class="score-lbl">Score</span>
+                <span id="score-num" class="score-num">19 / 100</span>
+              </div>
+
+              <div id="overlay-legend" class="overlay-legend">
+                <span class="legend-chip slate-chip"><span class="legend-dot" style="background: #4f6782"></span>Our Engine</span>
+                <span class="legend-chip"><span class="legend-dot" style="background: #0a0a0b"></span>Real Human</span>
+              </div>
+            </div>
+
+            <h1 id="stage-title" class="stage-title">Linear</h1>
+            <p id="stage-sub" class="stage-sub">Straight. Robotic.</p>
+          </div>
+
+          <!-- Spacious 2D Cursor Trajectory Stage -->
+          <div id="path-card" class="path-card">
+            <svg id="path-svg" viewBox="0 0 964 780" width="100%" height="100%">
+              <defs>
+                <linearGradient id="engineStrokeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#7A94B0" />
+                  <stop offset="42%" stop-color="#22303F" />
+                  <stop offset="100%" stop-color="#4F6782" />
+                </linearGradient>
+              </defs>
+
+              <g stroke="#F1F1F3" stroke-width="1">
+                <line x1="120" y1="0" x2="120" y2="780" />
+                <line x1="240" y1="0" x2="240" y2="780" />
+                <line x1="360" y1="0" x2="360" y2="780" />
+                <line x1="480" y1="0" x2="480" y2="780" />
+                <line x1="600" y1="0" x2="600" y2="780" />
+                <line x1="720" y1="0" x2="720" y2="780" />
+                <line x1="840" y1="0" x2="840" y2="780" />
+                <line x1="0" y1="130" x2="964" y2="130" />
+                <line x1="0" y1="260" x2="964" y2="260" />
+                <line x1="0" y1="390" x2="964" y2="390" />
+                <line x1="0" y1="520" x2="964" y2="520" />
+                <line x1="0" y1="650" x2="964" y2="650" />
+              </g>
+
+              <!-- Start A (116, 560) -> Target B (824, 210) -->
+              <g>
+                <circle cx="116" cy="560" r="15" fill="#F4F4F5" stroke="#9B9BA1" stroke-width="2" />
+                <circle cx="116" cy="560" r="5.5" fill="#2C2C2F" />
+                <text x="116" y="602" text-anchor="middle" font-family="GeistMono, monospace" font-size="14" font-weight="650" fill="#525258">START</text>
+              </g>
+
+              <g>
+                <circle cx="824" cy="210" r="38" fill="#EEF2F6" stroke="#C3D0DE" stroke-width="1.8" stroke-dasharray="6 4" />
+                <circle cx="824" cy="210" r="17" fill="#FFFFFF" stroke="#4F6782" stroke-width="2.4" />
+                <circle cx="824" cy="210" r="5" fill="#22303F" />
+                <text x="824" y="152" text-anchor="middle" font-family="GeistMono, monospace" font-size="14" font-weight="650" fill="#4F6782">TARGET</text>
+              </g>
+
+              <path id="p-linear" d="" fill="none" stroke="#9B9BA1" stroke-width="3.8" stroke-dasharray="11 8" stroke-linecap="round" opacity="0" />
+              <g id="p-linear-ticks" opacity="0"></g>
+
+              <path id="p-sine" d="" fill="none" stroke="#9B9BA1" stroke-width="3.8" stroke-linecap="round" opacity="0" />
+              <g id="tag-sine" opacity="0">
+                <rect x="336" y="182" width="90" height="32" rx="16" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.4" />
+                <text x="381" y="203" text-anchor="middle" font-family="GeistMono, monospace" font-size="14" font-weight="650" fill="#525258">Sine</text>
+              </g>
+
+              <path id="p-gaussian" d="" fill="none" stroke="#6C6C72" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" opacity="0" />
+              <g id="tag-gaussian" opacity="0">
+                <rect x="488" y="476" width="128" height="32" rx="16" fill="#F4F4F5" stroke="#9B9BA1" stroke-width="1.4" />
+                <text x="552" y="497" text-anchor="middle" font-family="GeistMono, monospace" font-size="14" font-weight="650" fill="#2C2C2F">Gaussian</text>
+              </g>
+
+              <path id="p-engine-halo" d="" fill="none" stroke="#C3D0DE" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+              <path id="p-engine" d="" fill="none" stroke="url(#engineStrokeGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+
+              <path id="p-human" d="" fill="none" stroke="#0A0A0B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+
+              <circle id="click-ring-1" cx="824" cy="210" r="16" fill="none" stroke="#4F6782" stroke-width="3.2" opacity="0" />
+              <circle id="click-ring-2" cx="824" cy="210" r="16" fill="none" stroke="#7A94B0" stroke-width="2" opacity="0" />
+
+              <g id="active-cursor" transform="translate(116, 560)">
+                <path id="cursor-shape" d="M0,0 L0,32 L8,25 L14,38 L19,35 L13,22 L24,22 Z" fill="#0A0A0B" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" />
+              </g>
+            </svg>
+
+            <div id="zoom-loupe" data-layout-allow-overlap>
+              <svg viewBox="0 0 220 220" width="230" height="230">
+                <g stroke="#F1F1F3" stroke-width="1">
+                  <line x1="55" y1="0" x2="55" y2="220" />
+                  <line x1="110" y1="0" x2="110" y2="220" />
+                  <line x1="165" y1="0" x2="165" y2="220" />
+                  <line x1="0" y1="55" x2="220" y2="55" />
+                  <line x1="0" y1="110" x2="220" y2="110" />
+                  <line x1="0" y1="165" x2="220" y2="165" />
+                </g>
+                <circle cx="110" cy="110" r="56" fill="#EEF2F6" stroke="#C3D0DE" stroke-width="1.8" stroke-dasharray="6 5" />
+                <circle cx="110" cy="110" r="16" fill="#FFFFFF" stroke="#4F6782" stroke-width="2" />
+                <circle cx="110" cy="110" r="4" fill="#22303F" />
+                <path id="zoom-engine" data-layout-allow-overflow d="" fill="none" stroke="#4F6782" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+                <path id="zoom-human" data-layout-allow-overflow d="" fill="none" stroke="#0A0A0B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+                <circle id="zoom-ripple" cx="110" cy="110" r="14" fill="none" stroke="#4F6782" stroke-width="2.5" opacity="0" />
+                <rect x="64" y="14" width="92" height="24" rx="12" fill="#22303F" />
+                <text x="110" y="30" text-anchor="middle" font-family="GeistMono, monospace" font-size="11.5" font-weight="650" fill="#FFFFFF">4x LANDING</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Live Velocity Curve -->
+          <div id="speed-card" class="speed-card">
+            <div class="speed-head">
+              <span class="speed-title">Live Cursor Speed</span>
+              <span id="speed-readout" class="speed-readout">0 px/s</span>
+            </div>
+
+            <svg id="speed-svg" viewBox="0 0 916 250" width="100%" height="250">
+              <defs>
+                <linearGradient id="speedAreaSlate" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4F6782" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#4F6782" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <!-- Plot bounds: x=54..898 (w=844), y=16..212 (h=196) -->
+              <rect x="54" y="16" width="844" height="196" rx="10" fill="#FCFCFC" stroke="#ECECEE" stroke-width="1" />
+              <rect x="290" y="17" width="186" height="194" fill="#EEF2F6" />
+              <line x1="290" y1="17" x2="290" y2="211" stroke="#C3D0DE" stroke-width="1.2" stroke-dasharray="4 4" />
+              <line x1="476" y1="17" x2="476" y2="211" stroke="#C3D0DE" stroke-width="1.2" stroke-dasharray="4 4" />
+              <rect x="325" y="178" width="116" height="24" rx="12" fill="#FFFFFF" stroke="#C3D0DE" stroke-width="1" />
+              <text x="383" y="194" text-anchor="middle" font-family="GeistMono, monospace" font-size="11.5" font-weight="650" fill="#22303F">HUMAN ZONE</text>
+
+              <line x1="54" y1="81" x2="898" y2="81" stroke="#F1F1F3" stroke-width="1" />
+              <line x1="54" y1="146" x2="898" y2="146" stroke="#F1F1F3" stroke-width="1" />
+
+              <text x="44" y="24" text-anchor="end" font-family="GeistMono, monospace" font-size="12" fill="#6C6C72">4k</text>
+              <text x="44" y="118" text-anchor="end" font-family="GeistMono, monospace" font-size="12" fill="#6C6C72">2k</text>
+              <text x="44" y="216" text-anchor="end" font-family="GeistMono, monospace" font-size="12" fill="#6C6C72">0</text>
+              <text x="54" y="236" text-anchor="start" font-family="GeistMono, monospace" font-size="12" fill="#6C6C72">START</text>
+              <text x="476" y="236" text-anchor="middle" font-family="GeistMono, monospace" font-size="12" fill="#6C6C72">MID-MOVE</text>
+              <text x="898" y="236" text-anchor="end" font-family="GeistMono, monospace" font-size="12" fill="#6C6C72">CLICK</text>
+
+              <path id="v-engine-area" d="" fill="url(#speedAreaSlate)" opacity="0" />
+              <path id="v-linear" d="" fill="none" stroke="#9B9BA1" stroke-width="3" stroke-dasharray="8 6" opacity="0" />
+              <path id="v-sine" d="" fill="none" stroke="#9B9BA1" stroke-width="3" opacity="0" />
+              <path id="v-gaussian" d="" fill="none" stroke="#6C6C72" stroke-width="2.6" stroke-linejoin="round" opacity="0" />
+              <path id="v-engine" d="" fill="none" stroke="#4F6782" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+              <path id="v-human" d="" fill="none" stroke="#0A0A0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+
+              <circle id="v-head-dot" cx="54" cy="212" r="7" fill="#4F6782" stroke="#FFFFFF" stroke-width="2.4" />
+            </svg>
+          </div>
+
+          <div class="stage-stepper">
+            <div id="st-1" class="step-bar active"><span>01 · Linear</span><span class="mono">19</span></div>
+            <div id="st-2" class="step-bar"><span>02 · Sine &amp; Gaussian</span><span class="mono">47</span></div>
+            <div id="st-3" class="step-bar"><span>03 · Our Engine</span><span class="mono">94</span></div>
+            <div id="st-4" class="step-bar"><span>04 · Real Human</span><span class="mono">Match</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STAGE 5: CLEAN GALLERY END CARD (19.2s - 24.0s) ================= -->
+      <section id="stage-end" class="scene gallery-grid clip" data-start="19.2" data-duration="4.8">
+        <div class="end-stage">
+          <img id="end-crest" class="end-crest" src="assets/icons/tubeapi-logo-light.svg" alt="TubeAPI" />
+
+          <div id="end-strip" class="end-score-strip">
+            <div class="end-chip-row">
+              <span style="display: flex; align-items: center; gap: 10px"><span class="swatch-sq" style="background: #9b9ba1"></span>Linear</span>
+              <strong class="mono">19 / 100</strong>
+            </div>
+            <div class="end-chip-row">
+              <span style="display: flex; align-items: center; gap: 10px"><span class="swatch-sq" style="background: #6c6c72"></span>Gaussian</span>
+              <strong class="mono">47 / 100</strong>
+            </div>
+            <div class="end-chip-row winner">
+              <span style="display: flex; align-items: center; gap: 10px"><span class="swatch-sq" style="background: #a3b6cb"></span>Our Engine</span>
+              <strong class="mono">94 / 100</strong>
+            </div>
+          </div>
+
+          <h1 id="end-title" class="end-headline">Human Mouse Kinematics.</h1>
+          <p id="end-sub" class="end-subline">Free. Public.</p>
+
+          <div id="end-cta" class="end-cta">Want the full private system? DM me.</div>
+          <div id="end-foot" class="end-foot">TubeAPI · Free Public Drop · Real Human Parity</div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#lab-header", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.fromTo("#path-card", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.12);
+      tl.fromTo("#speed-card", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 0.2);
+
+      tl.fromTo("#end-crest", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 19.3);
+      tl.fromTo("#end-strip", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 19.48);
+      tl.fromTo("#end-title", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 19.65);
+      tl.fromTo("#end-sub", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 19.82);
+      tl.fromTo("#end-cta", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 20.02);
+      tl.fromTo("#end-foot", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 20.25);
+
+      window.__timelines["film02-9x16"] = tl;
+    </script>
+
+    <script type="module">
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      let resolveReady;
+      window.__hf.buildReady["film02-9x16-curves"] = new Promise((r) => (resolveReady = r));
+
+      import { clamp01, smoothstep, buildAllCurves, sampleSvgPath, sampleSpeedPath } from "./lib/curves_engine.js";
+
+      const AX = 116;
+      const AY = 560;
+      const BX = 824;
+      const BY = 210;
+      const curves = buildAllCurves(AX, AY, BX, BY, 180);
+
+      const ticksGroup = document.getElementById("p-linear-ticks");
+      const NS = "http://www.w3.org/2000/svg";
+      const tickNodes = [];
+      for (let i = 1; i < 14; i++) {
+        const u = i / 14;
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", (AX + (BX - AX) * u).toFixed(1));
+        c.setAttribute("cy", (AY + (BY - AY) * u).toFixed(1));
+        c.setAttribute("r", "4.5");
+        c.setAttribute("fill", "#9B9BA1");
+        ticksGroup.appendChild(c);
+        tickNodes.push({ el: c, u });
+      }
+
+      const kickerText = document.getElementById("kicker-text");
+      const stageTitle = document.getElementById("stage-title");
+      const stageSub = document.getElementById("stage-sub");
+      const scoreBadge = document.getElementById("score-badge");
+      const scoreNum = document.getElementById("score-num");
+      const overlayLegend = document.getElementById("overlay-legend");
+
+      const pLinear = document.getElementById("p-linear");
+      const pSine = document.getElementById("p-sine");
+      const pGaussian = document.getElementById("p-gaussian");
+      const pEngineHalo = document.getElementById("p-engine-halo");
+      const pEngine = document.getElementById("p-engine");
+      const pHuman = document.getElementById("p-human");
+      const tagSine = document.getElementById("tag-sine");
+      const tagGaussian = document.getElementById("tag-gaussian");
+
+      const activeCursor = document.getElementById("active-cursor");
+      const cursorShape = document.getElementById("cursor-shape");
+      const clickRing1 = document.getElementById("click-ring-1");
+      const clickRing2 = document.getElementById("click-ring-2");
+
+      const zoomLoupe = document.getElementById("zoom-loupe");
+      const zoomEngine = document.getElementById("zoom-engine");
+      const zoomHuman = document.getElementById("zoom-human");
+      const zoomRipple = document.getElementById("zoom-ripple");
+
+      const vLinear = document.getElementById("v-linear");
+      const vSine = document.getElementById("v-sine");
+      const vGaussian = document.getElementById("v-gaussian");
+      const vEngine = document.getElementById("v-engine");
+      const vEngineArea = document.getElementById("v-engine-area");
+      const vHuman = document.getElementById("v-human");
+      const vHeadDot = document.getElementById("v-head-dot");
+      const speedReadout = document.getElementById("speed-readout");
+
+      const st1 = document.getElementById("st-1");
+      const st2 = document.getElementById("st-2");
+      const st3 = document.getElementById("st-3");
+      const st4 = document.getElementById("st-4");
+
+      function buildZoomPath(arr, prog) {
+        const n = arr.length - 1;
+        const iMax = Math.floor(clamp01(prog) * n);
+        let d = "";
+        let started = false;
+        for (let i = 0; i <= iMax; i++) {
+          const p = arr[i];
+          const lx = 110 + (p.x - BX) * 3.8;
+          const ly = 110 + (p.y - BY) * 3.8;
+          if (lx > -40 && ly > -40 && lx < 260 && ly < 260) {
+            d += (!started ? "M" : "L") + lx.toFixed(1) + "," + ly.toFixed(1);
+            started = true;
+          }
+        }
+        return d;
+      }
+
+      function renderRipple(clickAge, strokeCol) {
+        if (clickAge >= 0 && clickAge < 0.75) {
+          const u1 = clamp01(clickAge / 0.55);
+          clickRing1.setAttribute("r", (18 + u1 * 52).toFixed(1));
+          clickRing1.setAttribute("stroke", strokeCol);
+          clickRing1.setAttribute("opacity", (1 - u1).toFixed(2));
+
+          const u2 = clamp01((clickAge - 0.1) / 0.6);
+          clickRing2.setAttribute("r", (16 + u2 * 70).toFixed(1));
+          clickRing2.setAttribute("stroke", strokeCol);
+          clickRing2.setAttribute("opacity", clickAge > 0.1 ? (0.75 * (1 - u2)).toFixed(2) : "0");
+
+          zoomRipple.setAttribute("r", (16 + u1 * 62).toFixed(1));
+          zoomRipple.setAttribute("stroke", strokeCol);
+          zoomRipple.setAttribute("opacity", (1 - u1).toFixed(2));
+        } else {
+          clickRing1.setAttribute("opacity", "0");
+          clickRing2.setAttribute("opacity", "0");
+          zoomRipple.setAttribute("opacity", "0");
+        }
+      }
+
+      function renderAt(time) {
+        const t = Number.isFinite(time) ? time : 0;
+        if (t >= 19.25) return;
+
+        const pLin = clamp01((t - 0.25) / 2.8);
+        const pSin = clamp01((t - 4.35) / 1.85);
+        const pGau = clamp01((t - 6.35) / 1.95);
+        const pEng = clamp01((t - 9.05) / 3.55);
+        const pHum = clamp01((t - 14.1) / 3.2);
+
+        const stage = t < 4.2 ? 1 : t < 8.8 ? 2 : t < 13.8 ? 3 : 4;
+
+        st1.className = stage === 1 ? "step-bar active" : "step-bar";
+        st2.className = stage === 2 ? "step-bar active" : "step-bar";
+        st3.className = stage === 3 ? "step-bar slate-step" : "step-bar";
+        st4.className = stage === 4 ? "step-bar obsidian-step" : "step-bar";
+
+        const linOp = stage === 1 ? 1 : stage === 2 ? 0.18 : stage === 3 ? 0.12 : 0;
+        const sinOp = stage === 2 ? (t >= 6.3 ? 0.34 : 0.95) : stage === 3 ? 0.12 : 0;
+        const gauOp = stage === 2 ? (t >= 6.35 ? 1 : 0) : stage === 3 ? 0.14 : 0;
+
+        const linPath = sampleSvgPath(curves.linear, stage === 1 ? pLin : 1);
+        const linVel = sampleSpeedPath(curves.linear, stage === 1 ? pLin : 1, 54, 212, 844, 186);
+        pLinear.setAttribute("d", linPath.d);
+        pLinear.setAttribute("opacity", linOp.toFixed(2));
+        ticksGroup.setAttribute("opacity", stage === 1 ? "0.85" : "0");
+        for (const tn of tickNodes) tn.el.setAttribute("opacity", pLin >= tn.u ? "1" : "0");
+        vLinear.setAttribute("d", linVel.d);
+        vLinear.setAttribute("opacity", stage === 1 ? "0.95" : stage === 3 ? "0.22" : "0");
+
+        if (stage >= 2 && t >= 4.35) {
+          const sinPath = sampleSvgPath(curves.sine, stage === 2 ? pSin : 1);
+          const sinVel = sampleSpeedPath(curves.sine, stage === 2 ? pSin : 1, 54, 212, 844, 186);
+          pSine.setAttribute("d", sinPath.d);
+          pSine.setAttribute("opacity", sinOp.toFixed(2));
+          tagSine.setAttribute("opacity", stage === 2 && pSin > 0.35 ? "0.95" : "0");
+          vSine.setAttribute("d", sinVel.d);
+          vSine.setAttribute("opacity", stage === 2 ? (t >= 6.35 ? "0.26" : "0.95") : "0");
+        } else {
+          pSine.setAttribute("opacity", "0");
+          tagSine.setAttribute("opacity", "0");
+          vSine.setAttribute("opacity", "0");
+        }
+
+        if (stage >= 2 && t >= 6.35) {
+          const gauPath = sampleSvgPath(curves.gaussian, stage === 2 ? pGau : 1);
+          const gauVel = sampleSpeedPath(curves.gaussian, stage === 2 ? pGau : 1, 54, 212, 844, 186);
+          pGaussian.setAttribute("d", gauPath.d);
+          pGaussian.setAttribute("opacity", gauOp.toFixed(2));
+          tagGaussian.setAttribute("opacity", stage === 2 && pGau > 0.35 ? "0.95" : "0");
+          vGaussian.setAttribute("d", gauVel.d);
+          vGaussian.setAttribute("opacity", stage === 2 ? "0.95" : stage === 3 ? "0.2" : "0");
+        } else {
+          pGaussian.setAttribute("opacity", "0");
+          tagGaussian.setAttribute("opacity", "0");
+          vGaussian.setAttribute("opacity", "0");
+        }
+
+        if (stage >= 3 && t >= 9.05) {
+          const engPath = sampleSvgPath(curves.engine, stage === 3 ? pEng : 1);
+          const engVel = sampleSpeedPath(curves.engine, stage === 3 ? pEng : 1, 54, 212, 844, 186);
+          pEngine.setAttribute("d", engPath.d);
+          pEngineHalo.setAttribute("d", engPath.d);
+          pEngine.setAttribute("opacity", "1");
+          pEngineHalo.setAttribute("opacity", stage === 4 ? "0.42" : "0.52");
+          vEngine.setAttribute("d", engVel.d);
+          vEngineArea.setAttribute("d", engVel.areaD);
+          vEngine.setAttribute("opacity", "1");
+          vEngineArea.setAttribute("opacity", stage === 4 ? "0.55" : "1");
+          zoomEngine.setAttribute("d", buildZoomPath(curves.engine, stage === 3 ? pEng : 1));
+          zoomEngine.setAttribute("opacity", "1");
+        } else {
+          pEngine.setAttribute("opacity", "0");
+          pEngineHalo.setAttribute("opacity", "0");
+          vEngine.setAttribute("opacity", "0");
+          vEngineArea.setAttribute("opacity", "0");
+          zoomEngine.setAttribute("opacity", "0");
+        }
+
+        if (stage === 4 && t >= 14.1) {
+          const humPath = sampleSvgPath(curves.human, pHum);
+          const humVel = sampleSpeedPath(curves.human, pHum, 54, 212, 844, 186);
+          pHuman.setAttribute("d", humPath.d);
+          pHuman.setAttribute("opacity", "1");
+          vHuman.setAttribute("d", humVel.d);
+          vHuman.setAttribute("opacity", "1");
+          zoomHuman.setAttribute("d", buildZoomPath(curves.human, pHum));
+          zoomHuman.setAttribute("opacity", "1");
+        } else {
+          pHuman.setAttribute("opacity", "0");
+          vHuman.setAttribute("opacity", "0");
+          zoomHuman.setAttribute("opacity", "0");
+        }
+
+        zoomLoupe.style.opacity = smoothstep(10.55, 11.15, t).toFixed(2);
+
+        if (stage === 1) {
+          kickerText.textContent = "01 / LINEAR";
+          stageTitle.textContent = "Linear";
+          stageSub.textContent = "Straight. Robotic.";
+          scoreBadge.style.display = "inline-flex";
+          scoreBadge.className = "score-badge";
+          scoreNum.textContent = "19 / 100";
+          overlayLegend.style.display = "none";
+
+          activeCursor.setAttribute("transform", `translate(${linPath.tip.x.toFixed(1)}, ${linPath.tip.y.toFixed(1)})`);
+          cursorShape.setAttribute("fill", "#6C6C72");
+          vHeadDot.setAttribute("cx", linVel.headX.toFixed(1));
+          vHeadDot.setAttribute("cy", linVel.headY.toFixed(1));
+          vHeadDot.setAttribute("fill", "#9B9BA1");
+          speedReadout.textContent = t >= 3.05 ? "Flat · Constant" : linVel.pxPerSec.toLocaleString("en-US") + " px/s";
+          speedReadout.className = "speed-readout";
+          renderRipple(t - 3.05, "#9B9BA1");
+        } else if (stage === 2) {
+          kickerText.textContent = "02 / SINE & GAUSSIAN";
+          stageTitle.textContent = "Sine & Gaussian";
+          stageSub.textContent = "Still looks synthetic.";
+          scoreBadge.style.display = "inline-flex";
+          scoreBadge.className = "score-badge";
+          scoreNum.textContent = "47 / 100";
+          overlayLegend.style.display = "none";
+
+          if (t < 6.35) {
+            const sp = sampleSvgPath(curves.sine, pSin);
+            const sv = sampleSpeedPath(curves.sine, pSin, 54, 212, 844, 186);
+            activeCursor.setAttribute("transform", `translate(${sp.tip.x.toFixed(1)}, ${sp.tip.y.toFixed(1)})`);
+            cursorShape.setAttribute("fill", "#6C6C72");
+            vHeadDot.setAttribute("cx", sv.headX.toFixed(1));
+            vHeadDot.setAttribute("cy", sv.headY.toFixed(1));
+            vHeadDot.setAttribute("fill", "#9B9BA1");
+            speedReadout.textContent = sv.pxPerSec.toLocaleString("en-US") + " px/s · Sine";
+            renderRipple(t - 6.2, "#9B9BA1");
+          } else {
+            const gp = sampleSvgPath(curves.gaussian, pGau);
+            const gv = sampleSpeedPath(curves.gaussian, pGau, 54, 212, 844, 186);
+            activeCursor.setAttribute("transform", `translate(${gp.tip.x.toFixed(1)}, ${gp.tip.y.toFixed(1)})`);
+            cursorShape.setAttribute("fill", "#2C2C2F");
+            vHeadDot.setAttribute("cx", gv.headX.toFixed(1));
+            vHeadDot.setAttribute("cy", gv.headY.toFixed(1));
+            vHeadDot.setAttribute("fill", "#6C6C72");
+            speedReadout.textContent = gv.pxPerSec.toLocaleString("en-US") + " px/s · Noisy";
+            renderRipple(t - 8.3, "#6C6C72");
+          }
+          speedReadout.className = "speed-readout";
+        } else if (stage === 3) {
+          kickerText.textContent = "03 / OUR ENGINE";
+          stageTitle.textContent = "Our Engine";
+          stageSub.textContent = "Natural human curve.";
+          scoreBadge.style.display = "inline-flex";
+          scoreBadge.className = "score-badge slate-hero";
+          scoreNum.textContent = "94 / 100";
+          overlayLegend.style.display = "none";
+
+          const ep = sampleSvgPath(curves.engine, pEng);
+          const ev = sampleSpeedPath(curves.engine, pEng, 54, 212, 844, 186);
+          activeCursor.setAttribute("transform", `translate(${ep.tip.x.toFixed(1)}, ${ep.tip.y.toFixed(1)})`);
+          cursorShape.setAttribute("fill", "#22303F");
+          vHeadDot.setAttribute("cx", ev.headX.toFixed(1));
+          vHeadDot.setAttribute("cy", ev.headY.toFixed(1));
+          vHeadDot.setAttribute("fill", "#4F6782");
+          speedReadout.textContent = t >= 12.6 ? "0 px/s · Landed" : ev.pxPerSec.toLocaleString("en-US") + " px/s";
+          speedReadout.className = "speed-readout slate-active";
+          renderRipple(t - 12.6, "#4F6782");
+        } else {
+          kickerText.textContent = "04 / REAL HUMAN";
+          if (t >= 16.8) {
+            stageTitle.textContent = "Spot the difference.";
+            stageSub.textContent = "Measured against real human data.";
+          } else {
+            stageTitle.textContent = "Real Human";
+            stageSub.textContent = "Overlaid on our engine.";
+          }
+          scoreBadge.style.display = "none";
+          overlayLegend.style.display = "flex";
+
+          const hp = sampleSvgPath(curves.human, pHum);
+          const hv = sampleSpeedPath(curves.human, pHum, 54, 212, 844, 186);
+          activeCursor.setAttribute("transform", `translate(${hp.tip.x.toFixed(1)}, ${hp.tip.y.toFixed(1)})`);
+          cursorShape.setAttribute("fill", "#0A0A0B");
+          vHeadDot.setAttribute("cx", hv.headX.toFixed(1));
+          vHeadDot.setAttribute("cy", hv.headY.toFixed(1));
+          vHeadDot.setAttribute("fill", "#0A0A0B");
+          speedReadout.textContent = t >= 17.3 ? "0 px/s · Match" : hv.pxPerSec.toLocaleString("en-US") + " px/s";
+          speedReadout.className = "speed-readout slate-active";
+          renderRipple(t - 17.3, "#0A0A0B");
+        }
+      }
+
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(window.__hfThreeTime || 0);
+      resolveReady();
+    </script>
+  </body>
+</html>
