@@ -1,0 +1,74 @@
+﻿{
+  "ok": true,
+  "outputDir": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec",
+  "frames": [
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-00-at-0.72s.png",
+      "time": 0.72
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-01-at-1.62s.png",
+      "time": 1.62
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-02-at-2.15s.png",
+      "time": 2.15
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-03-at-2.65s.png",
+      "time": 2.65
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-04-at-3.7s.png",
+      "time": 3.7
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-05-at-4.28s.png",
+      "time": 4.28
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-06-at-4.62s.png",
+      "time": 4.62
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-07-at-6.55s.png",
+      "time": 6.55
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-08-at-7.98s.png",
+      "time": 7.98
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-09-at-10.35s.png",
+      "time": 10.35
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-10-at-11.82s.png",
+      "time": 11.82
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-11-at-12.25s.png",
+      "time": 12.25
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-12-at-13.8s.png",
+      "time": 13.8
+    },
+    {
+      "path": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\frame-13-at-14.9s.png",
+      "time": 14.9
+    }
+  ],
+  "contactSheets": [
+    "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\contact-sheet-1.jpg",
+    "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\kinetic_9x16\\.hyperframes\\artifacts\\snapshots\\1fe963b9-4f51-422c-912f-c8ceea8cfdec\\contact-sheet-2.jpg"
+  ],
+  "_meta": {
+    "version": "0.10.15",
+    "latestVersion": "0.10.15",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-06T14:52:55.373Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}

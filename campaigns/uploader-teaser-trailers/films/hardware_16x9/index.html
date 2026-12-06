@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Style 5 — Apple-Hardware DECLASSIFIED Tactile Mystery Teaser (16:9)</title>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --bg-gallery: #FCFCFC;
+      --bg-white: #FFFFFF;
+      --bg-soft: #F4F4F5;
+      --border-hairline: #E4E4E7;
+      --border-mid: #D4D4D8;
+      --border-slate: #C3D0DE;
+      --ink-black: #0A0A0B;
+      --ink-dark: #2C2C2F;
+      --ink-muted: #52525B;
+      --slate-deep: #22303F;
+      --slate-main: #4F6782;
+      --slate-mid: #7A94B0;
+      --slate-pale: #C3D0DE;
+      --slate-wash: #EEF2F6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-gallery);
+      color: var(--ink-black);
+      font-family: "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-gallery);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-gallery);
+    }
+
+    /* ===================== BEAT 1 (0.00s - 4.20s): FRAME-0 BLIND TEST ===================== */
+    .b1-shell {
+      width: 100%;
+      height: 100%;
+      padding: 58px 96px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .b1-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .b1-hook {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.042em;
+      line-height: 1.04;
+      color: var(--ink-black);
+    }
+
+    .speed-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .speed-lbl {
+      font-family: "Geist Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--slate-main);
+    }
+
+    .speed-bar {
+      width: 112px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #C3D0DE 0%, #7A94B0 50%, #22303F 100%);
+    }
+
+    .b1-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .trace-pane {
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 22px;
+      box-shadow: 0 18px 46px rgba(34, 48, 63, 0.055);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .trace-pane.locked {
+      border-color: var(--slate-main);
+      box-shadow: 0 22px 54px rgba(34, 48, 63, 0.11);
+    }
+
+    .pane-bar {
+      height: 62px;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--bg-soft);
+      background: var(--bg-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .pane-id-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pane-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Geist Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+
+    .trace-pane.locked .pane-badge {
+      background: var(--slate-deep);
+      border-color: var(--slate-deep);
+      color: var(--bg-white);
+    }
+
+    .pane-sub {
+      font-family: "Geist Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--slate-main);
+    }
+
+    .pane-canvas-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      width: 100%;
+    }
+
+    .pane-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .b1-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .b1-footer-text {
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--slate-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===================== BEAT 2 (4.20s - 7.40s): ZERO PLAYWRIGHT / ZOOM ===================== */
+    .b2-shell {
+      width: 100%;
+      height: 100%;
+      padding: 64px 96px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .b2-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .b2-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .b2-h1 {
+      font-size: 70px;
+      font-weight: 700;
+      letter-spacing: -0.042em;
+      line-height: 1.03;
+      color: var(--ink-black);
+    }
+
+    .b2-sub {
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--slate-main);
+    }
+
+    .b2-tag {
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--slate-deep);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      flex-shrink: 0;
+    }
+
+    .b2-stage-frame {
+      flex: 1;
+      min-height: 0;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: 24px;
+      box-shadow: 0 22px 60px rgba(34, 48, 63, 0.065);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .b2-zoom-inner {
+      width: 100%;
+      height: 100%;
+    }
+
+    #canvas-beat2 {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ===================== BEAT 3 (7.40s - 11.80s): REDACTED UPLOAD WINDOW ===================== */
+    .b3-shell {
+      width: 100%;
+      height: 100%;
+      padding: 68px 96px 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+    }
+
+    .b3-h1 {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--ink-black);
+      text-align: center;
+    }
+
+    .upload-card {
+      width: 1120px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-mid);
+      border-radius: 22px;
+      box-shadow: 0 28px 72px rgba(34, 48, 63, 0.095);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .uc-topbar {
+      height: 62px;
+      padding: 0 28px;
+      background: #FAFAFA;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .uc-chrome-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .uc-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .uc-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--border-mid);
+    }
+
+    .uc-bar-title {
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--slate-main);
+    }
+
+    .lock-badge-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      color: var(--slate-deep);
+      font-family: "Geist Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .lock-badge.is-locked {
+      background: var(--slate-deep);
+      border-color: var(--slate-deep);
+      color: var(--bg-white);
+      box-shadow: 0 8px 24px rgba(34, 48, 63, 0.24);
+    }
+
+    .lock-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .uc-body {
+      padding: 36px 40px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .uc-media-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--bg-gallery);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .uc-thumb {
+      width: 148px;
+      height: 84px;
+      border-radius: 10px;
+      background: var(--slate-wash);
+      border: 1px solid var(--border-slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .thumb-bar {
+      width: 5px;
+      border-radius: 999px;
+      background: var(--slate-mid);
+    }
+
+    .uc-media-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .uc-media-label {
+      font-family: "Geist Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--slate-main);
+    }
+
+    .redact-bars {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .redact-bar {
+      height: 12px;
+      border-radius: 6px;
+      background: #E8EAEE;
+    }
+
+    .uc-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .uc-field-label {
+      font-family: "Geist Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--slate-main);
+    }
+
+    .uc-input-box {
+      height: 74px;
+      padding: 0 24px;
+      border-radius: 14px;
+      background: var(--bg-gallery);
+      border: 1.5px solid var(--border-mid);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .uc-input-box.focused {
+      background: var(--bg-white);
+      border-color: var(--slate-main);
+      box-shadow: 0 0 0 4px rgba(79, 103, 130, 0.12);
+    }
+
+    .uc-input-text-wrap {
+      display: flex;
+      align-items: center;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-black);
+      white-space: pre;
+    }
+
+    .uc-caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 30px;
+      margin-left: 3px;
+      background: var(--slate-deep);
+      border-radius: 2px;
+    }
+
+    .uc-cadence-tag {
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--slate-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cadence-strip {
+      height: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 4px;
+    }
+
+    .cadence-tick {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-hairline);
+    }
+
+    .cadence-tick.active {
+      background: var(--slate-main);
+    }
+
+    .uc-footer {
+      padding: 24px 40px 26px;
+      border-top: 1px solid var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .uc-status-mono {
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--slate-main);
+    }
+
+    .uc-status-mono.verified {
+      color: var(--slate-deep);
+    }
+
+    .uc-upload-btn {
+      padding: 16px 42px;
+      border-radius: 12px;
+      background: var(--slate-deep);
+      color: var(--bg-white);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 30px rgba(34, 48, 63, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .uc-upload-btn.pressed {
+      background: #1A2531;
+    }
+
+    .uc-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--bg-soft);
+    }
+
+    .uc-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--slate-deep);
+      transform-origin: left center;
+    }
+
+    #canvas-beat3 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* ===================== BEAT 4 (11.80s - 14.80s): STARK DEEP SLATE EDITORIAL ===================== */
+    .b4-scene {
+      background: var(--slate-deep);
+    }
+
+    .b4-shell {
+      width: 100%;
+      height: 100%;
+      padding: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b4-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(195, 208, 222, 0.24);
+      border-radius: 20px;
+      padding: 64px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .b4-kicker {
+      font-family: "Geist Mono", monospace;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      color: var(--slate-pale);
+    }
+
+    .b4-display {
+      font-size: 80px;
+      font-weight: 700;
+      letter-spacing: -0.042em;
+      line-height: 1.06;
+      color: var(--bg-white);
+      text-align: center;
+      max-width: 1440px;
+    }
+
+    .b4-rule-wrap {
+      width: 360px;
+      height: 3px;
+      background: rgba(195, 208, 222, 0.20);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .b4-rule-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--slate-pale);
+      transform-origin: left center;
+    }
+
+    /* ===================== BEAT 5 (14.80s - 18.00s): CLEAN GALLERY LOCKUP ===================== */
+    .b5-shell {
+      width: 100%;
+      height: 100%;
+      padding: 54px 96px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .b5-halo-wrap {
+      width: 100%;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #canvas-beat5 {
+      display: block;
+      width: 1728px;
+      height: 290px;
+    }
+
+    .b5-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .b5-kicker {
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.20em;
+      color: var(--slate-main);
+    }
+
+    .b5-title {
+      margin-top: 20px;
+      font-size: 92px;
+      font-weight: 700;
+      letter-spacing: -0.046em;
+      line-height: 1.02;
+      color: var(--ink-black);
+    }
+
+    .b5-sub {
+      margin-top: 20px;
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--slate-main);
+    }
+
+    .b5-cta-stage {
+      margin-top: 44px;
+      padding: 18px 26px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b5-cta-ring {
+      position: absolute;
+      inset: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--slate-mid);
+      pointer-events: none;
+    }
+
+    .b5-cta-pill {
+      padding: 22px 54px;
+      border-radius: 999px;
+      background: var(--slate-deep);
+      color: var(--bg-white);
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      box-shadow: 0 20px 48px rgba(34, 48, 63, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"
+       data-composition-id="hardware-16x9"
+       data-start="0"
+       data-width="1920"
+       data-height="1080"
+       data-fps="30"
+       data-duration="18">
+
+    <!-- ===================== BEAT 1 (0.00s - 4.20s): FRAME-0 BLIND TEST ===================== -->
+    <section id="beat1" class="scene clip" data-start="0" data-duration="4.2" data-track-index="0">
+      <div class="b1-shell">
+        <div class="b1-header">
+          <h1 id="b1-hook" class="b1-hook">One of these hands isn't real.</h1>
+          <div class="speed-legend">
+            <span class="speed-lbl">SLOW</span>
+            <div class="speed-bar"></div>
+            <span class="speed-lbl">FAST</span>
+          </div>
+        </div>
+
+        <div class="b1-grid">
+          <div id="pane-a" class="trace-pane">
+            <div class="pane-bar">
+              <div class="pane-id-group">
+                <div class="pane-badge">A</div>
+                <span class="pane-sub">LIVE KINEMATICS</span>
+              </div>
+              <span class="pane-sub" id="pane-a-status">TRACKING</span>
+            </div>
+            <div class="pane-canvas-wrap">
+              <canvas id="canvas-b1-a" class="pane-canvas" width="1700" height="1240"></canvas>
+            </div>
+          </div>
+
+          <div id="pane-b" class="trace-pane">
+            <div class="pane-bar">
+              <div class="pane-id-group">
+                <div class="pane-badge">B</div>
+                <span class="pane-sub">LIVE KINEMATICS</span>
+              </div>
+              <span class="pane-sub" id="pane-b-status">TRACKING</span>
+            </div>
+            <div class="pane-canvas-wrap">
+              <canvas id="canvas-b1-b" class="pane-canvas" width="1700" height="1240"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="b1-footer">
+          <div class="b1-footer-text">94 / 100 HUMAN PARITY · ZERO PLAYWRIGHT</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BEAT 2 (4.20s - 7.40s): ZERO PLAYWRIGHT / ZOOM ===================== -->
+    <section id="beat2" class="scene clip" data-start="4.2" data-duration="3.2" data-track-index="0">
+      <div class="b2-shell">
+        <div class="b2-head">
+          <div class="b2-titles">
+            <h2 id="b2-h1" class="b2-h1">Zero Playwright. Zero CDP.</h2>
+            <div id="b2-sub" class="b2-sub">Real OS mouse &amp; keyboard.</div>
+          </div>
+          <div id="b2-tag" class="b2-tag">NATIVE INPUT LAYER</div>
+        </div>
+
+        <div class="b2-stage-frame">
+          <div id="b2-zoom-inner" class="b2-zoom-inner">
+            <canvas id="canvas-beat2" width="3456" height="1500"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BEAT 3 (7.40s - 11.80s): REDACTED UPLOAD WINDOW ===================== -->
+    <section id="beat3" class="scene clip" data-start="7.4" data-duration="4.4" data-track-index="0">
+      <div class="b3-shell">
+        <h2 id="b3-h1" class="b3-h1">Built for our own fleet.</h2>
+
+        <div id="upload-card" class="upload-card">
+          <div class="uc-topbar">
+            <div class="uc-chrome-left">
+              <div class="uc-dots">
+                <span class="uc-dot"></span>
+                <span class="uc-dot"></span>
+                <span class="uc-dot"></span>
+              </div>
+              <span class="uc-bar-title">LOCAL UPLOADER · SINGLE PLATFORM</span>
+            </div>
+
+            <div class="lock-badge-wrap">
+              <div id="lock-badge" class="lock-badge">
+                <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span id="lock-badge-text">LOCAL SESSION</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="uc-body">
+            <div class="uc-media-row">
+              <div class="uc-thumb">
+                <span class="thumb-bar" style="height: 22px;"></span>
+                <span class="thumb-bar" style="height: 38px;"></span>
+                <span class="thumb-bar" style="height: 52px;"></span>
+                <span class="thumb-bar" style="height: 30px;"></span>
+                <span class="thumb-bar" style="height: 44px;"></span>
+                <span class="thumb-bar" style="height: 24px;"></span>
+              </div>
+              <div class="uc-media-meta">
+                <span class="uc-media-label">MEDIA ASSET 014 · 1080P · LOCAL DISK</span>
+                <div class="redact-bars">
+                  <div class="redact-bar" style="width: 260px;"></div>
+                  <div class="redact-bar" style="width: 140px;"></div>
+                  <div class="redact-bar" style="width: 96px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="uc-field-group">
+              <div class="uc-field-label">TITLE</div>
+              <div id="uc-input-box" class="uc-input-box">
+                <div class="uc-input-text-wrap">
+                  <span id="typed-title"></span><span id="typed-caret" class="uc-caret"></span>
+                </div>
+                <span id="cadence-counter" class="uc-cadence-tag">0 / 16 KEYS</span>
+              </div>
+              <div id="cadence-strip" class="cadence-strip"></div>
+            </div>
+          </div>
+
+          <div class="uc-footer">
+            <span id="uc-status-mono" class="uc-status-mono">LOCAL OS INPUT · READY</span>
+            <div id="uc-upload-btn" class="uc-upload-btn">
+              <span id="uc-upload-btn-label">Upload</span>
+            </div>
+            <div class="uc-progress-track">
+              <div id="uc-progress-fill" class="uc-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="canvas-beat3" width="3840" height="2160" data-layout-allow-overlap data-layout-allow-overflow></canvas>
+    </section>
+
+    <!-- ===================== BEAT 4A (11.80s - 13.30s): STARK DEEP SLATE 1 ===================== -->
+    <section id="beat4a" class="scene b4-scene clip" data-start="11.8" data-duration="1.5" data-track-index="0">
+      <div class="b4-shell">
+        <div class="b4-frame">
+          <div class="b4-kicker">DECLASSIFIED</div>
+          <div id="b4a-display" class="b4-display">We never planned to share it.</div>
+          <div class="b4-rule-wrap">
+            <div id="b4a-rule" class="b4-rule-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BEAT 4B (13.30s - 14.80s): STARK DEEP SLATE 2 + RISER ===================== -->
+    <section id="beat4b" class="scene b4-scene clip" data-start="13.3" data-duration="1.5" data-track-index="0">
+      <div class="b4-shell">
+        <div class="b4-frame">
+          <div class="b4-kicker">DECLASSIFIED</div>
+          <div id="b4b-display" class="b4-display">Now we're dropping it for free.</div>
+          <div class="b4-rule-wrap">
+            <div id="b4b-rule" class="b4-rule-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BEAT 5 (14.80s - 18.00s): CLEAN GALLERY LOCKUP ===================== -->
+    <section id="beat5" class="scene clip" data-start="14.8" data-duration="3.2" data-track-index="0">
+      <div class="b5-shell">
+        <div class="b5-halo-wrap">
+          <canvas id="canvas-beat5" width="3456" height="580"></canvas>
+        </div>
+
+        <div class="b5-lockup">
+          <div id="b5-kicker" class="b5-kicker">ZERO-CDP UPLOADER · HUMAN KINEMATICS</div>
+          <h1 id="b5-title" class="b5-title">Free Public Drop.</h1>
+          <div id="b5-sub" class="b5-sub">Real OS mouse · Zero Playwright · 100% local</div>
+          <div id="b5-cta-stage" class="b5-cta-stage">
+            <div id="b5-cta-ring" class="b5-cta-ring" data-layout-allow-overlap></div>
+            <div id="b5-cta-pill" class="b5-cta-pill">Dropping soon.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script type="module">
+    import {
+      KEYSTROKE_EVENTS,
+      setupHiDPICanvas,
+      renderBeat1Pane,
+      renderBeat2Stage,
+      computeBeat3TypingState,
+      renderBeat3CursorOverlay,
+      renderBeat5Halo,
+      clamp01,
+    } from "./lib/kinematics_stage.js";
+
+    // Build cadence tick indicators reflecting actual uneven 1/f inter-keystroke intervals
+    const cadenceStrip = document.getElementById("cadence-strip");
+    const cadenceTicks = [];
+    for (let i = 0; i < KEYSTROKE_EVENTS.length; i++) {
+      const tick = document.createElement("span");
+      tick.className = "cadence-tick";
+      const dt = i === 0 ? 0.11 : KEYSTROKE_EVENTS[i].t - KEYSTROKE_EVENTS[i - 1].t;
+      const wPx = Math.round(16 + Math.min(0.20, dt) * 175);
+      tick.style.width = `${wPx}px`;
+      cadenceStrip.appendChild(tick);
+      cadenceTicks.push(tick);
+    }
+
+    // HiDPI 2D Canvases
+    const c1a = setupHiDPICanvas(document.getElementById("canvas-b1-a"), 850, 620, 2);
+    const c1b = setupHiDPICanvas(document.getElementById("canvas-b1-b"), 850, 620, 2);
+    const c2 = setupHiDPICanvas(document.getElementById("canvas-beat2"), 1728, 750, 2);
+    const c3 = setupHiDPICanvas(document.getElementById("canvas-beat3"), 1920, 1080, 2);
+    const c5 = setupHiDPICanvas(document.getElementById("canvas-beat5"), 1728, 290, 2);
+
+    // DOM Elements for deterministic state sync
+    const paneB = document.getElementById("pane-b");
+    const paneAStatus = document.getElementById("pane-a-status");
+    const paneBStatus = document.getElementById("pane-b-status");
+    const ucInputBox = document.getElementById("uc-input-box");
+    const typedTitle = document.getElementById("typed-title");
+    const typedCaret = document.getElementById("typed-caret");
+    const cadenceCounter = document.getElementById("cadence-counter");
+    const ucUploadBtn = document.getElementById("uc-upload-btn");
+    const ucUploadBtnLabel = document.getElementById("uc-upload-btn-label");
+    const ucStatusMono = document.getElementById("uc-status-mono");
+    const lockBadge = document.getElementById("lock-badge");
+    const lockBadgeText = document.getElementById("lock-badge-text");
+
+    // Pre-computed exact Beat 3 logical coordinates in 1920x1080 space:
+    // Upload card centered width=1120 (x=400..1520), body padding 40 -> footer button right edge ~1480,
+    // button width ~152 -> Upload center X=1404, Y=744; input park X=845, Y=622.
+    function getBeat3Coords() {
+      const rootRect = document.getElementById("root").getBoundingClientRect();
+      const btnRect = ucUploadBtn.getBoundingClientRect();
+      const inpRect = ucInputBox.getBoundingClientRect();
+      if (btnRect.width > 0 && inpRect.width > 0) {
+        return {
+          inputParkX: inpRect.left - rootRect.left + inpRect.width * 0.44,
+          inputParkY: inpRect.top - rootRect.top + inpRect.height * 0.56,
+          uploadBtnX: btnRect.left - rootRect.left + btnRect.width * 0.78,
+          uploadBtnY: btnRect.top - rootRect.top + btnRect.height * 0.68,
+          scale: 1.24,
+        };
+      }
+      return {
+        inputParkX: 845,
+        inputParkY: 622,
+        uploadBtnX: 1404,
+        uploadBtnY: 744,
+        scale: 1.28,
+      };
+    }
+
+    // Master paused GSAP timeline (no empty duration tweens, zero .clip visibility tweens)
+    const tl = gsap.timeline({ paused: true });
+
+    // Beat 1: Frame 0 is ALREADY 100% visible & active — only crisp tactile settle on Pane B lock at 2.60s
+    tl.fromTo("#pane-b", { scale: 1.0 }, { scale: 1.006, duration: 0.14, ease: "power2.out" }, 2.60);
+    tl.to("#pane-b", { scale: 1.0, duration: 0.34, ease: "power2.inOut" }, 2.74);
+
+    // Beat 2 (4.20s - 7.40s): Crisp statement entrance + smooth architectural zoom push
+    tl.fromTo("#b2-h1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 4.22);
+    tl.fromTo("#b2-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 4.34);
+    tl.fromTo("#b2-tag", { opacity: 0 }, { opacity: 1, duration: 0.30, ease: "power2.out" }, 4.38);
+    tl.fromTo("#b2-zoom-inner", { scale: 1.0 }, { scale: 1.048, duration: 3.16, ease: "power1.inOut" }, 4.22);
+
+    // Beat 3 (7.40s - 11.80s): Redacted upload card entrance + upload progress sweep + lock badge snap
+    tl.fromTo("#b3-h1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 7.42);
+    tl.fromTo("#upload-card", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 7.46);
+    tl.fromTo("#uc-progress-fill", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 7.40);
+    tl.to("#uc-progress-fill", { scaleX: 1, duration: 0.56, ease: "power2.inOut" }, 10.62);
+
+    // Tactile Upload button press at 10.60s
+    tl.to("#uc-upload-btn", { scale: 0.95, duration: 0.10, ease: "power2.out" }, 10.60);
+    tl.to("#uc-upload-btn", { scale: 1.0, duration: 0.24, ease: "power2.out" }, 10.70);
+
+    // Lock badge snap at 11.20s (synced with sfx_ui_toggle_lock)
+    tl.fromTo("#lock-badge", { scale: 0.92 }, { scale: 1.04, duration: 0.14, ease: "power2.out" }, 11.20);
+    tl.to("#lock-badge", { scale: 1.0, duration: 0.26, ease: "power2.inOut" }, 11.34);
+
+    // Beat 4A (11.80s - 13.30s): Stark Deep Slate statement 1 + riser rule start at 12.64s
+    tl.fromTo("#b4a-display", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 11.84);
+    tl.to("#b4a-display", { opacity: 0, y: -10, duration: 0.18, ease: "power2.in" }, 13.10);
+    tl.fromTo("#b4a-rule", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 11.80);
+    tl.to("#b4a-rule", { scaleX: 0.305, duration: 0.66, ease: "none" }, 12.64);
+
+    // Beat 4B (13.30s - 14.80s): Riser swell statement 2 (scales smoothly upward into 14.80s peak!)
+    tl.fromTo("#b4b-display", { scale: 0.93, opacity: 0 }, { scale: 0.97, opacity: 1, duration: 0.28, ease: "power2.out" }, 13.32);
+    tl.to("#b4b-display", { scale: 1.05, duration: 1.18, ease: "power2.in" }, 13.60);
+    tl.fromTo("#b4b-rule", { scaleX: 0.305 }, { scaleX: 1.0, duration: 1.50, ease: "power1.in" }, 13.30);
+
+    // Beat 5 (14.80s - 18.00s): Clean Lockup on Riser Peak + sfx_verify_chime (14.82s)
+    tl.fromTo("#b5-kicker", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 14.84);
+    tl.fromTo("#b5-title", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 14.90);
+    tl.fromTo("#b5-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 15.02);
+    tl.fromTo("#b5-cta-stage", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 15.14);
+
+    // Subtle tactile breathing halo around Dropping soon. pill (plenty of clearance inside .b5-cta-stage!)
+    tl.fromTo("#b5-cta-ring", { scale: 0.96, opacity: 0 }, { scale: 1.04, opacity: 0.55, duration: 0.24, ease: "power2.out" }, 15.55);
+    tl.to("#b5-cta-ring", { scale: 1.09, opacity: 0, duration: 0.68, ease: "power2.out" }, 15.79);
+
+    window.__timelines["hardware-16x9"] = tl;
+
+    // Deterministic master frame renderer for Canvas 2D + live text states
+    function renderAt(t) {
+      // Beat 1 (0.00 - 4.20s)
+      if (t <= 4.35) {
+        const resA = renderBeat1Pane(c1a.ctx, c1a.w, c1a.h, "A", Math.max(0, t), { widthScale: 1.08, cursorScale: 1.16 });
+        const resB = renderBeat1Pane(c1b.ctx, c1b.w, c1b.h, "B", Math.max(0, t), { widthScale: 1.08, cursorScale: 1.16 });
+        paneAStatus.textContent = resA.clicked ? "SETTLED" : "TRACKING";
+        if (resB.clicked) {
+          paneB.classList.add("locked");
+          paneBStatus.textContent = "CLICK LOCKED";
+        } else {
+          paneB.classList.remove("locked");
+          paneBStatus.textContent = "TRACKING";
+        }
+      }
+
+      // Beat 2 (4.20 - 7.40s)
+      if (t >= 4.05 && t <= 7.55) {
+        renderBeat2Stage(c2.ctx, c2.w, c2.h, t, { isVertical: false });
+      }
+
+      // Beat 3 (7.40 - 11.80s)
+      if (t >= 7.25 && t <= 11.95) {
+        const st = computeBeat3TypingState(t);
+        typedTitle.textContent = st.text;
+        typedCaret.style.opacity = st.caretOn ? "1" : "0";
+        cadenceCounter.textContent = `${st.typedCount} / 16 KEYS`;
+        if (st.typingActive) {
+          ucInputBox.classList.add("focused");
+        } else {
+          ucInputBox.classList.remove("focused");
+        }
+        for (let i = 0; i < cadenceTicks.length; i++) {
+          if (i < st.typedCount) {
+            cadenceTicks[i].classList.add("active");
+          } else {
+            cadenceTicks[i].classList.remove("active");
+          }
+        }
+
+        const clickedUpload = t >= 10.60;
+        const lockedPrivate = t >= 11.20;
+        if (clickedUpload && t <= 10.74) {
+          ucUploadBtn.classList.add("pressed");
+        } else {
+          ucUploadBtn.classList.remove("pressed");
+        }
+        ucUploadBtnLabel.textContent = lockedPrivate ? "Locked" : clickedUpload ? "Queued" : "Upload";
+
+        if (lockedPrivate) {
+          lockBadge.classList.add("is-locked");
+          lockBadgeText.textContent = "PRIVATE · 100% LOCAL";
+          ucStatusMono.textContent = "PRIVATE · VERIFIED ON DISK";
+          ucStatusMono.classList.add("verified");
+        } else {
+          lockBadge.classList.remove("is-locked");
+          lockBadgeText.textContent = "LOCAL SESSION";
+          ucStatusMono.textContent = clickedUpload ? "DISPATCHED · VERIFYING" : "LOCAL OS INPUT · READY";
+          ucStatusMono.classList.remove("verified");
+        }
+
+        renderBeat3CursorOverlay(c3.ctx, c3.w, c3.h, t, getBeat3Coords());
+      }
+
+      // Beat 5 (14.80 - 18.00s)
+      if (t >= 14.65) {
+        renderBeat5Halo(c5.ctx, c5.w, c5.h, t, { isVertical: false });
+      }
+    }
+
+    renderAt(0);
+    window.addEventListener("hf-seek", (e) => {
+      const t = e && e.detail && typeof e.detail.time === "number" ? e.detail.time : 0;
+      renderAt(t);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "td01_elena_leak",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Elena",
+    "line": "Marcus! Did you just tease that we're dropping the real uploader for free?!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\elena.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Elena",
+        "voiceId": "cv_28daad1f300fa707"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed upload analytics papers, a sleek unbranded silver laptop and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium close-up on @Elena leaning forward over the conference table in wide-eyed corporate panic, clutching a glowing smartphone in one hand. @Elena begins speaking immediately at frame zero with frantic, wide-eyed shocked disbelief, speaking the line cleanly once without repeating any words: \"Marcus! Did you just tease that we're dropping the real uploader for free?!\" Right as the final word ends, @Elena slaps the phone face-up onto the conference table and stares in disbelief. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "td02_marcus_calm",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marcus",
+    "line": "Mm. Just the single-platform edition. Real mouse kinematics. Zero Playwright.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\marcus.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Marcus",
+        "voiceId": "cv_70f986b01bc32725"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed upload analytics papers, a sleek unbranded silver laptop and a sleek white computer mouse, and a potted green ficus tree by the window. Dead-center symmetrical medium close-up on @Marcus seated straight at the head of the conference table in front of sunlit skyscraper windows, hands clasped calmly beside a sleek white mouse. @Marcus begins speaking immediately at frame zero with deep, gravelly, icy stoic deadpan calm, speaking the line cleanly once without repeating any words: \"Mm. Just the single-platform edition. Real mouse kinematics. Zero Playwright.\" Right as the final word ends, @Marcus gives one slow, unbothered blink without moving a muscle. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "td03_tara_price",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Tara",
+    "line": "People pay five hundred dollars a month for fake browser bots! They're gonna lose their minds!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\tara.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Tara",
+        "voiceId": "cv_f84cacdbf8edb50d"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed upload analytics papers, a sleek unbranded silver laptop and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium close-up on @Tara leaning forward sharply across the table, eyes wide and eyebrows raised in loud exasperated outrage. @Tara begins speaking immediately at frame zero with sharp, loud exasperated disbelief, speaking the line cleanly once without repeating any words: \"People pay five hundred dollars a month for fake browser bots! They're gonna lose their minds!\" Right as the final word ends, @Tara throws both hands up sharply and shakes her head. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "td04_cole_trace",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Cole",
+    "line": "Wait till they see the cursor trace. Even we can't tell which one is human.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\cole.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Cole",
+        "voiceId": "cv_4207d959f5f19f92"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed upload analytics papers, a sleek unbranded silver laptop and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium close-up on @Cole leaning back effortlessly in his conference chair in dark aviator sunglasses, totally relaxed with an amused smirk. @Cole begins speaking immediately at frame zero with effortless, laid-back cocky deadpan humor, speaking the line cleanly once without repeating any words: \"Wait till they see the cursor trace. Even we can't tell which one is human.\" Right as the final word ends, @Cole casually nudges his sunglasses up with one finger and smirks. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "td05_elena_when",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Elena",
+    "line": "So when does it actually go live?! Everyone in the DMs is asking!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\elena.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Elena",
+        "voiceId": "cv_28daad1f300fa707"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed upload analytics papers, a sleek unbranded silver laptop and a sleek white computer mouse, and a potted green ficus tree by the window. Centered medium close-up on @Elena leaning eagerly over the desk with wide stunned eyes, pressing both palms flat on the conference table. @Elena begins speaking immediately at frame zero with urgent, breathless curiosity, speaking the line cleanly once without repeating any words: \"So when does it actually go live?! Everyone in the DMs is asking!\" Right as the final word ends, @Elena leans in waiting intently for his answer. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "td06_marcus_stamp",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marcus",
+    "line": "Zero CDP. Local on your machine. Free. Dropping soon.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-free-launch\\viral_uploader\\portraits\\marcus.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Marcus",
+        "voiceId": "cv_70f986b01bc32725"
+      }
+    ],
+    "prompt": "Continuous unbroken medium shot, no scene cuts, clean square edges. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, sharp chiseled anime-western facial geometry, exaggerated dramatic eyebrows and mouth animation, bright clean daytime video game lighting, zero photorealism, authentic 2005 3D corporate drama game aesthetic, no HUD, no watermark. Inside a bright sunlit corporate high-rise conference room with floor-to-ceiling glass windows overlooking a hazy stylized 3D city skyline, pale grey walls, a long polished white-and-dark conference table with printed upload analytics papers, a sleek unbranded silver laptop and a sleek white computer mouse, and a potted green ficus tree by the window. Dead-center symmetrical medium close-up on @Marcus at the head of the boardroom table holding a heavy classic wooden executive stamp above a crisp printed dossier. @Marcus begins speaking immediately at frame zero with deep, gravelly, unhurried final deadpan authority, speaking the line cleanly once without repeating any words: \"Zero CDP. Local on your machine. Free. Dropping soon.\" Right as the final word ends, @Marcus brings the heavy wooden stamp down firmly onto the paper with one decisive slam and stares straight into the camera. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

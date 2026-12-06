@@ -1,0 +1,59 @@
+[
+  {
+    "name": "ta01_opener",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "line": "Every fake uploader dies this week. We're dropping the real one for free.",
+    "prompt": "Continuous unbroken 50mm cinema shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside a grand sunlit minimalist walnut-and-marble executive office. an impossibly broad-shouldered, heavily muscular, deadpan charismatic tech founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie sits squarely in a massive leather executive chair facing dead-straight into the camera with one hand resting calmly on a sleek matte-white wireless computer mouse beside an unbranded silver laptop while two stoic suited bodyguards stand motionless behind him. He begins speaking immediately at frame zero in one single crisp continuous three-second breath with ZERO pauses between phrases, effortless deep deadpan confidence: \"Every fake uploader dies this week. We're dropping the real one for free.\" Right as the final word ends, he gives one crisp click on the white mouse and holds a cold amused half-smile. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ta02_vault_unlock",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm luxury cinema macro shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside a warm dimly lit walnut-paneled private gallery vault. A distinguished silver-haired master craftsman in a black turtleneck and crisp white cotton gloves stands behind a dark display table, smoothly unlatching and swinging open a heavy matte-black velvet-lined titanium briefcase toward the camera as warm overhead light illuminates a sleek white wireless computer mouse resting beside a brushed-steel engraved plaque clearly reading 'ZERO-CDP \u00b7 FREE' in clean bold dark engraving. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ta03_jets_break",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken aerial 35mm cinema tracking shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Three matte slate-grey stealth fighter jets scream closely past the camera banking sharply in tight formation through dramatic golden-hour cloud decks, trailing crisp sweeping white vapor contrails across a cool pale sky. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ta04_shred_bot_bill",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm cinema shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside a bright sunlit minimalist glass penthouse office. an impossibly broad-shouldered, heavily muscular, deadpan charismatic tech founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie calmly sips a tiny white porcelain espresso cup with one hand while feeding a crisp paper invoice clearly printed with bold dark text 'FAKE BOT $500/MO' straight into a sleek brushed-steel paper shredder with his other hand as white paper ribbons pour out below, holding a calm amused deadpan smirk straight into the camera. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ta05_motorcade_mouse",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 85mm telephoto cinema shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Outside a monumental white limestone European grand courtyard archway at golden hour. A gleaming obsidian-black luxury Maybach sedan glides to a smooth stop; the rear door swings open and an impossibly broad-shouldered, heavily muscular, deadpan charismatic tech founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie steps out calmly waving to a massive cheering crowd behind velvet ropes with flashing cameras, triumphantly holding up a sleek minimalist matte-white wireless computer mouse in one hand. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ta06_hypercar_drift",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken low-angle high-speed tracking shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. At night on a wide floodlit modern race circuit under bright stadium lights. A sleek glossy deep slate-blue hypercar executes an impossibly smooth sweeping drift through billowing white tire smoke straight toward the camera, leaving a dull boxy grey sedan stalled far behind in the mist. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ta07_benchpress_mice",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm gritty cinema medium-wide shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside an upscale moody architectural concrete gym. an impossibly broad-shouldered, heavily muscular, deadpan charismatic tech founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie STILL WEARING HIS FULL TAILORED DARK SLATE-BLUE SUIT AND TIE lies flat on a heavy weight bench, powerfully bench-pressing a massive chrome barbell loaded on both ends with gleaming stacks of brushed-aluminum laptops and chrome studio weights; he presses the barbell smoothly upward with heroic deadpan composure. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "ta08_rooftop_dropping_soon",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm twilight cinema shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. On a minimalist white-marble penthouse rooftop terrace overlooking a sparkling twilight city skyline at blue hour, an unbranded silver laptop and sleek white mouse sitting open on a low stone table beside him. an impossibly broad-shouldered, heavily muscular, deadpan charismatic tech founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie wearing sleek dark aviator sunglasses stands calmly facing the camera and smoothly holds up a crisp architectural dark slate-blue metal placard clearly displaying clean bold white letters 'DROPPING SOON' right at chest height with a knowing deadpan smirk, holding steady for the camera. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

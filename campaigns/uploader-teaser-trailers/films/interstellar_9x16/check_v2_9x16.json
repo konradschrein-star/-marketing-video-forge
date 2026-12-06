@@ -1,0 +1,1572 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 20,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 876 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 18 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-1\"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-2\"> is a timeline element that contains nested <div id=\"s2-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-3\"> is a timeline element that contains nested <div id=\"s3-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-4\"> is a timeline element that contains nested <svg>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-5\"> is a timeline element that contains nested <div id=\"s5-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-5",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-6\"> is a timeline element that contains nested <div id=\"s6-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-6",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-6\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-7\"> is a timeline element that contains nested <div id=\"s7-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-7",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-8\"> is a timeline element that contains nested <div id=\"s8-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-8",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-8\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-9\"> is a timeline element that contains nested <div id=\"s9-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-9",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-9\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-10\"> is a timeline element that contains nested <div id=\"s10-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-10",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-11\"> is a timeline element that contains nested <div id=\"s11-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-11",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-12\"> is a timeline element that contains nested <div id=\"s12-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-12",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-13\"> is a timeline element that contains nested <div id=\"s13-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-13",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-13\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-14\"> is a timeline element that contains nested <div id=\"s14-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-14",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-14\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-15\"> is a timeline element that contains nested <div id=\"s15-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-15",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-15\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-16\"> is a timeline element that contains nested <div id=\"s16-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-16",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-16\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"webgl-layer\"> is a timeline element that contains nested <canvas id=\"canvas-monolith\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#webgl-layer",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"webgl-layer\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"scene-17\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-17",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"scene-17\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.WebGLProgram: Program Info Log: (221,91-147): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "interstellar-9x16",
+          "data-start": "0",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-duration": "21.2"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:60163/lib/three.module.js",
+        "line": 6
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 25,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "div.speed-legend > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 890.14,
+          "y": 610.24,
+          "width": 43.99,
+          "height": 21.22
+        },
+        "time": 1.178,
+        "rect": {
+          "left": 890.14,
+          "top": 610.24,
+          "right": 934.13,
+          "bottom": 631.46,
+          "width": 43.99,
+          "height": 21.22
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Fast",
+        "message": "<span> \"Fast\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.178,
+        "lastSeen": 1.178,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.178
+        ]
+      },
+      {
+        "selector": "h1.s1-headline > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 247.38,
+          "y": 1261.06,
+          "width": 585.22,
+          "height": 100.05
+        },
+        "time": 1.178,
+        "rect": {
+          "left": 247.38,
+          "top": 1261.06,
+          "right": 832.6,
+          "bottom": 1361.11,
+          "width": 585.22,
+          "height": 100.05
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "We built this for",
+        "message": "<span> \"We built this for\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.178,
+        "lastSeen": 1.178,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.178
+        ]
+      },
+      {
+        "selector": "h1.s1-headline > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 281.85,
+          "y": 1348.07,
+          "width": 516.26,
+          "height": 100.05
+        },
+        "time": 1.178,
+        "rect": {
+          "left": 281.85,
+          "top": 1348.07,
+          "right": 798.11,
+          "bottom": 1448.12,
+          "width": 516.26,
+          "height": 100.05
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "our own fleet.",
+        "message": "<span> \"our own fleet.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.178,
+        "lastSeen": 1.178,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.178
+        ]
+      },
+      {
+        "selector": "#s2-h1 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 243.28,
+          "y": 1337.17,
+          "width": 593.42,
+          "height": 96.29
+        },
+        "time": 3.533,
+        "rect": {
+          "left": 243.28,
+          "top": 1337.17,
+          "right": 836.7,
+          "bottom": 1433.46,
+          "width": 593.42,
+          "height": 96.29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Zero Playwright.",
+        "message": "<span> \"Zero Playwright.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "#s2-h1 > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 360.1,
+          "y": 1420.17,
+          "width": 359.77,
+          "height": 96.3
+        },
+        "time": 3.533,
+        "rect": {
+          "left": 360.1,
+          "top": 1420.17,
+          "right": 719.87,
+          "bottom": 1516.47,
+          "width": 359.77,
+          "height": 96.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Zero CDP.",
+        "message": "<span> \"Zero CDP.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.533,
+        "lastSeen": 3.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.533
+        ]
+      },
+      {
+        "selector": "span.queue-meta",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 788.46,
+          "y": 577.15,
+          "width": 160.91,
+          "height": 21.34
+        },
+        "time": 5.889,
+        "rect": {
+          "left": 788.46,
+          "top": 577.15,
+          "right": 949.37,
+          "bottom": 598.49,
+          "width": 160.91,
+          "height": 21.34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "LOCAL · PRIVATE",
+        "message": "<span> \"LOCAL · PRIVATE\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.889,
+        "lastSeen": 5.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.889
+        ]
+      },
+      {
+        "selector": "div.queue-rows > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 753.83,
+          "y": 665.53,
+          "width": 178.27,
+          "height": 19.3
+        },
+        "time": 5.889,
+        "rect": {
+          "left": 753.83,
+          "top": 665.53,
+          "right": 932.1,
+          "bottom": 684.83,
+          "width": 178.27,
+          "height": 19.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "UPLOADED · PRIVATE",
+        "message": "<span> \"UPLOADED · PRIVATE\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.889,
+        "lastSeen": 5.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.889
+        ]
+      },
+      {
+        "selector": "div.queue-rows > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 753.83,
+          "y": 744.76,
+          "width": 178.27,
+          "height": 19.3
+        },
+        "time": 5.889,
+        "rect": {
+          "left": 753.83,
+          "top": 744.76,
+          "right": 932.1,
+          "bottom": 764.06,
+          "width": 178.27,
+          "height": 19.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "UPLOADED · PRIVATE",
+        "message": "<span> \"UPLOADED · PRIVATE\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.889,
+        "lastSeen": 5.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.889
+        ]
+      },
+      {
+        "selector": "div.queue-rows > div:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 753.83,
+          "y": 823.99,
+          "width": 178.27,
+          "height": 19.3
+        },
+        "time": 5.889,
+        "rect": {
+          "left": 753.83,
+          "top": 823.99,
+          "right": 932.1,
+          "bottom": 843.29,
+          "width": 178.27,
+          "height": 19.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "UPLOADED · PRIVATE",
+        "message": "<span> \"UPLOADED · PRIVATE\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.889,
+        "lastSeen": 5.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.889
+        ]
+      },
+      {
+        "selector": "#q-status-4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 753.83,
+          "y": 903.23,
+          "width": 178.27,
+          "height": 19.3
+        },
+        "time": 5.889,
+        "rect": {
+          "left": 753.83,
+          "top": 903.23,
+          "right": 932.1,
+          "bottom": 922.53,
+          "width": 178.27,
+          "height": 19.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "UPLOADED · PRIVATE",
+        "message": "<span> \"UPLOADED · PRIVATE\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.889,
+        "lastSeen": 5.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.889
+        ]
+      },
+      {
+        "selector": "#q-status-5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 842.96,
+          "y": 982.46,
+          "width": 89.14,
+          "height": 19.3
+        },
+        "time": 5.889,
+        "rect": {
+          "left": 842.96,
+          "top": 982.46,
+          "right": 932.1,
+          "bottom": 1001.76,
+          "width": 89.14,
+          "height": 19.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "UPLOADING",
+        "message": "<span> \"UPLOADING\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.889,
+        "lastSeen": 5.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.889
+        ]
+      },
+      {
+        "selector": "#s3-schedule-btn",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 814.47,
+          "y": 1085.05,
+          "width": 102.39,
+          "height": 26.42
+        },
+        "time": 5.889,
+        "rect": {
+          "left": 814.47,
+          "top": 1085.05,
+          "right": 916.86,
+          "bottom": 1111.47,
+          "width": 102.39,
+          "height": 26.42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Schedule",
+        "message": "<div> \"Schedule\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.889,
+        "lastSeen": 5.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.889
+        ]
+      },
+      {
+        "selector": "#s3-h1 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 319.1,
+          "y": 1194.76,
+          "width": 441.79,
+          "height": 96.5
+        },
+        "time": 5.889,
+        "rect": {
+          "left": 319.1,
+          "top": 1194.76,
+          "right": 760.89,
+          "bottom": 1291.26,
+          "width": 441.79,
+          "height": 96.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Real mouse.",
+        "message": "<span> \"Real mouse.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.889,
+        "lastSeen": 5.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.889
+        ]
+      },
+      {
+        "selector": "#s3-h1 > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 297.67,
+          "y": 1277.95,
+          "width": 484.65,
+          "height": 96.5
+        },
+        "time": 5.889,
+        "rect": {
+          "left": 297.67,
+          "top": 1277.95,
+          "right": 782.32,
+          "bottom": 1374.45,
+          "width": 484.65,
+          "height": 96.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Real uploads.",
+        "message": "<span> \"Real uploads.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.889,
+        "lastSeen": 5.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.889
+        ]
+      },
+      {
+        "selector": "h2.race-caption > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 347.34,
+          "y": 1254.92,
+          "width": 385.32,
+          "height": 82
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 347.34,
+          "top": 1254.92,
+          "right": 732.66,
+          "bottom": 1336.92,
+          "width": 385.32,
+          "height": 82
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Real motion.",
+        "message": "<span> \"Real motion.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "h2.race-caption > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 314.61,
+          "y": 1327,
+          "width": 450.78,
+          "height": 82
+        },
+        "time": 10.6,
+        "rect": {
+          "left": 314.61,
+          "top": 1327,
+          "right": 765.39,
+          "bottom": 1409,
+          "width": 450.78,
+          "height": 82
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Zero stiffness.",
+        "message": "<span> \"Zero stiffness.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.6,
+        "lastSeen": 10.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.6
+        ]
+      },
+      {
+        "selector": "h1.kb-title > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 235.74,
+          "y": 836.06,
+          "width": 608.5,
+          "height": 133.63
+        },
+        "time": 12.956,
+        "rect": {
+          "left": 235.74,
+          "top": 836.06,
+          "right": 844.24,
+          "bottom": 969.69,
+          "width": 608.5,
+          "height": 133.63
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "KEYBOARD.",
+        "message": "<span> \"KEYBOARD.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.956,
+        "lastSeen": 12.956,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.956
+        ]
+      },
+      {
+        "selector": "span.price-val-grey",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 668.94,
+          "y": 826.61,
+          "width": 233.62,
+          "height": 55.62
+        },
+        "time": 15.311,
+        "rect": {
+          "left": 668.94,
+          "top": 826.61,
+          "right": 902.56,
+          "bottom": 882.23,
+          "width": 233.62,
+          "height": 55.62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$500 / mo",
+        "message": "<span> \"$500 / mo\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15.311,
+        "lastSeen": 15.311,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.311
+        ]
+      },
+      {
+        "selector": "span.price-val-slate",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 821.02,
+          "y": 991.32,
+          "width": 91.08,
+          "height": 98.04
+        },
+        "time": 15.311,
+        "rect": {
+          "left": 821.02,
+          "top": 991.32,
+          "right": 912.1,
+          "bottom": 1089.36,
+          "width": 91.08,
+          "height": 98.04
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$0",
+        "message": "<span> \"$0\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15.311,
+        "lastSeen": 15.311,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.311
+        ]
+      },
+      {
+        "selector": "#s15-rig > h1:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 241.05,
+          "y": 1012,
+          "width": 597.9,
+          "height": 124
+        },
+        "time": 17.667,
+        "rect": {
+          "left": 241.05,
+          "top": 1012,
+          "right": 838.95,
+          "bottom": 1136,
+          "width": 597.9,
+          "height": 124
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "BY DEFAULT.",
+        "message": "<span> \"BY DEFAULT.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.667,
+        "lastSeen": 17.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.667
+        ]
+      },
+      {
+        "selector": "#f-h1 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 312.73,
+          "y": 1207.59,
+          "width": 454.54,
+          "height": 111
+        },
+        "time": 20.022,
+        "rect": {
+          "left": 312.73,
+          "top": 1207.59,
+          "right": 767.27,
+          "bottom": 1318.59,
+          "width": 454.54,
+          "height": 111
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Free Public",
+        "message": "<span> \"Free Public\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.022,
+        "lastSeen": 20.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.022
+        ]
+      },
+      {
+        "selector": "#f-h1 > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 425.72,
+          "y": 1301.42,
+          "width": 228.56,
+          "height": 111
+        },
+        "time": 20.022,
+        "rect": {
+          "left": 425.72,
+          "top": 1301.42,
+          "right": 654.28,
+          "bottom": 1412.42,
+          "width": 228.56,
+          "height": 111
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Drop.",
+        "message": "<span> \"Drop.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.022,
+        "lastSeen": 20.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.022
+        ]
+      },
+      {
+        "selector": "#f-sub > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 351.83,
+          "y": 1429.25,
+          "width": 376.33,
+          "height": 36
+        },
+        "time": 20.022,
+        "rect": {
+          "left": 351.83,
+          "top": 1429.25,
+          "right": 728.16,
+          "bottom": 1465.25,
+          "width": 376.33,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Real Mouse Kinematics",
+        "message": "<span> \"Real Mouse Kinematics\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.022,
+        "lastSeen": 20.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.022
+        ]
+      },
+      {
+        "selector": "#f-sub > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 387.67,
+          "y": 1467.88,
+          "width": 304.64,
+          "height": 36
+        },
+        "time": 20.022,
+        "rect": {
+          "left": 387.67,
+          "top": 1467.88,
+          "right": 692.31,
+          "bottom": 1503.88,
+          "width": 304.64,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Zero-CDP Uploader",
+        "message": "<span> \"Zero-CDP Uploader\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.022,
+        "lastSeen": 20.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.022
+        ]
+      },
+      {
+        "selector": "#f-cta",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 410.26,
+          "y": 1591.99,
+          "width": 259.46,
+          "height": 44.02
+        },
+        "time": 20.022,
+        "rect": {
+          "left": 410.26,
+          "top": 1591.99,
+          "right": 669.72,
+          "bottom": 1636.01,
+          "width": 259.46,
+          "height": 44.02
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Dropping soon.",
+        "message": "<div> \"Dropping soon.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.022,
+        "lastSeen": 20.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.022
+        ]
+      }
+    ],
+    "duration": 21.2,
+    "samples": [
+      1.178,
+      3.533,
+      5.889,
+      8.244,
+      10.6,
+      12.956,
+      15.311,
+      17.667,
+      20.022
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 25,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.178,
+      5.889,
+      10.6,
+      15.311,
+      20.022
+    ],
+    "checked": 34,
+    "passed": 34
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 21 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 23 text elements stay under it for 0.5 s or more, the smallest \"UPLOADED · PRIVATE\" at 15 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "UPLOADED · PRIVATE",
+        "selector": "div.queue-rows > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 751.47,
+          "y": 668.78,
+          "width": 176.31,
+          "height": 19.08
+        },
+        "time": 4.614,
+        "times": [
+          0,
+          0,
+          0,
+          2.369,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          4.614,
+          6.609,
+          9.602,
+          10.226,
+          10.226,
+          12.969
+        ],
+        "fontPx": 15,
+        "floorPx": 28,
+        "seconds": 1.996,
+        "elements": [
+          {
+            "selector": "div.queue-rows > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "UPLOADED · PRIVATE",
+            "fontPx": 15,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.queue-rows > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "UPLOADED · PRIVATE",
+            "fontPx": 15,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.queue-rows > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "UPLOADED · PRIVATE",
+            "fontPx": 15,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "#q-status-4",
+            "text": "QUEUED",
+            "fontPx": 15,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "#q-status-5",
+            "text": "READY",
+            "fontPx": 15,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.speed-legend > span:nth-of-type(1)",
+            "text": "Slow",
+            "fontPx": 15.84,
+            "time": 0,
+            "seconds": 2.37
+          },
+          {
+            "selector": "div.speed-legend > span:nth-of-type(3)",
+            "text": "Fast",
+            "fontPx": 15.84,
+            "time": 0,
+            "seconds": 2.37
+          },
+          {
+            "selector": "span.queue-meta",
+            "text": "LOCAL · PRIVATE",
+            "fontPx": 16,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "span.kb-chip",
+            "text": "NATIVE INPUT",
+            "fontPx": 17,
+            "time": 12.969,
+            "seconds": 0.5
+          },
+          {
+            "selector": "span.queue-title",
+            "text": "UPLOAD QUEUE",
+            "fontPx": 19,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.panel-chip.panel-chip-ink",
+            "text": "HUMAN",
+            "fontPx": 20,
+            "time": 2.369,
+            "seconds": 2.245
+          },
+          {
+            "selector": "div.queue-rows > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Channel 01",
+            "fontPx": 20,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.queue-rows > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Channel 02",
+            "fontPx": 20,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.queue-rows > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Channel 03",
+            "fontPx": 20,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.queue-rows > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Channel 04",
+            "fontPx": 20,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.queue-rows > div:nth-of-type(5) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Channel 05",
+            "fontPx": 20,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.s4-tag",
+            "text": "INTERNAL · RESTRICTED",
+            "fontPx": 20.68,
+            "time": 6.609,
+            "seconds": 1.871
+          },
+          {
+            "selector": "#s3-schedule-btn",
+            "text": "Schedule",
+            "fontPx": 21.3,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "div.classified-badge > span:nth-of-type(2)",
+            "text": "INTERNAL TOOL · DECLASSIFYING",
+            "fontPx": 21.78,
+            "time": 0,
+            "seconds": 2.37
+          },
+          {
+            "selector": "#s3-typed",
+            "text": "E",
+            "fontPx": 22,
+            "time": 4.614,
+            "seconds": 1.996
+          },
+          {
+            "selector": "span.race-pill-bot",
+            "text": "LINEAR BOT",
+            "fontPx": 22,
+            "time": 10.226,
+            "seconds": 1.123
+          },
+          {
+            "selector": "span.race-pill-real",
+            "text": "REAL MOTION",
+            "fontPx": 22,
+            "time": 10.226,
+            "seconds": 1.123
+          },
+          {
+            "selector": "#s6-pill",
+            "text": "PUBLIC RELEASE",
+            "fontPx": 25.31,
+            "time": 9.602,
+            "seconds": 0.624
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"New Episode — Final Cut\" (4 words) is on screen 0.56 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "New Episode — Final Cut",
+        "selector": "#s10-typed",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 142.14,
+          "y": 1098.3,
+          "width": 291.42,
+          "height": 49.23000000000002
+        },
+        "time": 12.907,
+        "words": 4,
+        "seconds": 0.561,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 12.595,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.72,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.845,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.969,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 13.094,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 13.219,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 13.344,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 13.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 170
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "d2e1c374-5a5e-4714-b3f8-09d8537a5c47",
+    "revision": "d18a7a5f-4ba3-4f06-9d65-1afbbfba191a",
+    "report": "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-teaser-trailers\\films\\interstellar_9x16\\.hyperframes\\artifacts\\checks\\d2e1c374-5a5e-4714-b3f8-09d8537a5c47.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "latestVersion": "0.10.15",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-06T14:52:55.373Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}
