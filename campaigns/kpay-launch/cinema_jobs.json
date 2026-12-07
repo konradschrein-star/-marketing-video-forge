@@ -1,0 +1,66 @@
+[
+  {
+    "name": "kp01_vault_unplug",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm luxury cinema medium shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside a grand sunlit minimalist walnut-and-marble executive office. an impossibly broad-shouldered, heavily muscular, deadpan charismatic systems founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie sits calmly at a dark mahogany desk beside an unbranded silver laptop, smoothly unplugging a sleek small brushed-titanium USB hardware cold wallet device from the laptop, placing it neatly inside a heavy matte-black steel desk safe, and turning the steel latch locked with calm deadpan confidence. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kp02_hacker_zero",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm moody cinema medium shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside a dimly lit dark-slate server room with matte black server racks in soft focus behind. A frantic young hacker in a dark charcoal hoodie leans intently over a crisp matte terminal monitor angled clearly toward the camera displaying clean large stark white monospace text 'PRIVATE KEYS: 0' and beneath it 'STEALABLE: $0.00' on a dark slate screen; the hacker freezes, drops his hands from the keyboard in total stunned disbelief, and stares blankly at the zero balance. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kp03_founder_opener",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "line": "Hack my server. You get zero.",
+    "prompt": "Continuous unbroken 50mm cinema shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside a grand sunlit minimalist walnut-and-marble executive office. an impossibly broad-shouldered, heavily muscular, deadpan charismatic systems founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie sits squarely in a massive leather executive chair facing dead-straight into the camera behind a polished desk with an unbranded silver laptop while two stoic suited bodyguards stand motionless behind him. He begins speaking immediately at frame zero in one crisp continuous two-second breath with ZERO pauses, deep gravelly icy deadpan confidence: \"Hack my server. You get zero.\" Right as the final word ends, he leans back slightly with a cold knowing half-smile and holds unbroken eye contact straight into the camera. Audio design: crisp lip-synced English voice acting and subtle indoor office room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kp04_jets_break",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken aerial 35mm cinema tracking shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Three matte slate-grey stealth fighter jets scream closely past the camera banking sharply in tight tactical formation through dramatic sunlit high-altitude cloud decks, leaving sweeping white vapor contrails across a crisp pale blue sky. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kp05_shred_gateway",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm cinema shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside a bright sunlit minimalist glass penthouse office. an impossibly broad-shouldered, heavily muscular, deadpan charismatic systems founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie calmly sips a tiny white porcelain espresso cup with one hand while feeding a crisp paper invoice clearly printed with bold dark text 'GATEWAY FEE 1.5% FROZEN' straight into a sleek brushed-steel paper shredder centered in frame as white paper ribbons pour out below, holding a calm amused deadpan smirk straight into the camera. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kp06_titanium_case",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm luxury cinema macro shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside a warm dimly lit walnut-paneled private gallery vault. A distinguished silver-haired master craftsman in a black turtleneck and crisp white cotton gloves stands behind a dark display table, smoothly unlatching and swinging open a heavy matte-black velvet-lined titanium briefcase toward the camera as warm overhead light illuminates a sleek brushed-steel cold hardware wallet resting beside a precision-engraved steel plaque clearly reading '0% FEE \u00b7 0 KEYS' in clean bold dark engraving. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kp07_hypercar_drift",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken low-angle high-speed tracking shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. At night on a wide floodlit modern race circuit under bright stadium lights. A sleek glossy deep slate-blue hypercar executes an impossibly smooth sweeping drift through billowing white tire smoke right toward the camera, leaving a dull boxy plain-grey armored bank van stalled far behind in the mist. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kp08_gym_benchpress",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm gritty cinema medium-wide shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. Inside an upscale moody architectural concrete gym with dramatic overhead spotlights. an impossibly broad-shouldered, heavily muscular, deadpan charismatic systems founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie STILL WEARING HIS FULL TAILORED DARK SLATE-BLUE SUIT AND TIE lies flat on a heavy weight bench, powerfully bench-pressing a massive chrome barbell loaded on both ends with heavy brushed-steel vault plates and server rack blades; he presses the barbell smoothly upward with heroic deadpan composure. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "kp09_rooftop_kpay",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm twilight cinema shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF anamorphic lens, rich natural film grain, physically grounded lighting, real textures, crisp natural motion, zero sci-fi neon, zero holograms, no watermark, no brand logos. On a minimalist white-marble penthouse rooftop terrace overlooking a sparkling twilight city skyline at blue hour, an unbranded silver laptop resting on a low stone table beside him. an impossibly broad-shouldered, heavily muscular, deadpan charismatic systems founder in his late 30s with neatly slicked-back dark hair, strong square jaw, and calm amused half-smile, wearing a bespoke dark slate-blue tailored suit over a crisp white dress shirt and deep slate-blue silk tie wearing sleek dark aviator sunglasses stands calmly facing the camera and smoothly raises a crisp architectural dark slate-blue metal placard clearly displaying clean bold white letters 'KPAY \u00b7 0% FEE' centered at chest height with a knowing deadpan smirk, holding steady for the camera. Audio design: realistic environmental foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

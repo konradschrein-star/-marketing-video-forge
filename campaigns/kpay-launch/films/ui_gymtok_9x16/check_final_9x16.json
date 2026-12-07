@@ -1,0 +1,1809 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 14,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 603 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 12 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s1\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s2\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s3a\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3a",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s3a\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s3b\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3b",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s3b\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s4\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s5\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s5",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s6\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s6",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s6\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s7\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s7",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s8\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s8",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s8\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s9\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s9",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s9\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s10\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s10",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s11\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s11",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.WebGLProgram: Program Info Log: (221,91-147): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(220,41-69): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(221,92-120): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero\n(207,10-73): warning X4008: floating point division by zero",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "kpay-gymtok-9x16",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-duration": "22.8",
+          "data-fps": "60",
+          "data-start": "0"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61923/lib/three.module.js",
+        "line": 6
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 12,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 780.25,
+          "y": 825.77,
+          "width": 58.06,
+          "height": 21.17
+        },
+        "time": 1.267,
+        "rect": {
+          "left": 780.25,
+          "top": 825.77,
+          "right": 838.31,
+          "bottom": 846.94,
+          "width": 58.06,
+          "height": 21.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0% FEE",
+        "message": "<span> \"0% FEE\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.267,
+        "lastSeen": 1.267,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.267
+        ]
+      },
+      {
+        "selector": "div.pay-addr-row > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 710.51,
+          "y": 1157.34,
+          "width": 125.78,
+          "height": 21.16
+        },
+        "time": 1.267,
+        "rect": {
+          "left": 710.51,
+          "top": 1157.34,
+          "right": 836.29,
+          "bottom": 1178.5,
+          "width": 125.78,
+          "height": 21.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0x9cF1...7f14",
+        "message": "<span> \"0x9cF1...7f14\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.267,
+        "lastSeen": 1.267,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.267
+        ]
+      },
+      {
+        "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 268.9,
+          "y": 1232.92,
+          "width": 168.68,
+          "height": 23.18
+        },
+        "time": 1.267,
+        "rect": {
+          "left": 268.9,
+          "top": 1232.92,
+          "right": 437.58,
+          "bottom": 1256.1,
+          "width": 168.68,
+          "height": 23.18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Awaiting payment",
+        "message": "<span> \"Awaiting payment\" is outside the safe area: Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.267,
+        "lastSeen": 1.267,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.267
+        ]
+      },
+      {
+        "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 777.84,
+          "y": 1232.92,
+          "width": 54.42,
+          "height": 23.18
+        },
+        "time": 1.267,
+        "rect": {
+          "left": 777.84,
+          "top": 1232.92,
+          "right": 832.26,
+          "bottom": 1256.1,
+          "width": 54.42,
+          "height": 23.18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0 / 2",
+        "message": "<span> \"0 / 2\" is outside the safe area: TikTok (right edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.267,
+        "lastSeen": 1.267,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.267
+        ]
+      },
+      {
+        "selector": "h2.silence-q",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 253.22,
+          "y": 716.37,
+          "width": 573.56,
+          "height": 339.74
+        },
+        "time": 6.333,
+        "rect": {
+          "left": 253.22,
+          "top": 716.37,
+          "right": 826.78,
+          "bottom": 1056.11,
+          "width": 573.56,
+          "height": 339.74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "What if your server gets hacked?",
+        "message": "<h2> \"What if your server gets hacked?\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.333,
+        "lastSeen": 6.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.333
+        ]
+      },
+      {
+        "selector": "h2.s4-mega",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 165.64,
+          "y": 515.8,
+          "width": 748.72,
+          "height": 136
+        },
+        "time": 8.867,
+        "rect": {
+          "left": 165.64,
+          "top": 515.8,
+          "right": 914.36,
+          "bottom": 651.8,
+          "width": 748.72,
+          "height": 136
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WATCH-ONLY .",
+        "message": "<h2> \"WATCH-ONLY .\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.867,
+        "lastSeen": 8.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.867
+        ]
+      },
+      {
+        "selector": "#st-arb",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 864.72,
+          "y": 689.55,
+          "width": 56.28,
+          "height": 18
+        },
+        "time": 11.4,
+        "rect": {
+          "left": 864.72,
+          "top": 689.55,
+          "right": 921,
+          "bottom": 707.55,
+          "width": 56.28,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ACTIVE",
+        "message": "<span> \"ACTIVE\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.4,
+        "lastSeen": 11.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.4
+        ]
+      },
+      {
+        "selector": "#st-poly",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 864.72,
+          "y": 896.55,
+          "width": 56.28,
+          "height": 18
+        },
+        "time": 11.4,
+        "rect": {
+          "left": 864.72,
+          "top": 896.55,
+          "right": 921,
+          "bottom": 914.55,
+          "width": 56.28,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ACTIVE",
+        "message": "<span> \"ACTIVE\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.4,
+        "lastSeen": 11.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.4
+        ]
+      },
+      {
+        "selector": "#st-tron",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 864.72,
+          "y": 1103.55,
+          "width": 56.28,
+          "height": 18
+        },
+        "time": 11.4,
+        "rect": {
+          "left": 864.72,
+          "top": 1103.55,
+          "right": 921,
+          "bottom": 1121.55,
+          "width": 56.28,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ACTIVE",
+        "message": "<span> \"ACTIVE\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.4,
+        "lastSeen": 11.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.4
+        ]
+      },
+      {
+        "selector": "#s8-conf-num",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 668,
+          "y": 1047.63,
+          "width": 162,
+          "height": 23
+        },
+        "time": 13.933,
+        "rect": {
+          "left": 668,
+          "top": 1047.63,
+          "right": 830,
+          "bottom": 1070.63,
+          "width": 162,
+          "height": 23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2 / 2 CONFIRMED",
+        "message": "<span> \"2 / 2 CONFIRMED\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.933,
+        "lastSeen": 13.933,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.933
+        ]
+      },
+      {
+        "selector": "#s11-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 177.53,
+          "y": 984.29,
+          "width": 724.92,
+          "height": 34
+        },
+        "time": 19,
+        "rect": {
+          "left": 177.53,
+          "top": 984.29,
+          "right": 902.45,
+          "bottom": 1018.29,
+          "width": 724.92,
+          "height": 34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Zero private keys. 0% fees. 6 chains. MIT Open S",
+        "message": "<div> \"Zero private keys. 0% fees. 6 chains. MIT Open S\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19,
+        "lastSeen": 21.533,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          19,
+          21.533
+        ]
+      },
+      {
+        "selector": "#s11-repo",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 216.08,
+          "y": 1145.66,
+          "width": 647.83,
+          "height": 23
+        },
+        "time": 21.533,
+        "rect": {
+          "left": 216.08,
+          "top": 1145.66,
+          "right": 863.91,
+          "bottom": 1168.66,
+          "width": 647.83,
+          "height": 23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "github.com/konradschrein-star/konrads-crypto-pay",
+        "message": "<div> \"github.com/konradschrein-star/konrads-crypto-pay\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.533,
+        "lastSeen": 21.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.533
+        ]
+      }
+    ],
+    "duration": 22.8,
+    "samples": [
+      1.267,
+      3.8,
+      6.333,
+      8.867,
+      11.4,
+      13.933,
+      16.467,
+      19,
+      21.533
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 12,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.267,
+      6.333,
+      11.4,
+      16.467,
+      21.533
+    ],
+    "checked": 54,
+    "passed": 54
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 23 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"What if your server gets hacked?\" (6 words) is on screen 1.21 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "What if your server gets hacked?",
+        "selector": "h2.silence-q",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 268.53,
+          "y": 729.38,
+          "width": 542.94,
+          "height": 321.6
+        },
+        "time": 5.171,
+        "words": 6,
+        "seconds": 1.215,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 4.859,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.984,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.108,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.233,
+            "opacity": 1,
+            "heightPx": 322
+          },
+          {
+            "time": 5.357,
+            "opacity": 1,
+            "heightPx": 324
+          },
+          {
+            "time": 5.482,
+            "opacity": 1,
+            "heightPx": 326
+          },
+          {
+            "time": 5.607,
+            "opacity": 1,
+            "heightPx": 328
+          },
+          {
+            "time": 5.98,
+            "opacity": 1,
+            "heightPx": 334
+          },
+          {
+            "time": 6.105,
+            "opacity": 1,
+            "heightPx": 336
+          },
+          {
+            "time": 6.23,
+            "opacity": 1,
+            "heightPx": 338
+          },
+          {
+            "time": 6.354,
+            "opacity": 1,
+            "heightPx": 340
+          },
+          {
+            "time": 6.479,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.603,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.728,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"BOOT BLOCKED · KEY REJECTED\" (4 words) is on screen 0.89 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "BOOT BLOCKED · KEY REJECTED",
+        "selector": "div.s5-verdict-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 307.17,
+          "y": 911.73,
+          "width": 465.63999999999993,
+          "height": 104.29999999999995
+        },
+        "time": 9.236,
+        "words": 4,
+        "seconds": 0.887,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 8.97,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.095,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.22,
+            "opacity": 0.47,
+            "heightPx": 104
+          },
+          {
+            "time": 9.344,
+            "opacity": 1,
+            "heightPx": 104
+          },
+          {
+            "time": 9.469,
+            "opacity": 1,
+            "heightPx": 104
+          },
+          {
+            "time": 9.593,
+            "opacity": 1,
+            "heightPx": 104
+          },
+          {
+            "time": 9.718,
+            "opacity": 1,
+            "heightPx": 104
+          },
+          {
+            "time": 9.843,
+            "opacity": 1,
+            "heightPx": 104
+          },
+          {
+            "time": 9.967,
+            "opacity": 1,
+            "heightPx": 104
+          },
+          {
+            "time": 10.092,
+            "opacity": 1,
+            "heightPx": 104
+          },
+          {
+            "time": 10.216,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.341,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.466,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 62 text elements stay under it for 0.5 s or more, the smallest \"ACTIVE\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ACTIVE",
+        "selector": "#st-base",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 431.25,
+          "y": 688.38,
+          "width": 56.53,
+          "height": 18.08
+        },
+        "time": 10.216,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2.243,
+          2.243,
+          2.243,
+          2.243,
+          2.243,
+          2.243,
+          2.243,
+          5.233,
+          6.479,
+          7.475,
+          7.725,
+          7.725,
+          8.97,
+          9.344,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          10.216,
+          11.961,
+          11.961,
+          12.584,
+          12.584,
+          13.207,
+          13.207,
+          13.207,
+          13.207,
+          13.207,
+          13.207,
+          13.207,
+          15.075,
+          15.075,
+          15.075,
+          16.695,
+          17.318,
+          17.816,
+          19.187
+        ],
+        "fontPx": 14,
+        "floorPx": 28,
+        "seconds": 1.745,
+        "elements": [
+          {
+            "selector": "#st-base",
+            "text": "ACTIVE",
+            "fontPx": 14,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#st-arb",
+            "text": "ACTIVE",
+            "fontPx": 14,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#st-eth",
+            "text": "READY",
+            "fontPx": 14,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#st-poly",
+            "text": "READY",
+            "fontPx": 14,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#st-sol",
+            "text": "READY",
+            "fontPx": 14,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#st-tron",
+            "text": "READY",
+            "fontPx": 14,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "/pay/chk_8f2a9c",
+            "fontPx": 14.78,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "span.pay-addr-lbl",
+            "text": "Direct wallet",
+            "fontPx": 14.78,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "div.s8-stack > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "/pay/chk_8f2a9c",
+            "fontPx": 15,
+            "time": 13.207,
+            "seconds": 1.869
+          },
+          {
+            "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Base / USDC",
+            "fontPx": 15.76,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "0% FEE",
+            "fontPx": 15.76,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "div.pay-addr-row > span:nth-of-type(2)",
+            "text": "0x9cF1...7f14",
+            "fontPx": 15.76,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "div.s8-stack > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Base / USDC",
+            "fontPx": 16,
+            "time": 13.207,
+            "seconds": 1.869
+          },
+          {
+            "selector": "div.s8-stack > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "LIVE SSE",
+            "fontPx": 16,
+            "time": 13.207,
+            "seconds": 1.869
+          },
+          {
+            "selector": "span.s9-crossed-tag",
+            "text": "NOT NEEDED",
+            "fontPx": 16,
+            "time": 15.075,
+            "seconds": 1.62
+          },
+          {
+            "selector": "span.term-label",
+            "text": "DEPLOY SELF-HOSTED",
+            "fontPx": 16,
+            "time": 16.695,
+            "seconds": 1.994
+          },
+          {
+            "selector": "div.s4-node.s4-node-server > span:nth-of-type(1)",
+            "text": "YOUR SERVER",
+            "fontPx": 17,
+            "time": 7.725,
+            "seconds": 1.246
+          },
+          {
+            "selector": "div.s4-node.s4-node-vault > span:nth-of-type(1)",
+            "text": "COLD HARDWARE WALLET",
+            "fontPx": 17,
+            "time": 7.725,
+            "seconds": 1.246
+          },
+          {
+            "selector": "div.s9-file-meta",
+            "text": "SINGLE FILE · INSTANT BACKUP",
+            "fontPx": 17,
+            "time": 15.075,
+            "seconds": 1.62
+          },
+          {
+            "selector": "div.pill-light > span:nth-of-type(2)",
+            "text": "0% FEES · DIRECT TO COLD WALLET",
+            "fontPx": 17.73,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "div.s1-sub",
+            "text": "NO MIDDLEMAN · NO KYC · SELF-HOSTED",
+            "fontPx": 17.73,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "0 / 2",
+            "fontPx": 17.73,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "div.s2-head > div:nth-of-type(1)",
+            "text": "DIRECT SETTLEMENT",
+            "fontPx": 17.73,
+            "time": 2.243,
+            "seconds": 2.99
+          },
+          {
+            "selector": "div.compare-row.compare-row-grey > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "1.5% Fee",
+            "fontPx": 17.73,
+            "time": 2.243,
+            "seconds": 2.99
+          },
+          {
+            "selector": "div.compare-row.compare-row-grey > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Funds Held",
+            "fontPx": 17.73,
+            "time": 2.243,
+            "seconds": 2.99
+          },
+          {
+            "selector": "div.compare-row.compare-row-grey > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "KYC",
+            "fontPx": 17.73,
+            "time": 2.243,
+            "seconds": 2.99
+          },
+          {
+            "selector": "div.s6-head > div:nth-of-type(1)",
+            "text": "OFFICIAL CONTRACTS ONLY",
+            "fontPx": 18,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-base > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 18,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-arb > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 18,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-eth > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "03",
+            "fontPx": 18,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-poly > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "04",
+            "fontPx": 18,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-sol > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "05",
+            "fontPx": 18,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-tron > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "06",
+            "fontPx": 18,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#s8-conf-num",
+            "text": "1 / 2",
+            "fontPx": 18,
+            "time": 13.207,
+            "seconds": 1.869
+          },
+          {
+            "selector": "#s11-repo",
+            "text": "github.com/konradschrein-star/konrads-crypto-payment-system",
+            "fontPx": 18,
+            "time": 19.187,
+            "seconds": 3.613
+          },
+          {
+            "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Awaiting payment",
+            "fontPx": 18.72,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "span.tag-slate",
+            "text": "0% Fee",
+            "fontPx": 18.72,
+            "time": 2.243,
+            "seconds": 2.99
+          },
+          {
+            "selector": "div.compare-row.compare-row-kpay > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Your Cold Wallet",
+            "fontPx": 18.72,
+            "time": 2.243,
+            "seconds": 2.99
+          },
+          {
+            "selector": "div.compare-row.compare-row-kpay > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Self-Hosted",
+            "fontPx": 18.72,
+            "time": 2.243,
+            "seconds": 2.99
+          },
+          {
+            "selector": "div.s5-verdict-sub",
+            "text": "REFUSES TO START WITH ANY PRIVATE KEY",
+            "fontPx": 19,
+            "time": 9.344,
+            "seconds": 0.873
+          },
+          {
+            "selector": "#ch-base > div:nth-of-type(3)",
+            "text": "USDC",
+            "fontPx": 19,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-arb > div:nth-of-type(3)",
+            "text": "USDC · USDT",
+            "fontPx": 19,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-eth > div:nth-of-type(3)",
+            "text": "USDC · USDT",
+            "fontPx": 19,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-poly > div:nth-of-type(3)",
+            "text": "USDC · USDT",
+            "fontPx": 19,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-sol > div:nth-of-type(3)",
+            "text": "USDC · USDT",
+            "fontPx": 19,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#ch-tron > div:nth-of-type(3)",
+            "text": "USDT",
+            "fontPx": 19,
+            "time": 10.216,
+            "seconds": 1.745
+          },
+          {
+            "selector": "div.token-sub-fake",
+            "text": "Unverified spoofing contract",
+            "fontPx": 19,
+            "time": 11.961,
+            "seconds": 1.246
+          },
+          {
+            "selector": "#s8-status-text",
+            "text": "Confirming on Base",
+            "fontPx": 19,
+            "time": 13.207,
+            "seconds": 1.869
+          },
+          {
+            "selector": "#s3a-rig > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "SECURITY BREACH TEST",
+            "fontPx": 19.25,
+            "time": 5.233,
+            "seconds": 1.246
+          },
+          {
+            "selector": "#s3b-rig > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "ZERO PRIVATE KEYS ON SERVER",
+            "fontPx": 19.51,
+            "time": 6.479,
+            "seconds": 0.997
+          },
+          {
+            "selector": "div.s4-wrap > div:nth-of-type(1)",
+            "text": "PUBLIC KEY ONLY · COLD WALLET",
+            "fontPx": 20,
+            "time": 7.475,
+            "seconds": 1.496
+          },
+          {
+            "selector": "span.s5-kicker",
+            "text": "STARTUP SECURITY FIREWALL",
+            "fontPx": 20,
+            "time": 8.97,
+            "seconds": 1.247
+          },
+          {
+            "selector": "div.token-sub-real",
+            "text": "Exact hardcoded contract verified",
+            "fontPx": 20,
+            "time": 12.584,
+            "seconds": 0.623
+          },
+          {
+            "selector": "#s10-mit",
+            "text": "MIT OPEN SOURCE.",
+            "fontPx": 20,
+            "time": 17.816,
+            "seconds": 0.873
+          },
+          {
+            "selector": "div.s9-sub",
+            "text": "ZERO EXTERNAL DATABASES",
+            "fontPx": 21,
+            "time": 15.075,
+            "seconds": 1.62
+          },
+          {
+            "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "KPay Checkout",
+            "fontPx": 21.67,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "div.s8-stack > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "KPay Checkout",
+            "fontPx": 22,
+            "time": 13.207,
+            "seconds": 1.869
+          },
+          {
+            "selector": "#s10-out",
+            "text": "kpay ready on :8080 · 6 chains active · watch-only verified",
+            "fontPx": 22,
+            "time": 17.318,
+            "seconds": 1.371
+          },
+          {
+            "selector": "div.badge-blocked",
+            "text": "BLOCKED · 422",
+            "fontPx": 23,
+            "time": 11.961,
+            "seconds": 1.246
+          },
+          {
+            "selector": "div.s1-stack > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "USDC",
+            "fontPx": 23.64,
+            "time": 0,
+            "seconds": 2.243
+          },
+          {
+            "selector": "div.badge-verified > span:nth-of-type(1)",
+            "text": "VERIFIED",
+            "fontPx": 24,
+            "time": 12.584,
+            "seconds": 0.623
+          },
+          {
+            "selector": "div.s8-stack > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "USDC",
+            "fontPx": 24,
+            "time": 13.207,
+            "seconds": 1.869
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Fake tokens blocked automatically.\" (4 words) is on screen 1.20 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Fake tokens blocked automatically.",
+        "selector": "h2.s7-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 127.62,
+          "y": 433.89,
+          "width": 824.76,
+          "height": 195.64
+        },
+        "time": 11.938,
+        "words": 4,
+        "seconds": 1.199,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 11.587,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.711,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.836,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.961,
+            "opacity": 1,
+            "heightPx": 196
+          },
+          {
+            "time": 12.085,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 12.21,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 12.334,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 12.708,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 12.833,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 12.957,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 13.082,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 13.207,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.331,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.456,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Official Circle USDC\" (3 words) is on screen 0.58 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Official Circle USDC",
+        "selector": "div.token-name-real",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 156,
+          "y": 1002.27,
+          "width": 454.19000000000005,
+          "height": 60
+        },
+        "time": 12.553,
+        "words": 3,
+        "seconds": 0.584,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.21,
+            "opacity": 0.35,
+            "heightPx": 60
+          },
+          {
+            "time": 12.334,
+            "opacity": 0.35,
+            "heightPx": 60
+          },
+          {
+            "time": 12.459,
+            "opacity": 0.35,
+            "heightPx": 60
+          },
+          {
+            "time": 12.584,
+            "opacity": 0.88,
+            "heightPx": 60
+          },
+          {
+            "time": 12.708,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 12.833,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 12.957,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 13.082,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 13.207,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.331,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.456,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"SIGNED WEBHOOK DELIVERED\" (3 words) is on screen 0.45 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "SIGNED WEBHOOK DELIVERED",
+        "selector": "div.s8-wh-top > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 268,
+          "y": 1196.01,
+          "width": 364.3299999999999,
+          "height": 30
+        },
+        "time": 14.554,
+        "words": 3,
+        "seconds": 0.452,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 14.203,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.328,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.452,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.577,
+            "opacity": 0.8,
+            "heightPx": 30
+          },
+          {
+            "time": 14.702,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 14.826,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 14.951,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 15.075,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.2,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.325,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"kpay ready on :8080 · 6 chains active · watch-only verified\" (10 words) is on screen 1.33 s (±0.01 s), under its 2.63 s floor: hold it about 0.5 s + 0.3 s a word (3.50 s here) before it leaves or changes; see references/motion.md.",
+        "text": "kpay ready on :8080 · 6 chains active · watch-only verified",
+        "selector": "#s10-out",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 156,
+          "y": 727.84,
+          "width": 660,
+          "height": 58.799999999999955
+        },
+        "time": 17.256,
+        "words": 10,
+        "seconds": 1.332,
+        "floorSeconds": 2.625,
+        "measured": [
+          {
+            "time": 16.944,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.069,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.193,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.318,
+            "opacity": 0.99,
+            "heightPx": 59
+          },
+          {
+            "time": 17.443,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 17.567,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 17.692,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 18.19,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 18.315,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 18.439,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 18.564,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 18.689,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.813,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.938,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 183
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "cfb0aa43-cea6-47c5-90af-eafa49ae5ad5",
+    "revision": "d4638af7-480a-4195-aec8-5a46f4737d0f",
+    "report": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\ui_gymtok_9x16\\.hyperframes\\artifacts\\checks\\cfb0aa43-cea6-47c5-90af-eafa49ae5ad5.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.21",
+    "latestVersion": "0.10.21",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-07T21:22:18.760Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 0
+  }
+}

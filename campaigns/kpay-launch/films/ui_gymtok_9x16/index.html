@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KPay - Flagship Gymtok UI &amp; Architecture Film (9:16)</title>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --bg-gallery: #FCFCFC;
+      --bg-white: #FFFFFF;
+      --bg-soft: #F4F4F5;
+      --ln: #D4D4D8;
+      --ln-soft: #E4E4E7;
+      --ink-black: #0A0A0B;
+      --ink-dark: #2C2C2F;
+      --ink-muted: #52525B;
+      --ink-grey: #6C6C72;
+      --slate-deep: #22303F;
+      --slate-surface: #2B3B4D;
+      --slate-code: #15202B;
+      --slate-main: #4F6782;
+      --slate-mid: #7A94B0;
+      --slate-pale: #C3D0DE;
+      --slate-wash: #EEF2F6;
+      --good: #2F6A4C;
+      --good-wash: #EEF5F1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-gallery);
+      color: var(--ink-black);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    #root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-gallery);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .scene-light {
+      background: var(--bg-gallery);
+      color: var(--ink-black);
+    }
+
+    .scene-white {
+      background: var(--bg-white);
+      color: var(--ink-black);
+    }
+
+    .scene-slate {
+      background: var(--slate-deep);
+      color: #FFFFFF;
+    }
+
+    .swiss-grid-light {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(79, 103, 130, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 103, 130, 0.055) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+    }
+
+    .swiss-grid-slate {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(195, 208, 222, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(195, 208, 222, 0.06) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+    }
+
+    .swiss-frame-light {
+      position: absolute;
+      inset: 68px 42px;
+      border: 1px solid rgba(79, 103, 130, 0.14);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    .swiss-frame-slate {
+      position: absolute;
+      inset: 68px 42px;
+      border: 1px solid rgba(195, 208, 222, 0.16);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    /* Silky sub-pixel GPU transform rig (Rule 9) + TikTok/Reels/Shorts safe-zone framing */
+    .rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 150px 116px 390px 116px;
+      will-change: transform;
+      backface-visibility: hidden;
+      z-index: 10;
+    }
+
+    .accent-slate {
+      color: var(--slate-main);
+    }
+
+    .line-blk {
+      display: block;
+    }
+
+    .pill-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1.5px solid var(--slate-pale);
+      font-family: "Geist Mono", monospace;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: 0.07em;
+      color: var(--slate-deep);
+      text-transform: uppercase;
+    }
+
+    .pill-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: var(--slate-deep);
+      font-family: "Geist Mono", monospace;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .pill-on-slate {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: rgba(238, 242, 246, 0.12);
+      border: 1.5px solid rgba(195, 208, 222, 0.42);
+      font-family: "Geist Mono", monospace;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      color: #EEF2F6;
+      text-transform: uppercase;
+    }
+
+    .pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--slate-main);
+      flex-shrink: 0;
+    }
+
+    .pill-dot-light {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--slate-pale);
+      flex-shrink: 0;
+    }
+
+    /* ===================== SCENE 1 (0.000 - 2.225): FRAME-0 HOOK ===================== */
+    .s1-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+      text-align: center;
+    }
+
+    .s1-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .s1-title {
+      font-size: 92px;
+      font-weight: 800;
+      letter-spacing: -0.048em;
+      line-height: 0.96;
+      color: var(--ink-black);
+    }
+
+    .s1-sub {
+      font-family: "Geist Mono", monospace;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* Authentic KPay /pay/ Checkout Card */
+    .pay-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--ln);
+      border-radius: 22px;
+      box-shadow: 0 28px 68px rgba(34, 48, 63, 0.12);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .pay-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 30px;
+      border-bottom: 1px solid var(--ln-soft);
+      background: var(--bg-white);
+    }
+
+    .pay-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pay-brand-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-black);
+    }
+
+    .pay-brand-id {
+      font-family: "Geist Mono", monospace;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .pay-net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--ln);
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--ink-black);
+    }
+
+    .pay-net-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--slate-main);
+    }
+
+    .pay-body {
+      padding: 22px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pay-amount-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .pay-amount-main {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .pay-amount-num {
+      font-size: 56px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pay-amount-asset {
+      font-size: 24px;
+      font-weight: 650;
+      color: var(--slate-main);
+    }
+
+    .pay-fee-tag {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--slate-wash);
+      border: 1px solid var(--slate-pale);
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+
+    .pay-qr-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .pay-qr-box {
+      width: 248px;
+      height: 248px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pay-addr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--ln-soft);
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      color: var(--ink-dark);
+    }
+
+    .pay-addr-lbl {
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--ink-muted);
+    }
+
+    .pay-status {
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--ln);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pay-status.is-confirmed {
+      background: var(--good-wash);
+      border-color: var(--good);
+    }
+
+    .pay-status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pay-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .pay-status.is-confirmed .pay-status-badge {
+      color: var(--good);
+    }
+
+    .pay-status-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--slate-main);
+    }
+
+    .pay-status.is-confirmed .pay-status-dot {
+      background: var(--good);
+    }
+
+    .pay-conf-num {
+      font-family: "Geist Mono", monospace;
+      font-size: 18px;
+      font-weight: 750;
+      color: var(--slate-deep);
+    }
+
+    .pay-status.is-confirmed .pay-conf-num {
+      color: var(--good);
+    }
+
+    .pay-bar-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--ln);
+      overflow: hidden;
+    }
+
+    .pay-bar-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--slate-main);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .pay-status.is-confirmed .pay-bar-fill {
+      background: var(--good);
+    }
+
+    /* ===================== SCENE 2 (2.225 - 5.165): MIDDLEMAN CONTRAST ===================== */
+    .s2-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .s2-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .s2-title {
+      font-size: 92px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      color: var(--ink-black);
+    }
+
+    .compare-board {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .compare-row {
+      padding: 40px 38px;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .compare-row-grey {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--ln);
+    }
+
+    .compare-row-kpay {
+      background: var(--bg-white);
+      border: 2px solid var(--slate-deep);
+      box-shadow: 0 26px 64px rgba(34, 48, 63, 0.14);
+    }
+
+    .compare-name-grey {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink-muted);
+    }
+
+    .compare-name-kpay {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink-black);
+    }
+
+    .compare-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag-grey {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #E4E4E7;
+      border: 1px solid var(--ln);
+      font-family: "Geist Mono", monospace;
+      font-size: 18px;
+      font-weight: 650;
+      color: var(--ink-dark);
+    }
+
+    .tag-slate {
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--slate-deep);
+      font-family: "Geist Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .tag-slate-soft {
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--slate-wash);
+      border: 1.5px solid var(--slate-pale);
+      font-family: "Geist Mono", monospace;
+      font-size: 19px;
+      font-weight: 650;
+      color: var(--slate-deep);
+    }
+
+    .bar-track-lg {
+      width: 100%;
+      height: 36px;
+      border-radius: 999px;
+      background: #E4E4E7;
+      overflow: hidden;
+    }
+
+    .bar-fill-grey {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: #9B9BA1;
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .bar-fill-slate {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--slate-deep);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* ===================== SCENES 3A & 3B (5.165 - 7.450): PRE-DROP SILENCE ===================== */
+    .silence-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 40px;
+    }
+
+    .silence-q {
+      font-size: 102px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.03;
+      color: #FFFFFF;
+    }
+
+    .silence-zero {
+      font-size: 136px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.96;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .silence-accent {
+      color: var(--slate-pale);
+    }
+
+    /* ===================== SCENE 4 (7.450 - 8.895): WATCH-ONLY SLAM ===================== */
+    .s4-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 38px;
+    }
+
+    .s4-mega {
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      line-height: 0.95;
+      color: var(--ink-black);
+    }
+
+    .s4-flow {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .s4-node {
+      width: 100%;
+      max-width: 760px;
+      padding: 32px 40px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s4-node-server {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--ln);
+    }
+
+    .s4-node-vault {
+      background: var(--slate-deep);
+      border: 2px solid var(--slate-deep);
+      color: #FFFFFF;
+      box-shadow: 0 24px 58px rgba(34, 48, 63, 0.24);
+    }
+
+    .s4-node-kicker {
+      font-family: "Geist Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .s4-node-vault .s4-node-kicker {
+      color: var(--slate-pale);
+    }
+
+    .s4-node-val {
+      font-size: 38px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      color: var(--ink-black);
+    }
+
+    .s4-node-vault .s4-node-val {
+      color: #FFFFFF;
+    }
+
+    /* ===================== SCENE 5 (8.895 - 10.105): ANTI-PRIVATE-KEY FIREWALL ===================== */
+    .s5-card {
+      width: 100%;
+      background: var(--slate-surface);
+      border: 1.5px solid rgba(195, 208, 222, 0.28);
+      border-radius: 26px;
+      padding: 46px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      box-shadow: 0 32px 84px rgba(8, 12, 18, 0.38);
+    }
+
+    .s5-kicker {
+      font-family: "Geist Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      color: var(--slate-pale);
+      text-transform: uppercase;
+    }
+
+    .s5-input-bar {
+      padding: 30px 28px;
+      border-radius: 16px;
+      background: var(--slate-code);
+      border: 1.5px solid rgba(195, 208, 222, 0.24);
+    }
+
+    .s5-code {
+      font-family: "Geist Mono", monospace;
+      font-size: 30px;
+      font-weight: 650;
+      color: #EEF2F6;
+      letter-spacing: -0.02em;
+    }
+
+    .s5-code-muted {
+      color: var(--slate-pale);
+    }
+
+    .s5-verdict {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+      padding: 42px 34px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      color: var(--ink-black);
+      box-shadow: 0 22px 54px rgba(8, 12, 18, 0.28);
+    }
+
+    .s5-shield-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: var(--slate-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s5-verdict-title {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink-black);
+      line-height: 1.05;
+    }
+
+    .s5-verdict-sub {
+      font-family: "Geist Mono", monospace;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: 0.07em;
+      color: var(--slate-main);
+      text-transform: uppercase;
+    }
+
+    /* ===================== SCENE 6 (10.105 - 11.920): 6 CHAINS 2x3 GRID ===================== */
+    .s6-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .s6-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .s6-title {
+      font-size: 72px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      color: var(--ink-black);
+    }
+
+    .chains-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .chain-tile {
+      padding: 26px 28px;
+      border-radius: 20px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--ln);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 188px;
+    }
+
+    .chain-tile.active {
+      background: var(--slate-deep);
+      border-color: var(--slate-deep);
+      box-shadow: 0 24px 56px rgba(34, 48, 63, 0.22);
+    }
+
+    .chain-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chain-idx {
+      font-family: "Geist Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .chain-tile.active .chain-idx {
+      color: var(--slate-pale);
+    }
+
+    .chain-state {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #E4E4E7;
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--ink-dark);
+    }
+
+    .chain-tile.active .chain-state {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .chain-name {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink-muted);
+      line-height: 1;
+    }
+
+    .chain-tile.active .chain-name {
+      color: #FFFFFF;
+    }
+
+    .chain-tokens {
+      font-family: "Geist Mono", monospace;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .chain-tile.active .chain-tokens {
+      color: var(--slate-pale);
+    }
+
+    /* ===================== SCENE 7 (11.920 - 13.130): FAKE TOKEN DEFENSE ===================== */
+    .s7-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .s7-title {
+      font-size: 86px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .s7-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .token-row {
+      padding: 42px 38px;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .token-row-fake {
+      background: var(--slate-surface);
+      border: 1.5px solid rgba(195, 208, 222, 0.24);
+    }
+
+    .token-row-real {
+      background: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 28px 68px rgba(8, 12, 18, 0.34);
+    }
+
+    .token-name-fake {
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--slate-pale);
+      text-decoration: line-through;
+    }
+
+    .token-sub-fake {
+      font-family: "Geist Mono", monospace;
+      font-size: 19px;
+      color: var(--slate-pale);
+    }
+
+    .token-name-real {
+      font-size: 50px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink-black);
+    }
+
+    .token-sub-real {
+      font-family: "Geist Mono", monospace;
+      font-size: 20px;
+      font-weight: 650;
+      color: var(--slate-main);
+    }
+
+    .badge-blocked {
+      padding: 14px 28px;
+      border-radius: 14px;
+      background: var(--slate-code);
+      border: 1.5px solid rgba(195, 208, 222, 0.36);
+      font-family: "Geist Mono", monospace;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #EEF2F6;
+    }
+
+    .badge-verified {
+      padding: 16px 32px;
+      border-radius: 14px;
+      background: var(--slate-deep);
+      font-family: "Geist Mono", monospace;
+      font-size: 24px;
+      font-weight: 750;
+      letter-spacing: 0.09em;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ===================== SCENE 8 (13.130 - 14.990): LIVE REAL-TIME CHECKOUT ===================== */
+    .s8-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .s8-title {
+      font-size: 68px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      color: var(--ink-black);
+      text-align: center;
+    }
+
+    .s8-webhook-card {
+      width: 100%;
+      max-width: 680px;
+      padding: 26px 30px;
+      border-radius: 20px;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 24px 60px rgba(34, 48, 63, 0.24);
+    }
+
+    .s8-wh-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "Geist Mono", monospace;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+    }
+
+    .s8-wh-sub {
+      font-family: "Geist Mono", monospace;
+      font-size: 17px;
+      font-weight: 550;
+      letter-spacing: 0.05em;
+      color: var(--slate-pale);
+    }
+
+    /* ===================== SCENE 9 (14.990 - 16.605): ONE SQLITE FILE ===================== */
+    .s9-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .s9-crossed {
+      width: 100%;
+      padding: 30px 34px;
+      border-radius: 20px;
+      background: var(--slate-surface);
+      border: 1.5px solid rgba(195, 208, 222, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .s9-crossed-text {
+      font-size: 36px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      color: var(--slate-pale);
+      text-decoration: line-through;
+    }
+
+    .s9-crossed-tag {
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: var(--slate-code);
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: #EEF2F6;
+    }
+
+    .s9-hero {
+      width: 100%;
+      padding: 58px 44px;
+      border-radius: 28px;
+      background: #FFFFFF;
+      color: var(--ink-black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 32px;
+      box-shadow: 0 32px 84px rgba(8, 12, 18, 0.36);
+    }
+
+    .s9-headline {
+      font-size: 76px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.96;
+      color: var(--ink-black);
+    }
+
+    .s9-sub {
+      font-family: "Geist Mono", monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--slate-main);
+      text-transform: uppercase;
+    }
+
+    .s9-file-badge {
+      width: 100%;
+      padding: 34px 40px;
+      border-radius: 22px;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .s9-file-name {
+      font-family: "Geist Mono", monospace;
+      font-size: 54px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .s9-file-meta {
+      font-family: "Geist Mono", monospace;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      color: var(--slate-pale);
+    }
+
+    /* ===================== SCENE 10 (16.605 - 18.570): BAR 2 HEAVY SLAM TERMINAL ===================== */
+    .s10-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .term-card {
+      width: 100%;
+      border-radius: 24px;
+      background: var(--slate-deep);
+      border: 2px solid var(--slate-deep);
+      box-shadow: 0 32px 84px rgba(34, 48, 63, 0.24);
+      overflow: hidden;
+    }
+
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 28px;
+      background: var(--slate-code);
+      border-bottom: 1px solid rgba(195, 208, 222, 0.16);
+    }
+
+    .term-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .term-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(195, 208, 222, 0.35);
+    }
+
+    .term-label {
+      font-family: "Geist Mono", monospace;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      color: var(--slate-pale);
+      text-transform: uppercase;
+    }
+
+    .term-body {
+      padding: 46px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .term-cmd-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "Geist Mono", monospace;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .term-prompt {
+      color: var(--slate-pale);
+    }
+
+    .term-caret {
+      display: inline-block;
+      width: 20px;
+      height: 46px;
+      background: var(--slate-pale);
+      border-radius: 4px;
+    }
+
+    .term-out {
+      font-family: "Geist Mono", monospace;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--slate-pale);
+      min-height: 62px;
+    }
+
+    .s10-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .s10-headline {
+      font-size: 96px;
+      font-weight: 800;
+      letter-spacing: -0.048em;
+      line-height: 0.96;
+      color: var(--ink-black);
+    }
+
+    /* ===================== SCENE 11 (18.570 - 22.800): 3D SHIELD CLOSER ===================== */
+    .s11-layout {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 86px;
+      will-change: transform;
+      backface-visibility: hidden;
+      z-index: 10;
+    }
+
+    #shield-canvas {
+      width: 1080px;
+      height: 760px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .closer-copy {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 12px 116px 360px 116px;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .closer-title {
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.94;
+      color: var(--ink-black);
+    }
+
+    .closer-sub {
+      font-size: 28px;
+      font-weight: 550;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      max-width: 760px;
+    }
+
+    .closer-cta-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .closer-cta-halo {
+      position: absolute;
+      inset: -12px;
+      border-radius: 999px;
+      border: 3px solid var(--slate-main);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .closer-cta {
+      position: relative;
+      padding: 20px 44px;
+      border-radius: 999px;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      font-family: "Geist Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.005em;
+      box-shadow: 0 22px 56px rgba(34, 48, 63, 0.24);
+    }
+
+    .closer-repo {
+      margin-top: 4px;
+      font-family: "Geist Mono", monospace;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink-muted);
+      max-width: 820px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="kpay-gymtok-9x16" data-width="1080" data-height="1920" data-duration="22.8" data-fps="60">
+
+    <!-- ===================== SCENE 1 (0.000 - 2.225): FRAME-0 SCROLL-STOP HOOK ===================== -->
+    <section id="s1" class="scene scene-light clip" data-start="0" data-duration="2.225">
+      <div class="swiss-grid-light"></div>
+      <div class="swiss-frame-light"></div>
+      <div class="rig" id="s1-rig" data-layout-allow-overflow>
+        <div class="s1-stack">
+          <div class="s1-copy">
+            <div class="pill-light">
+              <span class="pill-dot"></span>
+              <span>0% FEES · DIRECT TO COLD WALLET</span>
+            </div>
+            <h1 class="s1-title">
+              <span class="line-blk">Accept crypto.</span>
+              <span class="line-blk accent-slate">Keep 100%.</span>
+            </h1>
+            <div class="s1-sub">NO MIDDLEMAN · NO KYC · SELF-HOSTED</div>
+          </div>
+
+          <div class="pay-card">
+            <div class="pay-head">
+              <div class="pay-brand">
+                <span class="pay-brand-name">KPay Checkout</span>
+                <span class="pay-brand-id">/pay/chk_8f2a9c</span>
+              </div>
+              <div class="pay-net-pill">
+                <span class="pay-net-dot"></span>
+                <span>Base / USDC</span>
+              </div>
+            </div>
+            <div class="pay-body">
+              <div class="pay-amount-row">
+                <div class="pay-amount-main">
+                  <span class="pay-amount-num">$49.00</span>
+                  <span class="pay-amount-asset">USDC</span>
+                </div>
+                <span class="pay-fee-tag">0% FEE</span>
+              </div>
+              <div class="pay-qr-wrap">
+                <div class="pay-qr-box">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" width="220" height="220" role="img" aria-label="KPay payment QR code" shape-rendering="crispEdges">
+                    <rect width="33" height="33" fill="#FFFFFF"/>
+                    <path d="M2 2h7v1h-7zM10 2h1v1h-1zM14 2h1v1h-1zM17 2h6v1h-6zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h5v1h-5zM16 3h2v1h-2zM20 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h3v1h-3zM15 4h3v1h-3zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM19 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h2v1h-2zM15 6h1v1h-1zM19 6h3v1h-3zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h3v1h-3zM16 7h1v1h-1zM20 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h1v1h-1zM15 9h2v1h-2zM18 9h2v1h-2zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h8v1h-8zM24 10h1v1h-1zM27 10h1v1h-1zM29 10h2v1h-2zM3 11h2v1h-2zM6 11h1v1h-1zM10 11h1v1h-1zM18 11h1v1h-1zM21 11h6v1h-6zM30 11h1v1h-1zM8 12h1v1h-1zM10 12h3v1h-3zM16 12h1v1h-1zM18 12h1v1h-1zM22 12h2v1h-2zM25 12h2v1h-2zM28 12h2v1h-2zM4 13h2v1h-2zM14 13h4v1h-4zM20 13h1v1h-1zM22 13h3v1h-3zM30 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM12 14h1v1h-1zM14 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h2v1h-2zM3 15h1v1h-1zM10 15h1v1h-1zM12 15h4v1h-4zM17 15h2v1h-2zM20 15h2v1h-2zM24 15h1v1h-1zM28 15h3v1h-3zM2 16h1v1h-1zM4 16h1v1h-1zM8 16h2v1h-2zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM21 16h2v1h-2zM28 16h3v1h-3zM4 17h4v1h-4zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM21 17h2v1h-2zM29 17h1v1h-1zM5 18h1v1h-1zM7 18h2v1h-2zM10 18h2v1h-2zM13 18h2v1h-2zM20 18h4v1h-4zM25 18h3v1h-3zM29 18h1v1h-1zM3 19h5v1h-5zM9 19h4v1h-4zM14 19h2v1h-2zM17 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h3v1h-3zM2 20h1v1h-1zM6 20h3v1h-3zM12 20h1v1h-1zM17 20h1v1h-1zM19 20h2v1h-2zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM13 21h2v1h-2zM17 21h6v1h-6zM24 21h2v1h-2zM28 21h1v1h-1zM3 22h2v1h-2zM6 22h1v1h-1zM8 22h2v1h-2zM12 22h2v1h-2zM15 22h1v1h-1zM17 22h12v1h-12zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h3v1h-3zM22 23h1v1h-1zM26 23h5v1h-5zM2 24h7v1h-7zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM18 24h5v1h-5zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM17 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM29 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM16 26h4v1h-4zM22 26h5v1h-5zM28 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h5v1h-5zM16 27h4v1h-4zM23 27h1v1h-1zM25 27h3v1h-3zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h2v1h-2zM20 28h2v1h-2zM25 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h4v1h-4zM16 29h3v1h-3zM21 29h2v1h-2zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM20 30h4v1h-4zM25 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1z" fill="#0A0A0B"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="pay-addr-row">
+                <span class="pay-addr-lbl">Direct wallet</span>
+                <span>0x9cF1...7f14</span>
+              </div>
+              <div class="pay-status">
+                <div class="pay-status-top">
+                  <span class="pay-status-badge">
+                    <span class="pay-status-dot"></span>
+                    <span>Awaiting payment</span>
+                  </span>
+                  <span class="pay-conf-num">0 / 2</span>
+                </div>
+                <div class="pay-bar-track">
+                  <div class="pay-bar-fill" id="s1-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 2 (2.225 - 5.165): MIDDLEMAN CONTRAST ===================== -->
+    <section id="s2" class="scene scene-light clip" data-start="2.225" data-duration="2.94">
+      <div class="swiss-grid-light"></div>
+      <div class="swiss-frame-light"></div>
+      <div class="rig" id="s2-rig" data-layout-allow-overflow>
+        <div class="s2-wrap">
+          <div class="s2-head">
+            <div class="pill-light">DIRECT SETTLEMENT</div>
+            <h2 class="s2-title">
+              <span class="line-blk">Cut out</span>
+              <span class="line-blk accent-slate">the middleman.</span>
+            </h2>
+          </div>
+
+          <div class="compare-board">
+            <div class="compare-row compare-row-grey">
+              <div class="compare-name-grey">Hosted Gateways</div>
+              <div class="compare-tags">
+                <span class="tag-grey">1.5% Fee</span>
+                <span class="tag-grey">Funds Held</span>
+                <span class="tag-grey">KYC</span>
+              </div>
+              <div class="bar-track-lg">
+                <div class="bar-fill-grey" id="s2-bar-grey"></div>
+              </div>
+            </div>
+
+            <div class="compare-row compare-row-kpay">
+              <div class="compare-name-kpay">KPay</div>
+              <div class="compare-tags">
+                <span class="tag-slate">0% Fee</span>
+                <span class="tag-slate-soft">Your Cold Wallet</span>
+                <span class="tag-slate-soft">Self-Hosted</span>
+              </div>
+              <div class="bar-track-lg">
+                <div class="bar-fill-slate" id="s2-bar-kpay"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 3A (5.165 - 6.380): PRE-DROP SILENCE PART 1 ===================== -->
+    <section id="s3a" class="scene scene-slate clip" data-start="5.165" data-duration="1.215">
+      <div class="swiss-grid-slate"></div>
+      <div class="swiss-frame-slate"></div>
+      <div class="rig" id="s3a-rig" data-layout-allow-overflow>
+        <div class="silence-stack">
+          <div class="pill-on-slate">
+            <span class="pill-dot-light"></span>
+            <span>SECURITY BREACH TEST</span>
+          </div>
+          <h2 class="silence-q">What if your server gets hacked?</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 3B (6.380 - 7.450): PRE-DROP SILENCE PART 2 ===================== -->
+    <section id="s3b" class="scene scene-slate clip" data-start="6.380" data-duration="1.070">
+      <div class="swiss-grid-slate"></div>
+      <div class="swiss-frame-slate"></div>
+      <div class="rig" id="s3b-rig" data-layout-allow-overflow>
+        <div class="silence-stack">
+          <h2 class="silence-zero">
+            <span class="line-blk">They steal</span>
+            <span class="line-blk silence-accent">$0.</span>
+          </h2>
+          <div class="pill-on-slate">
+            <span class="pill-dot-light"></span>
+            <span>ZERO PRIVATE KEYS ON SERVER</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 4 (7.450 - 8.895): MASSIVE DROP SLAM ===================== -->
+    <section id="s4" class="scene scene-white clip" data-start="7.450" data-duration="1.445">
+      <div class="swiss-grid-light"></div>
+      <div class="swiss-frame-light"></div>
+      <div class="rig" id="s4-rig">
+        <div class="s4-wrap">
+          <h2 class="s4-mega">WATCH-ONLY<span class="accent-slate">.</span></h2>
+          <div class="pill-dark">PUBLIC KEY ONLY · COLD WALLET</div>
+          <div class="s4-flow" id="s4-flow">
+            <div class="s4-node s4-node-server">
+              <span class="s4-node-kicker">YOUR SERVER</span>
+              <span class="s4-node-val">Public Key Only</span>
+            </div>
+            <svg width="28" height="40" viewBox="0 0 28 40" fill="none" stroke="#4F6782" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="14" y1="2" x2="14" y2="34"/>
+              <polyline points="5 26 14 36 23 26"/>
+            </svg>
+            <div class="s4-node s4-node-vault">
+              <span class="s4-node-kicker">COLD HARDWARE WALLET</span>
+              <span class="s4-node-val">Private Keys Offline</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 5 (8.895 - 10.105): ANTI-PRIVATE-KEY FIREWALL ===================== -->
+    <section id="s5" class="scene scene-slate clip" data-start="8.895" data-duration="1.210">
+      <div class="swiss-grid-slate"></div>
+      <div class="swiss-frame-slate"></div>
+      <div class="rig" id="s5-rig">
+        <div class="s5-card">
+          <span class="s5-kicker">STARTUP SECURITY FIREWALL</span>
+          <div class="s5-input-bar">
+            <span class="s5-code"><span class="s5-code-muted">KPAY_KEY=</span>xprv9s21ZrQH143K...</span>
+          </div>
+          <div class="s5-verdict" id="s5-verdict">
+            <div class="s5-shield-box">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+                <line x1="15" y1="9" x2="9" y2="15"/>
+              </svg>
+            </div>
+            <div class="s5-verdict-title">BOOT BLOCKED · KEY REJECTED</div>
+            <div class="s5-verdict-sub">REFUSES TO START WITH ANY PRIVATE KEY</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 6 (10.105 - 11.920): 6 CHAINS 2x3 GRID ===================== -->
+    <section id="s6" class="scene scene-white clip" data-start="10.105" data-duration="1.815">
+      <div class="swiss-grid-light"></div>
+      <div class="swiss-frame-light"></div>
+      <div class="rig" id="s6-rig">
+        <div class="s6-wrap">
+          <div class="s6-head">
+            <div class="pill-light">OFFICIAL CONTRACTS ONLY</div>
+            <h2 class="s6-title">
+              <span class="line-blk">6 CHAINS.</span>
+              <span class="line-blk accent-slate">REAL USDC &amp; USDT.</span>
+            </h2>
+          </div>
+          <div class="chains-grid">
+            <div class="chain-tile active" id="ch-base">
+              <div class="chain-top">
+                <span class="chain-idx">01</span>
+                <span class="chain-state" id="st-base">ACTIVE</span>
+              </div>
+              <div class="chain-name">Base</div>
+              <div class="chain-tokens">USDC</div>
+            </div>
+            <div class="chain-tile active" id="ch-arb">
+              <div class="chain-top">
+                <span class="chain-idx">02</span>
+                <span class="chain-state" id="st-arb">ACTIVE</span>
+              </div>
+              <div class="chain-name">Arbitrum</div>
+              <div class="chain-tokens">USDC · USDT</div>
+            </div>
+            <div class="chain-tile" id="ch-eth">
+              <div class="chain-top">
+                <span class="chain-idx">03</span>
+                <span class="chain-state" id="st-eth">READY</span>
+              </div>
+              <div class="chain-name">Ethereum</div>
+              <div class="chain-tokens">USDC · USDT</div>
+            </div>
+            <div class="chain-tile" id="ch-poly">
+              <div class="chain-top">
+                <span class="chain-idx">04</span>
+                <span class="chain-state" id="st-poly">READY</span>
+              </div>
+              <div class="chain-name">Polygon</div>
+              <div class="chain-tokens">USDC · USDT</div>
+            </div>
+            <div class="chain-tile" id="ch-sol">
+              <div class="chain-top">
+                <span class="chain-idx">05</span>
+                <span class="chain-state" id="st-sol">READY</span>
+              </div>
+              <div class="chain-name">Solana</div>
+              <div class="chain-tokens">USDC · USDT</div>
+            </div>
+            <div class="chain-tile" id="ch-tron">
+              <div class="chain-top">
+                <span class="chain-idx">06</span>
+                <span class="chain-state" id="st-tron">READY</span>
+              </div>
+              <div class="chain-name">Tron</div>
+              <div class="chain-tokens">USDT</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 7 (11.920 - 13.130): FAKE TOKEN DEFENSE ===================== -->
+    <section id="s7" class="scene scene-slate clip" data-start="11.920" data-duration="1.210">
+      <div class="swiss-grid-slate"></div>
+      <div class="swiss-frame-slate"></div>
+      <div class="rig" id="s7-rig">
+        <div class="s7-wrap">
+          <h2 class="s7-title">Fake tokens blocked automatically.</h2>
+          <div class="s7-rows">
+            <div class="token-row token-row-fake">
+              <div>
+                <div class="token-name-fake">Counterfeit Token</div>
+                <div class="token-sub-fake">Unverified spoofing contract</div>
+              </div>
+              <div class="badge-blocked">BLOCKED · 422</div>
+            </div>
+            <div class="token-row token-row-real" id="s7-real-row">
+              <div>
+                <div class="token-name-real">Official Circle USDC</div>
+                <div class="token-sub-real">Exact hardcoded contract verified</div>
+              </div>
+              <div class="badge-verified">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                <span>VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 8 (13.130 - 14.990): LIVE REAL-TIME CHECKOUT ===================== -->
+    <section id="s8" class="scene scene-white clip" data-start="13.130" data-duration="1.860">
+      <div class="swiss-grid-light"></div>
+      <div class="swiss-frame-light"></div>
+      <div class="rig" id="s8-rig">
+        <div class="s8-stack">
+          <h2 class="s8-title">Instant proof. <span class="accent-slate">Live webhooks.</span></h2>
+
+          <div class="pay-card">
+            <div class="pay-head">
+              <div class="pay-brand">
+                <span class="pay-brand-name">KPay Checkout</span>
+                <span class="pay-brand-id">/pay/chk_8f2a9c</span>
+              </div>
+              <div class="pay-net-pill">
+                <span class="pay-net-dot"></span>
+                <span>Base / USDC</span>
+              </div>
+            </div>
+            <div class="pay-body">
+              <div class="pay-amount-row">
+                <div class="pay-amount-main">
+                  <span class="pay-amount-num">$49.00</span>
+                  <span class="pay-amount-asset">USDC</span>
+                </div>
+                <span class="pay-fee-tag">LIVE SSE</span>
+              </div>
+              <div class="pay-qr-wrap">
+                <div class="pay-qr-box">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" width="220" height="220" role="img" aria-label="KPay payment QR code" shape-rendering="crispEdges">
+                    <rect width="33" height="33" fill="#FFFFFF"/>
+                    <path d="M2 2h7v1h-7zM10 2h1v1h-1zM14 2h1v1h-1zM17 2h6v1h-6zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h5v1h-5zM16 3h2v1h-2zM20 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h3v1h-3zM15 4h3v1h-3zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM19 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h2v1h-2zM15 6h1v1h-1zM19 6h3v1h-3zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h3v1h-3zM16 7h1v1h-1zM20 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM10 9h1v1h-1zM15 9h2v1h-2zM18 9h2v1h-2zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h8v1h-8zM24 10h1v1h-1zM27 10h1v1h-1zM29 10h2v1h-2zM3 11h2v1h-2zM6 11h1v1h-1zM10 11h1v1h-1zM18 11h1v1h-1zM21 11h6v1h-6zM30 11h1v1h-1zM8 12h1v1h-1zM10 12h3v1h-3zM16 12h1v1h-1zM18 12h1v1h-1zM22 12h2v1h-2zM25 12h2v1h-2zM28 12h2v1h-2zM4 13h2v1h-2zM14 13h4v1h-4zM20 13h1v1h-1zM22 13h3v1h-3zM30 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM12 14h1v1h-1zM14 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h2v1h-2zM3 15h1v1h-1zM10 15h1v1h-1zM12 15h4v1h-4zM17 15h2v1h-2zM20 15h2v1h-2zM24 15h1v1h-1zM28 15h3v1h-3zM2 16h1v1h-1zM4 16h1v1h-1zM8 16h2v1h-2zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM21 16h2v1h-2zM28 16h3v1h-3zM4 17h4v1h-4zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM21 17h2v1h-2zM29 17h1v1h-1zM5 18h1v1h-1zM7 18h2v1h-2zM10 18h2v1h-2zM13 18h2v1h-2zM20 18h4v1h-4zM25 18h3v1h-3zM29 18h1v1h-1zM3 19h5v1h-5zM9 19h4v1h-4zM14 19h2v1h-2zM17 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h3v1h-3zM2 20h1v1h-1zM6 20h3v1h-3zM12 20h1v1h-1zM17 20h1v1h-1zM19 20h2v1h-2zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM13 21h2v1h-2zM17 21h6v1h-6zM24 21h2v1h-2zM28 21h1v1h-1zM3 22h2v1h-2zM6 22h1v1h-1zM8 22h2v1h-2zM12 22h2v1h-2zM15 22h1v1h-1zM17 22h12v1h-12zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h3v1h-3zM22 23h1v1h-1zM26 23h5v1h-5zM2 24h7v1h-7zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM18 24h5v1h-5zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM17 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM29 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM16 26h4v1h-4zM22 26h5v1h-5zM28 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h5v1h-5zM16 27h4v1h-4zM23 27h1v1h-1zM25 27h3v1h-3zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h2v1h-2zM20 28h2v1h-2zM25 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h4v1h-4zM16 29h3v1h-3zM21 29h2v1h-2zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM20 30h4v1h-4zM25 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1z" fill="#0A0A0B"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="pay-status" id="s8-status">
+                <div class="pay-status-top">
+                  <span class="pay-status-badge">
+                    <span class="pay-status-dot"></span>
+                    <span id="s8-status-text">Confirming on Base</span>
+                  </span>
+                  <span class="pay-conf-num" id="s8-conf-num">1 / 2</span>
+                </div>
+                <div class="pay-bar-track">
+                  <div class="pay-bar-fill" id="s8-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s8-webhook-card" id="s8-webhook">
+            <div class="s8-wh-top">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C3D0DE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              <span>SIGNED WEBHOOK DELIVERED</span>
+            </div>
+            <div class="s8-wh-sub">AUTO-RETRY · REPLAY-PROTECTED · 200 OK</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 9 (14.990 - 16.605): ONE SQLITE FILE ===================== -->
+    <section id="s9" class="scene scene-slate clip" data-start="14.990" data-duration="1.615">
+      <div class="swiss-grid-slate"></div>
+      <div class="swiss-frame-slate"></div>
+      <div class="rig" id="s9-rig">
+        <div class="s9-wrap">
+          <div class="s9-crossed">
+            <span class="s9-crossed-text">Postgres + Redis + Full Nodes</span>
+            <span class="s9-crossed-tag">NOT NEEDED</span>
+          </div>
+          <div class="s9-hero" id="s9-hero">
+            <h2 class="s9-headline">ONE SQLITE FILE.</h2>
+            <div class="s9-file-badge">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C3D0DE" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
+              </svg>
+              <div class="s9-file-name">kpay.db</div>
+              <div class="s9-file-meta">SINGLE FILE · INSTANT BACKUP</div>
+            </div>
+            <div class="s9-sub">ZERO EXTERNAL DATABASES</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 10 (16.605 - 18.570): BAR 2 HEAVY SLAM TERMINAL ===================== -->
+    <section id="s10" class="scene scene-white clip" data-start="16.605" data-duration="1.965">
+      <div class="swiss-grid-light"></div>
+      <div class="swiss-frame-light"></div>
+      <div class="rig" id="s10-rig">
+        <div class="s10-wrap">
+          <div class="term-card">
+            <div class="term-bar">
+              <div class="term-dots">
+                <span class="term-dot"></span>
+                <span class="term-dot"></span>
+                <span class="term-dot"></span>
+              </div>
+              <span class="term-label">DEPLOY SELF-HOSTED</span>
+            </div>
+            <div class="term-body">
+              <div class="term-cmd-line">
+                <span class="term-prompt">$</span>
+                <span id="s10-typed">docker compose up</span>
+                <span class="term-caret" id="s10-caret"></span>
+              </div>
+              <div class="term-out" id="s10-out">kpay ready on :8080 · 6 chains active · watch-only verified</div>
+            </div>
+          </div>
+
+          <div class="s10-footer">
+            <h2 class="s10-headline" id="s10-live">
+              <span class="line-blk">LIVE IN</span>
+              <span class="line-blk accent-slate">60 SECONDS.</span>
+            </h2>
+            <div class="pill-dark" id="s10-mit">MIT OPEN SOURCE.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCENE 11 (18.570 - 22.800): 3D SHIELD CREST & CLOSER ===================== -->
+    <section id="s11" class="scene scene-light clip" data-start="18.570" data-duration="4.230" data-hold>
+      <div class="swiss-grid-light"></div>
+      <div class="s11-layout" id="s11-rig">
+        <canvas id="shield-canvas" data-layout-allow-overflow></canvas>
+        <div class="closer-copy">
+          <h2 class="closer-title" id="s11-title">KPay<span class="accent-slate">.</span></h2>
+          <div class="closer-sub" id="s11-sub">Zero private keys. 0% fees. 6 chains. MIT Open Source.</div>
+          <div class="closer-cta-wrap" id="s11-cta-wrap">
+            <div class="closer-cta-halo" id="s11-halo-1"></div>
+            <div class="closer-cta-halo" id="s11-halo-2"></div>
+            <div class="closer-cta">schreinercontentsystems.com</div>
+          </div>
+          <div class="closer-repo" id="s11-repo">github.com/konradschrein-star/konrads-crypto-payment-system</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="lib/gsap.min.js"></script>
+  <script type="module">
+    import * as THREE from "./lib/three.module.js";
+    import { createKpayShieldScene } from "./lib/scene_kpay_shield.js";
+
+    // Rule 9: Silky Sub-Pixel Zoom Invariant (GPU compositing, ZERO integer pixel snapping!)
+    gsap.config({ force3D: true });
+
+    // Synchronous buildReady handshake before WebGL init
+    window.__hf = window.__hf || {};
+    window.__hf.buildReady = window.__hf.buildReady || {};
+    let resolveReady;
+    window.__hf.buildReady["kpay_gymtok_9x16_ready"] = new Promise((res) => {
+      resolveReady = res;
+    });
+
+    // Initialize Phase 4 deterministic Three.js Brushed Slate-Blue Watch-Only Vault Shield Monolith
+    const shieldCanvas = document.getElementById("shield-canvas");
+    const shieldScene = createKpayShieldScene(THREE, shieldCanvas, 1080, 760, {
+      theme: "light",
+      duration: 4.23,
+      supersample: 2,
+      beatTimes: [1.21, 2.42],
+      cameraOffset: [0, 0.08, 1.55],
+      lookAtY: -0.05,
+    });
+
+    const chEth = document.getElementById("ch-eth");
+    const stEth = document.getElementById("st-eth");
+    const chPoly = document.getElementById("ch-poly");
+    const stPoly = document.getElementById("st-poly");
+    const chSol = document.getElementById("ch-sol");
+    const stSol = document.getElementById("st-sol");
+    const chTron = document.getElementById("ch-tron");
+    const stTron = document.getElementById("st-tron");
+
+    const s8Status = document.getElementById("s8-status");
+    const s8StatusText = document.getElementById("s8-status-text");
+    const s8ConfNum = document.getElementById("s8-conf-num");
+
+    const s10Typed = document.getElementById("s10-typed");
+    const s10Caret = document.getElementById("s10-caret");
+
+    const FULL_CMD = "docker compose up";
+
+    // Single paused master GSAP timeline (exact 22.800s)
+    const tl = gsap.timeline({ paused: true });
+
+    // PHASE 1: RISING BUILD (0.000 - 5.165) — Pure smooth single-direction monotonic push-ins!
+    tl.fromTo("#s1-rig", { scale: 0.985 }, { scale: 1.025, duration: 2.225, ease: "none" }, 0.0);
+    tl.fromTo("#s1-bar", { scaleX: 0.14 }, { scaleX: 0.34, duration: 2.20, ease: "power1.out" }, 0.0);
+
+    tl.fromTo("#s2-rig", { scale: 0.985 }, { scale: 1.028, duration: 2.94, ease: "none" }, 2.225);
+    tl.fromTo("#s2-bar-grey", { scaleX: 0.08 }, { scaleX: 0.56, duration: 0.85, ease: "power2.out" }, 2.26);
+    tl.fromTo("#s2-bar-kpay", { scaleX: 0.08 }, { scaleX: 1.0, duration: 1.15, ease: "expo.out" }, 2.45);
+
+    // PHASE 2: PRE-DROP SILENCE BREATH (5.165 - 7.450)
+    tl.fromTo("#s3a-rig", { scale: 0.96 }, { scale: 1.02, duration: 1.215, ease: "none" }, 5.165);
+    tl.fromTo("#s3b-rig", { scale: 0.97 }, { scale: 1.035, duration: 1.070, ease: "none" }, 6.380);
+
+    // PHASE 3: MASSIVE GYMTOK BASS DROP (7.450 - 18.570) — Pure single-direction expo drop slams!
+    tl.fromTo("#s4-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.24, ease: "expo.out" }, 7.450);
+    tl.fromTo("#s4-flow", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.20, ease: "expo.out" }, 7.685);
+
+    tl.fromTo("#s5-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.22, ease: "expo.out" }, 8.895);
+    tl.fromTo("#s5-verdict", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 9.200);
+
+    tl.fromTo("#s6-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.22, ease: "expo.out" }, 10.105);
+
+    tl.fromTo("#s7-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.22, ease: "expo.out" }, 11.920);
+    tl.fromTo("#s7-real-row", { y: 16, opacity: 0.35 }, { y: 0, opacity: 1, duration: 0.20, ease: "expo.out" }, 12.535);
+
+    tl.fromTo("#s8-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.22, ease: "expo.out" }, 13.130);
+    tl.fromTo("#s8-bar", { scaleX: 0.50 }, { scaleX: 1.0, duration: 0.58, ease: "power2.inOut" }, 13.165);
+    tl.fromTo("#s8-webhook", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.20, ease: "expo.out" }, 14.520);
+
+    tl.fromTo("#s9-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.22, ease: "expo.out" }, 14.990);
+    tl.fromTo("#s9-hero", { y: 18 }, { y: 0, duration: 0.22, ease: "expo.out" }, 15.570);
+
+    tl.fromTo("#s10-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.24, ease: "expo.out" }, 16.605);
+    tl.fromTo("#s10-out", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power2.out" }, 17.210);
+    tl.fromTo("#s10-live", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 17.210);
+    tl.fromTo("#s10-mit", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 17.760);
+
+    // PHASE 4: 3D COLD-VAULT SHIELD CREST & CLOSER (18.570 - 22.800)
+    tl.fromTo("#s11-rig", { scale: 1.04 }, { scale: 1.0, duration: 0.28, ease: "expo.out" }, 18.570);
+    tl.fromTo("#s11-title", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 18.660);
+    tl.fromTo("#s11-sub", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 18.780);
+    tl.fromTo("#s11-cta-wrap", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 18.900);
+    tl.fromTo("#s11-repo", { opacity: 0 }, { opacity: 1, duration: 0.30, ease: "power2.out" }, 19.040);
+
+    // Subtle single-direction monotonic Slate-Blue halo blooms on exact kicks 19.780s & 20.990s
+    tl.fromTo("#s11-halo-1", { scale: 0.98, opacity: 0 }, { scale: 1.09, opacity: 0.52, duration: 0.14, ease: "power2.out" }, 19.780);
+    tl.to("#s11-halo-1", { scale: 1.16, opacity: 0, duration: 0.46, ease: "power2.out" }, 19.920);
+
+    tl.fromTo("#s11-halo-2", { scale: 0.98, opacity: 0 }, { scale: 1.09, opacity: 0.52, duration: 0.14, ease: "power2.out" }, 20.990);
+    tl.to("#s11-halo-2", { scale: 1.16, opacity: 0, duration: 0.46, ease: "power2.out" }, 21.130);
+
+    tl.set({}, {}, 22.8);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["kpay-gymtok-9x16"] = tl;
+
+    function renderAt(t) {
+      tl.time(t, false);
+
+      // Scene 6: 6 Chains light up 2 per exact measured beat (10.105 -> 10.710 -> 11.315)
+      if (t >= 9.9 && t <= 12.1) {
+        const pair2 = t >= 10.710;
+        const pair3 = t >= 11.315;
+        chEth.classList.toggle("active", pair2);
+        chPoly.classList.toggle("active", pair2);
+        stEth.textContent = pair2 ? "ACTIVE" : "READY";
+        stPoly.textContent = pair2 ? "ACTIVE" : "READY";
+
+        chSol.classList.toggle("active", pair3);
+        chTron.classList.toggle("active", pair3);
+        stSol.textContent = pair3 ? "ACTIVE" : "READY";
+        stTron.textContent = pair3 ? "ACTIVE" : "READY";
+      }
+
+      // Scene 8: Live checkout transitions to authentic KPay muted green #2F6A4C right on kick 13.745s!
+      if (t >= 13.0 && t <= 15.2) {
+        const confirmed = t >= 13.745;
+        s8Status.classList.toggle("is-confirmed", confirmed);
+        s8StatusText.textContent = confirmed ? "Payment confirmed" : "Confirming on Base";
+        s8ConfNum.textContent = confirmed ? "2 / 2 CONFIRMED" : "1 / 2";
+      }
+
+      // Scene 10: Deterministic typewriter across 16.605 -> 17.160s
+      if (t >= 16.4 && t <= 18.7) {
+        const uType = Math.max(0, Math.min(1, (t - 16.620) / 0.520));
+        const chars = Math.max(1, Math.round(uType * FULL_CMD.length));
+        s10Typed.textContent = FULL_CMD.slice(0, chars);
+        const blink = Math.floor(t * 4) % 2 === 0;
+        s10Caret.style.opacity = uType < 1 ? "1" : (blink ? "0.9" : "0.2");
+      }
+
+      // Phase 4: Deterministic 3D Brushed Slate-Blue Watch-Only Vault Shield Monolith
+      if (t >= 18.4) {
+        shieldScene.renderAt(Math.max(0, t - 18.570));
+      }
+    }
+
+    renderAt(0);
+    shieldScene.renderAt(0.01);
+    window.addEventListener("hf-seek", (e) => {
+      const t = e && e.detail && typeof e.detail.time === "number" ? e.detail.time : 0;
+      renderAt(t);
+    });
+    resolveReady();
+  </script>
+</body>
+</html>
