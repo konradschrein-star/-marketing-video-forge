@@ -213,8 +213,8 @@ def render_endcard_png(w: int, h: int, out_png: Path) -> Path:
     y0 = int(h * (0.16 if is_land else 0.22))
     y = center_text("SELF-HOSTED CRYPTO CHECKOUT  ·  MIT OPEN SOURCE", y0, f_kicker, (113, 113, 122))
     y = center_text("SCHREINER", y + (32 if is_land else 38), f_logo, (8, 9, 11))
-    y = center_text("PAYMENT SYSTEM.", y + (12 if is_land else 14), f_logo, (8, 9, 11))
-    y = center_text("0% fees. Straight to your wallet.", y + (32 if is_land else 38), f_sub, (24, 24, 27))
+    y = center_text("PAYMENT SYSTEM", y + (12 if is_land else 14), f_logo, (8, 9, 11))
+    y = center_text("0% fees  ·  Straight to your wallet", y + (32 if is_land else 38), f_sub, (24, 24, 27))
 
     # Deadpan punchline in calm TubeAPI Slate Blue (#4F6782)
     joke_lines = (
