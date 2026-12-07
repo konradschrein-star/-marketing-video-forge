@@ -50,6 +50,7 @@
       color: var(--ink-black);
       font-family: "Inter", sans-serif;
       -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
     }
 
     #root {
@@ -1014,6 +1015,7 @@
     }
 
     // Master paused GSAP timeline (no empty duration tweens, zero .clip visibility tweens)
+    gsap.config({ force3D: true });
     const tl = gsap.timeline({ paused: true });
 
     // Beat 1: Frame 0 is ALREADY 100% visible & active — only crisp tactile settle on Pane B lock at 2.60s

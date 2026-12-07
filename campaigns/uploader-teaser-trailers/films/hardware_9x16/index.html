@@ -50,6 +50,7 @@
       color: var(--ink-black);
       font-family: "Inter", sans-serif;
       -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
     }
 
     #root {
@@ -1006,6 +1007,7 @@
       };
     }
 
+    gsap.config({ force3D: true });
     const tl = gsap.timeline({ paused: true });
 
     // Beat 1: Frame 0 fully visible; tactile lock pulse at 2.60s

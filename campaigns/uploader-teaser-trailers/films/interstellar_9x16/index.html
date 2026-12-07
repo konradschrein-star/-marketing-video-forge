@@ -61,6 +61,7 @@
         font-family: "Inter", sans-serif;
         overflow: hidden;
         -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
       }
 
       #root {
@@ -97,6 +98,8 @@
         justify-content: center;
         padding: 204px 108px;
         transform-origin: 50% 50%;
+        will-change: transform;
+        backface-visibility: hidden;
       }
 
       .bg-light {
@@ -497,6 +500,8 @@
         flex-direction: column;
         align-items: center;
         gap: 32px;
+        will-change: transform;
+        backface-visibility: hidden;
       }
 
       .s5-rule {
@@ -1436,63 +1441,54 @@
     </div>
 
     <script>
-      gsap.config({ force3D: false });
+      gsap.config({ force3D: true });
 
       const tl = gsap.timeline({ paused: true });
 
       // ========== PHASE 1: TENSION BUILD (0.000 - 8.963s) ==========
-      tl.fromTo("#s1-rig", { scale: 0.99 }, { scale: 1.03, duration: 2.26, ease: "none" }, 0.0);
+      tl.fromTo("#s1-rig", { scale: 0.975 }, { scale: 1.036, duration: 2.26, ease: "none" }, 0.0);
 
-      tl.fromTo("#s2-rig", { scale: 1.035 }, { scale: 1.0, duration: 0.28, ease: "expo.out" }, 2.276);
-      tl.fromTo("#s2-h1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "expo.out" }, 2.31);
-      tl.to("#s2-rig", { scale: 1.028, duration: 1.9, ease: "none" }, 2.58);
+      tl.fromTo("#s2-rig", { scale: 0.975 }, { scale: 1.036, duration: 2.22, ease: "none" }, 2.276);
+      tl.fromTo("#s2-h1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "expo.out" }, 2.29);
 
-      tl.fromTo("#s3-rig", { scale: 1.05 }, { scale: 1.0, duration: 0.28, ease: "expo.out" }, 4.505);
-      tl.fromTo("#s3-h1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" }, 4.54);
-      tl.to("#s3-rig", { scale: 1.026, duration: 1.75, ease: "none" }, 4.8);
+      tl.fromTo("#s3-rig", { scale: 0.975 }, { scale: 1.036, duration: 2.08, ease: "none" }, 4.505);
+      tl.fromTo("#s3-h1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "expo.out" }, 4.52);
       tl.to("#s3-schedule-btn", { scale: 0.95, duration: 0.07, ease: "power2.out" }, 5.92);
       tl.to("#s3-schedule-btn", { scale: 1.0, duration: 0.14, ease: "power2.out" }, 5.99);
 
       tl.fromTo("#s4-rig", { scale: 0.94 }, { scale: 1.07, duration: 1.80, ease: "power1.in" }, 6.594);
       tl.fromTo("#s4-h1", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "expo.out" }, 6.61);
 
-      tl.fromTo("#s5-wrap", { scale: 1.08, opacity: 0.85 }, { scale: 0.93, opacity: 1, duration: 0.55, ease: "expo.in" }, 8.406);
+      tl.fromTo("#s5-wrap", { scale: 1.08, opacity: 0.85 }, { scale: 0.94, opacity: 1, duration: 0.55, ease: "expo.in" }, 8.406);
 
       // ========== PHASE 2: MASSIVE DROP MONTAGE (8.963 - 18.460s) ==========
-      tl.fromTo("#s6-rig", { scale: 1.18 }, { scale: 1.0, duration: 0.20, ease: "expo.out" }, 8.963);
+      tl.fromTo("#s6-rig", { scale: 1.14 }, { scale: 1.0, duration: 0.24, ease: "expo.out" }, 8.963);
       tl.fromTo("#s6-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "expo.out" }, 9.497);
       tl.fromTo("#s6-pill", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 9.497);
-      tl.to("#s6-rig", { scale: 1.055, duration: 0.16, ease: "expo.out" }, 9.497);
 
-      tl.fromTo("#s7-rig", { scale: 1.08 }, { scale: 1.0, duration: 0.20, ease: "expo.out" }, 10.101);
-      tl.to("#s7-rig", { scale: 1.035, duration: 0.16, ease: "expo.out" }, 10.658);
+      tl.fromTo("#s7-rig", { scale: 1.06 }, { scale: 1.0, duration: 0.24, ease: "expo.out" }, 10.101);
 
-      tl.fromTo("#s8-rig", { scale: 1.16 }, { scale: 1.0, duration: 0.20, ease: "expo.out" }, 11.215);
+      tl.fromTo("#s8-rig", { scale: 1.12 }, { scale: 1.0, duration: 0.24, ease: "expo.out" }, 11.215);
       tl.fromTo("#s8-fill", { scaleX: 0.08 }, { scaleX: 1.0, duration: 0.52, ease: "power3.out" }, 11.215);
-      tl.to("#s8-rig", { scale: 1.06, duration: 0.15, ease: "expo.out" }, 11.749);
-      tl.to("#s8-rig", { scale: 1.02, duration: 0.35, ease: "power2.out" }, 11.90);
 
-      tl.fromTo("#s9-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.18, ease: "expo.out" }, 12.33);
-      tl.fromTo("#s10-rig", { scale: 1.12 }, { scale: 1.0, duration: 0.18, ease: "expo.out" }, 12.887);
+      tl.fromTo("#s9-rig", { scale: 1.08 }, { scale: 1.0, duration: 0.20, ease: "expo.out" }, 12.33);
+      tl.fromTo("#s10-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.20, ease: "expo.out" }, 12.887);
 
-      tl.fromTo("#s11-rig", { scale: 1.16 }, { scale: 1.0, duration: 0.20, ease: "expo.out" }, 13.444);
+      tl.fromTo("#s11-rig", { scale: 1.12 }, { scale: 1.0, duration: 0.24, ease: "expo.out" }, 13.444);
       tl.fromTo("#s11-pill", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 14.002);
-      tl.to("#s11-rig", { scale: 1.05, duration: 0.16, ease: "expo.out" }, 14.002);
 
-      tl.fromTo("#s12-rig", { scale: 1.07 }, { scale: 1.0, duration: 0.18, ease: "expo.out" }, 14.559);
-      tl.fromTo("#s12-row-bot", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.16, ease: "expo.out" }, 14.559);
-      tl.fromTo("#s12-row-drop", { y: 20, scale: 0.96, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.18, ease: "expo.out" }, 14.66);
-      tl.to("#s12-row-drop", { scale: 1.035, duration: 0.13, ease: "expo.out" }, 15.139);
-      tl.to("#s12-row-drop", { scale: 1.0, duration: 0.24, ease: "power2.out" }, 15.27);
-      tl.to("#s12-rig", { scale: 1.03, duration: 0.16, ease: "expo.out" }, 15.139);
+      tl.fromTo("#s12-rig", { scale: 1.06 }, { scale: 1.0, duration: 0.22, ease: "expo.out" }, 14.559);
+      tl.fromTo("#s12-row-bot", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 14.559);
+      tl.fromTo("#s12-row-drop", { y: 20, scale: 0.96, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.20, ease: "expo.out" }, 14.66);
+      tl.to("#s12-row-drop", { scale: 1.028, duration: 0.14, ease: "expo.out" }, 15.139);
+      tl.to("#s12-row-drop", { scale: 1.0, duration: 0.26, ease: "power2.out" }, 15.28);
 
-      tl.fromTo("#s13-rig", { scale: 1.14 }, { scale: 1.0, duration: 0.20, ease: "expo.out" }, 15.697);
-      tl.fromTo("#s13-sub", { y: 24, scale: 0.92, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.18, ease: "expo.out" }, 16.254);
-      tl.to("#s13-rig", { scale: 1.055, duration: 0.16, ease: "expo.out" }, 16.254);
+      tl.fromTo("#s13-rig", { scale: 1.12 }, { scale: 1.0, duration: 0.24, ease: "expo.out" }, 15.697);
+      tl.fromTo("#s13-sub", { y: 24, scale: 0.94, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.20, ease: "expo.out" }, 16.254);
 
-      tl.fromTo("#s14-rig", { scale: 1.16 }, { scale: 1.0, duration: 0.18, ease: "expo.out" }, 16.811);
-      tl.fromTo("#s15-rig", { scale: 1.14 }, { scale: 1.0, duration: 0.18, ease: "expo.out" }, 17.345);
-      tl.fromTo("#s16-rig", { scale: 0.94 }, { scale: 1.09, duration: 0.54, ease: "power2.in" }, 17.903);
+      tl.fromTo("#s14-rig", { scale: 1.12 }, { scale: 1.0, duration: 0.20, ease: "expo.out" }, 16.811);
+      tl.fromTo("#s15-rig", { scale: 1.10 }, { scale: 1.0, duration: 0.20, ease: "expo.out" }, 17.345);
+      tl.fromTo("#s16-rig", { scale: 0.94 }, { scale: 1.08, duration: 0.54, ease: "power2.in" }, 17.903);
 
       // ========== PHASE 3: 3D CREST & FOMO LOCKUP (18.460 - 21.200s) ==========
       tl.fromTo("#f-h1", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "expo.out" }, 18.50);

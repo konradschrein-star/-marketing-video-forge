@@ -47,6 +47,7 @@
 
 ## 7. Broadcast & Craft Invariants (Never Regress)
 - Zero startup audio pops (`t0_15ms_peak < 0.005`), `-14.0 LUFS ± 1.0`, `TP <= -1.0 dBTP`, 48kHz AAC stereo, `+faststart`.
+- **SILKY SUB-PIXEL ZOOM INVARIANT (`2026-12-07`):** NEVER use `gsap.config({ force3D: false })` on CSS `scale()` zooms (Chromium's 2D Skia rasterizer integer-snaps text glyphs & borders left-right by ±1px every frame, making zooms look blocky and shaky!). Always set `gsap.config({ force3D: true })`, `text-rendering: geometricPrecision`, `will-change: transform; backface-visibility: hidden;` on scaled rigs, avoid zoom-out-then-zoom-in ping-pong reversals, and supersample UI zoom compositions via `--resolution landscape-4k` / `portrait-4k` (`DPR=2`) `@ 60fps` downscaled cleanly with FFmpeg `lanczos` to 1080p!
 - Never use FFmpeg `zoompan` (blocky!), never use `mix-blend-mode: difference` over footage, never cut off spoken words, always visually inspect decoded final MP4 frames before showing Konrad.
 - **NEVER run Demucs vocal subtraction (`stereo - voc`) on a music bed** — it rips underwater holes out of lead synths & vocal chops. Only use Demucs to isolate *speech* from Omni dialogue clips; keep music beds 100% raw & untouched.
 - **NEVER invent/splice unrelated intro music (like classical cello) before a phonk/beat drop OR underneath dry reality-drama skits** — reality-drama skits work best with pure crisp dry dialogue (zero loud background music, zero artificial end swells); beat-drop edits go clean dry opener -> raw untouched song drop.
