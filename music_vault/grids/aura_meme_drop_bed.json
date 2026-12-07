@@ -1,0 +1,227 @@
+{
+  "track_id": "aura_meme_drop_bed",
+  "slice_start_s": 0.0,
+  "slice_dur_s": 18.599,
+  "bpm": 77.52,
+  "beat_s": 0.774,
+  "phase_t0_s": 0.252,
+  "drop_candidate_s": 10.32,
+  "beats": [
+    {
+      "k": 0,
+      "grid": 0.252,
+      "atk": 0.27,
+      "err_ms": 18.0,
+      "str": 0.24,
+      "eighth_atk": 0.634,
+      "eighth_str": 0.169
+    },
+    {
+      "k": 1,
+      "grid": 1.026,
+      "atk": 1.038,
+      "err_ms": 12.0,
+      "str": 0.016,
+      "eighth_atk": 1.428,
+      "eighth_str": 0.002
+    },
+    {
+      "k": 2,
+      "grid": 1.8,
+      "atk": 1.8,
+      "err_ms": 0.0,
+      "str": 0.003,
+      "eighth_atk": 2.148,
+      "eighth_str": 0.004
+    },
+    {
+      "k": 3,
+      "grid": 2.574,
+      "atk": 2.528,
+      "err_ms": -46.0,
+      "str": 0.014,
+      "eighth_atk": 2.968,
+      "eighth_str": 0.041
+    },
+    {
+      "k": 4,
+      "grid": 3.348,
+      "atk": 3.33,
+      "err_ms": -18.0,
+      "str": 0.008,
+      "eighth_atk": 3.768,
+      "eighth_str": 0.34
+    },
+    {
+      "k": 5,
+      "grid": 4.122,
+      "atk": 4.116,
+      "err_ms": -6.0,
+      "str": 0.253,
+      "eighth_atk": 4.546,
+      "eighth_str": 0.068
+    },
+    {
+      "k": 6,
+      "grid": 4.896,
+      "atk": 4.896,
+      "err_ms": 0.0,
+      "str": 0.119,
+      "eighth_atk": 5.252,
+      "eighth_str": 0.081
+    },
+    {
+      "k": 7,
+      "grid": 5.67,
+      "atk": 5.694,
+      "err_ms": 24.0,
+      "str": 0.076,
+      "eighth_atk": 6.084,
+      "eighth_str": 0.003
+    },
+    {
+      "k": 8,
+      "grid": 6.444,
+      "atk": 6.432,
+      "err_ms": -12.0,
+      "str": 0.004,
+      "eighth_atk": 6.848,
+      "eighth_str": 0.01
+    },
+    {
+      "k": 9,
+      "grid": 7.218,
+      "atk": 7.224,
+      "err_ms": 6.0,
+      "str": 0.027,
+      "eighth_atk": 7.624,
+      "eighth_str": 0.005
+    },
+    {
+      "k": 10,
+      "grid": 7.992,
+      "atk": 7.99,
+      "err_ms": -2.0,
+      "str": 0.37,
+      "eighth_atk": 8.352,
+      "eighth_str": 0.011
+    },
+    {
+      "k": 11,
+      "grid": 8.766,
+      "atk": 8.762,
+      "err_ms": -4.0,
+      "str": 0.13,
+      "eighth_atk": 9.19,
+      "eighth_str": 0.019
+    },
+    {
+      "k": 12,
+      "grid": 9.54,
+      "atk": 9.53,
+      "err_ms": -10.0,
+      "str": 0.343,
+      "eighth_atk": 9.94,
+      "eighth_str": 0.188
+    },
+    {
+      "k": 13,
+      "grid": 10.314,
+      "atk": 10.328,
+      "err_ms": 14.0,
+      "str": 0.529,
+      "eighth_atk": 10.726,
+      "eighth_str": 0.054
+    },
+    {
+      "k": 14,
+      "grid": 11.088,
+      "atk": 11.102,
+      "err_ms": 14.0,
+      "str": 0.257,
+      "eighth_atk": 11.442,
+      "eighth_str": 0.023
+    },
+    {
+      "k": 15,
+      "grid": 11.862,
+      "atk": 11.868,
+      "err_ms": 6.0,
+      "str": 0.712,
+      "eighth_atk": 12.228,
+      "eighth_str": 0.018
+    },
+    {
+      "k": 16,
+      "grid": 12.636,
+      "atk": 12.638,
+      "err_ms": 2.0,
+      "str": 0.321,
+      "eighth_atk": 12.984,
+      "eighth_str": 0.007
+    },
+    {
+      "k": 17,
+      "grid": 13.41,
+      "atk": 13.432,
+      "err_ms": 22.0,
+      "str": 0.006,
+      "eighth_atk": 13.804,
+      "eighth_str": 0.009
+    },
+    {
+      "k": 18,
+      "grid": 14.184,
+      "atk": 14.176,
+      "err_ms": -8.0,
+      "str": 0.254,
+      "eighth_atk": 14.6,
+      "eighth_str": 0.033
+    },
+    {
+      "k": 19,
+      "grid": 14.958,
+      "atk": 14.934,
+      "err_ms": -24.0,
+      "str": 0.013,
+      "eighth_atk": 15.306,
+      "eighth_str": 0.005
+    },
+    {
+      "k": 20,
+      "grid": 15.732,
+      "atk": 15.778,
+      "err_ms": 46.0,
+      "str": 0.25,
+      "eighth_atk": 16.116,
+      "eighth_str": 0.375
+    },
+    {
+      "k": 21,
+      "grid": 16.506,
+      "atk": 16.47,
+      "err_ms": -36.0,
+      "str": 0.161,
+      "eighth_atk": 16.912,
+      "eighth_str": 0.008
+    },
+    {
+      "k": 22,
+      "grid": 17.28,
+      "atk": 17.324,
+      "err_ms": 44.0,
+      "str": 0.011,
+      "eighth_atk": 17.654,
+      "eighth_str": 0.006
+    },
+    {
+      "k": 23,
+      "grid": 18.054,
+      "atk": 18.022,
+      "err_ms": -32.0,
+      "str": 0.03,
+      "eighth_atk": 18.406,
+      "eighth_str": 0.014
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 secrets/
 
 # Large media, renders, and caches
+music_vault/tracks/
+music_vault/sfx/
 *.mp4
 *.mov
 *.webm

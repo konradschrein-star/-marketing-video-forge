@@ -1,0 +1,189 @@
+{
+  "version": "2.0",
+  "description": "12 Orthogonal Iconic Ad Archetype Engines for marketing-video-forge. Never reskin one template across campaigns — pick genuinely distinct visual worlds, comedic rhythms, and audio contrasts.",
+  "formats": [
+    {
+      "id": "tonal-whiplash-jumpscare",
+      "name": "Tonal Whiplash & Hyper-Speed Jump Scare",
+      "proven_reference": "Schreiner Payment System (Alpine Meadow Bliss + Boccherini -> Sped-Up FINANZAMT)",
+      "engine": "Omni 1.2 Flash (R2V locked character) + FFmpeg 2.4x speedup + custom SFX + clean diegetic overlays",
+      "hook_0_2s": "Absurdly idyllic, sunny, carefree physical action (leaping through flowers, floating in spa) that looks nothing like a tech ad.",
+      "structure": [
+        "Act 1 (0-8s): Extreme sunlit peace + casual unbothered human dialogue explaining the win.",
+        "Act 2 (8-17s): Quiet luxury/relaxation with subtle diegetic proof (notifications, calm sips) lulling viewer into baroque/classical calm.",
+        "Act 3 (17-19.5s): Abrupt 0.16s dead silence -> violent 2.4x sped-up real-world nemesis/consequence bursting into frame with Hitchcock sting.",
+        "Act 4 (19.5-22.8s): Dry tactile sound (rubber stamp thunk) -> stark deadpan calm end card with self-aware punchline."
+      ],
+      "audio_vibes": ["classical", "baroque", "pastoral", "ironic-comedy"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "Never make the nemesis a hoodie hacker or generic villain — use real, relatable, painfully mundane real-world nemeses (Finanzamt, landlord, angry HOA, customs officer, accounting auditor)."
+    },
+    {
+      "id": "mockumentary-field-study",
+      "name": "16mm Wildlife / Anthropological Mockumentary",
+      "proven_reference": "BBC Attenborough / Werner Herzog deadpan field observation",
+      "engine": "Omni 1.2 Flash (16mm grainy handheld zoom-ins) + dry whispered narrator voiceover",
+      "hook_0_2s": "Whispered nature-documentary narrator hiding behind office plants or binoculars filming a desperate legacy user in the wild.",
+      "structure": [
+        "Act 1 (0-5s): Whispered zoological observation of a painful legacy workflow ('Here we observe the founder losing 3% on every sale...').",
+        "Act 2 (5-14s): Sudden cut to the rival species (our product user) calmly finishing in 4 seconds while drinking espresso.",
+        "Act 3 (14-20s): Deadpan anthropological conclusion + clean end card."
+      ],
+      "audio_vibes": ["classical", "editorial", "cello", "minimal"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "Zero cheesy laugh tracks. Deliver every absurd observation with 100% serious BBC wildlife reverence."
+    },
+    {
+      "id": "vhs-1993-infomercial-rip",
+      "name": "1993 VHS Infomercial Sabotage -> 4K Reality Rip",
+      "proven_reference": "Late-night 4:3 CRT incompetence infomercial violently torn open into modern cinema",
+      "engine": "Omni 1.2 Flash (1993 VHS camcorder B&W/sepia) + HyperFrames CRT tear transition -> razor-sharp 4K product proof",
+      "hook_0_2s": "4:3 fuzzy VHS tracking lines + monochrome clumsy person comically failing at the old way ('THERE HAS TO BE A BETTER WAY!').",
+      "structure": [
+        "Act 1 (0-6s): Over-the-top 1993 infomercial disaster (dropping 30 adapters, drowning in gateway invoices) with cheesy chime.",
+        "Act 2 (6-8s): Tape warps, tracking rips violently, screen tears physically open into ultra-crisp 60fps obsidian/white 4K reality.",
+        "Act 3 (8-18s): Brutally simple 3-beat modern demonstration (1 command / 1 click / 0 fees).",
+        "Act 4 (18-22s): Clean modern brand lockup."
+      ],
+      "audio_vibes": ["ironic", "hype", "rave", "minimal"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "Keep the 1993 section short (<6.5s) and visually unmistakably analog (scanlines, timestamp OSD `OCT 14 1993`, mono VHS hiss) so the snap into 4K feels electric."
+    },
+    {
+      "id": "tabletop-diorama-craft",
+      "name": "Wes Anderson / A24 Miniature Tabletop Diorama",
+      "proven_reference": "Handcrafted stop-motion / tilt-shift wooden & brass tabletop miniature world",
+      "engine": "Omni 1.2 Flash (100mm tilt-shift miniature cinematography, ZERO AI human faces!)",
+      "hook_0_2s": "Symmetrical overhead pastel-and-wood miniature conveyor belt or brass mechanism physically acting out the product's core metaphor.",
+      "structure": [
+        "Act 1 (0-7s): Comically convoluted Rube Goldberg miniature machine representing legacy middlemen skimming pieces off every parcel/coin.",
+        "Act 2 (7-14s): Hand reaches in from off-frame, sweeps the Rube Goldberg clutter aside, places one clean matte-steel cube/bridge.",
+        "Act 3 (14-20s): Effortless instant direct transfer + crisp architectural typography."
+      ],
+      "audio_vibes": ["classical", "baroque", "editorial", "minimal"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "Zero generic CGI glow or sci-fi holograms. Everything must look physically carved from real wood, brass, paper, clay, or matte aluminum."
+    },
+    {
+      "id": "evening-news-emergency",
+      "name": "Deadpan Public-Broadcast Evening News Flash",
+      "proven_reference": "Tagesschau / 1980s BBC evening news reporting a petty software launch like a geopolitical crisis",
+      "engine": "Omni 1.2 Flash (formal broadcast studio desk + live field correspondent cutaway) + clean broadcast lower-third",
+      "hook_0_2s": "Ultra-grave news anchor in plain suit clearing throat under stark studio lights: 'Breaking tonight: legacy fees are officially unemployed.'",
+      "structure": [
+        "Act 1 (0-7s): Deadpan anchor states the absurd crisis with zero irony.",
+        "Act 2 (7-14s): Cut to field reporter standing outside an empty legacy office or calmly watching a single laptop finish a job.",
+        "Act 3 (14-21s): Anchor returns, shuffles papers once, deadpan sign-off + clean end card."
+      ],
+      "audio_vibes": ["prestige", "satire", "cello", "percussive"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "Zero cartoonish anchorman mugging. The funnier the headline, the more stoic, formal, and underplayed the anchor's face must be."
+    },
+    {
+      "id": "deadpan-bureaucracy-window",
+      "name": "Fluorescent Bureaucracy / Courtroom Cross-Examination",
+      "proven_reference": "1970s Eastern/Central European office counter or stark courtroom cross-examination",
+      "engine": "Omni 1.2 Flash (dry dialogue only, zero background music!) + white Montserrat ExtraBold thick-outlined subtitles",
+      "hook_0_2s": "Tight shot through thick glass counter or witness stand: angry bureaucrat demands a 40-page form; user slides over one tiny index card.",
+      "structure": [
+        "Act 1 (0-6s): Accuser/clerk lists ridiculous legacy requirements (KYC, 7-day hold, 2% fee, API approval).",
+        "Act 2 (6-14s): Deadpan founder answers with boring blunt facts ('Zero fees. Single SQLite file. MIT license.').",
+        "Act 3 (14-20s): Accuser silently stamps APPROVED or walks off -> stark end card."
+      ],
+      "audio_vibes": ["dry-dialogue", "cello", "mafia"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "Pure dry dialogue ONLY — zero loud music competing with dry comedic timing."
+    },
+    {
+      "id": "silent-physical-metaphor",
+      "name": "100% Silent Physical Visual Gag (Zero Words Needed)",
+      "proven_reference": "Global muted-autoplay viral cinema — works identically with sound off in every country",
+      "engine": "Omni 1.2 Flash (pure physical comedy foley) + 1 simple closing title card",
+      "hook_0_2s": "Immediate bizarre physical sight gag: 10 people in a hallway passing a single sandwich/coin while each takes a bite.",
+      "structure": [
+        "Act 1 (0-9s): Escalating physical absurdity of the old way (only a crumb reaches the end).",
+        "Act 2 (9-15s): Hard cut — one guy simply hands the whole intact object straight across a table in 1 second.",
+        "Act 3 (15-20s): Simple 4-word title + URL. Zero explanation required."
+      ],
+      "audio_vibes": ["classical", "ironic-comedy", "swagger", "slowed"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "If the video still needs a voiceover to explain the joke, the physical metaphor isn't clear enough — simplify the action until a 10-year-old gets it muted."
+    },
+    {
+      "id": "unhinged-confessional-character",
+      "name": "Iconic Unlikely Character Confessional",
+      "proven_reference": "Unexpected non-tech persona (78yo knitting grandma, grumpy alpine shepherd, night-shift diner cook) casually running elite tech",
+      "engine": "Omni 1.2 Flash (R2V bespoke portrait) + Demucs isolated vocal + white thick-outlined subtitles",
+      "hook_0_2s": "Subverting who uses the product: e.g., a sweet 78-year-old grandmother knitting beside a glowing terminal calmly explaining zero-fee automation.",
+      "structure": [
+        "Act 1 (0-7s): Visually shocking contrast between wholesome/weird setting and razor-sharp operator knowledge.",
+        "Act 2 (7-15s): Casual one-liner dropping the exact product mechanism without sounding like a marketer.",
+        "Act 3 (15-21s): Deadpan closing action (sips tea / flips pancake) + crisp URL card."
+      ],
+      "audio_vibes": ["dry-dialogue", "editorial", "swagger"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "NEVER cast another 30-something tech bro in a dark office. Make the character visually unforgettable in a real tactile environment."
+    },
+    {
+      "id": "tactile-macro-hardware-asmr",
+      "name": "Tactile 100mm Macro Hardware & Print ASMR",
+      "proven_reference": "Ultra-real physical artifact cinema — thermal receipt printers, brushed steel switches, ink stamps, real mechanical keyboards",
+      "engine": "Omni 1.2 Flash (100mm macro cinema, foley-rich) + crisp minimal kinetic overlays",
+      "hook_0_2s": "Macro close-up of a thermal receipt printer spitting out a real paper receipt printing `$0.00 FEE` with crisp mechanical whirring.",
+      "structure": [
+        "Act 1 (0-6s): Real tactile physical sound & macro texture establishing physical permanence and craft.",
+        "Act 2 (6-14s): 3 rhythmic macro proof shots (key press -> hardware confirmation -> printed/stamped result).",
+        "Act 3 (14-20s): Clean architectural brand lockup."
+      ],
+      "audio_vibes": ["minimal", "hardware", "industrial", "rave"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "Zero fake glowing UI projections or floating holograms. All numbers must live on real physical surfaces (paper, OLED, brushed metal, e-ink)."
+    },
+    {
+      "id": "brutalist-drum-locked-kinetic",
+      "name": "Brutalist Drum-Stem-Locked Kinetic Edit (60fps 4K)",
+      "proven_reference": "Schreiner Payment System v3 (`8.11ms` drum-stem lock, zero trailing dots, zero SaaS slop)",
+      "engine": "HyperFrames 4K DPR=2 @ 60fps Lanczos + isolated `drums.wav` beat grid (`music_vault.py`)",
+      "hook_0_2s": "Frame 0 stark monumental 2-word truth on pitch-black `#060608` snapping directly on Beat 0.",
+      "structure": [
+        "Act 1 (Build): 3 blunt human pain points cutting strictly on verified drum downbeats.",
+        "Act 2 (Silence Intake): Exact silence cutout -> brand wordmark slow GPU monotonic creep (`force3D: true`).",
+        "Act 3 (Drop): Nuclear drop cut within +-10ms of `drums.wav` entry -> 1 simple idea per beat (alternating stark polarity + 1 stark proof visual + raw CLI line).",
+        "Act 4 (Lockup): Exact phrase downbeat -> monumental brand + URL + repo."
+      ],
+      "audio_vibes": ["gymtok", "phonk", "rave", "hardstyle", "industrial", "epic", "tiktok"],
+      "dmca_friendly": false,
+      "anti_cliche_rule": "ZERO corporate SaaS dashboard cards, ZERO rounded micro-badges, ZERO trailing dots/periods on headings, ZERO AI marketing clichés, ZERO mixed-signal beat guesses."
+    },
+    {
+      "id": "reality-drama-boardroom-skit",
+      "name": "Escalating Deadpan Reality-Drama Skit",
+      "proven_reference": "PS2 3D / live-action deadpan boardroom where the boss is unfazed by escalating chaos",
+      "engine": "Omni 1.2 Flash (locked cast portraits + custom voices) + Demucs vocals + pure white thick-outlined subtitles",
+      "hook_0_2s": "Frantic colleague bursts in with an absurdly specific metric; deadpan boss reacts with eerie calm.",
+      "structure": [
+        "Act 1 (0-7s): Escalating panic from team + deadpan understatement from boss.",
+        "Act 2 (7-18s): 3 concrete product features delivered purely through petty office banter.",
+        "Act 3 (18-26s): Deadpan twist punchline + clean end card."
+      ],
+      "audio_vibes": ["dry-dialogue"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "Keep dry dialogue ONLY (zero loud background music). Every cast member needs a fresh visual style or setting — do not reuse the same PS2 boardroom back-to-back."
+    },
+    {
+      "id": "split-screen-live-proof",
+      "name": "Brutal Side-by-Side Real-Time Proof",
+      "proven_reference": "Zero-BS A/B race: Left = painful old way still loading/charging fees, Right = our tool already done",
+      "engine": "HyperFrames 4K @ 60fps + real terminal/browser recordings or verified live telemetry traces",
+      "hook_0_2s": "Instant 50/50 split on Frame 0 with live ticking millisecond stopwatch and clear winner gap.",
+      "structure": [
+        "Act 1 (0-8s): Both sides start at `0.00s`; right side finishes cleanly at `1.8s` while left side stalls on auth/fees/captchas.",
+        "Act 2 (8-14s): Right side goes idle/bored ('Still waiting...') while left side fails or charges a hidden cut.",
+        "Act 3 (14-18s): Clean final verdict + URL."
+      ],
+      "audio_vibes": ["minimal", "precision", "hardtechno", "industrial"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "Show ONE crystal-clear metric (time, money lost, or lines of code) — never crowd the split screen with 10 charts."
+    }
+  ]
+}

@@ -1,0 +1,698 @@
+{
+  "version": "2.0",
+  "tracks": {
+    "gymtok_phonk_drop": {
+      "id": "gymtok_phonk_drop",
+      "title": "Gymtok Phonk Drop (99.21 BPM)",
+      "file": "music_vault/tracks/gymtok_phonk_drop.mp3",
+      "orig_filename": "#Gymtok #gymedit #gymbro #bodybuilding #gympost .mp3",
+      "sha256": "90a658777d64e020ba8306d6c5e3921f9ae440796c69c6e6f430396941a0e7c1",
+      "dmca_safe": false,
+      "vibes": [
+        "hype",
+        "gymtok",
+        "phonk",
+        "brutalist",
+        "bass-drop"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic",
+        "aura-meme"
+      ],
+      "notes": "Verified 99.21 BPM zero-drift groove; slice 2.0s-24.8s has buildup roll 2.75-5.10s, silence 5.16s, nuclear drop 7.44s.",
+      "duration_s": 60.0,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 1.04,
+      "lufs": -3.69,
+      "true_peak_dbtp": 4.45,
+      "estimated_bpm": 99.38,
+      "recommended_slice": {
+        "start_s": 2.0,
+        "dur_s": 22.8
+      },
+      "drum_grid": "music_vault/grids/gymtok_phonk_drop.json",
+      "verified_bpm": 99.21,
+      "verified_phase_t0_s": 0.33,
+      "drop_candidate_s": 7.44
+    },
+    "rave_hardtechno_headphones": {
+      "id": "rave_hardtechno_headphones",
+      "title": "Rave Hardtechno / Hardstyle",
+      "file": "music_vault/tracks/rave_hardtechno_headphones.mp3",
+      "orig_filename": "Headphones🎧 #rave #song #hardtechno #hardstyle .mp3",
+      "sha256": "f33eff9a8ac46476a7e73779aac2c030de3534fa4d884b6d565aea5418b63ec0",
+      "dmca_safe": false,
+      "vibes": [
+        "rave",
+        "hardtechno",
+        "hardstyle",
+        "high-bpm",
+        "adrenaline"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic",
+        "tactile-macro-hardware-asmr"
+      ],
+      "notes": "High-energy hardtechno/hardstyle banger for ultra-fast developer/product hype drops.",
+      "duration_s": 60.0,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.95,
+      "lufs": -5.55,
+      "true_peak_dbtp": 3.2,
+      "estimated_bpm": 89.1,
+      "drum_grid": "music_vault/grids/rave_hardtechno_headphones.json",
+      "verified_bpm": 179.64,
+      "verified_phase_t0_s": 0.288,
+      "drop_candidate_s": 33.66
+    },
+    "tiktok_viral_77058323": {
+      "id": "tiktok_viral_77058323",
+      "title": "TikTok Viral Edit Track #77058323",
+      "file": "music_vault/tracks/tiktok_viral_77058323.mp3",
+      "orig_filename": "TikTok video #7705832305037757716.mp3",
+      "sha256": "32078e36fddc0bb30dea1a1c51ad4b3e65bf9dd6404472f31ff9d9644eb27979",
+      "dmca_safe": false,
+      "vibes": [
+        "tiktok",
+        "viral-edit",
+        "modern",
+        "punchy"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic",
+        "unhinged-confessional-character"
+      ],
+      "notes": "Curated viral TikTok edit audio from Konrad's Downloads.",
+      "duration_s": 60.0,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.92,
+      "lufs": -5.42,
+      "true_peak_dbtp": 3.25,
+      "estimated_bpm": 107.67,
+      "drum_grid": "music_vault/grids/tiktok_viral_77058323.json",
+      "verified_bpm": 105.63,
+      "verified_phase_t0_s": 0.464,
+      "drop_candidate_s": 9.8
+    },
+    "zyzz_legacy_hardstyle": {
+      "id": "zyzz_legacy_hardstyle",
+      "title": "Zyzz Legacy Hardstyle",
+      "file": "music_vault/tracks/zyzz_legacy_hardstyle.mp3",
+      "orig_filename": "Zyzz Legacy Hardstyle.mp3",
+      "sha256": "12b146d6fd24cce2c93697dc2a5818b3fbbc4f2f867151c56c6dabf0ab1df0f5",
+      "dmca_safe": false,
+      "vibes": [
+        "hardstyle",
+        "euphoric",
+        "gym",
+        "anthem",
+        "triumphant"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic",
+        "tonal-whiplash-jumpscare"
+      ],
+      "notes": "Euphoric Zyzz hardstyle anthem — insane comedic contrast if paired with a boring/mundane task or big product drop.",
+      "duration_s": 180.331,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 3.4,
+      "lufs": -15.61,
+      "true_peak_dbtp": -0.54,
+      "estimated_bpm": 152.0
+    },
+    "eczodia_ov3rdrive_techno": {
+      "id": "eczodia_ov3rdrive_techno",
+      "title": "ECZODIA - OV3RDRIVE",
+      "file": "music_vault/tracks/eczodia_ov3rdrive_techno.mp3",
+      "orig_filename": "ECZODIA - OV3RDRIVE.mp3",
+      "sha256": "da3ab6e471f9f63e7b7d72be76b093bc1d049101382b98a0901105860eb11e46",
+      "dmca_safe": false,
+      "vibes": [
+        "industrial",
+        "hard-techno",
+        "dark",
+        "mechanical",
+        "overdrive"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic",
+        "tactile-macro-hardware-asmr"
+      ],
+      "notes": "Relentless industrial overdrive techno — ideal for speed/throughput/benchmark hardware edits.",
+      "duration_s": 270.93,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 4.53,
+      "lufs": -4.94,
+      "true_peak_dbtp": 4.65,
+      "estimated_bpm": 161.5
+    },
+    "arnold_prime_gym": {
+      "id": "arnold_prime_gym",
+      "title": "Arnold Prime Gym Motivation Edit",
+      "file": "music_vault/tracks/arnold_prime_gym.mp3",
+      "orig_filename": "Arnold schwarznegger prime.. - DM FOR SONG PROMO - #gymmotivation #bo....mp3",
+      "sha256": "194bb1140055af64c2dab3561e20889837d0075b64d44386469d587136c92334",
+      "dmca_safe": false,
+      "vibes": [
+        "gym",
+        "short-punch",
+        "motivational",
+        "classic-edit"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic",
+        "silent-physical-metaphor"
+      ],
+      "notes": "Punchy ~10s classic gym edit audio.",
+      "duration_s": 10.136,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.16,
+      "lufs": -12.55,
+      "true_peak_dbtp": -3.5,
+      "estimated_bpm": 117.45
+    },
+    "alfie_castley_killer_baby": {
+      "id": "alfie_castley_killer_baby",
+      "title": "Alfie Castley - Killer, Baby",
+      "file": "music_vault/tracks/alfie_castley_killer_baby.mp3",
+      "orig_filename": "Alfie Castley - Killer, Baby (Official Audio).mp3",
+      "sha256": "058705866714111043f4067c205f47069d8eb5819360d6b155b2579c579cff60",
+      "dmca_safe": false,
+      "vibes": [
+        "swagger",
+        "dark-pop",
+        "anti-hero",
+        "cinematic",
+        "confident"
+      ],
+      "best_formats": [
+        "unhinged-confessional-character",
+        "silent-physical-metaphor"
+      ],
+      "notes": "Charismatic villain/anti-hero dark-pop swagger track for cinematic character pieces.",
+      "duration_s": 168.275,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 2.65,
+      "lufs": -7.08,
+      "true_peak_dbtp": 3.08,
+      "estimated_bpm": 99.38
+    },
+    "money_reason_we_exist": {
+      "id": "money_reason_we_exist",
+      "title": "Money Is The Reason We Exist Monologue Edit",
+      "file": "music_vault/tracks/money_reason_we_exist.mp3",
+      "orig_filename": "“money is the reason we exist, everybody knows it, it’s a fact (kiss,....mp3",
+      "sha256": "6cc9b3ff5aba429c8a9b7bff17407be251a37b8459f0117018a409477fa88ce8",
+      "dmca_safe": false,
+      "vibes": [
+        "monologue",
+        "finance",
+        "wolf-of-wall-street",
+        "hype",
+        "ironic"
+      ],
+      "best_formats": [
+        "tonal-whiplash-jumpscare",
+        "vhs-1993-infomercial-rip"
+      ],
+      "notes": "Spoken-word finance/money edit audio — hilarious with deadpan satire or zero-fee payment contrast.",
+      "duration_s": 20.036,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.31,
+      "lufs": -5.11,
+      "true_peak_dbtp": 0.9,
+      "estimated_bpm": 172.27
+    },
+    "gangstas_paradise_slowed": {
+      "id": "gangstas_paradise_slowed",
+      "title": "Gangsta's Paradise (Slowed)",
+      "file": "music_vault/tracks/gangstas_paradise_slowed.mp3",
+      "orig_filename": "Gangsta's Paradise - Slowed #slowed #slowedsongs #gangstasparadise #c....mp3",
+      "sha256": "d22f8af2c9059e8d574fd326aae1c879f9a382d5b6d2cb99439c86d9e41a10a4",
+      "dmca_safe": false,
+      "vibes": [
+        "slowed",
+        "choir",
+        "empire",
+        "ominous",
+        "dramatic"
+      ],
+      "best_formats": [
+        "deadpan-bureaucracy-window",
+        "evening-news-emergency"
+      ],
+      "notes": "Slowed iconic dark choir — legendary for dramatic over-serious satire of mundane tech problems.",
+      "duration_s": 60.082,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.92,
+      "lufs": -10.48,
+      "true_peak_dbtp": 1.3,
+      "estimated_bpm": 129.2
+    },
+    "godfather_mafia_strings": {
+      "id": "godfather_mafia_strings",
+      "title": "The Godfather Theme Strings",
+      "file": "music_vault/tracks/godfather_mafia_strings.mp3",
+      "orig_filename": "Godfather Song #godfather #italy #italian #italiano #mafia #song #son....mp3",
+      "sha256": "46193481c417a5536b0549bd15a07eb9a306ddcfd13cdde439f29ce1f5821664",
+      "dmca_safe": false,
+      "vibes": [
+        "mafia",
+        "italian",
+        "strings",
+        "syndicate",
+        "classic-cinema"
+      ],
+      "best_formats": [
+        "syndicate-drama",
+        "deadpan-bureaucracy-window"
+      ],
+      "notes": "Classic mafia syndicate theme for crime-drama sketches.",
+      "duration_s": 50.782,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.78,
+      "lufs": -30.92,
+      "true_peak_dbtp": -16.67,
+      "estimated_bpm": 161.5
+    },
+    "boccherini_minuet_classical": {
+      "id": "boccherini_minuet_classical",
+      "title": "Boccherini String Quintet Minuet (Public Domain)",
+      "file": "music_vault/tracks/boccherini_minuet_classical.mp3",
+      "orig_filename": "music_boccherini_minuet.mp3",
+      "sha256": "a234f2023695f0abea633766e61c19ffa9b6505394c8ed22daa018b76ad67f39",
+      "dmca_safe": true,
+      "vibes": [
+        "classical",
+        "baroque",
+        "pastoral",
+        "ironic-comedy",
+        "luxury",
+        "dmca-safe"
+      ],
+      "best_formats": [
+        "tonal-whiplash-jumpscare",
+        "tabletop-diorama-craft",
+        "mockumentary-field-study",
+        "motion-product-drop"
+      ],
+      "notes": "100% DMCA-safe public domain sunny classical strings — proven gold for meadow/spa comedy & luxury launch films.",
+      "duration_s": 231.724,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 2.88,
+      "lufs": -17.79,
+      "true_peak_dbtp": -1.31,
+      "estimated_bpm": 92.29
+    },
+    "minimal_pulse_instrumental": {
+      "id": "minimal_pulse_instrumental",
+      "title": "Minimal Architectural Pulse Instrumental",
+      "file": "music_vault/tracks/minimal_pulse_instrumental.mp3",
+      "orig_filename": "minimal_pulse_inst.mp3",
+      "sha256": "c7c2fc3b63fae665b77ad5d7276041e004cfb68a79f415938135ec11b5c95d98",
+      "dmca_safe": true,
+      "vibes": [
+        "minimal",
+        "clean",
+        "product-launch",
+        "precision",
+        "dmca-safe"
+      ],
+      "best_formats": [
+        "split-screen-live-proof",
+        "tactile-macro-hardware-asmr",
+        "motion-product-drop"
+      ],
+      "notes": "Clean DMCA-safe understated minimalist pulse for flagship product launches & technical explainers.",
+      "duration_s": 234.034,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 6.57,
+      "lufs": -7.3,
+      "true_peak_dbtp": 1.78,
+      "estimated_bpm": 99.38
+    },
+    "nocturnal_cello_solo": {
+      "id": "nocturnal_cello_solo",
+      "title": "Nocturnal Solo Cello",
+      "file": "music_vault/tracks/nocturnal_cello_solo.mp3",
+      "orig_filename": "nocturnal_cello.mp3",
+      "sha256": "eaed5647d14e4262ea6c6a1d1f6e424ac1a974163488b1dace16e80170952e76",
+      "dmca_safe": true,
+      "vibes": [
+        "cello",
+        "thriller",
+        "tense",
+        "minimal",
+        "drama",
+        "dmca-safe"
+      ],
+      "best_formats": [
+        "deadpan-bureaucracy-window",
+        "mockumentary-field-study",
+        "evening-news-emergency"
+      ],
+      "notes": "DMCA-safe solo cello — use ONLY for pure moody thriller/drama (NEVER splice before a phonk drop!).",
+      "duration_s": 110.16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 3.32,
+      "lufs": -12.9,
+      "true_peak_dbtp": -0.02,
+      "estimated_bpm": 92.29
+    },
+    "minimal_architect_bed": {
+      "id": "minimal_architect_bed",
+      "title": "Minimal Architect Precision Bed",
+      "file": "music_vault/tracks/minimal_architect_bed.wav",
+      "orig_filename": "film03_minimal_architect_bed.wav",
+      "sha256": "09ef0f511c174d904938e0029e57ffdfc45d34f3b064b8c6a355e0ce959f8519",
+      "dmca_safe": true,
+      "vibes": [
+        "minimal",
+        "hardware",
+        "clean",
+        "modern",
+        "dmca-safe"
+      ],
+      "best_formats": [
+        "tactile-macro-hardware-asmr",
+        "split-screen-live-proof",
+        "cinema-3d-launch"
+      ],
+      "notes": "Crisp DMCA-safe 48kHz architectural launch bed.",
+      "duration_s": 22.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "pcm_s16le",
+      "size_mb": 4.03,
+      "lufs": -13.93,
+      "true_peak_dbtp": -2.43,
+      "estimated_bpm": 95.7
+    },
+    "interstellar_trailer_drop": {
+      "id": "interstellar_trailer_drop",
+      "title": "Interstellar Cinema Trailer Edit",
+      "file": "music_vault/tracks/interstellar_trailer_drop.mp3",
+      "orig_filename": "music_interstellar_edit.mp3",
+      "sha256": "5105e6d57aa3c73dd6dcb3d16fcf76fe3761e29db36c7632d9a4913f052e1844",
+      "dmca_safe": false,
+      "vibes": [
+        "cinematic",
+        "epic",
+        "fomo-teaser",
+        "orchestral-drop",
+        "organ"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic",
+        "cinema-3d-launch"
+      ],
+      "notes": "Iconic Interstellar teaser trailer drop audio.",
+      "duration_s": 60.0,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 1.1,
+      "lufs": -7.93,
+      "true_peak_dbtp": 1.63,
+      "estimated_bpm": 107.67,
+      "drum_grid": "music_vault/grids/interstellar_trailer_drop.json",
+      "verified_bpm": 107.53,
+      "verified_phase_t0_s": 0.076,
+      "drop_candidate_s": 6.42
+    },
+    "palantir_it_begins_edit": {
+      "id": "palantir_it_begins_edit",
+      "title": "Palantir 'It Begins' Tense Edit",
+      "file": "music_vault/tracks/palantir_it_begins_edit.mp3",
+      "orig_filename": "music_it_begins_palantir.mp3",
+      "sha256": "3a0dc7b3184df290d9c354df708caa403d6f5ed42e21c22f568772aabc12ebe8",
+      "dmca_safe": false,
+      "vibes": [
+        "palantir",
+        "classified",
+        "tense",
+        "fomo-teaser",
+        "percussive"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic",
+        "evening-news-emergency"
+      ],
+      "notes": "Short tense Palantir-style classified launch teaser track.",
+      "duration_s": 15.151,
+      "sample_rate": 44100,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.23,
+      "lufs": -10.71,
+      "true_peak_dbtp": -0.62,
+      "estimated_bpm": 123.05
+    },
+    "aura_meme_drop_bed": {
+      "id": "aura_meme_drop_bed",
+      "title": "Original Aura Meme Drop Bed (48kHz Raw)",
+      "file": "music_vault/tracks/aura_meme_drop_bed.wav",
+      "orig_filename": "aura_ref_raw_48k.wav",
+      "sha256": "1cbec1edde63def2ed52fd07f897261eec722acab1871742f008b331238041a6",
+      "dmca_safe": false,
+      "vibes": [
+        "aura-meme",
+        "drop",
+        "viral-x",
+        "hype"
+      ],
+      "best_formats": [
+        "aura-meme",
+        "brutalist-drum-locked-kinetic"
+      ],
+      "notes": "Raw untouched 48kHz Aura drop bed — always keep raw (ZERO Demucs subtraction on music!).",
+      "duration_s": 18.599,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "pcm_s16le",
+      "size_mb": 3.41,
+      "lufs": -8.28,
+      "true_peak_dbtp": 0.42,
+      "estimated_bpm": 78.3,
+      "drum_grid": "music_vault/grids/aura_meme_drop_bed.json",
+      "verified_bpm": 77.52,
+      "verified_phase_t0_s": 0.252,
+      "drop_candidate_s": 10.32
+    },
+    "succession_boardroom_theme": {
+      "id": "succession_boardroom_theme",
+      "title": "Succession Prestige Boardroom Theme",
+      "file": "music_vault/tracks/succession_boardroom_theme.mp3",
+      "orig_filename": "succession_main.mp3",
+      "sha256": "e063c5f002309e20223f068d3b49112a9a4a3af0d0d7326065b78e4df804b371",
+      "dmca_safe": false,
+      "vibes": [
+        "prestige",
+        "boardroom",
+        "satire",
+        "piano",
+        "corporate-parody"
+      ],
+      "best_formats": [
+        "reality-drama-boardroom-skit",
+        "evening-news-emergency",
+        "deadpan-bureaucracy-window"
+      ],
+      "notes": "Classic corporate-satire prestige strings & piano beat.",
+      "duration_s": 121.893,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 3.81,
+      "lufs": -10.23,
+      "true_peak_dbtp": -0.04,
+      "estimated_bpm": 143.55
+    },
+    "dreamina_pureflex_edit": {
+      "id": "dreamina_pureflex_edit",
+      "title": "Dreamina Pureflex Edit Bed",
+      "file": "music_vault/tracks/dreamina_pureflex_edit.mp3",
+      "orig_filename": "track1_norm.mp3",
+      "sha256": "bd27f12235cb2e415f53901cee30afff9937310e6d6e2e9a7f195806509cafff",
+      "dmca_safe": false,
+      "vibes": [
+        "short-edit",
+        "punchy",
+        "clean-beat",
+        "hype"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic"
+      ],
+      "notes": "Compact high-energy edit track from Dreamina/TubeAPI pureflex cut.",
+      "duration_s": 17.4,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.4,
+      "lufs": -14.78,
+      "true_peak_dbtp": -5.86,
+      "estimated_bpm": 123.05
+    },
+    "dreamina_dark_pulse_edit": {
+      "id": "dreamina_dark_pulse_edit",
+      "title": "Dreamina Dark Pulse Edit Bed",
+      "file": "music_vault/tracks/dreamina_dark_pulse_edit.mp3",
+      "orig_filename": "track2_norm.mp3",
+      "sha256": "583c81f9bd04be13fbe6af5b87f9aa1627b16a7b6c57385ebb3b3b7ad607b14f",
+      "dmca_safe": false,
+      "vibes": [
+        "dark",
+        "pulse",
+        "short-edit",
+        "electronic"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic"
+      ],
+      "notes": "Dark rhythmic electronic edit bed.",
+      "duration_s": 19.976,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.46,
+      "lufs": -15.11,
+      "true_peak_dbtp": -8.92,
+      "estimated_bpm": 172.27
+    },
+    "dreamina_empire_edit": {
+      "id": "dreamina_empire_edit",
+      "title": "Dreamina Empire Edit Bed",
+      "file": "music_vault/tracks/dreamina_empire_edit.mp3",
+      "orig_filename": "track3_norm.mp3",
+      "sha256": "cea3f720ebdc4ee5b0fc2840881f641c1866ddfd5491cbe061ad9ff921a1f2ff",
+      "dmca_safe": false,
+      "vibes": [
+        "empire",
+        "dramatic",
+        "heavy-beat",
+        "hype"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic",
+        "cinema-3d-launch"
+      ],
+      "notes": "Heavy dramatic empire edit track.",
+      "duration_s": 24.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.55,
+      "lufs": -15.59,
+      "true_peak_dbtp": -2.65,
+      "estimated_bpm": 129.2
+    },
+    "dreamina_hype_drop_edit": {
+      "id": "dreamina_hype_drop_edit",
+      "title": "Dreamina Hype Drop Edit Bed",
+      "file": "music_vault/tracks/dreamina_hype_drop_edit.mp3",
+      "orig_filename": "track4_norm.mp3",
+      "sha256": "5c67a94db146b92a4d2b4ef3f010f3591ac113c0a5c1cb0586a06d20cda824f9",
+      "dmca_safe": false,
+      "vibes": [
+        "hype",
+        "drop",
+        "fast",
+        "short-edit"
+      ],
+      "best_formats": [
+        "brutalist-drum-locked-kinetic"
+      ],
+      "notes": "Fast punchy drop track for short vertical cuts.",
+      "duration_s": 16.318,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.37,
+      "lufs": -13.93,
+      "true_peak_dbtp": -8.25,
+      "estimated_bpm": 117.45
+    },
+    "cinema_score_filmset": {
+      "id": "cinema_score_filmset",
+      "title": "Cinema Score — Filmset",
+      "file": "music_vault/tracks/cinema_score_filmset.mp3",
+      "orig_filename": "score_filmset.mp3",
+      "sha256": "4c3674c3134d3590c58c0e537d919302008ac2e082f0d7067dca0b60170bf585",
+      "dmca_safe": true,
+      "vibes": [
+        "cinematic",
+        "warm",
+        "editorial",
+        "dmca-safe"
+      ],
+      "best_formats": [
+        "mockumentary-field-study",
+        "tabletop-diorama-craft",
+        "tactile-macro-hardware-asmr"
+      ],
+      "notes": "Clean editorial score from TubeAPI cinema v6.",
+      "duration_s": 20.4,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.62,
+      "lufs": -15.35,
+      "true_peak_dbtp": -0.38,
+      "estimated_bpm": 92.29
+    },
+    "cinema_score_pipeline": {
+      "id": "cinema_score_pipeline",
+      "title": "Cinema Score — Pipeline",
+      "file": "music_vault/tracks/cinema_score_pipeline.mp3",
+      "orig_filename": "score_pipeline.mp3",
+      "sha256": "3e6edfc29888b93232de72d1eb82eb52f333c76c20e6644e6b500cd01600150b",
+      "dmca_safe": true,
+      "vibes": [
+        "tech",
+        "precision",
+        "driving",
+        "dmca-safe"
+      ],
+      "best_formats": [
+        "split-screen-live-proof",
+        "tactile-macro-hardware-asmr"
+      ],
+      "notes": "Driving minimalist tech score from TubeAPI cinema v6.",
+      "duration_s": 21.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "mp3",
+      "size_mb": 0.64,
+      "lufs": -10.84,
+      "true_peak_dbtp": 0.11,
+      "estimated_bpm": 143.55
+    }
+  }
+}

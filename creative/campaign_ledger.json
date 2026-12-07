@@ -1,0 +1,57 @@
+{
+  "version": "2.0",
+  "description": "Cross-campaign creative memory ledger. Prevents reusing characters, worlds, twists, or tracks across consecutive campaigns.",
+  "cooldown_campaigns": 4,
+  "campaigns": [
+    {
+      "campaign": "uploader-free-launch",
+      "date": "2026-12-04",
+      "product": "Zero-CDP Human Mouse Kinematics / Uploader",
+      "formats": ["motion-product-drop", "reality-drama-boardroom-skit", "aura-meme"],
+      "worlds": ["ps2_boardroom", "legacy_luxury_aura_montage", "gallery_white_ui"],
+      "characters": ["ps2_elena_marcus_cole_tara", "retired_slate_suit_founder"],
+      "twists": ["marcus_uses_40_channels"],
+      "tracks": ["boccherini_minuet_classical", "minimal_pulse_instrumental", "minimal_architect_bed", "palantir_it_begins_edit", "interstellar_trailer_drop", "aura_meme_drop_bed"]
+    },
+    {
+      "campaign": "avatarity-omni-custom-voices",
+      "date": "2026-12-04",
+      "product": "Avatarity Omni 1.2 Flash ($0.14/clip + Custom Voices)",
+      "formats": ["reality-drama-boardroom-skit", "aura-meme"],
+      "worlds": ["ps2_boardroom", "legacy_luxury_aura_montage"],
+      "characters": ["ps2_elena_marcus_cole_tara", "cinema_boss_tuxedo"],
+      "twists": ["boss_already_switched"],
+      "tracks": ["aura_meme_drop_bed"]
+    },
+    {
+      "campaign": "krwl-launch",
+      "date": "2026-12-04",
+      "product": "krwl Open-Source Scraper",
+      "formats": ["reality-drama-boardroom-skit", "aura-meme", "motion-product-drop", "brutalist-drum-locked-kinetic"],
+      "worlds": ["ps2_boardroom", "legacy_luxury_aura_montage", "gallery_white_ui"],
+      "characters": ["ps2_arthur_kira_devon", "retired_slate_suit_founder"],
+      "twists": ["intern_built_it"],
+      "tracks": ["minimal_pulse_instrumental", "aura_meme_drop_bed"]
+    },
+    {
+      "campaign": "uploader-teaser-trailers",
+      "date": "2026-12-06",
+      "product": "Zero-CDP Uploader Pre-Drop Teasers",
+      "formats": ["brutalist-drum-locked-kinetic", "reality-drama-boardroom-skit", "aura-meme", "tactile-macro-hardware-asmr"],
+      "worlds": ["ps2_boardroom", "legacy_luxury_aura_montage", "macro_hardware_desk"],
+      "characters": ["ps2_elena_marcus_cole_tara", "retired_slate_suit_founder"],
+      "twists": ["dropping_soon_fomo"],
+      "tracks": ["interstellar_trailer_drop", "minimal_architect_bed", "palantir_it_begins_edit"]
+    },
+    {
+      "campaign": "schreiner-payment-system",
+      "date": "2026-12-08",
+      "product": "Schreiner Payment System (Self-Hosted Watch-Only Crypto Checkout)",
+      "formats": ["brutalist-drum-locked-kinetic", "tonal-whiplash-jumpscare"],
+      "worlds": ["alpine_wildflower_meadow", "steaming_cedar_alpine_spa", "swiss_brutalist_obsidian"],
+      "characters": ["bliss_linen_ceo", "finanzamt_beamter"],
+      "twists": ["sped_up_nemesis_jumpscare"],
+      "tracks": ["gymtok_phonk_drop", "boccherini_minuet_classical"]
+    }
+  ]
+}
