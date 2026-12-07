@@ -134,7 +134,7 @@ def render_ios_notification_png(
         width=2,
     )
 
-    # Left icon tile (TubeAPI Slate Blue #4F6782 square with crisp white geometric 'K')
+    # Left icon tile (TubeAPI Slate Blue #4F6782 square with crisp white geometric 'S')
     icon_sz = int(banner_h * 0.62)
     ix = pad + int(banner_h * 0.20)
     iy = pad + (banner_h - icon_sz) // 2
@@ -143,10 +143,10 @@ def render_ios_notification_png(
     bold_p, bold_w = find_styled_sub_font()
     reg_p = find_regular_font()
     f_icon = load_font(bold_p, int(icon_sz * 0.60), bold_w)
-    ib = cdraw.textbbox((0, 0), "K", font=f_icon)
+    ib = cdraw.textbbox((0, 0), "S", font=f_icon)
     cdraw.text(
         (ix + (icon_sz - (ib[2] - ib[0])) // 2 - ib[0], iy + (icon_sz - (ib[3] - ib[1])) // 2 - ib[1]),
-        "K",
+        "S",
         font=f_icon,
         fill=(255, 255, 255, 255),
     )
@@ -158,8 +158,8 @@ def render_ios_notification_png(
     f_sub = load_font(reg_p, int(banner_h * 0.19))
     f_now = load_font(reg_p, int(banner_h * 0.18))
 
-    # Top row: KPay (left) + 'now' (right)
-    cdraw.text((tx, pad + int(banner_h * 0.14)), "KPay", font=f_app, fill=(195, 208, 222, 235))
+    # Top row: Schreiner Pay (left) + 'now' (right)
+    cdraw.text((tx, pad + int(banner_h * 0.14)), "Schreiner Pay", font=f_app, fill=(195, 208, 222, 235))
     nb = cdraw.textbbox((0, 0), "now", font=f_now)
     cdraw.text(
         (pad + banner_w - 24 - (nb[2] - nb[0]), pad + int(banner_h * 0.15)),
@@ -193,12 +193,12 @@ def render_endcard_png(w: int, h: int, out_png: Path) -> Path:
     reg_p = find_regular_font()
     mono_p = find_mono_font()
 
-    f_kicker = load_font(mono_p, 24 if is_land else 24)
-    f_logo = load_font(sub_p, 168 if is_land else 156, 900)
-    f_sub = load_font(sub_p, 52 if is_land else 46, 700)
-    f_joke = load_font(reg_p, 38 if is_land else 34)
-    f_pill = load_font(sub_p, 38 if is_land else 36, 800)
-    f_repo = load_font(mono_p, 25 if is_land else 22)
+    f_kicker = load_font(mono_p, 23 if is_land else 23)
+    f_logo = load_font(sub_p, 112 if is_land else 80, 900)
+    f_sub = load_font(sub_p, 46 if is_land else 42, 700)
+    f_joke = load_font(reg_p, 35 if is_land else 32)
+    f_pill = load_font(sub_p, 36 if is_land else 34, 800)
+    f_repo = load_font(mono_p, 24 if is_land else 21)
 
     def center_text(text: str, y: int, font: ImageFont.FreeTypeFont, color: tuple[int, int, int]) -> int:
         bb = draw.textbbox((0, 0), text, font=font)
@@ -210,10 +210,11 @@ def render_endcard_png(w: int, h: int, out_png: Path) -> Path:
     margin = 56 if is_land else 48
     draw.rectangle([margin, margin, w - margin, h - margin], outline=(228, 230, 234), width=2)
 
-    y0 = int(h * (0.21 if is_land else 0.25))
+    y0 = int(h * (0.16 if is_land else 0.22))
     y = center_text("SELF-HOSTED CRYPTO CHECKOUT  ·  MIT OPEN SOURCE", y0, f_kicker, (113, 113, 122))
-    y = center_text("KPAY.", y + (28 if is_land else 34), f_logo, (8, 9, 11))
-    y = center_text("0% fees. Straight to your wallet.", y + (26 if is_land else 34), f_sub, (24, 24, 27))
+    y = center_text("SCHREINER", y + (32 if is_land else 38), f_logo, (8, 9, 11))
+    y = center_text("PAYMENT SYSTEM.", y + (12 if is_land else 14), f_logo, (8, 9, 11))
+    y = center_text("0% fees. Straight to your wallet.", y + (32 if is_land else 38), f_sub, (24, 24, 27))
 
     # Deadpan punchline in calm TubeAPI Slate Blue (#4F6782)
     joke_lines = (
@@ -842,8 +843,8 @@ def main() -> None:
     args = ap.parse_args()
 
     f_clip = Path(args.finanzamt_clip)
-    out_16x9 = OUT_DIR / "02_kpay_bliss_finanzamt_16x9.mp4"
-    out_9x16 = OUT_DIR / "02b_kpay_bliss_finanzamt_9x16.mp4"
+    out_16x9 = OUT_DIR / "02_schreiner_pay_bliss_finanzamt_16x9.mp4"
+    out_9x16 = OUT_DIR / "02b_schreiner_pay_bliss_finanzamt_9x16.mp4"
 
     m1 = assemble_variant(f_clip, args.trim_s, args.src_dur, args.speed, args.pan_x, args.stamp, 1920, 1080, "16x9", out_16x9)
     m2 = assemble_variant(f_clip, args.trim_s, args.src_dur, args.speed, args.pan_x, args.stamp, 1080, 1920, "9x16", out_9x16)

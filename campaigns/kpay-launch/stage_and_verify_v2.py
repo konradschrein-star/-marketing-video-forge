@@ -1,4 +1,4 @@
-"""Clean stage KPay v2 launch videos (deleting rejected v1 MP4s) and run full L0 broadcast audit on all 4 final files."""
+"""Clean stage Schreiner Payment System launch videos (removing old KPay MP4s) and run full L0 broadcast audit on all 4 final files."""
 from __future__ import annotations
 
 import json
@@ -11,20 +11,25 @@ from typing import Any
 import numpy as np
 
 OUT_DIR = Path(r"C:\Projekte\marketing-video-forge\campaigns\kpay-launch\out")
-STAGE_DIR = Path(r"C:\Users\konra\Downloads\kpay_launch_videos")
+OLD_STAGE_DIR = Path(r"C:\Users\konra\Downloads\kpay_launch_videos")
+STAGE_DIR = Path(r"C:\Users\konra\Downloads\schreiner_pay_launch_videos")
 
-V1_REJECTED = [
+OLD_KPAY_MP4S = [
+    "01_kpay_gymtok_edit_16x9.mp4",
+    "01b_kpay_gymtok_edit_9x16.mp4",
+    "02_kpay_bliss_finanzamt_16x9.mp4",
+    "02b_kpay_bliss_finanzamt_9x16.mp4",
     "01_kpay_gymtok_ui_launch_16x9.mp4",
     "01b_kpay_gymtok_ui_launch_9x16.mp4",
     "02_kpay_cinema_gymtok_4x3.mp4",
     "02b_kpay_cinema_gymtok_9x16.mp4",
 ]
 
-V2_FINAL = [
-    "01_kpay_gymtok_edit_16x9.mp4",
-    "01b_kpay_gymtok_edit_9x16.mp4",
-    "02_kpay_bliss_finanzamt_16x9.mp4",
-    "02b_kpay_bliss_finanzamt_9x16.mp4",
+FINAL_MP4S = [
+    "01_schreiner_pay_gymtok_edit_16x9.mp4",
+    "01b_schreiner_pay_gymtok_edit_9x16.mp4",
+    "02_schreiner_pay_bliss_finanzamt_16x9.mp4",
+    "02b_schreiner_pay_bliss_finanzamt_9x16.mp4",
 ]
 
 
@@ -39,13 +44,11 @@ def audit_mp4(path: Path) -> dict[str, Any]:
     a = next(s for s in probe["streams"] if s["codec_type"] == "audio")
     dur = float(probe["format"]["duration"])
 
-    # Faststart check (moov atom before mdat)
     head_bytes = path.read_bytes()[:65536]
     moov_pos = head_bytes.find(b"moov")
     mdat_pos = head_bytes.find(b"mdat")
     faststart = moov_pos != -1 and (mdat_pos == -1 or moov_pos < mdat_pos)
 
-    # Loudness + True Peak
     p_ln = subprocess.run(
         ["ffmpeg", "-v", "info", "-i", str(path), "-af", "loudnorm=I=-14:TP=-1:print_format=json", "-f", "null", "-"],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
@@ -55,7 +58,6 @@ def audit_mp4(path: Path) -> dict[str, Any]:
     lufs = float(ln.get("input_i", -99.0))
     tp = float(ln.get("input_tp", 99.0))
 
-    # Startup 15ms peak check
     raw = subprocess.check_output(
         ["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-t", "0.015", "-ar", "48000", "-ac", "2", "-f", "f32le", "pipe:1"]
     )
@@ -85,22 +87,24 @@ def audit_mp4(path: Path) -> dict[str, Any]:
 
 
 def main() -> None:
-    # Remove rejected v1 files from out/ and Downloads staging folder
-    for fn in V1_REJECTED:
+    for fn in OLD_KPAY_MP4S:
         (OUT_DIR / fn).unlink(missing_ok=True)
+    if OLD_STAGE_DIR.exists():
+        shutil.rmtree(OLD_STAGE_DIR, ignore_errors=True)
+
     STAGE_DIR.mkdir(parents=True, exist_ok=True)
     for existing in STAGE_DIR.glob("*.mp4"):
         existing.unlink(missing_ok=True)
 
     results: list[dict[str, Any]] = []
-    for fn in V2_FINAL:
+    for fn in FINAL_MP4S:
         src = OUT_DIR / fn
         dst = STAGE_DIR / fn
         shutil.copy2(src, dst)
         results.append(audit_mp4(dst))
 
     passed = sum(1 for r in results if r["pass"])
-    print(json.dumps({"passed": f"{passed}/{len(results)}", "results": results}, indent=2))
+    print(json.dumps({"passed": f"{passed}/{len(results)}", "stage_dir": str(STAGE_DIR), "results": results}, indent=2))
     if passed != len(results):
         raise SystemExit(1)
 
