@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>KPay — Brutalist Gymtok Launch Edit (9:16)</title>
+  <script src="./lib/gsap.min.js"></script>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("assets/fonts/GeistMono.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --obsidian: #060608;
+      --white: #FFFFFF;
+      --slate-dark: #4F6782;
+      --slate-light: #7A94B0;
+      --ash-on-dark: #94A0AD;
+      --ash-muted: #71717A;
+      --ash-on-light: #4B5563;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--obsidian);
+      color: var(--white);
+      font-family: "Inter", sans-serif;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+
+    .clip {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .scene-dark {
+      background: var(--obsidian);
+      color: var(--white);
+    }
+
+    .scene-white {
+      background: var(--white);
+      color: var(--obsidian);
+    }
+
+    /* Animated GPU-composited stage rig (Rule 9: Silky Sub-Pixel Zoom Invariant) */
+    .rig {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 180px 76px 320px 76px;
+      text-align: center;
+      transform-origin: 50% 50%;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    .anim-layer {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    /* Display Typography: Inter 900 Black, tight brutalist tracking */
+    .disp {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      line-height: 0.90;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .disp-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .dot-slate {
+      color: var(--slate-light);
+    }
+
+    .dot-slate-dark {
+      color: var(--slate-dark);
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", "Geist Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Act 1 Scene 02: GATEWAYS TAKE 1.5%. */
+    .s02-kicker {
+      font-family: "Inter", sans-serif;
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      white-space: nowrap;
+    }
+
+    .s02-pct {
+      font-family: "Inter", sans-serif;
+      font-size: 268px;
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -0.06em;
+      color: var(--ash-on-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s02-rule {
+      width: 540px;
+      height: 5px;
+      background: var(--slate-light);
+      margin-top: 40px;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    /* Act 1 Scene 03: HOLD YOUR MONEY. with clamping hairline bars */
+    .clamp-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      width: 100%;
+    }
+
+    .clamp-bar {
+      width: 780px;
+      height: 3px;
+      background: var(--slate-light);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    /* Act 1 Scene 05: SO I BUILT MY OWN. */
+    .s05-rule {
+      width: 440px;
+      height: 4px;
+      background: var(--slate-light);
+      margin-top: 42px;
+      transform-origin: 0% 50%;
+      will-change: transform;
+    }
+
+    /* Act 2 Scene 06: KPAY. slow monotonic push */
+    .s06-glint {
+      width: 440px;
+      height: 3px;
+      background: var(--slate-light);
+      margin-top: 38px;
+      transform-origin: 0% 50%;
+      will-change: transform, opacity;
+    }
+
+    /* Act 2 Scene 09: 0.415s Pre-drop silence breath charging hairline */
+    .charge-track {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .charge-line {
+      width: 100%;
+      height: 4px;
+      background: var(--slate-light);
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    .charge-core {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--white);
+      opacity: 0.85;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    /* Act 3 Scene 13: NO MIDDLEMAN. */
+    .s13-bar {
+      width: 600px;
+      height: 5px;
+      background: var(--slate-light);
+      margin-top: 38px;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    /* Act 3 Scene 16: Vertical 2-Node Stark Schematic (BUYER -> YOU) */
+    .flow-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      width: 100%;
+    }
+
+    .flow-node {
+      font-family: "Inter", sans-serif;
+      font-size: 162px;
+      font-weight: 900;
+      line-height: 0.90;
+      letter-spacing: -0.055em;
+      color: var(--white);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .flow-arrow-wrap {
+      width: 84px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: 50% 0%;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    /* Act 3 Scene 18: ON YOUR SERVER. / WATCH-ONLY */
+    .watch-sub {
+      margin-top: 40px;
+      font-family: "JetBrains Mono", "Geist Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: var(--slate-light);
+      text-transform: uppercase;
+    }
+
+    /* Act 3 Scenes 21-26: 6-Chain rapid-fire counter (safe-zone positioned) */
+    .chain-stamp {
+      position: absolute;
+      bottom: 730px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: "JetBrains Mono", "Geist Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.30em;
+      text-transform: uppercase;
+      z-index: 4;
+    }
+
+    .chain-stamp-dark {
+      color: var(--slate-light);
+    }
+
+    .chain-stamp-light {
+      color: var(--slate-dark);
+    }
+
+    .chain-stamp-final {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.34em;
+      color: var(--slate-dark);
+    }
+
+    /* Act 3 Scene 27: Stark Brutalist Checkout Flash (QR stacked over $49 USDC) */
+    .pay-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+    }
+
+    .qr-frame {
+      position: relative;
+      width: 376px;
+      height: 376px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .pay-amount-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .pay-dollar {
+      font-family: "Inter", sans-serif;
+      font-size: 204px;
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -0.06em;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pay-asset {
+      font-family: "JetBrains Mono", "Geist Mono", monospace;
+      font-size: 72px;
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: 0.10em;
+      color: var(--slate-light);
+    }
+
+    /* Act 3 Scene 28: PAID. over #4F6782 slate progress slam */
+    .paid-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--slate-dark);
+      transform-origin: 0% 50%;
+      will-change: transform;
+      backface-visibility: hidden;
+      z-index: 1;
+    }
+
+    .paid-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .paid-fee {
+      font-family: "JetBrains Mono", "Geist Mono", monospace;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    /* Act 3 Scene 29: Raw Full-Bleed Monospace docker compose up */
+    .cmd-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: "JetBrains Mono", "Geist Mono", monospace;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .cmd-prompt {
+      color: var(--slate-light);
+      font-weight: 800;
+    }
+
+    .cmd-cursor {
+      display: inline-block;
+      width: 26px;
+      height: 58px;
+      background: var(--slate-light);
+      margin-left: 4px;
+    }
+
+    /* Act 4 Scene 35: Monumental Final Lockup */
+    .final-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .final-brand {
+      font-family: "Inter", sans-serif;
+      font-size: 204px;
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.06em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .final-sub-group {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .final-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 42px;
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #B4BCC6;
+      white-space: nowrap;
+    }
+
+    .final-url-plate {
+      margin-top: 48px;
+      padding: 24px 36px;
+      background: var(--white);
+      color: var(--obsidian);
+      font-family: "JetBrains Mono", "Geist Mono", monospace;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      border-radius: 0;
+      white-space: nowrap;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    .final-repo-wrap {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    .final-repo {
+      font-family: "JetBrains Mono", "Geist Mono", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ash-on-dark);
+      white-space: nowrap;
+    }
+
+    /* Global Technical Registration Crosshairs & Deterministic Film Grain */
+    #frame-ticks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 65;
+      pointer-events: none;
+    }
+
+    #grain-layer {
+      position: absolute;
+      inset: -64px;
+      z-index: 70;
+      pointer-events: none;
+      opacity: 0.055;
+      background-repeat: repeat;
+    }
+
+    #beat-flash {
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      opacity: 0;
+      z-index: 80;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="kpay-brutalist-9x16"
+    data-start="0"
+    data-duration="22.800"
+    data-width="1080"
+    data-height="1920"
+    data-fps="60"
+  >
+    <!-- ==================== ACT 1: BUILD (0.000s -> 5.025s) ==================== -->
+
+    <!-- S01 (0.000 -> 0.410): Frame 0 Scroll-Stop Hook -->
+    <section id="s01" class="clip scene-dark" data-start="0" data-duration="0.410" data-track-index="1">
+      <div id="s01-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h1 class="disp" style="font-size: 148px;">CRYPTO</h1>
+          <div class="disp" style="font-size: 132px;">PAYMENTS<span class="dot-slate">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S02 (0.410 -> 1.630): KICK 0.410 -> GATEWAYS TAKE 1.5%. (kick punch 1.015) -->
+    <section id="s02" class="clip scene-dark" data-start="0.410" data-duration="1.220" data-track-index="1">
+      <div id="s02-rig" class="rig" data-layout-allow-overflow>
+        <div class="s02-kicker">GATEWAYS TAKE</div>
+        <div id="s02-pct" class="s02-pct anim-layer">1.5%<span class="dot-slate">.</span></div>
+        <div id="s02-rule" class="s02-rule" data-layout-ignore></div>
+      </div>
+    </section>
+
+    <!-- S03 (1.630 -> 2.840): KICK 1.630 -> HOLD YOUR MONEY. (clamping bars 2.225) -->
+    <section id="s03" class="clip scene-dark" data-start="1.630" data-duration="1.210" data-track-index="1">
+      <div id="s03-rig" class="rig" data-layout-allow-overflow>
+        <div class="clamp-wrap">
+          <div id="s03-bar-top" class="clamp-bar" data-layout-ignore></div>
+          <div class="disp-stack">
+            <h2 class="disp" style="font-size: 136px;">HOLD YOUR</h2>
+            <div class="disp" style="font-size: 164px;">MONEY<span class="dot-slate">.</span></div>
+          </div>
+          <div id="s03-bar-bot" class="clamp-bar" data-layout-ignore></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S04a (2.840 -> 3.060): KICK 2.840 -> FREEZE YOUR ACCOUNT. (obsidian) -->
+    <section id="s04a" class="clip scene-dark" data-start="2.840" data-duration="0.220" data-track-index="1">
+      <div id="s04a-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 146px;">FREEZE</h2>
+          <div class="disp" style="font-size: 146px;">YOUR</div>
+          <div class="disp" style="font-size: 140px;">ACCOUNT<span class="dot-slate">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S04b (3.060 -> 3.585): SNARE 3.060 -> VIOLENT WHITE INVERSION! -->
+    <section id="s04b" class="clip scene-white" data-start="3.060" data-duration="0.525" data-track-index="1">
+      <div id="s04b-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 146px;">FREEZE</h2>
+          <div class="disp" style="font-size: 146px;">YOUR</div>
+          <div class="disp" style="font-size: 140px;">ACCOUNT<span class="dot-slate-dark">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S04c (3.585 -> 4.190): KICK 3.585 -> SNAP BACK TO OBSIDIAN -->
+    <section id="s04c" class="clip scene-dark" data-start="3.585" data-duration="0.605" data-track-index="1">
+      <div id="s04c-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 146px;">FREEZE</h2>
+          <div class="disp" style="font-size: 146px;">YOUR</div>
+          <div class="disp" style="font-size: 140px;">ACCOUNT<span class="dot-slate">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S05 (4.190 -> 5.025): KICK 4.190 -> SO I BUILT MY OWN. -->
+    <section id="s05" class="clip scene-dark" data-start="4.190" data-duration="0.835" data-track-index="1">
+      <div id="s05-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 130px;">SO I BUILT</h2>
+          <div class="disp" style="font-size: 158px;">MY OWN<span class="dot-slate">.</span></div>
+        </div>
+        <div id="s05-rule" class="s05-rule" data-layout-ignore></div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2: PRE-DROP TENSION BREATH (5.025s -> 7.710s) ==================== -->
+
+    <!-- S06 (5.025 -> 6.570): SNARE 5.025 -> Lone monumental KPAY. slow monotonic creep -->
+    <section id="s06" class="clip scene-dark" data-start="5.025" data-duration="1.545" data-track-index="1">
+      <div id="s06-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 228px;">KPAY<span class="dot-slate">.</span></h2>
+        <div id="s06-glint" class="s06-glint" data-layout-ignore></div>
+      </div>
+    </section>
+
+    <!-- S07 (6.570 -> 6.915): SNARE 6.570 -> Colossal 0% -->
+    <section id="s07" class="clip scene-dark" data-start="6.570" data-duration="0.345" data-track-index="1">
+      <div id="s07-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 360px;">0%</h2>
+      </div>
+    </section>
+
+    <!-- S08 (6.915 -> 7.295): SNARE 6.915 -> Inverted WHITE 0% FEES. -->
+    <section id="s08" class="clip scene-white" data-start="6.915" data-duration="0.380" data-track-index="1">
+      <div id="s08-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 300px;">0%</h2>
+          <div class="disp" style="font-size: 192px;">FEES<span class="dot-slate-dark">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S09 (7.295 -> 7.710): SNARE 7.295 -> 0.415s Pitch-Black Intake Breath Hairline Charge -->
+    <section id="s09" class="clip scene-dark" data-start="7.295" data-duration="0.415" data-track-index="1">
+      <div class="rig" style="padding: 0;" data-layout-ignore>
+        <div class="charge-track" data-layout-ignore>
+          <div id="s09-line" class="charge-line" data-layout-ignore></div>
+          <div id="s09-core" class="charge-core" data-layout-ignore></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3: THE NUCLEAR DROP (7.710s -> 19.760s) ==================== -->
+
+    <!-- S10 (7.710 -> 8.145): DROP 7.710!! Massive White-Inverted Slam STRAIGHT TO -->
+    <section id="s10" class="clip scene-white" data-start="7.710" data-duration="0.435" data-track-index="1">
+      <div id="s10-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 144px;">STRAIGHT</h2>
+          <div class="disp" style="font-size: 228px;">TO</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11 (8.145 -> 8.505): KICK 8.145 -> YOUR WALLET. -->
+    <section id="s11" class="clip scene-dark" data-start="8.145" data-duration="0.360" data-track-index="1">
+      <div id="s11-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 196px;">YOUR</h2>
+          <div class="disp" style="font-size: 156px;">WALLET<span class="dot-slate">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12 (8.505 -> 8.855): KICK 8.505 -> Inverted colossal 0% -->
+    <section id="s12" class="clip scene-white" data-start="8.505" data-duration="0.350" data-track-index="1">
+      <div id="s12-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 380px;">0%</h2>
+      </div>
+    </section>
+
+    <!-- S13 (8.855 -> 9.460): STRONG KICK 8.855 -> NO MIDDLEMAN. -->
+    <section id="s13" class="clip scene-dark" data-start="8.855" data-duration="0.605" data-track-index="1">
+      <div id="s13-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 204px;">NO</h2>
+          <div class="disp" style="font-size: 114px;">MIDDLEMAN<span class="dot-slate">.</span></div>
+        </div>
+        <div id="s13-bar" class="s13-bar" data-layout-ignore></div>
+      </div>
+    </section>
+
+    <!-- S14 (9.460 -> 9.760): KICK 9.460 -> Inverted NO KYC. -->
+    <section id="s14" class="clip scene-white" data-start="9.460" data-duration="0.300" data-track-index="1">
+      <div id="s14-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 204px;">NO</h2>
+          <div class="disp" style="font-size: 224px;">KYC<span class="dot-slate-dark">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S15 (9.760 -> 10.065): HUGE SNARE 9.760 -> NO FREEZES. -->
+    <section id="s15" class="clip scene-dark" data-start="9.760" data-duration="0.305" data-track-index="1">
+      <div id="s15-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 204px;">NO</h2>
+          <div class="disp" style="font-size: 146px;">FREEZES<span class="dot-slate">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S16 (10.065 -> 10.690): STRONG KICK 10.065 -> Vertical 2-Node BUYER -> YOU -->
+    <section id="s16" class="clip scene-dark" data-start="10.065" data-duration="0.625" data-track-index="1">
+      <div id="s16-rig" class="rig" data-layout-allow-overflow>
+        <div class="flow-col">
+          <div class="flow-node">BUYER</div>
+          <div id="s16-arrow" class="flow-arrow-wrap" data-layout-ignore>
+            <svg viewBox="0 0 84 240" width="84" height="240" fill="none">
+              <line x1="42" y1="0" x2="42" y2="196" stroke="#7A94B0" stroke-width="14" />
+              <polygon points="14,178 42,238 70,178" fill="#7A94B0" />
+            </svg>
+          </div>
+          <div class="flow-node" style="font-size: 196px;">YOU</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S17 (10.690 -> 11.305): KICK 10.690 -> Inverted ZERO KEYS -->
+    <section id="s17" class="clip scene-white" data-start="10.690" data-duration="0.615" data-track-index="1">
+      <div id="s17-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 196px;">ZERO</h2>
+          <div class="disp" style="font-size: 196px;">KEYS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S18 (11.305 -> 11.910): STRONG KICK 11.305 -> ON YOUR SERVER. / WATCH-ONLY -->
+    <section id="s18" class="clip scene-dark" data-start="11.305" data-duration="0.605" data-track-index="1">
+      <div id="s18-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 148px;">ON YOUR</h2>
+          <div class="disp" style="font-size: 158px;">SERVER<span class="dot-slate">.</span></div>
+        </div>
+        <div class="watch-sub">WATCH-ONLY</div>
+      </div>
+    </section>
+
+    <!-- S19 (11.910 -> 12.245): KICK 11.910 -> Monumental USDC. -->
+    <section id="s19" class="clip scene-dark" data-start="11.910" data-duration="0.335" data-track-index="1">
+      <div id="s19-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 228px;">USDC<span class="dot-slate">.</span></h2>
+      </div>
+    </section>
+
+    <!-- S20 (12.245 -> 12.535): KICK 12.245 -> Inverted USDT. -->
+    <section id="s20" class="clip scene-white" data-start="12.245" data-duration="0.290" data-track-index="1">
+      <div id="s20-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 228px;">USDT<span class="dot-slate-dark">.</span></h2>
+      </div>
+    </section>
+
+    <!-- 6-CHAIN RAPID-FIRE MACHINE GUN (12.535 -> 16.175) -->
+
+    <!-- S21 (12.535 -> 13.120): KICK 12.535 -> BASE. -->
+    <section id="s21" class="clip scene-dark" data-start="12.535" data-duration="0.585" data-track-index="1">
+      <div id="s21-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 230px;">BASE<span class="dot-slate">.</span></h2>
+      </div>
+      <div class="chain-stamp chain-stamp-dark">01 / 06</div>
+    </section>
+
+    <!-- S22 (13.120 -> 13.745): KICK 13.120 -> Inverted ARBITRUM. -->
+    <section id="s22" class="clip scene-white" data-start="13.120" data-duration="0.625" data-track-index="1">
+      <div id="s22-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 132px;">ARBITRUM<span class="dot-slate-dark">.</span></h2>
+      </div>
+      <div class="chain-stamp chain-stamp-light">02 / 06</div>
+    </section>
+
+    <!-- S23 (13.745 -> 14.295): KICK 13.745 -> ETHEREUM. -->
+    <section id="s23" class="clip scene-dark" data-start="13.745" data-duration="0.550" data-track-index="1">
+      <div id="s23-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 132px;">ETHEREUM<span class="dot-slate">.</span></h2>
+      </div>
+      <div class="chain-stamp chain-stamp-dark">03 / 06</div>
+    </section>
+
+    <!-- S24 (14.295 -> 14.895): SNARE 14.295 -> Inverted POLYGON. -->
+    <section id="s24" class="clip scene-white" data-start="14.295" data-duration="0.600" data-track-index="1">
+      <div id="s24-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 146px;">POLYGON<span class="dot-slate-dark">.</span></h2>
+      </div>
+      <div class="chain-stamp chain-stamp-light">04 / 06</div>
+    </section>
+
+    <!-- S25 (14.895 -> 15.450): HUGE SNARE 14.895 -> SOLANA. -->
+    <section id="s25" class="clip scene-dark" data-start="14.895" data-duration="0.555" data-track-index="1">
+      <div id="s25-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 168px;">SOLANA<span class="dot-slate">.</span></h2>
+      </div>
+      <div class="chain-stamp chain-stamp-dark">05 / 06</div>
+    </section>
+
+    <!-- S26 (15.450 -> 16.175): SNARE 15.450 -> Inverted TRON. + 6 CHAINS -->
+    <section id="s26" class="clip scene-white" data-start="15.450" data-duration="0.725" data-track-index="1">
+      <div id="s26-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 230px;">TRON<span class="dot-slate-dark">.</span></h2>
+      </div>
+      <div class="chain-stamp chain-stamp-final">6 CHAINS</div>
+    </section>
+
+    <!-- STARK BRUTALIST CHECKOUT FLASH (16.175 -> 17.275) -->
+
+    <!-- S27 (16.175 -> 16.665): KICK 16.175 -> Oversized minimalist SVG QR + $49 USDC -->
+    <section id="s27" class="clip scene-dark" data-start="16.175" data-duration="0.490" data-track-index="1">
+      <div id="s27-rig" class="rig" data-layout-allow-overflow>
+        <div class="pay-col">
+          <div class="qr-frame" data-layout-ignore>
+            <svg id="qr-svg" viewBox="0 0 250 250" width="360" height="360" shape-rendering="crispEdges">
+              <path d="M 0 28 V 0 H 28 M 222 0 H 250 V 28 M 250 222 V 250 H 222 M 28 250 H 0 V 222" fill="none" stroke="#7A94B0" stroke-width="3" />
+              <g id="qr-modules" transform="translate(20, 20)"></g>
+            </svg>
+          </div>
+          <div class="pay-amount-col">
+            <div class="pay-dollar">$49</div>
+            <div class="pay-asset">USDC</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S28 (16.665 -> 17.275): STRONG SNARE 16.665 -> PAID. over #4F6782 slate progress slam + FEE: $0.00 -->
+    <section id="s28" class="clip scene-dark" data-start="16.665" data-duration="0.610" data-track-index="1">
+      <div id="s28-fill" class="paid-fill" data-layout-ignore></div>
+      <div id="s28-rig" class="rig" style="z-index: 2;" data-layout-allow-overflow>
+        <div class="paid-content">
+          <h2 class="disp" style="font-size: 242px; color: #FFFFFF;">PAID.</h2>
+          <div class="paid-fee">FEE: $0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-COMMAND DEPLOY & OPEN-SOURCE CLOSE (17.275 -> 19.760) -->
+
+    <!-- S29 (17.275 -> 17.745): MASSIVE SNARE 17.275 -> Raw monospace docker compose up -->
+    <section id="s29" class="clip scene-dark" data-start="17.275" data-duration="0.470" data-track-index="1">
+      <div id="s29-rig" class="rig" data-layout-allow-overflow>
+        <div class="cmd-line">
+          <span class="cmd-prompt">$</span>
+          <span>docker compose up</span>
+          <span class="cmd-cursor" data-layout-ignore></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S30 (17.745 -> 18.210): KICK 17.745 -> Inverted ONE COMMAND. -->
+    <section id="s30" class="clip scene-white" data-start="17.745" data-duration="0.465" data-track-index="1">
+      <div id="s30-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 204px;">ONE</h2>
+          <div class="disp" style="font-size: 130px;">COMMAND<span class="dot-slate-dark">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S31 (18.210 -> 18.530): STRONG KICK 18.210 -> 60 SECONDS. -->
+    <section id="s31" class="clip scene-dark" data-start="18.210" data-duration="0.320" data-track-index="1">
+      <div id="s31-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 276px;">60</h2>
+          <div class="disp" style="font-size: 142px;">SECONDS<span class="dot-slate">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S32 (18.530 -> 19.135): STRONG KICK 18.530 -> Inverted OPEN SOURCE. -->
+    <section id="s32" class="clip scene-white" data-start="18.530" data-duration="0.605" data-track-index="1">
+      <div id="s32-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 196px;">OPEN</h2>
+          <div class="disp" style="font-size: 162px;">SOURCE<span class="dot-slate-dark">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S33 (19.135 -> 19.465): KICK 19.135 -> MIT LICENSE. -->
+    <section id="s33" class="clip scene-dark" data-start="19.135" data-duration="0.330" data-track-index="1">
+      <div id="s33-rig" class="rig" data-layout-allow-overflow>
+        <div class="disp-stack">
+          <h2 class="disp" style="font-size: 224px;">MIT</h2>
+          <div class="disp" style="font-size: 152px;">LICENSE<span class="dot-slate">.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S34 (19.465 -> 19.760): HUGE SNARE 19.465 -> Inverted colossal FREE. -->
+    <section id="s34" class="clip scene-white" data-start="19.465" data-duration="0.295" data-track-index="1">
+      <div id="s34-rig" class="rig" data-layout-allow-overflow>
+        <h2 class="disp" style="font-size: 256px;">FREE<span class="dot-slate-dark">.</span></h2>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 4: MONUMENTAL FINAL LOCKUP (19.760s -> 22.800s) ==================== -->
+
+    <!-- S35 (19.760 -> 22.800): STRONG KICK 19.760 -> Final Lockup (single-direction GPU push 1.00 -> 1.02) -->
+    <section id="s35" class="clip scene-dark" data-start="19.760" data-duration="3.040" data-track-index="1" data-hold>
+      <div id="s35-rig" class="rig" data-layout-allow-overflow>
+        <div class="final-stack">
+          <h2 class="final-brand">KPAY<span class="dot-slate">.</span></h2>
+          <div class="final-sub-group">
+            <div class="final-sub">0% fees.</div>
+            <div class="final-sub">Straight to your wallet.</div>
+          </div>
+          <div id="s35-url" class="final-url-plate">schreinercontentsystems.com</div>
+          <div id="s35-repo" class="final-repo-wrap">
+            <div class="final-repo">github.com/konradschrein-star</div>
+            <div class="final-repo">/konrads-crypto-payment-system</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crisp 1px Technical Corner Crosshairs (portrait safe frame) -->
+    <svg id="frame-ticks" viewBox="0 0 1080 1920" fill="none" data-layout-ignore>
+      <g id="ticks-group" stroke="rgba(255,255,255,0.16)" stroke-width="1.25">
+        <!-- Top-left corner L-tick -->
+        <path d="M 48 112 V 88 H 72" />
+        <!-- Top-right corner L-tick -->
+        <path d="M 1008 88 H 1032 V 112" />
+        <!-- Bottom-left corner L-tick -->
+        <path d="M 48 1808 V 1832 H 72" />
+        <!-- Bottom-right corner L-tick -->
+        <path d="M 1008 1832 H 1032 V 1808" />
+        <!-- Edge midpoint precision hairlines -->
+        <line x1="540" y1="74" x2="540" y2="90" />
+        <line x1="540" y1="1830" x2="540" y2="1846" />
+        <line x1="36" y1="960" x2="52" y2="960" />
+        <line x1="1028" y1="960" x2="1044" y2="960" />
+      </g>
+    </svg>
+
+    <!-- Ultra-subtle deterministic film grain -->
+    <div id="grain-layer" data-layout-ignore data-layout-allow-overflow></div>
+
+    <!-- Stateless 1-frame white flash peak on hard inversions / nuclear drop -->
+    <div id="beat-flash" data-layout-ignore data-layout-allow-overflow></div>
+  </div>
+
+  <script>
+    // Rule 9: Silky Sub-Pixel Zoom Invariant (GPU compositing, ZERO integer pixel snapping!)
+    gsap.config({ force3D: true });
+
+    // 1. Deterministic 21x21 Minimalist Geometric SVG QR Matrix (ZERO Math.random())
+    (function buildMinimalQR() {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const g = document.getElementById("qr-modules");
+      const N = 21;
+      const cell = 10;
+
+      function isFinderArea(r, c) {
+        if (r < 8 && c < 8) return true;
+        if (r < 8 && c >= N - 8) return true;
+        if (r >= N - 8 && c < 8) return true;
+        return false;
+      }
+
+      function addRect(r, c, wCells, hCells, fill) {
+        const el = document.createElementNS(SVG_NS, "rect");
+        el.setAttribute("x", String(c * cell));
+        el.setAttribute("y", String(r * cell));
+        el.setAttribute("width", String(wCells * cell));
+        el.setAttribute("height", String(hCells * cell));
+        el.setAttribute("fill", fill);
+        g.appendChild(el);
+      }
+
+      function drawFinder(r0, c0) {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const onCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            if (onBorder || onCore) {
+              addRect(r0 + r, c0 + c, 1, 1, "#FFFFFF");
+            }
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, N - 7);
+      drawFinder(N - 7, 0);
+
+      let state = 0x51A7E29B;
+      function nextBit() {
+        state ^= state << 13;
+        state ^= state >>> 17;
+        state ^= state << 5;
+        return (state >>> 0) & 1;
+      }
+
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (isFinderArea(r, c)) continue;
+          if (r === 6 || c === 6) {
+            if ((r + c) % 2 === 0) addRect(r, c, 1, 1, "#FFFFFF");
+            continue;
+          }
+          if (nextBit() === 1) {
+            addRect(r, c, 1, 1, "#FFFFFF");
+          }
+        }
+      }
+    })();
+
+    // 2. Deterministic Film Grain Tile (ZERO Math.random(), ZERO CSS filter overhead)
+    const grainEl = document.getElementById("grain-layer");
+    (function buildGrainTile() {
+      const size = 256;
+      const cvs = document.createElement("canvas");
+      cvs.width = size;
+      cvs.height = size;
+      const ctx = cvs.getContext("2d");
+      const img = ctx.createImageData(size, size);
+      const data = img.data;
+      let s = 0x9E3779B9;
+      for (let i = 0; i < data.length; i += 4) {
+        s ^= s << 13;
+        s ^= s >>> 17;
+        s ^= s << 5;
+        const v = (s >>> 24) & 0xFF;
+        const lum = v > 127 ? 255 : 0;
+        data[i] = lum;
+        data[i + 1] = lum;
+        data[i + 2] = lum;
+        data[i + 3] = (v & 0x3F) + 90;
+      }
+      ctx.putImageData(img, 0, 0);
+      grainEl.style.backgroundImage = "url(" + cvs.toDataURL("image/png") + ")";
+    })();
+
+    // 3. Single Paused Master GSAP Timeline — 100% Locked to exact_hits.json (±0.000s)
+    // STRICTLY single-direction settles & monotonic pushes (ZERO ping-pong zoom reversals!)
+    const tl = gsap.timeline({ paused: true });
+
+    function slam(selector, t, fromScale, dur) {
+      tl.fromTo(
+        selector,
+        { scale: fromScale || 1.12 },
+        { scale: 1.0, duration: dur || 0.11, ease: "power3.out" },
+        t
+      );
+    }
+
+    // ACT 1: BUILD (0.000 -> 5.025)
+    slam("#s01-rig", 0.0, 1.08, 0.11);
+
+    slam("#s02-rig", 0.410, 1.12, 0.11);
+    tl.fromTo("#s02-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.12, ease: "power3.out" }, 1.015);
+    tl.fromTo("#s02-pct", { scale: 1.07 }, { scale: 1.0, duration: 0.11, ease: "power3.out" }, 1.015);
+
+    slam("#s03-rig", 1.630, 1.12, 0.11);
+    tl.fromTo("#s03-bar-top", { y: -88, opacity: 0.30, scaleX: 0.55 }, { y: 0, opacity: 1, scaleX: 1, duration: 0.12, ease: "expo.out" }, 2.225);
+    tl.fromTo("#s03-bar-bot", { y: 88, opacity: 0.30, scaleX: 0.55 }, { y: 0, opacity: 1, scaleX: 1, duration: 0.12, ease: "expo.out" }, 2.225);
+
+    slam("#s04a-rig", 2.840, 1.12, 0.11);
+    slam("#s04b-rig", 3.060, 1.14, 0.11);
+    slam("#s04c-rig", 3.585, 1.10, 0.11);
+
+    slam("#s05-rig", 4.190, 1.12, 0.11);
+    tl.fromTo("#s05-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.13, ease: "power3.out" }, 4.710);
+
+    // ACT 2: PRE-DROP TENSION BREATH (5.025 -> 7.710)
+    tl.fromTo("#s06-rig", { scale: 0.94 }, { scale: 1.04, duration: 1.545, ease: "none" }, 5.025);
+    tl.fromTo("#s06-glint", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 0.9, duration: 0.14, ease: "power3.out" }, 5.830);
+    tl.to("#s06-glint", { opacity: 0.25, duration: 0.50, ease: "power2.out" }, 5.970);
+
+    slam("#s07-rig", 6.570, 1.12, 0.11);
+    slam("#s08-rig", 6.915, 1.13, 0.11);
+
+    tl.fromTo("#s09-line", { scaleX: 0.03 }, { scaleX: 1.0, duration: 0.412, ease: "power2.in" }, 7.295);
+    tl.fromTo("#s09-core", { scaleX: 0.03 }, { scaleX: 1.0, duration: 0.412, ease: "power2.in" }, 7.295);
+
+    // ACT 3: THE NUCLEAR DROP (7.710 -> 19.760)
+    slam("#s10-rig", 7.710, 1.15, 0.11);
+    slam("#s11-rig", 8.145, 1.12, 0.11);
+    slam("#s12-rig", 8.505, 1.13, 0.11);
+    slam("#s13-rig", 8.855, 1.12, 0.11);
+    tl.fromTo("#s13-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.11, ease: "power3.out" }, 9.105);
+    slam("#s14-rig", 9.460, 1.12, 0.11);
+    slam("#s15-rig", 9.760, 1.12, 0.11);
+
+    // Vertical downward arrow snap on 10.065s
+    slam("#s16-rig", 10.065, 1.10, 0.11);
+    tl.fromTo("#s16-arrow", { scaleY: 0.05 }, { scaleY: 1.0, duration: 0.14, ease: "expo.out" }, 10.065);
+
+    slam("#s17-rig", 10.690, 1.12, 0.11);
+    slam("#s18-rig", 11.305, 1.12, 0.11);
+    slam("#s19-rig", 11.910, 1.12, 0.11);
+    slam("#s20-rig", 12.245, 1.12, 0.11);
+
+    // 6-Chain rapid-fire machine gun
+    slam("#s21-rig", 12.535, 1.12, 0.11);
+    slam("#s22-rig", 13.120, 1.12, 0.11);
+    slam("#s23-rig", 13.745, 1.12, 0.11);
+    slam("#s24-rig", 14.295, 1.12, 0.11);
+    slam("#s25-rig", 14.895, 1.12, 0.11);
+    slam("#s26-rig", 15.450, 1.12, 0.11);
+
+    // Stark brutalist checkout flash
+    slam("#s27-rig", 16.175, 1.11, 0.11);
+    tl.fromTo("#s28-fill", { scaleX: 0.14 }, { scaleX: 1.0, duration: 0.13, ease: "expo.out" }, 16.665);
+    slam("#s28-rig", 16.665, 1.14, 0.11);
+
+    // 1-command deploy & open-source close
+    slam("#s29-rig", 17.275, 1.12, 0.11);
+    slam("#s30-rig", 17.745, 1.12, 0.11);
+    slam("#s31-rig", 18.210, 1.12, 0.11);
+    slam("#s32-rig", 18.530, 1.12, 0.11);
+    slam("#s33-rig", 19.135, 1.12, 0.11);
+    slam("#s34-rig", 19.465, 1.14, 0.11);
+
+    // ACT 4: MONUMENTAL FINAL LOCKUP (19.760 -> 22.800)
+    tl.fromTo("#s35-rig", { scale: 1.00 }, { scale: 1.02, duration: 3.040, ease: "none" }, 19.760);
+    tl.fromTo("#s35-url", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.13, ease: "power3.out" }, 20.365);
+    tl.fromTo("#s35-repo", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 20.990);
+
+    tl.set({}, {}, 22.800);
+
+    window.__timelines["kpay-brutalist-9x16"] = tl;
+
+    // 4. Deterministic Seek Handler
+    const flashEl = document.getElementById("beat-flash");
+    const ticksGroup = document.getElementById("ticks-group");
+
+    const WHITE_WINDOWS = [
+      [3.060, 3.585],
+      [6.915, 7.295],
+      [7.710, 8.145],
+      [8.505, 8.855],
+      [9.460, 9.760],
+      [10.690, 11.305],
+      [12.245, 12.535],
+      [13.120, 13.745],
+      [14.295, 14.895],
+      [15.450, 16.175],
+      [17.745, 18.210],
+      [18.530, 19.135],
+      [19.465, 19.760],
+    ];
+
+    const FLASH_HITS = [
+      [3.060, 0.78, 0.036],
+      [6.915, 0.54, 0.030],
+      [7.710, 0.90, 0.044],
+      [8.505, 0.48, 0.028],
+      [9.460, 0.48, 0.028],
+      [9.760, 0.36, 0.028],
+      [10.690, 0.50, 0.028],
+      [12.245, 0.44, 0.026],
+      [13.120, 0.42, 0.026],
+      [14.295, 0.48, 0.028],
+      [14.895, 0.38, 0.028],
+      [15.450, 0.46, 0.028],
+      [16.665, 0.62, 0.034],
+      [17.275, 0.68, 0.036],
+      [17.745, 0.48, 0.028],
+      [18.530, 0.48, 0.028],
+      [19.465, 0.65, 0.034],
+      [19.760, 0.44, 0.032],
+    ];
+
+    function renderAt(rawT) {
+      const t = Number.isFinite(rawT) ? Math.max(0, Math.min(22.800, rawT)) : 0;
+
+      let onWhite = false;
+      for (let i = 0; i < WHITE_WINDOWS.length; i++) {
+        if (t >= WHITE_WINDOWS[i][0] && t < WHITE_WINDOWS[i][1]) {
+          onWhite = true;
+          break;
+        }
+      }
+      ticksGroup.setAttribute(
+        "stroke",
+        onWhite ? "rgba(6,6,8,0.22)" : "rgba(255,255,255,0.16)"
+      );
+
+      const grainStep = Math.floor(t * 30);
+      const gx = (grainStep * 73) % 256;
+      const gy = (grainStep * 139) % 256;
+      grainEl.style.backgroundPosition = gx + "px " + gy + "px";
+
+      let flashOp = 0;
+      for (let i = 0; i < FLASH_HITS.length; i++) {
+        const dt = t - FLASH_HITS[i][0];
+        if (dt >= 0 && dt < FLASH_HITS[i][2]) {
+          const u = 1 - dt / FLASH_HITS[i][2];
+          const v = FLASH_HITS[i][1] * u * u;
+          if (v > flashOp) flashOp = v;
+        }
+      }
+      flashEl.style.opacity = flashOp.toFixed(4);
+    }
+
+    renderAt(0);
+    window.addEventListener("hf-seek", function (e) {
+      const t = e && e.detail && typeof e.detail.time === "number" ? e.detail.time : 0;
+      renderAt(t);
+    });
+  </script>
+</body>
+</html>

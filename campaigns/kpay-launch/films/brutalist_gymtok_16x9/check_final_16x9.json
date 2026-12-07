@@ -1,0 +1,1646 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 39,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 685 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 37 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s01\"> is a timeline element that contains nested <div id=\"s01-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s01",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s01\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s02\"> is a timeline element that contains nested <div id=\"s02-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s02",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s02\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s03\"> is a timeline element that contains nested <div id=\"s03-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s03",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s03\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s04a\"> is a timeline element that contains nested <div id=\"s04a-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s04a",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s04a\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s04b\"> is a timeline element that contains nested <div id=\"s04b-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s04b",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s04b\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s04c\"> is a timeline element that contains nested <div id=\"s04c-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s04c",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s04c\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s05\"> is a timeline element that contains nested <div id=\"s05-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s05",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s05\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s06\"> is a timeline element that contains nested <div id=\"s06-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s06",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s06\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s07\"> is a timeline element that contains nested <div id=\"s07-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s07",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s07\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s08\"> is a timeline element that contains nested <div id=\"s08-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s08",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s08\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s09\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s09",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s09\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s10\"> is a timeline element that contains nested <div id=\"s10-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s10",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s11\"> is a timeline element that contains nested <div id=\"s11-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s11",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s12\"> is a timeline element that contains nested <div id=\"s12-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s12",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s13\"> is a timeline element that contains nested <div id=\"s13-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s13",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s13\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s14\"> is a timeline element that contains nested <div id=\"s14-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s14",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s14\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s15\"> is a timeline element that contains nested <div id=\"s15-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s15",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s15\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s16\"> is a timeline element that contains nested <div id=\"s16-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s16",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s16\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s17\"> is a timeline element that contains nested <div id=\"s17-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s17",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s17\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s18\"> is a timeline element that contains nested <div id=\"s18-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s18",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s18\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s19\"> is a timeline element that contains nested <div id=\"s19-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s19",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s19\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s20\"> is a timeline element that contains nested <div id=\"s20-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s20",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s20\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s21\"> is a timeline element that contains nested <div id=\"s21-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s21",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s21\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s22\"> is a timeline element that contains nested <div id=\"s22-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s22",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s22\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s23\"> is a timeline element that contains nested <div id=\"s23-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s23",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s23\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s24\"> is a timeline element that contains nested <div id=\"s24-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s24",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s24\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s25\"> is a timeline element that contains nested <div id=\"s25-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s25",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s25\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s26\"> is a timeline element that contains nested <div id=\"s26-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s26",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s26\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s27\"> is a timeline element that contains nested <div id=\"s27-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s27",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s27\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s28\"> is a timeline element that contains nested <div id=\"s28-fill\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s28",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s28\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s29\"> is a timeline element that contains nested <div id=\"s29-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s29",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s29\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s30\"> is a timeline element that contains nested <div id=\"s30-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s30",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s30\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s31\"> is a timeline element that contains nested <div id=\"s31-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s31",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s31\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s32\"> is a timeline element that contains nested <div id=\"s32-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s32",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s32\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s33\"> is a timeline element that contains nested <div id=\"s33-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s33",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s33\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s34\"> is a timeline element that contains nested <div id=\"s34-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s34",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s34\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s35\"> is a timeline element that contains nested <div id=\"s35-rig\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s35",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s35\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 22.8,
+    "samples": [
+      1.267,
+      3.8,
+      6.333,
+      8.867,
+      11.4,
+      13.933,
+      16.467,
+      19,
+      21.533
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.267,
+      6.333,
+      11.4,
+      16.467,
+      21.533
+    ],
+    "checked": 21,
+    "passed": 21
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 14,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 23 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"SO I BUILT\" (3 words) is on screen 0.83 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "SO I BUILT",
+        "selector": "#s05-rig > div:nth-of-type(1) > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 505.3,
+          "y": 305.88,
+          "width": 909.3900000000001,
+          "height": 240.84000000000003
+        },
+        "time": 4.205,
+        "words": 3,
+        "seconds": 0.834,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 3.862,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.987,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.236,
+            "opacity": 1,
+            "heightPx": 241
+          },
+          {
+            "time": 4.361,
+            "opacity": 1,
+            "heightPx": 237
+          },
+          {
+            "time": 4.485,
+            "opacity": 1,
+            "heightPx": 237
+          },
+          {
+            "time": 4.61,
+            "opacity": 1,
+            "heightPx": 237
+          },
+          {
+            "time": 4.734,
+            "opacity": 1,
+            "heightPx": 237
+          },
+          {
+            "time": 4.859,
+            "opacity": 1,
+            "heightPx": 237
+          },
+          {
+            "time": 4.984,
+            "opacity": 1,
+            "heightPx": 237
+          },
+          {
+            "time": 5.108,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.233,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.357,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"0%\" (1 word) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "0%",
+        "selector": "#s07-rig > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 601.07,
+          "y": 265.06,
+          "width": 717.86,
+          "height": 549.8800000000001
+        },
+        "time": 6.588,
+        "words": 1,
+        "seconds": 0.335,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 6.23,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.354,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.479,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.603,
+            "opacity": 1,
+            "heightPx": 550
+          },
+          {
+            "time": 6.728,
+            "opacity": 1,
+            "heightPx": 532
+          },
+          {
+            "time": 6.852,
+            "opacity": 1,
+            "heightPx": 532
+          },
+          {
+            "time": 6.977,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.102,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.226,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"YOUR\" (1 word) is on screen 0.37 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "YOUR",
+        "selector": "#s11-rig > div:nth-of-type(1) > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 641.72,
+          "y": 285.35,
+          "width": 636.54,
+          "height": 288.52
+        },
+        "time": 8.153,
+        "words": 1,
+        "seconds": 0.366,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 7.849,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.974,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.098,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.223,
+            "opacity": 1,
+            "heightPx": 289
+          },
+          {
+            "time": 8.348,
+            "opacity": 1,
+            "heightPx": 288
+          },
+          {
+            "time": 8.472,
+            "opacity": 1,
+            "heightPx": 288
+          },
+          {
+            "time": 8.597,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.721,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.846,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"WALLET.\" (1 word) is on screen 0.37 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "WALLET.",
+        "selector": "#s11-rig > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 470.53,
+          "y": 505.94,
+          "width": 978.9300000000001,
+          "height": 288.52000000000004
+        },
+        "time": 8.153,
+        "words": 1,
+        "seconds": 0.366,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 7.849,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.974,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.098,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.223,
+            "opacity": 1,
+            "heightPx": 289
+          },
+          {
+            "time": 8.348,
+            "opacity": 1,
+            "heightPx": 288
+          },
+          {
+            "time": 8.472,
+            "opacity": 1,
+            "heightPx": 288
+          },
+          {
+            "time": 8.597,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.721,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.846,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"0%\" (1 word) is on screen 0.35 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "0%",
+        "selector": "#s12-rig > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 596.61,
+          "y": 260.75,
+          "width": 726.7599999999999,
+          "height": 557.5
+        },
+        "time": 8.519,
+        "words": 1,
+        "seconds": 0.35,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 8.223,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.348,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.472,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.597,
+            "opacity": 1,
+            "heightPx": 558
+          },
+          {
+            "time": 8.721,
+            "opacity": 1,
+            "heightPx": 557
+          },
+          {
+            "time": 8.846,
+            "opacity": 1,
+            "heightPx": 557
+          },
+          {
+            "time": 8.97,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.095,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.22,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"NO KYC.\" (2 words) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "NO KYC.",
+        "selector": "#s14-rig > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 388.7,
+          "y": 363.19,
+          "width": 1142.58,
+          "height": 352.08
+        },
+        "time": 9.469,
+        "words": 2,
+        "seconds": 0.304,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 9.095,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.22,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.344,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.469,
+            "opacity": 1,
+            "heightPx": 352
+          },
+          {
+            "time": 9.593,
+            "opacity": 1,
+            "heightPx": 322
+          },
+          {
+            "time": 9.718,
+            "opacity": 1,
+            "heightPx": 322
+          },
+          {
+            "time": 9.843,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.967,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.092,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"NO FREEZES.\" (2 words) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "NO FREEZES.",
+        "selector": "#s15-rig > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 324.77,
+          "y": 409.51,
+          "width": 1270.45,
+          "height": 259.39
+        },
+        "time": 9.773,
+        "words": 2,
+        "seconds": 0.296,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 9.469,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.718,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.843,
+            "opacity": 1,
+            "heightPx": 259
+          },
+          {
+            "time": 9.967,
+            "opacity": 1,
+            "heightPx": 259
+          },
+          {
+            "time": 10.092,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.216,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.341,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"USDC.\" (1 word) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "USDC.",
+        "selector": "#s19-rig > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 494.76,
+          "y": 342.18,
+          "width": 930.46,
+          "height": 394.61999999999995
+        },
+        "time": 11.922,
+        "words": 1,
+        "seconds": 0.335,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 11.587,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.711,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.836,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.961,
+            "opacity": 1,
+            "heightPx": 395
+          },
+          {
+            "time": 12.085,
+            "opacity": 1,
+            "heightPx": 387
+          },
+          {
+            "time": 12.21,
+            "opacity": 1,
+            "heightPx": 387
+          },
+          {
+            "time": 12.334,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.459,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.584,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"USDT.\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "USDT.",
+        "selector": "#s20-rig > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 518.82,
+          "y": 345.96,
+          "width": 882.3499999999998,
+          "height": 387.08
+        },
+        "time": 12.256,
+        "words": 1,
+        "seconds": 0.296,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 11.961,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.334,
+            "opacity": 1,
+            "heightPx": 387
+          },
+          {
+            "time": 12.459,
+            "opacity": 1,
+            "heightPx": 387
+          },
+          {
+            "time": 12.584,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.708,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.833,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"docker compose up\" (3 words) is on screen 0.47 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "docker compose up",
+        "selector": "div.cmd-line > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 433.25,
+          "y": 467.73,
+          "width": 1065.27,
+          "height": 144.53999999999996
+        },
+        "time": 17.287,
+        "words": 3,
+        "seconds": 0.467,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 16.944,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.069,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.193,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.318,
+            "opacity": 1,
+            "heightPx": 145
+          },
+          {
+            "time": 17.443,
+            "opacity": 1,
+            "heightPx": 142
+          },
+          {
+            "time": 17.567,
+            "opacity": 1,
+            "heightPx": 142
+          },
+          {
+            "time": 17.692,
+            "opacity": 1,
+            "heightPx": 142
+          },
+          {
+            "time": 17.816,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.941,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.066,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"60 SECONDS.\" (2 words) is on screen 0.32 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "60 SECONDS.",
+        "selector": "#s31-rig > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 329.45,
+          "y": 416.19,
+          "width": 1261.1,
+          "height": 247.03000000000003
+        },
+        "time": 18.221,
+        "words": 2,
+        "seconds": 0.319,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 17.941,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.066,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.19,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.315,
+            "opacity": 1,
+            "heightPx": 247
+          },
+          {
+            "time": 18.439,
+            "opacity": 1,
+            "heightPx": 247
+          },
+          {
+            "time": 18.564,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.689,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.813,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"FREE.\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "FREE.",
+        "selector": "#s34-rig > h2:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 539.74,
+          "y": 333.92,
+          "width": 840.52,
+          "height": 411.16
+        },
+        "time": 19.561,
+        "words": 1,
+        "seconds": 0.249,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 19.187,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.311,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.436,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.561,
+            "opacity": 1,
+            "heightPx": 411
+          },
+          {
+            "time": 19.685,
+            "opacity": 1,
+            "heightPx": 411
+          },
+          {
+            "time": 19.81,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.934,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.059,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"github.com/konradschrein-star/konrads-crypto-payment-system\" (8 words) is on screen 1.81 s (±0.06 s), under the 2.17 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "github.com/konradschrein-star/konrads-crypto-payment-system",
+        "selector": "#s35-repo",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 468.51,
+          "y": 765.74,
+          "width": 982.98,
+          "height": 37.32000000000005
+        },
+        "time": 21.056,
+        "words": 8,
+        "seconds": 1.806,
+        "floorSeconds": 2.175,
+        "measured": [
+          {
+            "time": 20.682,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.807,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.931,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.056,
+            "opacity": 0.89,
+            "heightPx": 37
+          },
+          {
+            "time": 21.18,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 21.305,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 21.43,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 22.302,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 22.426,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 22.551,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 22.675,
+            "opacity": 1,
+            "heightPx": 38
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 183
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "82399c9d-c09b-4c07-9f74-df2bb9e0ffaf",
+    "revision": "3916a33e-7050-4028-b74a-75108ba08d9b",
+    "report": "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\films\\brutalist_gymtok_16x9\\.hyperframes\\artifacts\\checks\\82399c9d-c09b-4c07-9f74-df2bb9e0ffaf.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.21",
+    "latestVersion": "0.10.21",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-07T21:22:18.760Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 0
+  }
+}

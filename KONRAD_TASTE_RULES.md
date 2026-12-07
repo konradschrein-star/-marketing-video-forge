@@ -59,4 +59,10 @@
 - **Visualize Speed Directly on the Tracing Line:** Encode velocity live as a clean TubeAPI Slate Blue heat trail (`#C3D0DE` slow/braking -> `#7A94B0` mid-glide -> `#22303F` peak burst speed) and sample genuine `human-kinematics` `v4` traces with real organic bow, subtle wrist tremor, and slight natural overshoot/correction rather than smooth artificial Bezier arcs.
 - **High-Converting Viral Formats to Keep in the Arsenal:**
   1. **Reality-Drama / Deadpan Interview Skits** (escalating absurd dialogue + poker-faced boss + twist reveal — e.g. Damien `"I'm not the boss, I'm the intern."`)
-  2. **Escalating Absurd Aura AI Montages** (1.5s spoken opener -> bass drop -> 1–2s hyper-specific visual flex gags with real diegetic SFX, zero generic sci-fi slop).
+  2. **1-of-1 Bespoke Iconic AI Comedy / Absurd Storytelling** (fresh iconic character, original premise & unexpected twist/jump-scare — NEVER recycled templates!).
+
+## 9. Hard Ban on Recycled Prompts, Corporate Slop, AI Copy & Hacker Taunts (`2026-12-07`)
+- **ZERO RECYCLED AI PROMPTS OR ARCHETYPES:** NEVER repeat the same AI character or tropes across campaigns (HARD BAN on reusing the muscular slate-suit founder, fighter jets, Maybach archway, paper shredder, velvet briefcase, hypercar drift, suit benchpress, or rooftop sign!). Every single AI video MUST be a **1-of-1 original creative concept** with its own iconic character, fresh world, and original punchline.
+- **ZERO HACKER TAUNTS (OPSEC):** NEVER say *"Hack my server"* or challenge attackers in public ads — that invites real people to attack Konrad's infrastructure. Frame security as calm peace of mind instead.
+- **KILL CORPORATE SLOP & AI-ISH COPYWRITING:** For hype/Gymtok/beat-sync edits, NEVER pack the screen with polite white SaaS UI dashboards, tiny rounded micro-badges, or AI marketing clichés (*"Cut out the middleman"*, *"Instant proof"*, *"Enterprise-grade"*, *"Strict Watch-Only Guard"*). Go raw, blunt, high-contrast, human-written, **1 simple idea per beat**, understandable by anyone in 3 seconds.
+- **TRUE PER-TRANSIENT BEAT SYNC (NO UNIFORM BPM APPROXIMATIONS):** Real edit tracks have syncopated kicks, snares, and bass drops. Extract EVERY actual kick/snare transient peak via spectral flux + sub-bass onset detection and lock EVERY visual cut within `±15ms` of a real audible hit.

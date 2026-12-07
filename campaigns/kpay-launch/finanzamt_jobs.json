@@ -1,0 +1,19 @@
+[
+  {
+    "name": "kb05a_finanzamt_spa_r2v",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\kpay-launch\\portraits\\finanzamt_officer.jpg"
+    ],
+    "prompt": "Continuous unbroken 24mm wide-angle slapstick comedy cinema shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE — ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO WATERMARK. Inside a steaming wooden luxury Alpine spa corridor under crisp cool daylight. Heavy double wooden spa doors swing rapidly wide open through the steam, and the stern, utterly deadpan 55-year-old German accountant from the reference image — graying slicked hair, rectangular silver wire-frame glasses, beige dress shirt, dark striped tie, boxy dull-grey 1990s wool suit — strides briskly and purposefully straight down the center of the corridor directly toward the camera with comical over-serious bureaucratic urgency! Moving right up into a dramatic tight close-up in front of the camera lens, he holds up a thick beige official cardboard binder right next to his unsmiling deadpan face so the huge bold black block lettering 'FINANZAMT' printed across the front cover of the folder is crystal clear, centered, and unmistakable! Audio design: brisk wooden door swing, firm hurried leather dress shoes on stone floor, crisp cardboard folder rustle ONLY. Strictly NO dialogue, NO background music, NO soundtrack."
+  },
+  {
+    "name": "kb05b_finanzamt_spa_t2v",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 24mm wide-angle slapstick comedy cinema shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE — ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO WATERMARK. Inside a steaming wooden luxury Alpine spa corridor under crisp cool light. Double wooden spa doors swing rapidly wide open through the white steam, and a stern, utterly humorless 55-year-old German tax auditor — graying slicked-back hair, serious deadpan scowl, rectangular silver wire-frame spectacles, beige dress shirt, striped tie, boxy dull-grey 1990s wool suit — marches rapidly straight toward the camera lens with hilarious over-serious bureaucratic determination! Stepping right up into a sudden dramatic close-up filling the lens, he holds up a thick beige official cardboard folder directly toward the camera clearly stamped across the cover in huge bold stark black block letters 'FINANZAMT' so the word 'FINANZAMT' is sharp and unmistakable right beside his stone-cold deadpan face! Audio design: wooden door opening swiftly, hurried dress shoes on stone floor, crisp folder rustle ONLY. Strictly NO dialogue, NO background music, NO soundtrack."
+  }
+]
