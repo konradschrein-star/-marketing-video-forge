@@ -1,0 +1,51 @@
+[
+  {
+    "name": "om01_oma_opener",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "line": "Everyone thinks I'm just knitting. Actually, I uploaded forty-seven videos this morning.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-oma-1x1\\portraits\\knitting_oma.jpg"
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, warm sunlit traditional Bavarian parlor with wood paneling and sunlit white lace curtains, natural authentic textures, subject tightly center-framed for 1:1 square crop safety, zero neon, zero watermark, no logos. The sweet 78-year-old Bavarian grandmother from the reference image \u2014 neatly pinned silver hair, thin round gold reading glasses, cream-white chunky knit wool cardigan over floral blouse \u2014 sits dead-center at her wooden table calmly clicking wooden knitting needles on a cream wool scarf beside her white floral porcelain teacup. She looks warmly straight into the camera with a gentle amused smile and begins speaking immediately at frame zero in one smooth, calm, cozy grandmotherly breath with ZERO pauses: \"Everyone thinks I'm just knitting. Actually, I uploaded forty-seven videos this morning.\" Right as she finishes speaking, she gently sets the knitting needles down and smiles sweetly into the lens. Audio design: warm crisp natural lip-synced English voice acting (gentle calm 78-year-old European grandmother voice) and faint quiet wooden living-room ambience ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "om02_ghost_mouse_proof",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm tactile cinema close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO WATERMARK. Tightly centered on a sunlit rustic Bavarian oak table beside a white floral porcelain teapot and a ball of cream knitting yarn. A sleek unbranded matte silver laptop sits open squarely in the center of frame with a clean minimalist wireless mouse resting untouched beside it \u2014 NO hands and NO person anywhere near the desk. On the crisp matte laptop display, a clean minimalist dark upload progress window smoothly ticks upward while a crisp white mouse pointer glides organically in a natural curved arc across the screen all by itself, sunlit dust motes drifting calmly in the warm afternoon window light. Audio design: crisp realistic physical room foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "om03_oma_sunglasses",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "line": "No Playwright. No Chrome debugger. Moves the mouse better than my grandson.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-oma-1x1\\portraits\\knitting_oma.jpg"
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, warm sunlit traditional Bavarian parlor with wood paneling and sunlit white lace curtains, natural authentic textures, subject tightly center-framed for 1:1 square crop safety, zero neon, zero watermark, no logos. The sweet 78-year-old Bavarian grandmother from the reference image \u2014 pinned silver hair, cream knit cardigan, floral blouse \u2014 sits dead-center at her wooden parlor table beside her floral porcelain teacup. She looks straight into the camera with warm quiet confidence and begins speaking immediately at frame zero in one relaxed, natural, crisp breath with ZERO pauses: \"No Playwright. No Chrome debugger. Moves the mouse better than my grandson.\" Immediately after the last word, she calmly lifts a pair of sleek matte-black wraparound sunglasses with both hands and slides them smoothly straight onto her face, her warm smile flattening into a cool, completely unbothered deadpan poker face staring straight into the lens. Audio design: warm crisp natural lip-synced English voice acting (gentle calm 78-year-old European grandmother voice) and faint quiet wooden living-room ambience ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "om04_curtain_fleet_reveal",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-oma-1x1\\portraits\\knitting_oma.jpg"
+    ],
+    "prompt": "Continuous unbroken 35mm cinema medium-wide shot, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO WATERMARK. Inside the traditional wood-paneled Bavarian parlor, tightly center-composed for 1:1 square framing. The 78-year-old grandmother from the reference image \u2014 pinned silver hair, cream-white chunky knit cardigan over floral blouse, now wearing sleek matte-black wraparound sunglasses with an utterly cool deadpan poker face \u2014 stands squarely in the center of frame and briskly pulls open two wide white floral lace curtains behind her, dramatically revealing a neat floor-to-ceiling oak wall cabinet packed with twelve sleek open silver laptops humming quietly in three illuminated horizontal rows showing crisp minimalist progress screens. She turns calmly back straight toward the camera with hands folded, completely unbothered. Audio design: brisk fabric curtain swoosh and quiet subtle laptop fan hum ONLY. Strictly NO dialogue, NO background music, NO soundtrack."
+  },
+  {
+    "name": "om05_oma_teacup_toast",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-oma-1x1\\portraits\\knitting_oma.jpg"
+    ],
+    "prompt": "Continuous unbroken 85mm shallow-depth-of-field 35mm cinema close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO WATERMARK. Dead-centered portrait inside the Bavarian parlor with the soft-focus glowing oak shelves of open laptops shimmering cleanly behind her. The 78-year-old grandmother from the reference image \u2014 silver hair, cream knit cardigan, floral blouse, wearing sleek matte-black wraparound sunglasses with an iconic stone-cold deadpan boss expression \u2014 calmly raises her dainty white floral porcelain teacup slightly toward the camera lens in a slow, effortless silent toast with pinky delicately lifted, holding deadpan eye contact straight through the dark sunglasses into the lens as soft afternoon dust motes catch the light. Audio design: crisp realistic physical room foley ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]
