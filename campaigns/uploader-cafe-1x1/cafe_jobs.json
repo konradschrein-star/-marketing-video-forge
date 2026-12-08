@@ -1,0 +1,135 @@
+[
+  {
+    "name": "cb01_lukas_hook",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Lukas",
+    "line": "Wait. You're running forty YouTube channels, and you don't even have a VA?",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-cafe-1x1\\portraits\\lukas_operator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Lukas",
+        "voiceId": "cv_47581fb6f39f0a11"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, warm sunlit minimalist Berlin specialty coffee shop daylight, natural authentic skin texture and subtle handheld breath, subject tightly center-framed for 1:1 square crop safety, zero AI gloss, zero neon, zero watermark, no logos. @Lukas sits dead-center at the pale oak cafe table beside his open silver laptop edge and half-empty glass of iced coffee, staring across the table in genuine exhausted disbelief. @Lukas begins speaking immediately at frame zero in one natural, slightly incredulous conversational breath with ZERO pauses: \"Wait. You're running forty YouTube channels, and you don't even have a VA?\" Right as he finishes, he leans back slightly waiting for an answer with raised eyebrows. Audio design: crisp natural lip-synced English conversational voice acting and very faint quiet daytime cafe room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "cb02_jonas_fired_agency",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Jonas",
+    "line": "Fired my upload agency three months ago. Haven't uploaded a video manually since.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-cafe-1x1\\portraits\\jonas_operator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Jonas",
+        "voiceId": "cv_aa62f26fcc3e46ab"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, warm sunlit minimalist Berlin specialty coffee shop daylight, natural authentic skin texture and subtle handheld breath, subject tightly center-framed for 1:1 square crop safety, zero AI gloss, zero neon, zero watermark, no logos. @Jonas sits dead-center across the pale warm oak table in his matte charcoal overshirt over white tee with his small white ceramic espresso cup and saucer neatly in front of him, completely rested and relaxed. @Jonas begins speaking immediately at frame zero in a calm, understated, effortless tone with ZERO pauses: \"Fired my upload agency three months ago. Haven't uploaded a video manually since.\" Right as he finishes, he lifts the small white espresso cup smoothly for a calm sip. Audio design: crisp natural lip-synced English conversational voice acting and very faint quiet daytime cafe room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "cb03_lukas_skeptic",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Lukas",
+    "line": "Come on. You run Playwright or Selenium on YouTube Studio and half your channels get flagged in a week.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-cafe-1x1\\portraits\\lukas_operator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Lukas",
+        "voiceId": "cv_47581fb6f39f0a11"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, warm sunlit minimalist Berlin specialty coffee shop daylight, natural authentic skin texture and subtle handheld breath, subject tightly center-framed for 1:1 square crop safety, zero AI gloss, zero neon, zero watermark, no logos. @Lukas leans slightly forward across the pale oak cafe table beside his iced coffee with a skeptical frown, gesturing lightly with one hand as he voices real operator skepticism. @Lukas begins speaking immediately at frame zero in one brisk, grounded, skeptical breath with ZERO pauses: \"Come on. You run Playwright or Selenium on YouTube Studio and half your channels get flagged in a week.\" Right as he finishes, he shakes his head slightly with a knowing skeptical expression. Audio design: crisp natural lip-synced English conversational voice acting and very faint quiet daytime cafe room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "cb04_jonas_no_cdp",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Jonas",
+    "line": "That's why I don't touch Playwright. No Selenium. No Chrome debugger ports.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-cafe-1x1\\portraits\\jonas_operator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Jonas",
+        "voiceId": "cv_aa62f26fcc3e46ab"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, warm sunlit minimalist Berlin specialty coffee shop daylight, natural authentic skin texture and subtle handheld breath, subject tightly center-framed for 1:1 square crop safety, zero AI gloss, zero neon, zero watermark, no logos. @Jonas sits calmly across the pale warm oak cafe table beside his white espresso cup with quiet matter-of-fact clarity and an understated subtle smile. @Jonas begins speaking immediately at frame zero in one crisp, measured, completely unbothered conversational breath with ZERO pauses: \"That's why I don't touch Playwright. No Selenium. No Chrome debugger ports.\" Right as he finishes, he gestures calmly down toward the laptop on the table. Audio design: crisp natural lip-synced English conversational voice acting and very faint quiet daytime cafe room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "cb05_laptop_handsfree",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous unbroken 50mm tactile cinema close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO WATERMARK. Tightly center-framed for 1:1 square crop on a pale warm oak cafe table in soft Berlin morning daylight beside a small white ceramic espresso cup on a saucer. A sleek unbranded matte silver laptop sits open facing squarely toward the camera with a clean wireless mouse resting untouched beside it \u2014 NO hands anywhere near the keyboard, trackpad, or mouse. On the crisp matte dark screen, a minimalist dark video upload progress dialog smoothly progresses from 74 percent to 100 percent while a realistic white mouse pointer glides naturally in a subtle human curve across the window all by itself, landing cleanly on a subtle muted-green checkmark reading 'Upload Complete \u00b7 Private'. Audio design: faint quiet daytime cafe room tone and subtle soft keyboard/ceramic ambience ONLY, no dialogue. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "cb06_jonas_how",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Jonas",
+    "line": "It moves your real desktop mouse like a person. Natural curves, real typing speed. Starts every video Private.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-cafe-1x1\\portraits\\jonas_operator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Jonas",
+        "voiceId": "cv_aa62f26fcc3e46ab"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, warm sunlit minimalist Berlin specialty coffee shop daylight, natural authentic skin texture and subtle handheld breath, subject tightly center-framed for 1:1 square crop safety, zero AI gloss, zero neon, zero watermark, no logos. @Jonas sits relaxed across the sunlit pale oak cafe table in his charcoal overshirt over white tee, explaining calmly in plain simple terms with natural relaxed hand rhythm. @Jonas begins speaking immediately at frame zero in one smooth, clear, completely grounded conversational breath with ZERO pauses: \"It moves your real desktop mouse like a person. Natural curves, real typing speed. Starts every video Private.\" Right as he finishes, he rests his hands calmly on the oak table beside his espresso cup. Audio design: crisp natural lip-synced English conversational voice acting and very faint quiet daytime cafe room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "cb07_lukas_platforms",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Lukas",
+    "line": "Hold on. Does it only do YouTube, or does it handle TikTok and Reels too?",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-cafe-1x1\\portraits\\lukas_operator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Lukas",
+        "voiceId": "cv_47581fb6f39f0a11"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, warm sunlit minimalist Berlin specialty coffee shop daylight, natural authentic skin texture and subtle handheld breath, subject tightly center-framed for 1:1 square crop safety, zero AI gloss, zero neon, zero watermark, no logos. @Lukas sits dead-center at the pale oak cafe table beside his laptop and iced coffee; his skepticism visibly melts into genuine focused interest as he leans forward attentively. @Lukas begins speaking immediately at frame zero in one crisp, genuinely curious conversational breath with ZERO pauses: \"Hold on. Does it only do YouTube, or does it handle TikTok and Reels too?\" Right as he finishes, he holds quiet intense eye contact waiting for Jonas's answer. Audio design: crisp natural lip-synced English conversational voice acting and very faint quiet daytime cafe room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "cb08_jonas_closer",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Jonas",
+    "line": "Six platforms. Runs locally while I sleep. You want the link, or do you like doing it by hand?",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\uploader-cafe-1x1\\portraits\\jonas_operator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Jonas",
+        "voiceId": "cv_aa62f26fcc3e46ab"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, warm sunlit minimalist Berlin specialty coffee shop daylight, natural authentic skin texture and subtle handheld breath, subject tightly center-framed for 1:1 square crop safety, zero AI gloss, zero neon, zero watermark, no logos. @Jonas sits calmly across the sunlit pale oak cafe table holding his white ceramic espresso cup with a subtle, confident, dryly amused half-smile. @Jonas begins speaking immediately at frame zero in one smooth, understated, razor-sharp conversational breath with ZERO pauses: \"Six platforms. Runs locally while I sleep. You want the link, or do you like doing it by hand?\" Right as the last word lands, he sets the white ceramic espresso cup neatly down onto its saucer with a gentle crisp porcelain click and holds a quiet relaxed gaze. Audio design: crisp natural lip-synced English conversational voice acting and very faint quiet daytime cafe room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

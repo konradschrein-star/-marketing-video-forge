@@ -3,6 +3,22 @@
   "description": "12 Orthogonal Iconic Ad Archetype Engines for marketing-video-forge. Never reskin one template across campaigns — pick genuinely distinct visual worlds, comedic rhythms, and audio contrasts.",
   "formats": [
     {
+      "id": "grounded-dialogue-commercial",
+      "name": "Grounded 35mm Shot/Reverse-Shot Dialogue Commercial (35-55s)",
+      "proven_reference": "A24 / Ramp / Silicon Valley natural 2-person operator conversation in a real sunlit cafe or studio",
+      "engine": "Omni 1.2 Flash (2 locked natural portraits + 1 tactile product cutaway) + Demucs isolated dry vocals + subtle real room tone (ZERO random music!) + pure white thick-outlined subtitles",
+      "hook_0_2s": "Natural mid-conversation disbelief hook establishing exact product context in under 4 seconds ('Wait. You're running 40 YouTube channels... and you don't even have a VA?').",
+      "structure": [
+        "Act 1 (0-12s): Instant relatable context & real-world pain established through natural back-and-forth human skepticism.",
+        "Act 2 (12-28s): Direct skepticism voiced out loud ('Playwright and Selenium get channels flagged in a week') -> calm technical answer + 1 grounded tactile laptop cutaway.",
+        "Act 3 (28-44s): Plain-English mechanism + scale realization -> sharp, understated dry closing line.",
+        "Act 4 (44-48s): Clean stark obsidian or Gallery White end card (ZERO trailing dots)."
+      ],
+      "audio_vibes": ["dry-dialogue"],
+      "dmca_friendly": true,
+      "anti_cliche_rule": "ZERO weird or unfitting music. ZERO random quirky gimmicks or cartoonish costumes. Real human wardrobe, natural eyelines, 35-55s runtime so every viewer gets 100% of the context."
+    },
+    {
       "id": "tonal-whiplash-jumpscare",
       "name": "Tonal Whiplash & Hyper-Speed Jump Scare",
       "proven_reference": "Schreiner Payment System (Alpine Meadow Bliss + Boccherini -> Sped-Up FINANZAMT)",

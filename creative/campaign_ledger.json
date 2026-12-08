@@ -139,6 +139,7 @@
     {
       "campaign": "uploader-oma-1x1",
       "date": "2026-12-08",
+      "status": "rejected_cringe_random_music",
       "product": "Zero-CDP Human Uploader",
       "formats": [
         "unhinged-confessional-character",
@@ -156,6 +157,27 @@
       "tracks": [
         "boccherini_minuet_classical",
         "rave_hardtechno_headphones"
+      ]
+    },
+    {
+      "campaign": "uploader-cafe-1x1",
+      "date": "2026-12-08",
+      "status": "shipped_gemini_9_6",
+      "product": "Zero-CDP Human Uploader (1:1 Berlin Cafe Dialogue Commercial)",
+      "formats": [
+        "grounded-dialogue-commercial"
+      ],
+      "worlds": [
+        "berlin_daylight_cafe"
+      ],
+      "characters": [
+        "lukas_jonas_operators"
+      ],
+      "twists": [
+        "hands_free_laptop_proof_cutaway"
+      ],
+      "tracks": [
+        "dry_dialogue_cafe_roomtone_only"
       ]
     }
   ]
