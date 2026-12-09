@@ -1,0 +1,53 @@
+{
+  "total_duration_s": 44.65,
+  "endcard_start_s": 41.65,
+  "audio_stats": {
+    "lufs": -14.41,
+    "true_peak_dbtp": -2.03,
+    "t0_15ms_peak": 0.0,
+    "m4a": "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\master_work\\v1_master_audio.m4a",
+    "mp3": "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\master_work\\v1_master_audition.mp3"
+  },
+  "acts": [
+    {
+      "id": "v1_01_intro",
+      "act_start": 0.0,
+      "act_end": 8.2,
+      "voice_start": 0.3,
+      "voice_end": 7.58,
+      "transcript": "NB3 Studio is live on TubeAPI. Type 1 prompt, get native 4K in any of 14 aspect ratios."
+    },
+    {
+      "id": "v1_02_edit",
+      "act_start": 8.2,
+      "act_end": 17.0,
+      "voice_start": 8.48,
+      "voice_end": 16.6,
+      "transcript": "Need to change the mood? Edit with up to 14 reference images. Shift lighting, sky, or scene details without starting over."
+    },
+    {
+      "id": "v1_03_layers",
+      "act_start": 17.0,
+      "act_end": 23.2,
+      "voice_start": 17.32,
+      "voice_end": 22.54,
+      "transcript": "Then, one click splits your flat image into four real, transparent PNG depth layers."
+    },
+    {
+      "id": "v1_04_ww2_demo",
+      "act_start": 23.2,
+      "act_end": 33.2,
+      "voice_start": 23.75,
+      "voice_end": 32.19,
+      "transcript": "June 6, 1944 Before dawn broke over Normandy, a single still frame became a living 3D documentary scene."
+    },
+    {
+      "id": "v1_05_closer",
+      "act_start": 33.2,
+      "act_end": 41.65,
+      "voice_start": 33.55,
+      "voice_end": 41.28,
+      "transcript": "Built for YouTube creators, 3 tenths of a cent per image on Pro. NB3 Studio, live now at TubeAPI.io."
+    }
+  ]
+}

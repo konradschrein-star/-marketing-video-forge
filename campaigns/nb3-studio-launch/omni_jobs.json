@@ -1,0 +1,146 @@
+[
+  {
+    "name": "d01_sam_3am",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Sam",
+    "line": "Maya, it's three in the morning. I've spent six hours cutting soldiers out in Photoshop just to get four parallax layers.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\portraits\\sam_editor.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Sam",
+        "voiceId": "cv_4937c87b2d0d4a0d628091f1"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/1.4 cinema lens, Kodak Vision3 500T natural film grain, warm late-night tungsten desk lamp lighting in a walnut acoustic-slat post-production editing suite, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero neon, zero watermark, no logos. @Sam sits exhausted at the dark late-night editing desk beside his dark ceramic mug and aluminum keyboard, looking off-camera right toward Maya with genuine 3 AM fatigue and exasperation. @Sam begins speaking immediately at frame zero in one tired, natural conversational breath with ZERO pauses: \"Maya, it's three in the morning. I've spent six hours cutting soldiers out in Photoshop just to get four parallax layers.\" Right as he finishes, he exhales softly and rubs the bridge of his nose in fatigue. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "d02_maya_switched",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Maya",
+    "line": "You're still masking stills by hand? We switched the whole history channel to NB 3 Studio on Tuesday.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\portraits\\maya_producer.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Maya",
+        "voiceId": "kore"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/1.4 cinema lens, Kodak Vision3 500T natural film grain, warm late-night tungsten desk lamp lighting in a walnut acoustic-slat post-production editing suite, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero neon, zero watermark, no logos. @Maya leans comfortably against the walnut editing counter holding her matte off-white ceramic coffee mug, looking off-camera left toward Sam with calm, amused disbelief. @Maya begins speaking immediately at frame zero in a relaxed, sharp, matter-of-fact tone with ZERO pauses: \"You're still masking stills by hand? We switched the whole history channel to NB 3 Studio on Tuesday.\" Right as she finishes, she takes a calm small sip from her coffee mug. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "d03_sam_skeptic",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Sam",
+    "line": "Come on. Image generators hand you one flat JPEG. The second you zoom in on YouTube it looks like a cheap slideshow.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\portraits\\sam_editor.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Sam",
+        "voiceId": "cv_4937c87b2d0d4a0d628091f1"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/1.4 cinema lens, Kodak Vision3 500T natural film grain, warm late-night tungsten desk lamp lighting in a walnut acoustic-slat post-production editing suite, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero neon, zero watermark, no logos. @Sam sits at the dark late-night editing desk looking off-camera right at Maya with skeptical eyebrows raised, gesturing lightly with one hand as he pushes back. @Sam begins speaking immediately at frame zero in one brisk, skeptical conversational breath with ZERO pauses: \"Come on. Image generators hand you one flat JPEG. The second you zoom in on YouTube it looks like a cheap slideshow.\" Right as he finishes, he shakes his head slightly waiting for her answer. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "d04_maya_layers",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Maya",
+    "line": "Not anymore. Native 4K, fourteen ratios, edit with fourteen references, and one click splits it into four transparent PNG layers.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\portraits\\maya_producer.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Maya",
+        "voiceId": "kore"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/1.4 cinema lens, Kodak Vision3 500T natural film grain, warm late-night tungsten desk lamp lighting in a walnut acoustic-slat post-production editing suite, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero neon, zero watermark, no logos. @Maya stands relaxed in the walnut-slat studio holding her warm mug in one hand and ticking points lightly with her other hand as she looks off-camera left toward Sam. @Maya begins speaking immediately at frame zero in a crisp, calm, confident tone with ZERO pauses: \"Not anymore. Native 4K, fourteen ratios, edit with fourteen references, and one click splits it into four transparent PNG layers.\" Right as she finishes, she nods calmly toward the studio monitor beside Sam. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "d05_sam_floored",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Sam",
+    "line": "Wait. Those edges are already cut out? How much are we burning per episode?",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\portraits\\sam_editor.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Sam",
+        "voiceId": "cv_4937c87b2d0d4a0d628091f1"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/1.4 cinema lens, Kodak Vision3 500T natural film grain, warm late-night tungsten desk lamp lighting in a walnut acoustic-slat post-production editing suite, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero neon, zero watermark, no logos. @Sam leans toward the dark monitor edge on the left with wide-eyed genuine surprise, then turns his gaze off-camera right to Maya completely stunned. @Sam begins speaking immediately at frame zero in a quiet, genuinely impressed tone with ZERO pauses: \"Wait. Those edges are already cut out? How much are we burning per episode?\" Right as he finishes, he stares across the desk waiting for the price. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "d06_maya_closer",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Maya",
+    "line": "Three tenths of a cent an image on TubeAPI. Go home, Sam. The Normandy intro is already rendered.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\portraits\\maya_producer.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Maya",
+        "voiceId": "kore"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/1.4 cinema lens, Kodak Vision3 500T natural film grain, warm late-night tungsten desk lamp lighting in a walnut acoustic-slat post-production editing suite, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero neon, zero watermark, no logos. @Maya holds her matte off-white coffee mug with a dry, knowing, effortless half-smile looking off-camera left at Sam. @Maya begins speaking immediately at frame zero in a calm, deadpan, warm closing tone with ZERO pauses: \"Three tenths of a cent an image on TubeAPI. Go home, Sam. The Normandy intro is already rendered.\" Right as she finishes, she raises her coffee mug slightly in a relaxed dry salute. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "m01_arthur_opener",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Arthur",
+    "line": "Every image generator on the internet hands you a flat wall. One sheet of pixels. Dead on arrival.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\portraits\\arthur_curator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Arthur",
+        "voiceId": "cv_f7a8e6ce9e7fb6c9b464c6cf"
+      }
+    ],
+    "prompt": "Continuous unbroken symmetrical 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, quiet sunlit minimalist European architectural art gallery with pale travertine limestone walls and natural museum skylight, symmetrical Wes Anderson / A24 poise, authentic skin texture, zero AI gloss, zero watermark, no logos. @Arthur stands perfectly poised and dead-center inside the quiet sunlit travertine European art gallery with the out-of-focus framed painting behind his shoulder, gazing calmly straight into the lens with refined deadpan British gravitas. @Arthur begins speaking immediately at frame zero in a smooth, measured, stoic voice with ZERO pauses: \"Every image generator on the internet hands you a flat wall. One sheet of pixels. Dead on arrival.\" Right as he finishes, he lifts one eyebrow slightly in quiet understated disdain. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "m02_arthur_closer",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Arthur",
+    "line": "Flat images belong in a museum. Not on your timeline. NB 3 Studio, live on TubeAPI.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\portraits\\arthur_curator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Arthur",
+        "voiceId": "cv_f7a8e6ce9e7fb6c9b464c6cf"
+      }
+    ],
+    "prompt": "Continuous unbroken symmetrical 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm cinema lens, Kodak Vision3 250D natural film grain, quiet sunlit minimalist European architectural art gallery with pale travertine limestone walls and natural museum skylight, symmetrical Wes Anderson / A24 poise, authentic skin texture, zero AI gloss, zero watermark, no logos. @Arthur stands poised and dead-center inside the quiet sunlit travertine art gallery, adjusting the bridge of his tortoiseshell glasses once with refined understatement as he looks straight into the lens. @Arthur begins speaking immediately at frame zero in a dry, deadpan, authoritative British voice with ZERO pauses: \"Flat images belong in a museum. Not on your timeline. NB 3 Studio, live on TubeAPI.\" Right as he finishes, he gives a barely perceptible dry knowing nod. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

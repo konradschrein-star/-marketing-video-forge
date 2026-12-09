@@ -201,6 +201,40 @@
         "tubeapi_music_doc_tension_mus_7cc51dea",
         "tubeapi_music_tech_launch_mus_050743b1"
       ]
+    },
+    {
+      "campaign": "nb3-studio-launch",
+      "date": "2026-12-09",
+      "status": "shipped_3pack_verified",
+      "product": "TubeAPI NB 3 Studio (image-3: Native 4K, 14 Aspect Ratios, 14-Ref Editing, 4-Layer RGBA PNG Split)",
+      "formats": [
+        "threejs-studio-25d-launch-film",
+        "grounded-3am-editsuite-drama",
+        "deadpan-curator-museum-three-worlds"
+      ],
+      "worlds": [
+        "tubeapi_nb3_studio_ww2_normandy_25d",
+        "dark_walnut_3am_edit_suite",
+        "sunlit_travertine_art_gallery",
+        "ancient_rome_21x9_3d",
+        "1970s_rainy_noir_midnight_bridge_3d"
+      ],
+      "characters": [
+        "sam_tired_motion_designer",
+        "maya_calm_doc_producer",
+        "arthur_british_museum_curator",
+        "tubeapi_live_voice_vx_en_oliver"
+      ],
+      "twists": [
+        "real_4_layer_rgba_threejs_explosion_from_one_nb3_image",
+        "flat_images_belong_in_a_museum_three_worlds_dive"
+      ],
+      "tracks": [
+        "tubeapi_music_nb3_launch_groove",
+        "tubeapi_music_nb3_ww2_strings",
+        "tubeapi_music_nb3_museum_piano_orchestra",
+        "dry_dialogue_editsuite_roomtone_only"
+      ]
     }
   ]
 }

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Video 3 — Three Worlds 3D Parallax Showcase</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden; background: #08090A;
+      font-family: "Inter", sans-serif; text-rendering: geometricPrecision;
+    }
+    #stage { position: relative; width: 1920px; height: 1080px; background: #08090A; overflow: hidden; }
+    #gl-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+    .lb { position: absolute; left: 0; right: 0; height: 0px; background: #08090A; z-index: 6; }
+    #lb-top { top: 0; }
+    #lb-bot { bottom: 0; }
+    .hud-top {
+      position: absolute; top: 44px; left: 72px; right: 72px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none;
+    }
+    .pill {
+      font-family: "Geist Mono", monospace; font-size: 14.5px; font-weight: 700;
+      letter-spacing: 0.06em; padding: 9px 16px; border-radius: 8px;
+      background: rgba(8, 9, 10, 0.72); border: 1px solid rgba(195, 208, 222, 0.28);
+      color: #FAFAFA;
+    }
+    .pill.accent { color: #A3B6CB; border-color: rgba(122, 148, 176, 0.45); }
+    .world-caption {
+      position: absolute; bottom: 68px; left: 72px; z-index: 10; pointer-events: none;
+    }
+    .wc-title {
+      font-size: 56px; font-weight: 900; letter-spacing: -0.035em; color: #FFFFFF;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.78);
+    }
+    .wc-sub {
+      margin-top: 8px; font-family: "Geist Mono", monospace; font-size: 16px; font-weight: 600;
+      letter-spacing: 0.06em; color: #CBD5E1; text-shadow: 0 4px 16px rgba(0,0,0,0.85);
+    }
+    #fade-veil { position: absolute; inset: 0; background: #08090A; z-index: 12; opacity: 0; pointer-events: none; }
+    #specs-banner {
+      position: absolute; inset: 0; z-index: 15; background: rgba(8, 9, 10, 0.88);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+    }
+    .sb-kicker { font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.09em; color: #7A94B0; margin-bottom: 20px; }
+    .sb-head { font-size: 92px; font-weight: 900; letter-spacing: -0.04em; color: #FFFFFF; }
+    .sb-row { margin-top: 46px; display: flex; gap: 22px; }
+    .sb-tile {
+      padding: 18px 28px; border-radius: 12px; background: #101318; border: 1.5px solid #26303D; text-align: center;
+    }
+    .sb-num { font-family: "Geist Mono", monospace; font-size: 28px; font-weight: 800; color: #FFFFFF; }
+    .sb-lbl { margin-top: 6px; font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 600; color: #7A94B0; letter-spacing: 0.06em; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl-canvas" width="1920" height="1080"></canvas>
+    <div class="lb" id="lb-top"></div>
+    <div class="lb" id="lb-bot"></div>
+    <div class="hud-top" id="hud-top">
+      <div class="pill" id="hud-left">WORLD 01  ·  16:9</div>
+      <div class="pill accent" id="hud-right">NB 3  ·  4 REAL RGBA LAYERS</div>
+    </div>
+    <div class="world-caption" id="wc">
+      <div class="wc-title" id="wc-title">Normandy Dusk</div>
+      <div class="wc-sub" id="wc-sub">SPLIT FROM ONE NB 3 IMAGE</div>
+    </div>
+    <div id="fade-veil"></div>
+    <div id="specs-banner">
+      <div class="sb-kicker">ONE PROMPT  ·  ANY WORLD</div>
+      <div class="sb-head">NB 3 STUDIO</div>
+      <div class="sb-row">
+        <div class="sb-tile"><div class="sb-num">14</div><div class="sb-lbl">ASPECT RATIOS</div></div>
+        <div class="sb-tile"><div class="sb-num">4K</div><div class="sb-lbl">NATIVE QUALITY</div></div>
+        <div class="sb-tile"><div class="sb-num">14</div><div class="sb-lbl">REF IMAGE EDIT</div></div>
+        <div class="sb-tile"><div class="sb-num">$0.0035</div><div class="sb-lbl">PER IMAGE PRO</div></div>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import * as THREE from "/vendor/three/build/three.module.js";
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+    const easeInOut = (x) => { const c = clamp(x); return c < 0.5 ? 4*c*c*c : 1 - Math.pow(-2*c+2, 3)/2; };
+
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl-canvas"), antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(1920, 1080, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearColor(0x08090a, 1);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 100);
+    const grid = new THREE.GridHelper(28, 30, 0x263445, 0x151920);
+    grid.position.set(0, -2.5, 0);
+    grid.material.transparent = true;
+    grid.material.opacity = 0;
+    scene.add(grid);
+
+    const loader = new THREE.TextureLoader();
+    const loadTex = (u) => new Promise((res, rej) => loader.load(u, (tx) => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; res(tx); }, undefined, rej));
+
+    const worldSpecs = [
+      { id: "ww2", w: 6.4, h: 3.6, dir: "/nb3_assets/ww2_layers" },
+      { id: "rome", w: 7.4, h: 3.17, dir: "/nb3_assets/rome_layers" }, // Native 21:9!
+      { id: "noir", w: 6.4, h: 3.6, dir: "/nb3_assets/noir_layers" },
+    ];
+
+    const groups = [];
+    for (const ws of worldSpecs) {
+      const grp = new THREE.Group();
+      const texs = await Promise.all([0,1,2,3].map((i) => loadTex(`${ws.dir}/layer_0${i}.png`)));
+      const meshes = [], lines = [];
+      for (let i = 0; i < 4; i++) {
+        const geo = new THREE.PlaneGeometry(ws.w, ws.h);
+        const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: texs[i], transparent: true, alphaTest: 0.015, depthWrite: i === 0, side: THREE.DoubleSide }));
+        mesh.renderOrder = i + 1;
+        grp.add(mesh);
+        meshes.push(mesh);
+        const lm = new THREE.LineBasicMaterial({ color: i === 3 ? 0xc3d0de : 0x7a94b0, transparent: true, opacity: 0 });
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), lm));
+        lines.push(lm);
+      }
+      grp.visible = false;
+      scene.add(grp);
+      groups.push({ grp, meshes, lines, ws });
+    }
+    await document.fonts.ready;
+
+    const lbTop = document.getElementById("lb-top");
+    const lbBot = document.getElementById("lb-bot");
+    const hudTop = document.getElementById("hud-top");
+    const hudLeft = document.getElementById("hud-left");
+    const hudRight = document.getElementById("hud-right");
+    const wc = document.getElementById("wc");
+    const wcTitle = document.getElementById("wc-title");
+    const wcSub = document.getElementById("wc-sub");
+    const fadeVeil = document.getElementById("fade-veil");
+    const specsBanner = document.getElementById("specs-banner");
+
+    // Timeline (total 26.20s):
+    //   0.00 ->  3.60 : Gallery frame explodes into 4 WWII 3D isometric layers ("Watch what happens when an image actually has depth")
+    //   3.60 -> 10.60 : WORLD 01 — Normandy at storm-lit dusk (16:9 2.5D flight + Spitfires banking)
+    //  10.60 -> 18.20 : WORLD 02 — Ancient Rome in 21:9 ultra-wide (2.0s isometric split -> 5.6s 21:9 cinema flight past centurion!)
+    //  18.20 -> 24.00 : WORLD 03 — 1970s Rainy Noir Bridge (16:9 2.5D flight past trench-coat detective & wrought-iron railing!)
+    //  24.00 -> 26.20 : Quick architectural NB 3 Studio spec bridge back into Arthur's museum closer!
+    window.__setTime = (t) => {
+      groups.forEach((g) => { g.grp.visible = false; });
+      grid.material.opacity = 0;
+      lbTop.style.height = "0px";
+      lbBot.style.height = "0px";
+      hudTop.style.opacity = "1";
+      wc.style.opacity = "1";
+      specsBanner.style.opacity = "0";
+      fadeVeil.style.opacity = "0";
+
+      // Brief clean dark crossfade ticks at world boundaries (10.60 & 18.20)
+      const nearCut1 = Math.abs(t - 10.60);
+      const nearCut2 = Math.abs(t - 18.20);
+      if (nearCut1 < 0.22) fadeVeil.style.opacity = String(1 - nearCut1 / 0.22);
+      if (nearCut2 < 0.22) fadeVeil.style.opacity = String(1 - nearCut2 / 0.22);
+
+      if (t < 10.60) {
+        const g = groups[0];
+        g.grp.visible = true;
+        hudLeft.textContent = "WORLD 01  ·  16:9 NATIVE 4K";
+        hudRight.textContent = "4 REAL TRANSPARENT PNG LAYERS";
+        wcTitle.textContent = "Normandy at Dusk";
+        wcSub.textContent = t < 3.60 ? "EXPLODING INTO 3D DEPTH LAYERS" : "LIVING 2.5D PARALLAX  ·  ONE NB 3 IMAGE";
+
+        if (t < 3.60) {
+          const u = easeInOut(t / 2.20);
+          camera.position.set(lerp(0, 4.95, u), lerp(0, 1.15, u), lerp(5.4, 6.3, u));
+          camera.lookAt(0, -0.05, 0);
+          const zs = [-1.6, -0.53, 0.53, 1.6];
+          for (let i = 0; i < 4; i++) {
+            g.meshes[i].position.set(i === 2 ? u * 0.20 : 0, 0, zs[i] * u);
+            g.meshes[i].scale.set(1, 1, 1);
+            g.meshes[i].rotation.set(0, 0, 0);
+            g.lines[i].opacity = u * 0.58;
+          }
+          grid.material.opacity = u * 0.30;
+        } else {
+          const uSw = easeInOut((t - 3.60) / 1.45);
+          const uFly = easeInOut((t - 4.40) / 6.20);
+          const cx = lerp(4.95, -0.32 + uFly * 0.64, uSw);
+          const cy = lerp(1.15, 0.08 - uFly * 0.14, uSw);
+          const cz = lerp(6.30, 5.15 - uFly * 0.85, uSw);
+          camera.position.set(cx, cy, cz);
+          camera.lookAt(0, -0.02, 0);
+          const zIso = [-1.6, -0.53, 0.53, 1.6];
+          const zDoc = [-1.75, -0.58, 0.42, 1.28];
+          for (let i = 0; i < 4; i++) {
+            const ps = 1.26 * ((5.15 - zDoc[i]) / 5.15);
+            g.meshes[i].position.set(i === 2 ? lerp(0.20, -0.18 + uFly * 0.68, uSw) : 0, i === 2 ? uFly * 0.14 * uSw : 0, lerp(zIso[i], zDoc[i], uSw));
+            g.meshes[i].scale.set(lerp(1, ps, uSw), lerp(1, ps, uSw), 1);
+            g.meshes[i].rotation.set(0, 0, i === 2 ? -0.03 * uFly * uSw : 0);
+            g.lines[i].opacity = (1 - uSw) * 0.58;
+          }
+          grid.material.opacity = (1 - uSw) * 0.30;
+          const lbh = Math.round(54 * uSw);
+          lbTop.style.height = `${lbh}px`;
+          lbBot.style.height = `${lbh}px`;
+        }
+      } else if (t < 18.20) {
+        // WORLD 02 — ANCIENT ROME 21:9 ULTRA-WIDE!
+        const g = groups[1];
+        g.grp.visible = true;
+        const lt = t - 10.60; // 0 -> 7.60
+        hudLeft.textContent = "WORLD 02  ·  21:9 ULTRA-WIDE";
+        hudRight.textContent = "4 REAL TRANSPARENT PNG LAYERS";
+        wcTitle.textContent = "Ancient Rome";
+        wcSub.textContent = "NATIVE 21:9 CINEMASCOPE  ·  4 DEPTH PLANES";
+
+        if (lt < 2.20) {
+          const u = easeInOut(lt / 2.00);
+          camera.position.set(lerp(-4.6, -4.1, u), lerp(0.85, 0.65, u), lerp(6.8, 6.2, u));
+          camera.lookAt(0, 0, 0);
+          const zs = [-1.5, -0.5, 0.5, 1.5];
+          for (let i = 0; i < 4; i++) {
+            g.meshes[i].position.set(0, 0, zs[i] * (0.35 + 0.65 * u));
+            g.meshes[i].scale.set(1, 1, 1);
+            g.lines[i].opacity = 0.52;
+          }
+          grid.material.opacity = 0.28;
+        } else {
+          const uSw = easeInOut((lt - 2.20) / 1.35);
+          const uFly = easeInOut((lt - 2.80) / 4.80);
+          // True 21:9 cinemascope framing bars (128px top/bottom on 1080p!)
+          const lbh = Math.round(126 * uSw);
+          lbTop.style.height = `${lbh}px`;
+          lbBot.style.height = `${lbh}px`;
+          camera.position.set(lerp(-4.1, 0.42 - uFly * 0.78, uSw), lerp(0.65, 0.04 - uFly * 0.06, uSw), lerp(6.2, 5.20 - uFly * 0.88, uSw));
+          camera.lookAt(lerp(0, -0.10, uSw), 0, 0);
+          const zIso = [-1.5, -0.5, 0.5, 1.5];
+          const zDoc = [-1.65, -0.55, 0.45, 1.30];
+          for (let i = 0; i < 4; i++) {
+            const ps = 1.24 * ((5.20 - zDoc[i]) / 5.20);
+            g.meshes[i].position.set(0, 0, lerp(zIso[i], zDoc[i], uSw));
+            g.meshes[i].scale.set(lerp(1, ps, uSw), lerp(1, ps, uSw), 1);
+            g.lines[i].opacity = (1 - uSw) * 0.52;
+          }
+          grid.material.opacity = (1 - uSw) * 0.28;
+        }
+      } else {
+        // WORLD 03 — 1970s RAINY NOIR BRIDGE + SPECS BRIDGE!
+        const g = groups[2];
+        g.grp.visible = true;
+        const lt = t - 18.20; // 0 -> 8.00
+        hudLeft.textContent = "WORLD 03  ·  1970s TRUE-CRIME NOIR";
+        hudRight.textContent = "14-REF EDITING  ·  4 RGBA LAYERS";
+        wcTitle.textContent = "Midnight Bridge";
+        wcSub.textContent = "TRUE-CRIME 2.5D PARALLAX  ·  ONE NB 3 PROMPT";
+        lbTop.style.height = "54px";
+        lbBot.style.height = "54px";
+
+        const uFly = easeInOut(lt / 7.50);
+        camera.position.set(-0.36 + uFly * 0.72, 0.06 - uFly * 0.12, 5.15 - uFly * 0.92);
+        camera.lookAt(0.05, -0.04, 0);
+        const zDoc = [-1.75, -0.58, 0.42, 1.28];
+        for (let i = 0; i < 4; i++) {
+          const ps = 1.26 * ((5.15 - zDoc[i]) / 5.15);
+          g.meshes[i].position.set(0, 0, zDoc[i]);
+          g.meshes[i].scale.set(ps, ps, 1);
+          g.lines[i].opacity = 0;
+        }
+
+        if (t >= 23.60) {
+          const sbIn = easeOut((t - 23.60) / 0.45);
+          specsBanner.style.opacity = String(sbIn);
+          hudTop.style.opacity = String(1 - sbIn);
+          wc.style.opacity = String(1 - sbIn);
+        }
+      }
+
+      renderer.render(scene, camera);
+    };
+    window.__setTime(0);
+    window.__READY = true;
+  </script>
+</body>
+</html>

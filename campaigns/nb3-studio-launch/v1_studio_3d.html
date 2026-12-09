@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI NB 3 Studio — Three.js 2.5D Launch Film</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg-light: #FCFCFC;
+      --bg-dark: #08090A;
+      --ink-dark: #0A0A0B;
+      --ink-light: #FAFAFA;
+      --sub-light: #636973;
+      --sub-dark: #9CA3AF;
+      --slate-dark: #22303F;
+      --slate-mid: #4F6782;
+      --slate-light: #7A94B0;
+      --slate-pale: #C3D0DE;
+      --slate-tint: #EEF2F6;
+      --border-light: #E2E5EC;
+      --border-dark: #1E232B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      background: var(--bg-dark);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+    /* ---- THREE.JS FULL-BLEED WEBGL CANVAS (Acts 3, 4, 5) ---- */
+    #gl-wrap {
+      position: absolute; inset: 0; width: 1920px; height: 1080px;
+      background: var(--bg-dark); opacity: 0; z-index: 2;
+    }
+    #gl-canvas { width: 1920px; height: 1080px; display: block; }
+
+    /* ---- STUDIO UI LAYER (Acts 1 & 2 on Gallery White #FCFCFC) ---- */
+    #studio-layer {
+      position: absolute; inset: 0; width: 1920px; height: 1080px;
+      background: var(--bg-light); z-index: 5;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 44px 80px;
+    }
+    .studio-top-bar {
+      position: absolute; top: 34px; left: 80px; right: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand-left { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 9px; background: var(--slate-dark);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-title { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink-dark); }
+    .brand-pills { display: flex; align-items: center; gap: 10px; }
+    .chip {
+      font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700;
+      padding: 7px 14px; border-radius: 8px; border: 1.5px solid var(--border-light);
+      color: var(--sub-light); background: #FFFFFF; letter-spacing: 0.03em;
+    }
+    .chip.active {
+      background: var(--slate-tint); border-color: var(--slate-pale); color: var(--slate-dark);
+    }
+
+    .studio-card {
+      width: 1480px; background: #FFFFFF; border: 1.5px solid var(--border-light);
+      border-radius: 18px; box-shadow: 0 24px 60px rgba(10, 10, 11, 0.06);
+      overflow: hidden; display: flex; flex-direction: column; margin-top: 26px;
+    }
+    .viewport-box {
+      position: relative; width: 1480px; height: 730px;
+      background: #F4F5F8; overflow: hidden;
+    }
+    .vp-placeholder {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+    }
+    .vp-grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(34,48,63,0.045) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(34,48,63,0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .vp-status-text {
+      position: relative; font-family: "Geist Mono", monospace; font-size: 16px;
+      font-weight: 600; color: var(--slate-mid); letter-spacing: 0.06em;
+    }
+    .vp-progress-track {
+      position: absolute; top: 0; left: 0; right: 0; height: 4px; background: transparent; z-index: 9;
+    }
+    .vp-progress-fill {
+      height: 100%; width: 0%; background: var(--slate-mid);
+    }
+    .vp-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0;
+    }
+    #img-edited-wrap {
+      position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 100% 0 0); z-index: 4;
+    }
+    #img-edited-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #wipe-line {
+      position: absolute; top: 0; bottom: 0; width: 3px; background: #FFFFFF;
+      box-shadow: 0 0 22px rgba(79, 103, 130, 0.9), 0 0 6px #FFFFFF;
+      left: 0%; opacity: 0; z-index: 6;
+    }
+    #wipe-badge {
+      position: absolute; top: 24px; right: 24px; z-index: 7;
+      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.05em; padding: 8px 14px; border-radius: 8px;
+      background: rgba(8, 9, 10, 0.78); color: #FAFAFA; border: 1px solid rgba(255,255,255,0.16);
+      opacity: 0;
+    }
+
+    .composer-bar {
+      height: 112px; padding: 0 28px; background: #FFFFFF;
+      border-top: 1.5px solid var(--border-light);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .prompt-input-wrap {
+      flex: 1; display: flex; align-items: center; gap: 14px;
+      background: #F8F9FB; border: 1.5px solid var(--border-light);
+      border-radius: 12px; height: 64px; padding: 0 22px;
+    }
+    .mode-pill {
+      font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 700;
+      padding: 5px 10px; border-radius: 6px; background: var(--slate-tint);
+      color: var(--slate-dark); letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    .prompt-text {
+      font-size: 25px; font-weight: 700; color: var(--ink-dark); white-space: nowrap; overflow: hidden; letter-spacing: -0.015em;
+    }
+    .caret {
+      display: inline-block; width: 2.5px; height: 22px; background: var(--slate-mid);
+      margin-left: 2px; vertical-align: middle;
+    }
+    .action-btn {
+      height: 60px; padding: 0 30px; border-radius: 12px; border: none;
+      background: var(--slate-dark); color: #FFFFFF;
+      font-size: 18px; font-weight: 700; letter-spacing: -0.01em;
+      display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .action-btn.secondary {
+      background: var(--slate-tint); color: var(--slate-dark);
+      border: 1.5px solid var(--slate-pale);
+    }
+
+    .studio-footer-bar {
+      position: absolute; bottom: 26px; left: 80px; right: 80px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700;
+      color: var(--sub-light); letter-spacing: 0.04em;
+    }
+    .studio-footer-bar strong { color: var(--slate-dark); }
+
+    /* Custom smooth cursor */
+    #cursor {
+      position: absolute; left: 0; top: 0; width: 32px; height: 32px; z-index: 20;
+      pointer-events: none; opacity: 0; will-change: transform;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28));
+    }
+
+    /* ---- 3D HUD OVERLAYS (Acts 3 & 4) ---- */
+    #hud-3d {
+      position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: 0;
+    }
+    .hud-top {
+      position: absolute; top: 44px; left: 72px; right: 72px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .hud-tag {
+      font-family: "Geist Mono", monospace; font-size: 15px; font-weight: 700;
+      letter-spacing: 0.06em; color: var(--slate-light);
+      padding: 9px 16px; border-radius: 8px;
+      background: rgba(8, 9, 10, 0.72); border: 1px solid rgba(122, 148, 176, 0.35);
+    }
+    .hud-title-3d {
+      position: absolute; bottom: 68px; left: 72px;
+      font-size: 52px; font-weight: 800; letter-spacing: -0.03em; color: #FAFAFA;
+      text-shadow: 0 6px 24px rgba(0,0,0,0.65);
+    }
+    .hud-sub-3d {
+      margin-top: 8px; font-family: "Geist Mono", monospace; font-size: 17px;
+      font-weight: 600; color: var(--slate-pale); letter-spacing: 0.05em;
+    }
+    .layer-legend-row {
+      position: absolute; top: 108px; left: 72px;
+      display: flex; gap: 12px; opacity: 0;
+    }
+    .layer-chip {
+      padding: 8px 15px; border-radius: 7px;
+      background: rgba(8, 9, 10, 0.84); border: 1px solid rgba(122, 148, 176, 0.48);
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      color: #FAFAFA; letter-spacing: 0.05em; white-space: nowrap;
+    }
+    .layer-chip span { color: var(--slate-light); margin-right: 8px; }
+
+    /* Cinema letterbox for Act 4 WWII 2.5D Documentary Flight */
+    .letterbox {
+      position: absolute; left: 0; right: 0; height: 64px; background: #08090A;
+      z-index: 9; opacity: 0;
+    }
+    #lb-top { top: 0; }
+    #lb-bot { bottom: 0; }
+    #doc-overlay {
+      position: absolute; inset: 0; z-index: 11; pointer-events: none; opacity: 0;
+    }
+    .doc-badge {
+      position: absolute; top: 92px; left: 72px;
+      font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700;
+      letter-spacing: 0.07em; color: #FAFAFA;
+      padding: 8px 16px; border-radius: 8px;
+      background: rgba(8, 9, 10, 0.68); border: 1px solid rgba(195, 208, 222, 0.30);
+    }
+    .doc-caption {
+      position: absolute; bottom: 96px; left: 72px;
+    }
+    .doc-date {
+      font-size: 64px; font-weight: 900; letter-spacing: -0.035em; color: #FFFFFF;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.72);
+    }
+    .doc-sub {
+      margin-top: 8px; font-family: "Geist Mono", monospace; font-size: 17px;
+      font-weight: 600; letter-spacing: 0.06em; color: #E2E8F0;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    /* ---- ACT 5: SPECS + END CARD (Obsidian #08090A) ---- */
+    #finale-layer {
+      position: absolute; inset: 0; z-index: 15; pointer-events: none;
+      background: rgba(8, 9, 10, 0.0); opacity: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    #specs-card {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; opacity: 0;
+    }
+    .specs-kicker {
+      font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 700;
+      letter-spacing: 0.09em; color: var(--slate-light); margin-bottom: 22px;
+    }
+    .price-hero {
+      font-size: 156px; font-weight: 900; letter-spacing: -0.045em; color: #FFFFFF;
+      font-variant-numeric: tabular-nums; line-height: 1.0;
+    }
+    .price-sub {
+      margin-top: 16px; font-size: 32px; font-weight: 500; color: #CFD6DF;
+      letter-spacing: -0.01em;
+    }
+    .specs-row {
+      margin-top: 64px; display: flex; gap: 22px;
+    }
+    .spec-box {
+      padding: 18px 30px; border-radius: 12px; background: rgba(18, 22, 28, 0.92);
+      border: 1.5px solid #262E3A; text-align: center;
+    }
+    .spec-num {
+      font-family: "Geist Mono", monospace; font-size: 26px; font-weight: 800; color: #FFFFFF;
+    }
+    .spec-lbl {
+      margin-top: 6px; font-family: "Geist Mono", monospace; font-size: 13px;
+      font-weight: 600; color: var(--slate-light); letter-spacing: 0.06em;
+    }
+
+    #endcard {
+      position: absolute; inset: 0; background: #08090A; opacity: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .ec-rule {
+      position: absolute; left: 160px; right: 160px; height: 2px; background: var(--border-dark);
+    }
+    .ec-rule.top { top: 124px; }
+    .ec-rule.bot { bottom: 124px; }
+    .ec-kicker {
+      font-family: "Geist Mono", monospace; font-size: 22px; font-weight: 700;
+      letter-spacing: 0.09em; color: var(--slate-light); margin-bottom: 26px;
+    }
+    .ec-title {
+      font-size: 134px; font-weight: 900; letter-spacing: -0.045em; color: #FFFFFF; line-height: 1.0;
+    }
+    .ec-sub {
+      margin-top: 26px; font-size: 30px; font-weight: 500; color: #CFD6DF;
+    }
+    .ec-cta {
+      margin-top: 52px; padding: 24px 92px; border-radius: 14px; background: #FFFFFF;
+      color: #08090A; font-size: 46px; font-weight: 800; letter-spacing: -0.02em;
+      box-shadow: 0 0 48px rgba(122, 148, 176, 0.34), 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .ec-foot {
+      margin-top: 32px; font-family: "Geist Mono", monospace; font-size: 21px;
+      font-weight: 600; color: var(--sub-dark); letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- REAL THREE.JS WEBGL 3D LAYER ENGINE -->
+    <div id="gl-wrap"><canvas id="gl-canvas" width="1920" height="1080"></canvas></div>
+
+    <!-- ACTS 1 & 2: CLEAN GALLERY-WHITE TUBEAPI NB 3 STUDIO -->
+    <div id="studio-layer">
+      <div class="studio-top-bar">
+        <div class="brand-left">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="brand-title">NB 3 Studio</span>
+        </div>
+        <div class="brand-pills">
+          <span class="chip active" id="chip-ratio">16:9</span>
+          <span class="chip" id="chip-ratios-all">14 ASPECT RATIOS</span>
+          <span class="chip active" id="chip-res">NATIVE 4K</span>
+          <span class="chip" id="chip-refs">14-REF EDIT</span>
+        </div>
+      </div>
+
+      <div class="studio-card">
+        <div class="viewport-box">
+          <div class="vp-progress-track"><div class="vp-progress-fill" id="vp-prog"></div></div>
+          <div class="vp-placeholder" id="vp-empty">
+            <div class="vp-grid-bg"></div>
+            <div class="vp-status-text" id="vp-status">READY  ·  MODEL IMAGE-3</div>
+          </div>
+          <img id="img-base" class="vp-img" src="/nb3_assets/ww2_base.png" alt="" />
+          <div id="img-edited-wrap">
+            <img id="img-edited" src="/nb3_assets/ww2_edited.png" alt="" />
+          </div>
+          <div id="wipe-line"></div>
+          <div id="wipe-badge">NB 3 EDIT APPLIED</div>
+        </div>
+
+        <div class="composer-bar">
+          <div class="prompt-input-wrap">
+            <span class="mode-pill" id="mode-pill">PROMPT</span>
+            <div class="prompt-text"><span id="typed-text"></span><span class="caret" id="caret"></span></div>
+          </div>
+          <button class="action-btn secondary" id="btn-split" style="display:none;">Split 4 Layers</button>
+          <button class="action-btn" id="btn-main">Generate</button>
+        </div>
+      </div>
+
+      <div class="studio-footer-bar">
+        <span><strong>TUBEAPI.IO</strong>  ·  IMAGE-3 STUDIO</span>
+        <span id="studio-hint">TYPE PROMPT  ·  NATIVE 2K & 4K</span>
+      </div>
+
+      <svg id="cursor" viewBox="0 0 32 32">
+        <path d="M5 3 L5 26 L11.5 20.5 L16 29 L19.5 27.2 L15 18.8 L24 18.8 Z" fill="#0A0A0B" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- ACT 3: THREE.JS 3D LAYER EXPLOSION HUD -->
+    <div id="hud-3d">
+      <div class="hud-top">
+        <div class="hud-tag">POST /V1/IMAGES/LAYERS  ·  4 REAL RGBA PNGS</div>
+        <div class="hud-tag">3D DEPTH SEPARATION</div>
+      </div>
+      <div class="layer-legend-row" id="layer-legend-row">
+        <div class="layer-chip" id="lc-0"><span>L01</span>SKY &amp; OCEAN</div>
+        <div class="layer-chip" id="lc-1"><span>L02</span>NORMANDY FLEET</div>
+        <div class="layer-chip" id="lc-2"><span>L03</span>SPITFIRE FLIGHT</div>
+        <div class="layer-chip" id="lc-3"><span>L04</span>SOLDIER &amp; BUNKER</div>
+      </div>
+      <div class="hud-title-3d" id="hud-title-3d">
+        4 Transparent Depth Layers
+        <div class="hud-sub-3d">AUTOMATIC ALPHA CUTOUTS  ·  READY FOR 2.5D PARALLAX</div>
+      </div>
+    </div>
+
+    <!-- ACT 4: LIVING YOUTUBE WWII 2.5D DOCUMENTARY -->
+    <div class="letterbox" id="lb-top"></div>
+    <div class="letterbox" id="lb-bot"></div>
+    <div id="doc-overlay">
+      <div class="doc-badge">YOUTUBE 2.5D PARALLAX  ·  FROM ONE NB 3 IMAGE</div>
+      <div class="doc-caption">
+        <div class="doc-date">JUNE 6, 1944</div>
+        <div class="doc-sub">4 REAL PNG LAYERS ANIMATED IN 3D SPACE</div>
+      </div>
+    </div>
+
+    <!-- ACT 5: SPECS & FLAGSHIP OBSIDIAN END CARD -->
+    <div id="finale-layer">
+      <div id="specs-card">
+        <div class="specs-kicker">BUILT FOR YOUTUBE CREATORS</div>
+        <div class="price-hero">$0.0035</div>
+        <div class="price-sub">per image on Pro</div>
+        <div class="specs-row">
+          <div class="spec-box"><div class="spec-num">14</div><div class="spec-lbl">ASPECT RATIOS</div></div>
+          <div class="spec-box"><div class="spec-num">4K</div><div class="spec-lbl">NATIVE RESOLUTION</div></div>
+          <div class="spec-box"><div class="spec-num">14</div><div class="spec-lbl">REF IMAGE EDITING</div></div>
+          <div class="spec-box"><div class="spec-num">4 PNG</div><div class="spec-lbl">3D LAYER SPLIT</div></div>
+        </div>
+      </div>
+      <div id="endcard">
+        <div class="ec-rule top"></div>
+        <div class="ec-kicker">NATIVE 4K  ·  14 RATIOS  ·  14-REF EDIT  ·  4-LAYER SPLIT</div>
+        <div class="ec-title">NB 3 STUDIO</div>
+        <div class="ec-sub">Generate, edit, and split into 3D layers on TubeAPI</div>
+        <div class="ec-cta">tubeapi.io</div>
+        <div class="ec-foot">Live now  ·  $0.0035 per image on Pro</div>
+        <div class="ec-rule bot"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "/vendor/three/build/three.module.js";
+
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+    const easeInOutCubic = (x) => {
+      const c = clamp(x);
+      return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+    };
+
+    // ---- THREE.JS SETUP ----
+    const canvas = document.getElementById("gl-canvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+    renderer.setSize(1920, 1080, false);
+    renderer.setPixelRatio(1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearColor(0x08090a, 1);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 100);
+    camera.position.set(0, 0, 6.2);
+
+    // Subtle dark architectural grid floor in 3D space (visible during isometric layer explosion)
+    const grid = new THREE.GridHelper(28, 32, 0x263445, 0x151920);
+    grid.position.set(0, -2.55, 0);
+    grid.material.transparent = true;
+    grid.material.opacity = 0.0;
+    scene.add(grid);
+
+    const texLoader = new THREE.TextureLoader();
+    const loadTex = (url) => new Promise((res, rej) => {
+      texLoader.load(url, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        res(tex);
+      }, undefined, rej);
+    });
+
+    const layerUrls = [
+      "/nb3_assets/ww2_layers/layer_00.png",
+      "/nb3_assets/ww2_layers/layer_01.png",
+      "/nb3_assets/ww2_layers/layer_02.png",
+      "/nb3_assets/ww2_layers/layer_03.png",
+    ];
+    const [t0, t1, t2, t3] = await Promise.all(layerUrls.map(loadTex));
+    const textures = [t0, t1, t2, t3];
+
+    // Wait for DOM images and fonts too
+    await document.fonts.ready;
+    await Promise.all(
+      ["img-base", "img-edited"].map((id) => {
+        const el = document.getElementById(id);
+        return el.complete ? Promise.resolve() : new Promise((r) => { el.onload = r; el.onerror = r; });
+      })
+    );
+
+    const BASE_W = 6.4;
+    const BASE_H = 3.6;
+    const layerGroup = new THREE.Group();
+    scene.add(layerGroup);
+
+    const layerMeshes = [];
+    const frameLines = [];
+    for (let i = 0; i < 4; i++) {
+      const geo = new THREE.PlaneGeometry(BASE_W, BASE_H);
+      const mat = new THREE.MeshBasicMaterial({
+        map: textures[i],
+        transparent: true,
+        alphaTest: 0.015,
+        depthWrite: i === 0,
+        side: THREE.DoubleSide,
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.renderOrder = i + 1;
+      layerGroup.add(mesh);
+      layerMeshes.push(mesh);
+
+      // Sleek TubeAPI Slate Blue hairline 3D bounding border per plane (shown during explosion)
+      const edges = new THREE.EdgesGeometry(geo);
+      const lmat = new THREE.LineBasicMaterial({
+        color: i === 3 ? 0xc3d0de : 0x7a94b0,
+        transparent: true,
+        opacity: 0.0,
+      });
+      const line = new THREE.LineSegments(edges, lmat);
+      mesh.add(line);
+      frameLines.push(lmat);
+    }
+
+    // Helper: project a 3D world point to 1920x1080 screen px for crisp HTML callouts
+    const tmpVec = new THREE.Vector3();
+    function projectToScreen(x, y, z) {
+      tmpVec.set(x, y, z).project(camera);
+      return {
+        x: (tmpVec.x * 0.5 + 0.5) * 1920,
+        y: (-tmpVec.y * 0.5 + 0.5) * 1080,
+      };
+    }
+
+    // DOM handles
+    const studioLayer = document.getElementById("studio-layer");
+    const glWrap = document.getElementById("gl-wrap");
+    const vpProg = document.getElementById("vp-prog");
+    const vpEmpty = document.getElementById("vp-empty");
+    const vpStatus = document.getElementById("vp-status");
+    const imgBase = document.getElementById("img-base");
+    const imgEditedWrap = document.getElementById("img-edited-wrap");
+    const wipeLine = document.getElementById("wipe-line");
+    const wipeBadge = document.getElementById("wipe-badge");
+    const modePill = document.getElementById("mode-pill");
+    const typedText = document.getElementById("typed-text");
+    const caret = document.getElementById("caret");
+    const btnMain = document.getElementById("btn-main");
+    const btnSplit = document.getElementById("btn-split");
+    const cursorEl = document.getElementById("cursor");
+    const chipRatio = document.getElementById("chip-ratio");
+    const chipRefs = document.getElementById("chip-refs");
+    const studioHint = document.getElementById("studio-hint");
+
+    const hud3d = document.getElementById("hud-3d");
+    const hudTitle3d = document.getElementById("hud-title-3d");
+    const legendRow = document.getElementById("layer-legend-row");
+    const callouts = [0, 1, 2, 3].map((i) => document.getElementById(`lc-${i}`));
+    const lbTop = document.getElementById("lb-top");
+    const lbBot = document.getElementById("lb-bot");
+    const docOverlay = document.getElementById("doc-overlay");
+    const finaleLayer = document.getElementById("finale-layer");
+    const specsCard = document.getElementById("specs-card");
+    const endcard = document.getElementById("endcard");
+
+    const PROMPT_1 = "Normandy coast at grey dawn, lone soldier on rocky cliff bunker, naval fleet";
+    const PROMPT_2 = "Shift to storm-lit golden dusk with sunbeams and three WWII Spitfires";
+    const RATIOS_CYCLE = ["16:9", "21:9", "9:16", "4:5", "1:1", "16:9"];
+
+    window.__setTime = (t) => {
+      // ---- ACTS 1 & 2: TUBEAPI NB 3 STUDIO UI (0.00 -> 17.30) ----
+      if (t < 17.35) {
+        const fadeOutStudio = t > 16.85 ? 1 - easeInOutCubic((t - 16.85) / 0.45) : 1;
+        studioLayer.style.opacity = String(fadeOutStudio);
+        studioLayer.style.display = "flex";
+        glWrap.style.opacity = t > 16.75 ? String(easeInOutCubic((t - 16.75) / 0.50)) : "0";
+
+        // Reset defaults
+        btnSplit.style.display = "none";
+        btnMain.style.transform = "scale(1)";
+        btnSplit.style.transform = "scale(1)";
+        wipeLine.style.opacity = "0";
+        wipeBadge.style.opacity = "0";
+        cursorEl.style.opacity = "0";
+
+        if (t < 8.20) {
+          // BEAT 1: Typing prompt -> Generate -> NB 3 Image
+          modePill.textContent = "PROMPT";
+          btnMain.textContent = "Generate";
+          chipRefs.classList.remove("active");
+          studioHint.textContent = "14 ASPECT RATIOS  ·  NATIVE 2K & 4K";
+          imgEditedWrap.style.clipPath = "inset(0 100% 0 0)";
+
+          // Ratio cycle highlight around 5.0..7.5s
+          if (t >= 4.8 && t <= 7.8) {
+            const ri = Math.min(RATIOS_CYCLE.length - 1, Math.floor(((t - 4.8) / 3.0) * RATIOS_CYCLE.length));
+            chipRatio.textContent = RATIOS_CYCLE[ri];
+          } else {
+            chipRatio.textContent = "16:9";
+          }
+
+          const typeU = clamp((t + 0.15) / 1.75);
+          typedText.textContent = PROMPT_1.slice(0, Math.max(12, Math.floor(typeU * PROMPT_1.length)));
+          caret.style.opacity = t < 1.95 ? (Math.floor(t * 2.5) % 2 === 0 ? "1" : "0.15") : "0";
+
+          // Fast snappy curved pointer glide to Generate button (1.45s -> 1.95s -> reveal by 2.40s!)
+          if (t >= 1.35 && t <= 2.45) {
+            const cu = easeInOutCubic((t - 1.35) / 0.55);
+            const cx = lerp(1240, 1585, cu);
+            const cy = lerp(740, 882, cu) - Math.sin(cu * Math.PI) * 28;
+            cursorEl.style.opacity = t > 2.15 ? String(1 - clamp((t - 2.15) / 0.30)) : "1";
+            cursorEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+            if (t >= 1.90 && t <= 2.06) btnMain.style.transform = "scale(0.95)";
+          }
+
+          if (t < 1.95) {
+            vpProg.style.width = "0%";
+            vpStatus.textContent = "NB 3 STUDIO  ·  NATIVE 4K";
+            vpEmpty.style.opacity = "1";
+            imgBase.style.opacity = "0";
+          } else if (t < 2.40) {
+            const pu = easeOutCubic((t - 1.95) / 0.45);
+            vpProg.style.width = `${(pu * 100).toFixed(1)}%`;
+            vpStatus.textContent = "GENERATING NATIVE 4K  ·  NB 3";
+            vpEmpty.style.opacity = "1";
+            imgBase.style.opacity = "0";
+          } else {
+            vpProg.style.width = "0%";
+            const rev = easeOutCubic((t - 2.40) / 0.40);
+            vpEmpty.style.opacity = String(1 - rev);
+            imgBase.style.opacity = String(rev);
+          }
+        } else {
+          // BEAT 2: Visual Edit Studio + Pixel-Locked Golden Dusk Wipe + Split Click
+          vpEmpty.style.opacity = "0";
+          imgBase.style.opacity = "1";
+          chipRatio.textContent = "16:9";
+          chipRefs.classList.add("active");
+          modePill.textContent = "EDIT · 14 REFS";
+          btnMain.textContent = "Apply Edit";
+          studioHint.textContent = "VISUAL ADJUSTMENTS  ·  UP TO 14 REFERENCE IMAGES";
+
+          const typeU2 = clamp((t - 8.45) / 2.75);
+          typedText.textContent = PROMPT_2.slice(0, Math.floor(typeU2 * PROMPT_2.length));
+          caret.style.opacity = t < 11.40 ? (Math.floor(t * 2.5) % 2 === 0 ? "1" : "0.15") : "0";
+
+          // Cursor glides to Apply Edit (11.10 -> 11.75)
+          if (t >= 10.95 && t <= 12.15) {
+            const cu = easeInOutCubic((t - 10.95) / 0.62);
+            const cx = lerp(1280, 1580, cu);
+            const cy = lerp(755, 882, cu) - Math.sin(cu * Math.PI) * 28;
+            cursorEl.style.opacity = t > 11.85 ? String(1 - clamp((t - 11.85) / 0.30)) : "1";
+            cursorEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+            if (t >= 11.58 && t <= 11.74) btnMain.style.transform = "scale(0.95)";
+          }
+
+          // Progress + Razor-Sharp Wipe (12.00 -> 13.75) revealing ww2_edited.png!
+          if (t < 11.70) {
+            vpProg.style.width = "0%";
+            imgEditedWrap.style.clipPath = "inset(0 100% 0 0)";
+          } else if (t < 12.15) {
+            vpProg.style.width = `${(easeOutCubic((t - 11.70) / 0.45) * 100).toFixed(1)}%`;
+            imgEditedWrap.style.clipPath = "inset(0 100% 0 0)";
+          } else if (t < 13.85) {
+            vpProg.style.width = "0%";
+            const w = easeInOutCubic((t - 12.15) / 1.70);
+            const rightPct = (1 - w) * 100;
+            imgEditedWrap.style.clipPath = `inset(0 ${rightPct.toFixed(2)}% 0 0)`;
+            wipeLine.style.left = `${(w * 100).toFixed(2)}%`;
+            wipeLine.style.opacity = String(Math.sin(w * Math.PI));
+          } else {
+            vpProg.style.width = "0%";
+            imgEditedWrap.style.clipPath = "inset(0 0% 0 0)";
+            wipeBadge.style.opacity = String(easeOutCubic((t - 13.85) / 0.35));
+            btnSplit.style.display = "inline-flex";
+            studioHint.textContent = "NEXT  ·  NATIVE 4-LAYER TRANSPARENT PNG SPLIT";
+
+            // Cursor clicks "Split 4 Layers" at 16.65s!
+            if (t >= 15.85 && t <= 17.05) {
+              const cu = easeInOutCubic((t - 15.85) / 0.70);
+              const cx = lerp(1120, 1395, cu);
+              const cy = lerp(740, 882, cu) - Math.sin(cu * Math.PI) * 28;
+              cursorEl.style.opacity = "1";
+              cursorEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+              if (t >= 16.58 && t <= 16.82) btnSplit.style.transform = "scale(0.95)";
+            }
+          }
+        }
+      } else {
+        studioLayer.style.display = "none";
+        glWrap.style.opacity = "1";
+      }
+
+      // ---- THREE.JS SCENE ANIMATION (Acts 3, 4, 5: 16.75 -> 44.65s) ----
+      hud3d.style.opacity = "0";
+      docOverlay.style.opacity = "0";
+      lbTop.style.opacity = "0";
+      lbBot.style.opacity = "0";
+      finaleLayer.style.opacity = "0";
+      specsCard.style.opacity = "0";
+      endcard.style.opacity = "0";
+      callouts.forEach((c) => { c.style.opacity = "0"; });
+
+      if (t >= 16.70) {
+        if (t < 23.20) {
+          // ACT 3: REAL 3D ISOMETRIC 4-LAYER Z-AXIS EXPLOSION!
+          const uExplode = easeInOutCubic((t - 17.25) / 2.35);
+          const uOrbit = easeInOutCubic((t - 17.15) / 2.65);
+          const uDrift = clamp((t - 19.60) / 3.60);
+
+          // Camera sweeps gracefully into iconic architectural 3/4 isometric showcase
+          const camX = lerp(0.0, 5.15, uOrbit) + Math.sin(uDrift * Math.PI * 0.65) * 0.48;
+          const camY = lerp(0.0, 1.25, uOrbit) - uDrift * 0.14;
+          const camZ = lerp(5.45, 6.45, uOrbit) - uDrift * 0.25;
+          camera.position.set(camX, camY, camZ);
+          camera.lookAt(0.05, -0.08, 0.0);
+
+          const zTargets = [-1.65, -0.55, 0.55, 1.65];
+          for (let i = 0; i < 4; i++) {
+            const z = zTargets[i] * uExplode;
+            const planeDriftX = i === 2 ? uDrift * 0.28 : 0; // Spitfires subtly cruise even while exploded!
+            layerMeshes[i].position.set(planeDriftX, 0, z);
+            layerMeshes[i].scale.set(1, 1, 1);
+            layerMeshes[i].rotation.set(0, 0, 0);
+            frameLines[i].opacity = uExplode * (i === 3 ? 0.72 : 0.44);
+          }
+          grid.material.opacity = uExplode * 0.34;
+
+          // HUD & 3D projected layer callout pills
+          const hudIn = easeOutCubic((t - 17.55) / 0.55);
+          const hudOut = t > 22.35 ? 1 - easeInOutCubic((t - 22.35) / 0.55) : 1;
+          hud3d.style.opacity = String(hudIn * hudOut);
+          legendRow.style.opacity = String(easeOutCubic((t - 18.20) / 0.50) * hudOut);
+          for (let i = 0; i < 4; i++) {
+            const chipIn = easeOutCubic((t - (18.20 + i * 0.24)) / 0.35);
+            callouts[i].style.opacity = String(chipIn);
+          }
+        } else {
+          // ACT 4 (23.20 -> 33.20): LIVING WWII YOUTUBE 2.5D PARALLAX FLIGHT!
+          // ACT 5 (33.20 -> 44.65): Subtle living 3D backdrop fading cleanly behind specs + obsidian end card
+          const uSwing = easeInOutCubic((t - 22.90) / 2.15);
+          const uFly = clamp((t - 24.40) / 10.50);
+
+          // Smoothly return from isometric (5.5, 1.1, 6.2) -> dead-center 2.5D cinema camera -> silky push-in!
+          const startX = 5.55, startY = 1.10, startZ = 6.20;
+          const docStartX = -0.34, docStartY = 0.09, docStartZ = 5.18;
+          const docEndX = 0.28, docEndY = -0.05, docEndZ = 4.24;
+
+          const flyEase = easeInOutCubic(uFly);
+          const curDocX = lerp(docStartX, docEndX, flyEase);
+          const curDocY = lerp(docStartY, docEndY, flyEase);
+          const curDocZ = lerp(docStartZ, docEndZ, flyEase);
+
+          camera.position.set(
+            lerp(startX, curDocX, uSwing),
+            lerp(startY, curDocY, uSwing),
+            lerp(startZ, curDocZ, uSwing),
+          );
+          camera.lookAt(lerp(0.05, -0.04, uSwing), lerp(-0.08, -0.02, uSwing), 0.0);
+
+          // Exact frustum-matched scaling per depth plane so 4 separated Z layers stay 100% full-bleed (zero gaps!)
+          const zDoc = [-1.75, -0.58, 0.42, 1.28];
+          const refCamZ = 5.18;
+          for (let i = 0; i < 4; i++) {
+            const zIso = [-1.65, -0.55, 0.55, 1.65][i];
+            const z = lerp(zIso, zDoc[i], uSwing);
+            const perspScale = 1.26 * ((refCamZ - zDoc[i]) / refCamZ);
+            const sc = lerp(1.0, perspScale, uSwing);
+
+            // Real animated Spitfire formation flying smoothly across the Normandy dusk sky!
+            const spitX = i === 2 ? lerp(0.28, -0.18 + flyEase * 0.62, uSwing) : 0;
+            const spitY = i === 2 ? lerp(0.0, -0.04 + flyEase * 0.14, uSwing) : 0;
+            const spitRot = i === 2 ? -0.032 * flyEase * uSwing : 0;
+
+            layerMeshes[i].position.set(spitX, spitY, z);
+            layerMeshes[i].scale.set(sc, sc, 1);
+            layerMeshes[i].rotation.set(0, 0, spitRot);
+            frameLines[i].opacity = (1 - uSwing) * 0.45;
+          }
+          grid.material.opacity = (1 - uSwing) * 0.34;
+
+          // Cinema letterbox + WWII 2.5D Documentary overlay (24.30 -> 33.20)
+          const lbAlpha = easeOutCubic((t - 23.80) / 0.60) * (t > 32.85 ? 1 - clamp((t - 32.85) / 0.45) : 1);
+          lbTop.style.opacity = String(lbAlpha);
+          lbBot.style.opacity = String(lbAlpha);
+
+          const docAlpha = easeOutCubic((t - 24.45) / 0.65) * (t > 32.65 ? 1 - clamp((t - 32.65) / 0.50) : 1);
+          docOverlay.style.opacity = String(docAlpha);
+
+          // ACT 5 (33.20 -> 44.65): Specs & Flagship End Card
+          if (t >= 33.00) {
+            const dimIn = easeOutCubic((t - 33.00) / 0.55);
+            finaleLayer.style.opacity = "1";
+            finaleLayer.style.background = `rgba(8, 9, 10, ${(0.84 * dimIn).toFixed(3)})`;
+
+            // Specs & $0.0035 card (33.30 -> 37.95)
+            const spIn = easeOutCubic((t - 33.30) / 0.40);
+            const spOut = t > 37.55 ? 1 - easeInOutCubic((t - 37.55) / 0.42) : 1;
+            specsCard.style.opacity = String(spIn * spOut);
+            specsCard.style.transform = `translate3d(0, ${((1 - spIn) * 24).toFixed(1)}px, 0)`;
+
+            // Flagship NB 3 STUDIO End Card (37.85 -> 44.65)
+            if (t >= 37.85) {
+              const ecIn = easeOutCubic((t - 37.85) / 0.45);
+              endcard.style.opacity = String(ecIn);
+            }
+          }
+        }
+        renderer.render(scene, camera);
+      }
+    };
+
+    window.__setTime(0);
+    window.__READY = true;
+  </script>
+</body>
+</html>

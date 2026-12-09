@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Video 2 — NB 3 Edit-Suite 3D Layer Cutaway</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden; background: #08090A;
+      font-family: "Inter", sans-serif; text-rendering: geometricPrecision;
+    }
+    #stage { position: relative; width: 1920px; height: 1080px; background: #08090A; }
+    #gl-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+    .bar-top {
+      position: absolute; top: 36px; left: 56px; right: 56px; height: 54px;
+      background: rgba(14, 17, 22, 0.88); border: 1px solid #242A34; border-radius: 10px;
+      padding: 0 22px; display: flex; align-items: center; justify-content: space-between;
+      font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.05em;
+    }
+    .bar-left { display: flex; align-items: center; gap: 12px; color: #FAFAFA; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #7A94B0; }
+    .bar-right { color: #7A94B0; }
+    .layer-pill {
+      position: absolute; bottom: 44px; left: 56px;
+      display: flex; gap: 10px;
+    }
+    .lp {
+      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700;
+      padding: 8px 14px; border-radius: 7px; letter-spacing: 0.04em;
+      background: rgba(14, 17, 22, 0.88); border: 1px solid #2B3544; color: #C3D0DE;
+    }
+    .lp.on { background: #22303F; border-color: #7A94B0; color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl-canvas" width="1920" height="1080"></canvas>
+    <div class="bar-top">
+      <div class="bar-left"><span class="dot"></span>NB 3 STUDIO  ·  2.5D DEPTH PREVIEW</div>
+      <div class="bar-right">4 TRANSPARENT RGBA PNG LAYERS  ·  READY</div>
+    </div>
+    <div class="layer-pill">
+      <div class="lp on">L01 SKY</div>
+      <div class="lp on">L02 COAST &amp; FLEET</div>
+      <div class="lp on">L03 SPITFIRES</div>
+      <div class="lp on">L04 SOLDIER &amp; BUNKER</div>
+    </div>
+  </div>
+  <script type="module">
+    import * as THREE from "/vendor/three/build/three.module.js";
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeInOut = (x) => { const c = clamp(x); return c < 0.5 ? 4*c*c*c : 1 - Math.pow(-2*c+2, 3)/2; };
+
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl-canvas"), antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(1920, 1080, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearColor(0x08090a, 1);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 100);
+    const grid = new THREE.GridHelper(26, 28, 0x263445, 0x151920);
+    grid.position.set(0, -2.4, 0);
+    grid.material.transparent = true;
+    scene.add(grid);
+
+    const loader = new THREE.TextureLoader();
+    const loadTex = (u) => new Promise((res, rej) => loader.load(u, (tx) => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; res(tx); }, undefined, rej));
+    const texs = await Promise.all([0,1,2,3].map((i) => loadTex(`/nb3_assets/ww2_layers/layer_0${i}.png`)));
+    await document.fonts.ready;
+
+    const meshes = [], lines = [];
+    for (let i = 0; i < 4; i++) {
+      const geo = new THREE.PlaneGeometry(6.4, 3.6);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: texs[i], transparent: true, alphaTest: 0.015, depthWrite: i === 0, side: THREE.DoubleSide }));
+      mesh.renderOrder = i + 1;
+      scene.add(mesh);
+      meshes.push(mesh);
+      const lm = new THREE.LineBasicMaterial({ color: i === 3 ? 0xc3d0de : 0x7a94b0, transparent: true, opacity: 0.65 });
+      mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), lm));
+      lines.push(lm);
+    }
+
+    // 4.8s cutaway: 0..2.2s smooth 3D isometric Z-split -> 2.2..4.8s swings smoothly into live 2.5D parallax push-in!
+    window.__setTime = (t) => {
+      if (t < 2.30) {
+        const u = easeInOut(t / 2.15);
+        camera.position.set(lerp(0.2, 4.9, u), lerp(0.1, 1.15, u), lerp(5.8, 6.2, u));
+        camera.lookAt(0, -0.05, 0);
+        const zs = [-1.55, -0.52, 0.52, 1.55];
+        for (let i = 0; i < 4; i++) {
+          meshes[i].position.set(i === 2 ? u * 0.25 : 0, 0, zs[i] * u);
+          meshes[i].scale.set(1, 1, 1);
+          lines[i].opacity = u * 0.65;
+        }
+        grid.material.opacity = u * 0.34;
+      } else {
+        const u = easeInOut((t - 2.30) / 1.45);
+        const f = clamp((t - 3.30) / 1.50);
+        camera.position.set(lerp(4.9, -0.25 + f * 0.45, u), lerp(1.15, 0.05 - f * 0.08, u), lerp(6.2, 5.15 - f * 0.65, u));
+        camera.lookAt(0, 0, 0);
+        const zIso = [-1.55, -0.52, 0.52, 1.55];
+        const zDoc = [-1.70, -0.55, 0.42, 1.25];
+        for (let i = 0; i < 4; i++) {
+          const ps = 1.25 * ((5.15 - zDoc[i]) / 5.15);
+          meshes[i].position.set(i === 2 ? lerp(0.25, -0.10 + f * 0.45, u) : 0, i === 2 ? f * 0.08 * u : 0, lerp(zIso[i], zDoc[i], u));
+          meshes[i].scale.set(lerp(1, ps, u), lerp(1, ps, u), 1);
+          lines[i].opacity = (1 - u) * 0.65;
+        }
+        grid.material.opacity = (1 - u) * 0.34;
+      }
+      renderer.render(scene, camera);
+    };
+    window.__setTime(0);
+    window.__READY = true;
+  </script>
+</body>
+</html>
