@@ -1,0 +1,682 @@
+[
+  {
+    "id": "v01_whisper",
+    "mode_label": "MODE 01  \u00b7  WHISPER",
+    "style": "whisper",
+    "script": "[whispering] Wait. Stop scrolling for a second. Listen to how close this sounds.",
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v01_whisper.wav",
+    "mp3": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v01_whisper.mp3",
+    "sr": 24000,
+    "dur": 4.44,
+    "peak": 0.4034,
+    "transcript": "Wait, stop scrolling for a second. Listen to how close this sounds.",
+    "words": [
+      {
+        "word": "Wait,",
+        "start": 0.0,
+        "end": 0.18
+      },
+      {
+        "word": "stop",
+        "start": 0.42,
+        "end": 0.74
+      },
+      {
+        "word": "scrolling",
+        "start": 0.74,
+        "end": 1.16
+      },
+      {
+        "word": "for",
+        "start": 1.16,
+        "end": 1.4
+      },
+      {
+        "word": "a",
+        "start": 1.4,
+        "end": 1.52
+      },
+      {
+        "word": "second.",
+        "start": 1.52,
+        "end": 1.72
+      },
+      {
+        "word": "Listen",
+        "start": 2.3,
+        "end": 2.64
+      },
+      {
+        "word": "to",
+        "start": 2.64,
+        "end": 2.9
+      },
+      {
+        "word": "how",
+        "start": 2.9,
+        "end": 3.02
+      },
+      {
+        "word": "close",
+        "start": 3.02,
+        "end": 3.36
+      },
+      {
+        "word": "this",
+        "start": 3.36,
+        "end": 3.68
+      },
+      {
+        "word": "sounds.",
+        "start": 3.68,
+        "end": 4.02
+      }
+    ],
+    "api_meta": {
+      "bytes": 213164,
+      "status": 200,
+      "content_type": "audio/wav",
+      "profile_id": "vp_68c3c9af9c3d5145f9f01ece"
+    }
+  },
+  {
+    "id": "v02_laugh",
+    "mode_label": "MODE 02  \u00b7  NATURAL LAUGH",
+    "style": "cheerful",
+    "script": "[chuckles] Yeah, that's AI. No studio booth. No voice actor invoice.",
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v02_laugh.wav",
+    "mp3": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v02_laugh.mp3",
+    "sr": 24000,
+    "dur": 5.6,
+    "peak": 0.7275,
+    "transcript": "Yeah, that's AI. No studio booth, no voice actor in voice.",
+    "words": [
+      {
+        "word": "Yeah,",
+        "start": 0.0,
+        "end": 0.8
+      },
+      {
+        "word": "that's",
+        "start": 1.26,
+        "end": 1.68
+      },
+      {
+        "word": "AI.",
+        "start": 1.68,
+        "end": 1.84
+      },
+      {
+        "word": "No",
+        "start": 2.52,
+        "end": 2.76
+      },
+      {
+        "word": "studio",
+        "start": 2.76,
+        "end": 3.14
+      },
+      {
+        "word": "booth,",
+        "start": 3.14,
+        "end": 3.48
+      },
+      {
+        "word": "no",
+        "start": 4.0,
+        "end": 4.18
+      },
+      {
+        "word": "voice",
+        "start": 4.18,
+        "end": 4.52
+      },
+      {
+        "word": "actor",
+        "start": 4.52,
+        "end": 4.86
+      },
+      {
+        "word": "in",
+        "start": 4.86,
+        "end": 5.08
+      },
+      {
+        "word": "voice.",
+        "start": 5.08,
+        "end": 5.3
+      }
+    ],
+    "api_meta": {
+      "bytes": 268844,
+      "status": 200,
+      "content_type": "audio/wav",
+      "profile_id": "vp_85e0ba2fc6ed132b456ed85f"
+    }
+  },
+  {
+    "id": "v03_documentary",
+    "mode_label": "MODE 03  \u00b7  DOCUMENTARY",
+    "style": "storyteller",
+    "script": "In the winter of nineteen ninety-eight, forty channels vanished overnight. Only one narrator held viewers to the end.",
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v03_documentary.wav",
+    "mp3": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v03_documentary.mp3",
+    "sr": 24000,
+    "dur": 7.27,
+    "peak": 0.664,
+    "transcript": "In the winter of 1998, 40 channels vanished overnight. Only one narrator held viewers to the end.",
+    "words": [
+      {
+        "word": "In",
+        "start": 0.0,
+        "end": 0.1
+      },
+      {
+        "word": "the",
+        "start": 0.1,
+        "end": 0.18
+      },
+      {
+        "word": "winter",
+        "start": 0.18,
+        "end": 0.42
+      },
+      {
+        "word": "of",
+        "start": 0.42,
+        "end": 0.66
+      },
+      {
+        "word": "1998,",
+        "start": 0.66,
+        "end": 1.42
+      },
+      {
+        "word": "40",
+        "start": 1.72,
+        "end": 2.1
+      },
+      {
+        "word": "channels",
+        "start": 2.1,
+        "end": 2.68
+      },
+      {
+        "word": "vanished",
+        "start": 2.68,
+        "end": 3.14
+      },
+      {
+        "word": "overnight.",
+        "start": 3.14,
+        "end": 3.78
+      },
+      {
+        "word": "Only",
+        "start": 4.54,
+        "end": 4.8
+      },
+      {
+        "word": "one",
+        "start": 4.8,
+        "end": 5.16
+      },
+      {
+        "word": "narrator",
+        "start": 5.16,
+        "end": 5.64
+      },
+      {
+        "word": "held",
+        "start": 5.64,
+        "end": 6.08
+      },
+      {
+        "word": "viewers",
+        "start": 6.08,
+        "end": 6.46
+      },
+      {
+        "word": "to",
+        "start": 6.46,
+        "end": 6.8
+      },
+      {
+        "word": "the",
+        "start": 6.8,
+        "end": 6.94
+      },
+      {
+        "word": "end.",
+        "start": 6.94,
+        "end": 7.14
+      }
+    ],
+    "api_meta": {
+      "bytes": 349004,
+      "status": 200,
+      "content_type": "audio/wav",
+      "profile_id": "vp_c770ea82b77eb18e1978bcf9"
+    }
+  },
+  {
+    "id": "v04_hook",
+    "mode_label": "MODE 04  \u00b7  YOUTUBE HOOK",
+    "style": "excited",
+    "script": "Need a five-second YouTube hook that punches straight through the feed? Done! Zero flat reads, every single syllable hits!",
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v04_hook.wav",
+    "mp3": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v04_hook.mp3",
+    "sr": 24000,
+    "dur": 7.06,
+    "peak": 0.8347,
+    "transcript": "Need a 5-second YouTube hook that punches straight through the feed? Done. Zero flat reads, every single syllable hits.",
+    "words": [
+      {
+        "word": "Need",
+        "start": 0.0,
+        "end": 0.08
+      },
+      {
+        "word": "a",
+        "start": 0.08,
+        "end": 0.2
+      },
+      {
+        "word": "5",
+        "start": 0.2,
+        "end": 0.52
+      },
+      {
+        "word": "-second",
+        "start": 0.52,
+        "end": 0.86
+      },
+      {
+        "word": "YouTube",
+        "start": 0.86,
+        "end": 1.22
+      },
+      {
+        "word": "hook",
+        "start": 1.22,
+        "end": 1.54
+      },
+      {
+        "word": "that",
+        "start": 1.54,
+        "end": 1.72
+      },
+      {
+        "word": "punches",
+        "start": 1.72,
+        "end": 2.06
+      },
+      {
+        "word": "straight",
+        "start": 2.06,
+        "end": 2.52
+      },
+      {
+        "word": "through",
+        "start": 2.52,
+        "end": 2.74
+      },
+      {
+        "word": "the",
+        "start": 2.74,
+        "end": 2.86
+      },
+      {
+        "word": "feed?",
+        "start": 2.86,
+        "end": 3.12
+      },
+      {
+        "word": "Done.",
+        "start": 3.6,
+        "end": 3.8
+      },
+      {
+        "word": "Zero",
+        "start": 4.28,
+        "end": 4.58
+      },
+      {
+        "word": "flat",
+        "start": 4.58,
+        "end": 4.86
+      },
+      {
+        "word": "reads,",
+        "start": 4.86,
+        "end": 5.22
+      },
+      {
+        "word": "every",
+        "start": 5.46,
+        "end": 5.78
+      },
+      {
+        "word": "single",
+        "start": 5.78,
+        "end": 6.1
+      },
+      {
+        "word": "syllable",
+        "start": 6.1,
+        "end": 6.46
+      },
+      {
+        "word": "hits.",
+        "start": 6.46,
+        "end": 6.84
+      }
+    ],
+    "api_meta": {
+      "bytes": 338924,
+      "status": 200,
+      "content_type": "audio/wav",
+      "profile_id": "vp_02ed2c7bf06858f6ca8e5c3f"
+    }
+  },
+  {
+    "id": "v05_sigh_shift",
+    "mode_label": "MODE 05  \u00b7  REAL EMOTION",
+    "style": "serious",
+    "script": "[sighs] Most AI voices still sound like a GPS reading a grocery list. Ours actually act.",
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v05_sigh_shift.wav",
+    "mp3": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v05_sigh_shift.mp3",
+    "sr": 24000,
+    "dur": 7.19,
+    "peak": 0.7644,
+    "transcript": "Most AI voices still sound like a GPS reading a grocery list. Hours actually act.",
+    "words": [
+      {
+        "word": "Most",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "AI",
+        "start": 0.32,
+        "end": 0.6
+      },
+      {
+        "word": "voices",
+        "start": 0.6,
+        "end": 1.08
+      },
+      {
+        "word": "still",
+        "start": 1.08,
+        "end": 1.52
+      },
+      {
+        "word": "sound",
+        "start": 1.52,
+        "end": 1.92
+      },
+      {
+        "word": "like",
+        "start": 1.92,
+        "end": 2.1
+      },
+      {
+        "word": "a",
+        "start": 2.1,
+        "end": 2.22
+      },
+      {
+        "word": "GPS",
+        "start": 2.22,
+        "end": 2.74
+      },
+      {
+        "word": "reading",
+        "start": 2.74,
+        "end": 3.26
+      },
+      {
+        "word": "a",
+        "start": 3.26,
+        "end": 3.44
+      },
+      {
+        "word": "grocery",
+        "start": 3.44,
+        "end": 3.84
+      },
+      {
+        "word": "list.",
+        "start": 3.84,
+        "end": 4.32
+      },
+      {
+        "word": "Hours",
+        "start": 5.32,
+        "end": 5.72
+      },
+      {
+        "word": "actually",
+        "start": 5.72,
+        "end": 6.38
+      },
+      {
+        "word": "act.",
+        "start": 6.38,
+        "end": 6.9
+      }
+    ],
+    "api_meta": {
+      "bytes": 345164,
+      "status": 200,
+      "content_type": "audio/wav",
+      "profile_id": "vp_7fd8f9718ebfab69aee30eb6"
+    }
+  },
+  {
+    "id": "v06_offer",
+    "mode_label": "FREE  \u00b7  UNLIMITED",
+    "style": "serious",
+    "script": "Fifty-nine studio voices. Nine speaking styles. And right now, voice generations on TubeAPI are completely free. Unlimited. For everyone.",
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v06_offer.wav",
+    "mp3": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v06_offer.mp3",
+    "sr": 24000,
+    "dur": 10.69,
+    "peak": 0.8392,
+    "transcript": "59 studio voices, 9 speaking styles, and right now, voice generations on Tube API are completely free, unlimited for everyone.",
+    "words": [
+      {
+        "word": "59",
+        "start": 0.0,
+        "end": 0.62
+      },
+      {
+        "word": "studio",
+        "start": 0.62,
+        "end": 1.18
+      },
+      {
+        "word": "voices,",
+        "start": 1.18,
+        "end": 1.76
+      },
+      {
+        "word": "9",
+        "start": 2.18,
+        "end": 2.6
+      },
+      {
+        "word": "speaking",
+        "start": 2.6,
+        "end": 3.12
+      },
+      {
+        "word": "styles,",
+        "start": 3.12,
+        "end": 3.54
+      },
+      {
+        "word": "and",
+        "start": 4.32,
+        "end": 4.36
+      },
+      {
+        "word": "right",
+        "start": 4.36,
+        "end": 4.72
+      },
+      {
+        "word": "now,",
+        "start": 4.72,
+        "end": 5.02
+      },
+      {
+        "word": "voice",
+        "start": 5.22,
+        "end": 5.48
+      },
+      {
+        "word": "generations",
+        "start": 5.48,
+        "end": 6.1
+      },
+      {
+        "word": "on",
+        "start": 6.1,
+        "end": 6.4
+      },
+      {
+        "word": "Tube",
+        "start": 6.4,
+        "end": 6.62
+      },
+      {
+        "word": "API",
+        "start": 6.62,
+        "end": 7.02
+      },
+      {
+        "word": "are",
+        "start": 7.02,
+        "end": 7.6
+      },
+      {
+        "word": "completely",
+        "start": 7.6,
+        "end": 8.16
+      },
+      {
+        "word": "free,",
+        "start": 8.16,
+        "end": 8.62
+      },
+      {
+        "word": "unlimited",
+        "start": 9.06,
+        "end": 9.44
+      },
+      {
+        "word": "for",
+        "start": 9.44,
+        "end": 10.22
+      },
+      {
+        "word": "everyone.",
+        "start": 10.22,
+        "end": 10.54
+      }
+    ],
+    "api_meta": {
+      "bytes": 513164,
+      "status": 200,
+      "content_type": "audio/wav",
+      "profile_id": "vp_7fac1030577bf4bd854f4ae2"
+    }
+  },
+  {
+    "id": "v07_fomo",
+    "mode_label": "GRAB IT WHILE IT LASTS",
+    "style": "warm",
+    "script": "Best voices for YouTube right now. Grab it while it lasts. TubeAPI dot I O.",
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v07_fomo.wav",
+    "mp3": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-voice-free\\voices\\v07_fomo.mp3",
+    "sr": 24000,
+    "dur": 5.42,
+    "peak": 0.825,
+    "transcript": "best voices for YouTube right now. Grab it while it lasts. TubeAPI.io.",
+    "words": [
+      {
+        "word": "best",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "voices",
+        "start": 0.16,
+        "end": 0.58
+      },
+      {
+        "word": "for",
+        "start": 0.58,
+        "end": 0.82
+      },
+      {
+        "word": "YouTube",
+        "start": 0.82,
+        "end": 1.16
+      },
+      {
+        "word": "right",
+        "start": 1.16,
+        "end": 1.64
+      },
+      {
+        "word": "now.",
+        "start": 1.64,
+        "end": 1.94
+      },
+      {
+        "word": "Grab",
+        "start": 2.28,
+        "end": 2.56
+      },
+      {
+        "word": "it",
+        "start": 2.56,
+        "end": 2.68
+      },
+      {
+        "word": "while",
+        "start": 2.68,
+        "end": 2.8
+      },
+      {
+        "word": "it",
+        "start": 2.8,
+        "end": 2.94
+      },
+      {
+        "word": "lasts.",
+        "start": 2.94,
+        "end": 3.28
+      },
+      {
+        "word": "TubeAPI",
+        "start": 3.96,
+        "end": 4.6
+      },
+      {
+        "word": ".io.",
+        "start": 4.6,
+        "end": 5.22
+      }
+    ],
+    "api_meta": {
+      "bytes": 260204,
+      "status": 200,
+      "content_type": "audio/wav",
+      "profile_id": "vp_cb4cf54d229aef839abc66bf"
+    }
+  }
+]

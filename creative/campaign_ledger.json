@@ -179,6 +179,28 @@
       "tracks": [
         "dry_dialogue_cafe_roomtone_only"
       ]
+    },
+    {
+      "campaign": "tubeapi-voice-free",
+      "date": "2026-12-09",
+      "status": "shipped_gemini_9_6",
+      "product": "TubeAPI Free Unlimited Voice Generations (Live API Voice Stunts + Live API Music)",
+      "formats": [
+        "live-acoustic-vocal-stunt-proof"
+      ],
+      "worlds": [
+        "tubeapi_gallery_white_obsidian_acoustic_studio"
+      ],
+      "characters": [
+        "tubeapi_live_voice_vx_st_kero"
+      ],
+      "twists": [
+        "live_whisper_laugh_doc_hook_sigh_chord_swell_100pct_api_generated"
+      ],
+      "tracks": [
+        "tubeapi_music_doc_tension_mus_7cc51dea",
+        "tubeapi_music_tech_launch_mus_050743b1"
+      ]
     }
   ]
 }
