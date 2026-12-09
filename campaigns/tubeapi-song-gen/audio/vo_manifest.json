@@ -1,0 +1,462 @@
+{
+  "sg_01_intro": {
+    "dur": 10.848,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\audio\\sg_01_intro.wav",
+    "text": "Stop paying for stock music libraries that trigger copyright strikes. Tube API generates full original songs, vocals, and custom lyrics from one API call.",
+    "words": [
+      {
+        "word": "Stop",
+        "start": 0.0,
+        "end": 0.38
+      },
+      {
+        "word": "paying",
+        "start": 0.38,
+        "end": 0.86
+      },
+      {
+        "word": "for",
+        "start": 0.86,
+        "end": 1.12
+      },
+      {
+        "word": "stock",
+        "start": 1.12,
+        "end": 1.46
+      },
+      {
+        "word": "music",
+        "start": 1.46,
+        "end": 1.86
+      },
+      {
+        "word": "libraries",
+        "start": 1.86,
+        "end": 2.28
+      },
+      {
+        "word": "that",
+        "start": 2.28,
+        "end": 2.72
+      },
+      {
+        "word": "trigger",
+        "start": 2.72,
+        "end": 2.98
+      },
+      {
+        "word": "copyright",
+        "start": 2.98,
+        "end": 3.54
+      },
+      {
+        "word": "strikes.",
+        "start": 3.54,
+        "end": 4.02
+      },
+      {
+        "word": "Tube",
+        "start": 4.4,
+        "end": 4.74
+      },
+      {
+        "word": "API",
+        "start": 4.74,
+        "end": 5.14
+      },
+      {
+        "word": "generates",
+        "start": 5.14,
+        "end": 5.76
+      },
+      {
+        "word": "full",
+        "start": 5.76,
+        "end": 6.16
+      },
+      {
+        "word": "original",
+        "start": 6.16,
+        "end": 6.64
+      },
+      {
+        "word": "songs,",
+        "start": 6.64,
+        "end": 7.16
+      },
+      {
+        "word": "vocals,",
+        "start": 7.4,
+        "end": 7.82
+      },
+      {
+        "word": "and",
+        "start": 8.28,
+        "end": 8.44
+      },
+      {
+        "word": "custom",
+        "start": 8.44,
+        "end": 8.86
+      },
+      {
+        "word": "lyrics",
+        "start": 8.86,
+        "end": 9.24
+      },
+      {
+        "word": "from",
+        "start": 9.24,
+        "end": 9.62
+      },
+      {
+        "word": "one",
+        "start": 9.62,
+        "end": 9.96
+      },
+      {
+        "word": "API",
+        "start": 9.96,
+        "end": 10.36
+      },
+      {
+        "word": "call.",
+        "start": 10.36,
+        "end": 10.74
+      }
+    ]
+  },
+  "sg_02_lofi": {
+    "dur": 4.512,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\audio\\sg_02_lofi.wav",
+    "text": "Need a late-night lo-fi beat at 82 BPM? Done.",
+    "words": [
+      {
+        "word": "Need",
+        "start": 0.0,
+        "end": 0.26
+      },
+      {
+        "word": "a",
+        "start": 0.26,
+        "end": 0.44
+      },
+      {
+        "word": "late",
+        "start": 0.44,
+        "end": 0.7
+      },
+      {
+        "word": "-night",
+        "start": 0.7,
+        "end": 0.96
+      },
+      {
+        "word": "lo",
+        "start": 0.96,
+        "end": 1.24
+      },
+      {
+        "word": "-fi",
+        "start": 1.24,
+        "end": 1.52
+      },
+      {
+        "word": "beat",
+        "start": 1.52,
+        "end": 1.86
+      },
+      {
+        "word": "at",
+        "start": 1.86,
+        "end": 2.18
+      },
+      {
+        "word": "82",
+        "start": 2.18,
+        "end": 2.74
+      },
+      {
+        "word": "BPM?",
+        "start": 2.74,
+        "end": 3.38
+      },
+      {
+        "word": "Done.",
+        "start": 4.04,
+        "end": 4.32
+      }
+    ]
+  },
+  "sg_03_orch": {
+    "dur": 5.28,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\audio\\sg_03_orch.wav",
+    "text": "A wide-screen orchestral score for your next documentary, Generated On Demand.",
+    "words": [
+      {
+        "word": "A",
+        "start": 0.0,
+        "end": 0.12
+      },
+      {
+        "word": "wide",
+        "start": 0.12,
+        "end": 0.54
+      },
+      {
+        "word": "-screen",
+        "start": 0.54,
+        "end": 0.94
+      },
+      {
+        "word": "orchestral",
+        "start": 0.94,
+        "end": 1.52
+      },
+      {
+        "word": "score",
+        "start": 1.52,
+        "end": 2.08
+      },
+      {
+        "word": "for",
+        "start": 2.08,
+        "end": 2.38
+      },
+      {
+        "word": "your",
+        "start": 2.38,
+        "end": 2.5
+      },
+      {
+        "word": "next",
+        "start": 2.5,
+        "end": 2.7
+      },
+      {
+        "word": "documentary,",
+        "start": 2.7,
+        "end": 3.32
+      },
+      {
+        "word": "Generated",
+        "start": 3.7,
+        "end": 4.52
+      },
+      {
+        "word": "On",
+        "start": 4.52,
+        "end": 4.76
+      },
+      {
+        "word": "Demand.",
+        "start": 4.76,
+        "end": 5.14
+      }
+    ]
+  },
+  "sg_04_stems": {
+    "dur": 6.528,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\audio\\sg_04_stems.wav",
+    "text": "and every track splits cleanly into four isolated stems. Vocals, drums, bass, full mix.",
+    "words": [
+      {
+        "word": "and",
+        "start": 0.0,
+        "end": 0.16
+      },
+      {
+        "word": "every",
+        "start": 0.16,
+        "end": 0.44
+      },
+      {
+        "word": "track",
+        "start": 0.44,
+        "end": 0.74
+      },
+      {
+        "word": "splits",
+        "start": 0.74,
+        "end": 1.06
+      },
+      {
+        "word": "cleanly",
+        "start": 1.06,
+        "end": 1.78
+      },
+      {
+        "word": "into",
+        "start": 1.78,
+        "end": 2.0
+      },
+      {
+        "word": "four",
+        "start": 2.0,
+        "end": 2.32
+      },
+      {
+        "word": "isolated",
+        "start": 2.32,
+        "end": 2.82
+      },
+      {
+        "word": "stems.",
+        "start": 2.82,
+        "end": 3.24
+      },
+      {
+        "word": "Vocals,",
+        "start": 3.64,
+        "end": 4.08
+      },
+      {
+        "word": "drums,",
+        "start": 4.32,
+        "end": 4.6
+      },
+      {
+        "word": "bass,",
+        "start": 5.0,
+        "end": 5.26
+      },
+      {
+        "word": "full",
+        "start": 5.92,
+        "end": 6.12
+      },
+      {
+        "word": "mix.",
+        "start": 6.12,
+        "end": 6.3
+      }
+    ]
+  },
+  "sg_05_closer": {
+    "dur": 10.392,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\audio\\sg_05_closer.wav",
+    "text": "Zero content ID claims, refine, extend, and mix on the same key as your video and voice. TubeAPI Music, live now at TubeAPI.io.",
+    "words": [
+      {
+        "word": "Zero",
+        "start": 0.0,
+        "end": 0.5
+      },
+      {
+        "word": "content",
+        "start": 0.5,
+        "end": 0.98
+      },
+      {
+        "word": "ID",
+        "start": 0.98,
+        "end": 1.28
+      },
+      {
+        "word": "claims,",
+        "start": 1.28,
+        "end": 1.74
+      },
+      {
+        "word": "refine,",
+        "start": 2.16,
+        "end": 2.58
+      },
+      {
+        "word": "extend,",
+        "start": 2.76,
+        "end": 3.02
+      },
+      {
+        "word": "and",
+        "start": 3.2,
+        "end": 3.26
+      },
+      {
+        "word": "mix",
+        "start": 3.26,
+        "end": 3.52
+      },
+      {
+        "word": "on",
+        "start": 3.52,
+        "end": 3.7
+      },
+      {
+        "word": "the",
+        "start": 3.7,
+        "end": 3.82
+      },
+      {
+        "word": "same",
+        "start": 3.82,
+        "end": 4.08
+      },
+      {
+        "word": "key",
+        "start": 4.08,
+        "end": 4.54
+      },
+      {
+        "word": "as",
+        "start": 4.54,
+        "end": 4.86
+      },
+      {
+        "word": "your",
+        "start": 4.86,
+        "end": 4.98
+      },
+      {
+        "word": "video",
+        "start": 4.98,
+        "end": 5.36
+      },
+      {
+        "word": "and",
+        "start": 5.36,
+        "end": 5.58
+      },
+      {
+        "word": "voice.",
+        "start": 5.58,
+        "end": 5.94
+      },
+      {
+        "word": "TubeAPI",
+        "start": 6.66,
+        "end": 7.3
+      },
+      {
+        "word": "Music,",
+        "start": 7.3,
+        "end": 7.56
+      },
+      {
+        "word": "live",
+        "start": 7.92,
+        "end": 8.18
+      },
+      {
+        "word": "now",
+        "start": 8.18,
+        "end": 8.5
+      },
+      {
+        "word": "at",
+        "start": 8.5,
+        "end": 8.82
+      },
+      {
+        "word": "TubeAPI",
+        "start": 8.82,
+        "end": 9.68
+      },
+      {
+        "word": ".io.",
+        "start": 9.68,
+        "end": 10.14
+      }
+    ]
+  }
+}

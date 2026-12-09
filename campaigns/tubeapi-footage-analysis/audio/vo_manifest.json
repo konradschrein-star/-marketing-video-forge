@@ -1,0 +1,577 @@
+{
+  "fa_01_intro": {
+    "dur": 7.68,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\audio\\fa_01_intro.wav",
+    "text": "See what your video actually does before you publish. Drop a clip or paste a YouTube link into TubeAPI footage analysis.",
+    "words": [
+      {
+        "word": "See",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "word": "what",
+        "start": 0.24,
+        "end": 0.44
+      },
+      {
+        "word": "your",
+        "start": 0.44,
+        "end": 0.56
+      },
+      {
+        "word": "video",
+        "start": 0.56,
+        "end": 0.94
+      },
+      {
+        "word": "actually",
+        "start": 0.94,
+        "end": 1.54
+      },
+      {
+        "word": "does",
+        "start": 1.54,
+        "end": 1.96
+      },
+      {
+        "word": "before",
+        "start": 1.96,
+        "end": 2.26
+      },
+      {
+        "word": "you",
+        "start": 2.26,
+        "end": 2.42
+      },
+      {
+        "word": "publish.",
+        "start": 2.42,
+        "end": 2.68
+      },
+      {
+        "word": "Drop",
+        "start": 3.16,
+        "end": 3.36
+      },
+      {
+        "word": "a",
+        "start": 3.36,
+        "end": 3.54
+      },
+      {
+        "word": "clip",
+        "start": 3.54,
+        "end": 3.78
+      },
+      {
+        "word": "or",
+        "start": 3.78,
+        "end": 4.28
+      },
+      {
+        "word": "paste",
+        "start": 4.28,
+        "end": 4.62
+      },
+      {
+        "word": "a",
+        "start": 4.62,
+        "end": 4.8
+      },
+      {
+        "word": "YouTube",
+        "start": 4.8,
+        "end": 5.0
+      },
+      {
+        "word": "link",
+        "start": 5.0,
+        "end": 5.34
+      },
+      {
+        "word": "into",
+        "start": 5.34,
+        "end": 5.68
+      },
+      {
+        "word": "TubeAPI",
+        "start": 5.68,
+        "end": 6.6
+      },
+      {
+        "word": "footage",
+        "start": 6.6,
+        "end": 6.86
+      },
+      {
+        "word": "analysis.",
+        "start": 6.86,
+        "end": 7.36
+      }
+    ]
+  },
+  "fa_02_checks": {
+    "dur": 10.488,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\audio\\fa_02_checks.wav",
+    "text": "Six automated publish gate checks catch AI glitches, caption collisions, lip sync drift, and weak hooks pinned to the exact second.",
+    "words": [
+      {
+        "word": "Six",
+        "start": 0.0,
+        "end": 0.44
+      },
+      {
+        "word": "automated",
+        "start": 0.44,
+        "end": 1.06
+      },
+      {
+        "word": "publish",
+        "start": 1.06,
+        "end": 1.52
+      },
+      {
+        "word": "gate",
+        "start": 1.52,
+        "end": 1.86
+      },
+      {
+        "word": "checks",
+        "start": 1.86,
+        "end": 2.3
+      },
+      {
+        "word": "catch",
+        "start": 2.3,
+        "end": 2.7
+      },
+      {
+        "word": "AI",
+        "start": 2.7,
+        "end": 3.12
+      },
+      {
+        "word": "glitches,",
+        "start": 3.12,
+        "end": 4.0
+      },
+      {
+        "word": "caption",
+        "start": 4.16,
+        "end": 4.54
+      },
+      {
+        "word": "collisions,",
+        "start": 4.54,
+        "end": 5.1
+      },
+      {
+        "word": "lip",
+        "start": 5.64,
+        "end": 5.92
+      },
+      {
+        "word": "sync",
+        "start": 5.92,
+        "end": 6.16
+      },
+      {
+        "word": "drift,",
+        "start": 6.16,
+        "end": 6.46
+      },
+      {
+        "word": "and",
+        "start": 6.92,
+        "end": 7.18
+      },
+      {
+        "word": "weak",
+        "start": 7.18,
+        "end": 7.46
+      },
+      {
+        "word": "hooks",
+        "start": 7.46,
+        "end": 7.92
+      },
+      {
+        "word": "pinned",
+        "start": 7.92,
+        "end": 8.7
+      },
+      {
+        "word": "to",
+        "start": 8.7,
+        "end": 9.1
+      },
+      {
+        "word": "the",
+        "start": 9.1,
+        "end": 9.26
+      },
+      {
+        "word": "exact",
+        "start": 9.26,
+        "end": 9.7
+      },
+      {
+        "word": "second.",
+        "start": 9.7,
+        "end": 10.28
+      }
+    ]
+  },
+  "fa_03_chat": {
+    "dur": 7.416,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\audio\\fa_03_chat.wav",
+    "text": "Attach up to five reference clips and ask review chat which take lands harder, or compare every frame against your script.",
+    "words": [
+      {
+        "word": "Attach",
+        "start": 0.0,
+        "end": 0.46
+      },
+      {
+        "word": "up",
+        "start": 0.46,
+        "end": 0.6
+      },
+      {
+        "word": "to",
+        "start": 0.6,
+        "end": 0.72
+      },
+      {
+        "word": "five",
+        "start": 0.72,
+        "end": 1.04
+      },
+      {
+        "word": "reference",
+        "start": 1.04,
+        "end": 1.46
+      },
+      {
+        "word": "clips",
+        "start": 1.46,
+        "end": 1.8
+      },
+      {
+        "word": "and",
+        "start": 1.8,
+        "end": 2.1
+      },
+      {
+        "word": "ask",
+        "start": 2.1,
+        "end": 2.44
+      },
+      {
+        "word": "review",
+        "start": 2.44,
+        "end": 2.7
+      },
+      {
+        "word": "chat",
+        "start": 2.7,
+        "end": 3.04
+      },
+      {
+        "word": "which",
+        "start": 3.04,
+        "end": 3.44
+      },
+      {
+        "word": "take",
+        "start": 3.44,
+        "end": 3.68
+      },
+      {
+        "word": "lands",
+        "start": 3.68,
+        "end": 3.96
+      },
+      {
+        "word": "harder,",
+        "start": 3.96,
+        "end": 4.34
+      },
+      {
+        "word": "or",
+        "start": 4.8,
+        "end": 5.0
+      },
+      {
+        "word": "compare",
+        "start": 5.0,
+        "end": 5.46
+      },
+      {
+        "word": "every",
+        "start": 5.46,
+        "end": 5.98
+      },
+      {
+        "word": "frame",
+        "start": 5.98,
+        "end": 6.36
+      },
+      {
+        "word": "against",
+        "start": 6.36,
+        "end": 6.66
+      },
+      {
+        "word": "your",
+        "start": 6.66,
+        "end": 6.84
+      },
+      {
+        "word": "script.",
+        "start": 6.84,
+        "end": 7.08
+      }
+    ]
+  },
+  "fa_04_batch": {
+    "dur": 8.976,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\audio\\fa_04_batch.wav",
+    "text": "Screen up to 50 videos in a single batch with deterministic pass, revise, or reject JSON built for REST pipelines and automated workflows.",
+    "words": [
+      {
+        "word": "Screen",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "word": "up",
+        "start": 0.32,
+        "end": 0.52
+      },
+      {
+        "word": "to",
+        "start": 0.52,
+        "end": 0.66
+      },
+      {
+        "word": "50",
+        "start": 0.66,
+        "end": 0.96
+      },
+      {
+        "word": "videos",
+        "start": 0.96,
+        "end": 1.44
+      },
+      {
+        "word": "in",
+        "start": 1.44,
+        "end": 1.62
+      },
+      {
+        "word": "a",
+        "start": 1.62,
+        "end": 1.72
+      },
+      {
+        "word": "single",
+        "start": 1.72,
+        "end": 1.96
+      },
+      {
+        "word": "batch",
+        "start": 1.96,
+        "end": 2.38
+      },
+      {
+        "word": "with",
+        "start": 2.38,
+        "end": 2.64
+      },
+      {
+        "word": "deterministic",
+        "start": 2.64,
+        "end": 3.52
+      },
+      {
+        "word": "pass,",
+        "start": 3.52,
+        "end": 3.92
+      },
+      {
+        "word": "revise,",
+        "start": 4.28,
+        "end": 4.58
+      },
+      {
+        "word": "or",
+        "start": 4.96,
+        "end": 5.0
+      },
+      {
+        "word": "reject",
+        "start": 5.0,
+        "end": 5.38
+      },
+      {
+        "word": "JSON",
+        "start": 5.38,
+        "end": 5.88
+      },
+      {
+        "word": "built",
+        "start": 5.88,
+        "end": 6.46
+      },
+      {
+        "word": "for",
+        "start": 6.46,
+        "end": 6.68
+      },
+      {
+        "word": "REST",
+        "start": 6.68,
+        "end": 6.98
+      },
+      {
+        "word": "pipelines",
+        "start": 6.98,
+        "end": 7.44
+      },
+      {
+        "word": "and",
+        "start": 7.44,
+        "end": 7.84
+      },
+      {
+        "word": "automated",
+        "start": 7.84,
+        "end": 8.2
+      },
+      {
+        "word": "workflows.",
+        "start": 8.2,
+        "end": 8.64
+      }
+    ]
+  },
+  "fa_05_closer": {
+    "dur": 8.688,
+    "wav": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\audio\\fa_05_closer.wav",
+    "text": "from six cents a minute on FastScreen or included in monthly plans. Every new account gets one free review at TubeAPI.io.",
+    "words": [
+      {
+        "word": "from",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "word": "six",
+        "start": 0.22,
+        "end": 0.56
+      },
+      {
+        "word": "cents",
+        "start": 0.56,
+        "end": 0.78
+      },
+      {
+        "word": "a",
+        "start": 0.78,
+        "end": 0.98
+      },
+      {
+        "word": "minute",
+        "start": 0.98,
+        "end": 1.2
+      },
+      {
+        "word": "on",
+        "start": 1.2,
+        "end": 1.42
+      },
+      {
+        "word": "FastScreen",
+        "start": 1.42,
+        "end": 2.2
+      },
+      {
+        "word": "or",
+        "start": 2.2,
+        "end": 2.66
+      },
+      {
+        "word": "included",
+        "start": 2.66,
+        "end": 3.16
+      },
+      {
+        "word": "in",
+        "start": 3.16,
+        "end": 3.34
+      },
+      {
+        "word": "monthly",
+        "start": 3.34,
+        "end": 3.54
+      },
+      {
+        "word": "plans.",
+        "start": 3.54,
+        "end": 3.98
+      },
+      {
+        "word": "Every",
+        "start": 4.52,
+        "end": 4.78
+      },
+      {
+        "word": "new",
+        "start": 4.78,
+        "end": 4.96
+      },
+      {
+        "word": "account",
+        "start": 4.96,
+        "end": 5.22
+      },
+      {
+        "word": "gets",
+        "start": 5.22,
+        "end": 5.48
+      },
+      {
+        "word": "one",
+        "start": 5.48,
+        "end": 5.78
+      },
+      {
+        "word": "free",
+        "start": 5.78,
+        "end": 6.06
+      },
+      {
+        "word": "review",
+        "start": 6.06,
+        "end": 6.5
+      },
+      {
+        "word": "at",
+        "start": 6.5,
+        "end": 6.8
+      },
+      {
+        "word": "TubeAPI",
+        "start": 6.8,
+        "end": 7.82
+      },
+      {
+        "word": ".io.",
+        "start": 7.82,
+        "end": 8.5
+      }
+    ]
+  }
+}

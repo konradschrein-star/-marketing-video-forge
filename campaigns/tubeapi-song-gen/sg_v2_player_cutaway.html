@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Song Gen Drama — Live TubeAPI Studio Player Cutaway</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden; background: #08090A;
+      font-family: "Inter", sans-serif; font-variant-numeric: tabular-nums;
+      text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      width: 1920px; height: 1080px; background: #08090A; color: #FAFAFA;
+      padding: 64px 88px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hdr { display: flex; justify-content: space-between; align-items: center; }
+    .hdr-l { display: flex; align-items: center; gap: 14px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #93C2A6; }
+    .kicker { font-family: "Geist Mono", monospace; font-size: 18px; font-weight: 800; letter-spacing: 0.07em; color: #C3D0DE; }
+    .pill {
+      font-family: "Geist Mono", monospace; font-size: 15.5px; font-weight: 800;
+      padding: 10px 18px; border-radius: 9px; background: rgba(47, 106, 76, 0.22);
+      border: 1.5px solid rgba(147, 194, 166, 0.45); color: #93C2A6;
+    }
+    .player-card {
+      flex: 1; margin: 28px 0; background: #0F131A; border: 1.5px solid #242E3C;
+      border-radius: 22px; padding: 50px 58px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .p-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .p-title { font-size: 68px; font-weight: 900; letter-spacing: -0.04em; color: #FFFFFF; }
+    .p-sub { margin-top: 8px; font-family: "Geist Mono", monospace; font-size: 18px; font-weight: 600; color: #7A94B0; }
+    .stem-pills { display: flex; gap: 10px; }
+    .sp {
+      font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 800;
+      padding: 10px 16px; border-radius: 8px; background: #161F2A; border: 1.5px solid #384B63; color: #D7E2EE;
+    }
+    .lyric-stage {
+      font-size: 50px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.18; color: #FFFFFF;
+      min-height: 124px; display: flex; align-items: center;
+    }
+    .wave { height: 220px; display: flex; align-items: flex-end; gap: 8px; }
+    .wb { flex: 1; border-radius: 5px; background: #7A94B0; height: 20%; }
+    .wb.bright { background: #E2EAF3; }
+    .foot {
+      display: flex; justify-content: space-between; font-family: "Geist Mono", monospace;
+      font-size: 17px; font-weight: 700; color: #7A94B0;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="hdr">
+      <div class="hdr-l"><div class="dot"></div><div class="kicker">TUBEAPI MUSIC STUDIO  ·  FRIDAY EPISODE INTRO</div></div>
+      <div class="pill">ORIGINAL SONG  ·  ZERO CONTENT ID</div>
+    </div>
+    <div class="player-card">
+      <div class="p-top">
+        <div>
+          <div class="p-title">Skyline Glow</div>
+          <div class="p-sub">GENERATED VIA POST /V1/MUSIC/GENERATE  ·  120 BPM  ·  FULL VOCALS</div>
+        </div>
+        <div class="stem-pills">
+          <span class="sp">VOCALS</span>
+          <span class="sp">DRUMS</span>
+          <span class="sp">BASS</span>
+          <span class="sp">SYNTHS</span>
+        </div>
+      </div>
+      <div class="lyric-stage" id="lyr">We're building worlds from nothing, watch the skyline glow</div>
+      <div class="wave" id="wave"></div>
+    </div>
+    <div class="foot">
+      <span id="tc">00:30.2 / 02:41.2</span>
+      <span>ROYALTY-FREE  ·  4 ISOLATED STEMS READY</span>
+    </div>
+  </div>
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const waveEl = document.getElementById("wave");
+    const bars = [];
+    for (let i = 0; i < 60; i++) {
+      const b = document.createElement("div");
+      b.className = i % 3 === 0 ? "wb bright" : "wb";
+      waveEl.appendChild(b);
+      bars.push(b);
+    }
+    const lyr = document.getElementById("lyr");
+    const tc = document.getElementById("tc");
+
+    let ENV = null;
+    fetch("/master_work/sg_v2_cutaway_env.json")
+      .then((r) => r.json())
+      .then((d) => { ENV = d; return document.fonts.ready; })
+      .then(() => { window.__setTime(0); window.__READY = true; });
+
+    window.__setTime = (t) => {
+      const e = ENV ? ENV[Math.min(ENV.length - 1, Math.floor(t * 30))] : 0.7;
+      tc.textContent = `00:${(30.2 + t).toFixed(1)} / 02:41.2`;
+      if (t < 3.45) {
+        lyr.textContent = "We're building worlds from nothing, watch the skyline glow";
+      } else {
+        lyr.textContent = "Turn the volume higher, let the whole world know";
+      }
+      for (let i = 0; i < bars.length; i++) {
+        const u = i / bars.length;
+        const arch = Math.sin(u * Math.PI);
+        const mod = 0.48 + 0.52 * Math.sin(t * 9.5 + i * 0.55);
+        const h = clamp(0.12 + e * 1.45 * (0.28 + 0.72 * arch) * mod, 0.10, 0.98);
+        bars[i].style.height = `${(h * 100).toFixed(1)}%`;
+      }
+    };
+  </script>
+</body>
+</html>

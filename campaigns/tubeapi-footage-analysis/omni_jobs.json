@@ -1,0 +1,110 @@
+[
+  {
+    "name": "fa01_julian_crisis",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Julian",
+    "line": "Clara, the client just paused our retainer. Two of the forty Shorts we shipped last night had garbled captions and a hand glitch.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\portraits\\julian_agency.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Julian",
+        "voiceId": "fenrir"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, cool overcast northern daylight in a modern architectural glass-walled European creative agency bullpen with concrete columns and pale oak conference table, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Julian sits tense leaning forward over the pale oak conference table in his dark navy knit polo, looking off-camera right toward Clara with genuine executive stress. @Julian begins speaking immediately at frame zero in one urgent, tight conversational breath with ZERO pauses: \"Clara, the client just paused our retainer. Two of the forty Shorts we shipped last night had garbled captions and a hand glitch.\" Right as he finishes, he presses his palms briefly onto the oak table in frustration. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "fa02_clara_wired",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Clara",
+    "line": "Nobody can watch fifty AI exports frame by frame at midnight. I wired TubeAPI Footage Analysis into our pipeline this morning.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\portraits\\clara_ops.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Clara",
+        "voiceId": "aoede"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, cool overcast northern daylight in a modern architectural glass-walled European creative agency bullpen with concrete columns and pale oak conference table, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Clara sits composed across the pale oak conference table in her matte charcoal blazer beside her closed silver laptop, looking off-camera left toward Julian with razor-sharp calm. @Clara begins speaking immediately at frame zero in a clear, steady matter-of-fact cadence with ZERO pauses: \"Nobody can watch fifty AI exports frame by frame at midnight. I wired TubeAPI Footage Analysis into our pipeline this morning.\" Right as she finishes, she folds her hands calmly on the desk. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "fa03_julian_skeptic",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Julian",
+    "line": "Another generic AI summary box? I do not need a polite paragraph telling me the lighting looks nice.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\portraits\\julian_agency.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Julian",
+        "voiceId": "fenrir"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, cool overcast northern daylight in a modern architectural glass-walled European creative agency bullpen with concrete columns and pale oak conference table, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Julian shakes his head subtly across the pale oak table looking off-camera right at Clara with blunt executive skepticism, gesturing sharply once with his hand. @Julian begins speaking immediately at frame zero in one crisp skeptical breath with ZERO pauses: \"Another generic AI summary box? I do not need a polite paragraph telling me the lighting looks nice.\" Right as he finishes, he narrows his eyes waiting for proof. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "fa04_clara_checks",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Clara",
+    "line": "It scores every clip on six hard checks, pins every glitch to the exact second, and auto-rejects slop before anything ships.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\portraits\\clara_ops.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Clara",
+        "voiceId": "aoede"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, cool overcast northern daylight in a modern architectural glass-walled European creative agency bullpen with concrete columns and pale oak conference table, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Clara leans slightly forward with quiet authority, gesturing precisely with one hand as she looks off-camera left at Julian. @Clara begins speaking immediately at frame zero in a crisp, measured voice with ZERO pauses: \"It scores every clip on six hard checks, pins every glitch to the exact second, and auto-rejects slop before anything ships.\" Right as she finishes, she subtly opens her silver laptop lid to show him the live batch screen. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "fa05_julian_floored",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Julian",
+    "line": "Wait, it screens fifty videos in one batch? Even lip-sync drift, bad captions, and weak three-second hooks?",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\portraits\\julian_agency.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Julian",
+        "voiceId": "fenrir"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, cool overcast northern daylight in a modern architectural glass-walled European creative agency bullpen with concrete columns and pale oak conference table, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Julian glances down at the screen then looks sharply back up off-camera right at Clara as genuine relief and surprise break across his face. @Julian begins speaking immediately at frame zero in an impressed, urgent breath with ZERO pauses: \"Wait, it screens fifty videos in one batch? Even lip-sync drift, bad captions, and weak three-second hooks?\" Right as he finishes, he exhales with visible relief. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "fa06_clara_closer",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Clara",
+    "line": "Six cents a minute on Fast Screen, or included in our TubeAPI plan. And every new account gets one free review to test it.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-footage-analysis\\portraits\\clara_ops.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Clara",
+        "voiceId": "aoede"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, cool overcast northern daylight in a modern architectural glass-walled European creative agency bullpen with concrete columns and pale oak conference table, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Clara gives a cool, composed slight smile across the pale oak conference table while looking off-camera left at Julian. @Clara begins speaking immediately at frame zero in one smooth, authoritative closing breath with ZERO pauses: \"Six cents a minute on Fast Screen, or included in our TubeAPI plan. And every new account gets one free review to test it.\" Right as she finishes, she gently closes her silver laptop lid with calm finality. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

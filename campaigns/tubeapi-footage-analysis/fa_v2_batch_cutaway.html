@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Footage Analysis Drama — 50-Video Batch Cutaway</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden; background: #08090A;
+      font-family: "Inter", sans-serif; font-variant-numeric: tabular-nums;
+      text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased;
+    }
+    #stage { position: relative; width: 1920px; height: 1080px; background: #08090A; padding: 54px 72px; color: #FAFAFA; display: flex; flex-direction: column; gap: 26px; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; }
+    .hdr-left { display: flex; align-items: center; gap: 16px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #93C2A6; }
+    .title { font-family: "Geist Mono", monospace; font-size: 19px; font-weight: 800; letter-spacing: 0.06em; color: #FAFAFA; }
+    .badge {
+      font-family: "Geist Mono", monospace; font-size: 16px; font-weight: 700;
+      padding: 10px 18px; border-radius: 9px; background: #141922; border: 1.5px solid #2A3544; color: #C3D0DE;
+    }
+    .grid-wrap { display: grid; grid-template-columns: 980px 1fr; gap: 28px; flex: 1; }
+    .card {
+      background: #101318; border: 1.5px solid #222A36; border-radius: 18px; padding: 26px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .st { background: #151A22; border: 1.5px solid #242D3B; border-radius: 12px; padding: 18px 20px; }
+    .st-l { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700; color: #8B95A5; letter-spacing: 0.06em; }
+    .st-v { font-size: 46px; font-weight: 900; margin-top: 4px; }
+    .st-v.good { color: #93C2A6; }
+    .st-v.warn { color: #D4A17A; }
+    .cells { display: grid; grid-template-columns: repeat(10, 1fr); gap: 9px; flex: 1; align-content: start; }
+    .c {
+      height: 112px; border-radius: 10px; background: #141820; border: 1.5px solid #222934;
+      padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .c.pass { background: rgba(47, 106, 76, 0.16); border-color: rgba(147, 194, 166, 0.45); }
+    .c.reject { background: rgba(138, 79, 36, 0.30); border-color: rgba(212, 161, 122, 0.85); box-shadow: 0 0 24px rgba(212, 161, 122, 0.25); }
+    .c-n { font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 700; color: #9CA3AF; }
+    .c-s { font-family: "Geist Mono", monospace; font-size: 12.5px; font-weight: 800; color: #93C2A6; }
+    .c.reject .c-s { color: #E2B48D; }
+
+    .inspect-box { display: flex; flex-direction: column; gap: 18px; flex: 1; }
+    .ins-k { font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 800; color: #D4A17A; letter-spacing: 0.06em; }
+    .ins-h { font-size: 32px; font-weight: 900; letter-spacing: -0.025em; }
+    .flag-item {
+      padding: 20px 22px; border-radius: 13px; background: #171B22;
+      border: 1.5px solid rgba(212, 161, 122, 0.45); display: flex; flex-direction: column; gap: 8px;
+      opacity: 0;
+    }
+    .fi-top { display: flex; justify-content: space-between; font-family: "Geist Mono", monospace; font-size: 14.5px; font-weight: 800; color: #E2B48D; }
+    .fi-txt { font-size: 20px; font-weight: 600; color: #F1F5F9; line-height: 1.35; }
+    .gate-banner {
+      margin-top: auto; padding: 20px 24px; border-radius: 13px;
+      background: rgba(47, 106, 76, 0.18); border: 1.5px solid rgba(147, 194, 166, 0.45);
+      display: flex; justify-content: space-between; align-items: center; opacity: 0;
+    }
+    .gb-t { font-size: 21px; font-weight: 800; color: #93C2A6; }
+    .gb-m { font-family: "Geist Mono", monospace; font-size: 15px; font-weight: 700; color: #D5E8DC; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="hdr">
+      <div class="hdr-left"><div class="dot"></div><div class="title">TUBEAPI FOOTAGE ANALYSIS  ·  BATCH PUBLISH GATE</div></div>
+      <div class="badge" id="b-badge">SCREENING 50 CLIENT SHORTS</div>
+    </div>
+    <div class="grid-wrap">
+      <div class="card">
+        <div class="stats">
+          <div class="st"><div class="st-l">PROCESSED</div><div class="st-v" id="s-tot">0 / 50</div></div>
+          <div class="st"><div class="st-l">AUTO-PASS</div><div class="st-v good" id="s-pass">0</div></div>
+          <div class="st"><div class="st-l">BLOCKED SLOP</div><div class="st-v warn" id="s-rej">0</div></div>
+        </div>
+        <div class="cells" id="cells"></div>
+      </div>
+      <div class="card inspect-box">
+        <div class="ins-k">AUTO-REJECTED BEFORE YOUTUBE PUBLISH</div>
+        <div class="ins-h">2 Critical Defects Pinned</div>
+        <div class="flag-item" id="fl-0">
+          <div class="fi-top"><span>SHORT #19  ·  0:04.1</span><span>CRITICAL · AI ARTIFACT</span></div>
+          <div class="fi-txt">Anatomical six-finger hand morph detected on close-up frame</div>
+        </div>
+        <div class="flag-item" id="fl-1">
+          <div class="fi-top"><span>SHORT #37  ·  0:01.2</span><span>HIGH · CAPTIONS</span></div>
+          <div class="fi-txt">Garbled subtitle overlap collides with UI safe zone</div>
+        </div>
+        <div class="gate-banner" id="gate-b">
+          <div class="gb-t">48 Clean Clips Approved</div>
+          <div class="gb-m">2 BLOCKED · ZERO RETAINER LOSS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+    const rejSet = new Set([18, 36]);
+    const cellsEl = document.getElementById("cells");
+    const cells = [];
+    for (let i = 0; i < 50; i++) {
+      const c = document.createElement("div");
+      c.className = "c";
+      c.innerHTML = `<div class="c-n">#${String(i+1).padStart(2,"0")}</div><div class="c-s">...</div>`;
+      cellsEl.appendChild(c);
+      cells.push(c);
+    }
+    const sTot = document.getElementById("s-tot");
+    const sPass = document.getElementById("s-pass");
+    const sRej = document.getElementById("s-rej");
+    const badge = document.getElementById("b-badge");
+    const fl0 = document.getElementById("fl-0");
+    const fl1 = document.getElementById("fl-1");
+    const gateB = document.getElementById("gate-b");
+
+    document.fonts.ready.then(() => { window.__setTime(0); window.__READY = true; });
+
+    window.__setTime = (t) => {
+      const done = Math.min(50, Math.floor(easeOut(t / 2.35) * 50.9));
+      let p = 0, r = 0;
+      for (let i = 0; i < 50; i++) {
+        const el = cells[i], st = el.querySelector(".c-s");
+        if (i < done) {
+          if (rejSet.has(i)) { el.className = "c reject"; st.textContent = "REJECT"; r++; }
+          else { el.className = "c pass"; st.textContent = "PASS"; p++; }
+        } else { el.className = "c"; st.textContent = "WAIT"; }
+      }
+      sTot.textContent = `${done} / 50`;
+      sPass.textContent = String(p);
+      sRej.textContent = String(r);
+      badge.textContent = done >= 50 ? "BATCH COMPLETE  ·  48 PASS / 2 REJECT" : "SCREENING 50 CLIENT SHORTS";
+      fl0.style.opacity = String(easeOut((t - 1.15) / 0.35));
+      fl1.style.opacity = String(easeOut((t - 2.05) / 0.35));
+      gateB.style.opacity = String(easeOut((t - 2.95) / 0.40));
+    };
+  </script>
+</body>
+</html>

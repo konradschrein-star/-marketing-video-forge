@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI Footage Analysis — Flagship Launch Film</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg-light: #FCFCFC;
+      --bg-dark: #08090A;
+      --card-light: #FFFFFF;
+      --card-dark: #101318;
+      --ink-dark: #0A0A0B;
+      --ink-light: #FAFAFA;
+      --sub-light: #636973;
+      --sub-dark: #9CA3AF;
+      --slate-dark: #22303F;
+      --slate-mid: #4F6782;
+      --slate-light: #7A94B0;
+      --slate-pale: #C3D0DE;
+      --slate-tint: #EEF2F6;
+      --good-light: #2F6A4C;
+      --good-dark: #93C2A6;
+      --good-bg-light: #EDF5F0;
+      --good-bg-dark: rgba(47, 106, 76, 0.20);
+      --warn-light: #8A4F24;
+      --warn-dark: #D4A17A;
+      --warn-bg-light: #FBF3EC;
+      --warn-bg-dark: rgba(138, 79, 36, 0.22);
+      --ln-light: #E2E5EC;
+      --ln-dark: #1E242E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      background: var(--bg-dark);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .scene {
+      position: absolute; inset: 0; width: 1920px; height: 1080px;
+      opacity: 0; pointer-events: none;
+    }
+
+    /* ---- SHARED TOP CHROME ---- */
+    .top-bar {
+      position: absolute; top: 36px; left: 80px; right: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 9px; background: var(--slate-dark);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-mark.dark { background: #161C24; border: 1px solid #293444; }
+    .brand-name { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; }
+    .pills { display: flex; gap: 10px; }
+    .pill {
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      letter-spacing: 0.04em; padding: 7px 14px; border-radius: 8px;
+      border: 1.5px solid var(--ln-light); color: var(--sub-light); background: #FFFFFF;
+    }
+    .pill.active { background: var(--slate-tint); border-color: var(--slate-pale); color: var(--slate-dark); }
+    .pill.dark { background: #101318; border-color: #242C38; color: #9CA3AF; }
+    .pill.dark.active { background: #182230; border-color: #4F6782; color: #FAFAFA; }
+
+    /* ---- SCENE 1 & 2: GALLERY WHITE FOOTAGE INSPECTOR (0 -> 19.2s) ---- */
+    #sc-inspector {
+      background: var(--bg-light); color: var(--ink-dark);
+      padding: 104px 80px 56px;
+    }
+    .insp-grid {
+      display: grid; grid-template-columns: 1060px 1fr; gap: 28px; height: 910px;
+    }
+    .panel {
+      background: #FFFFFF; border: 1.5px solid var(--ln-light);
+      border-radius: 18px; box-shadow: 0 20px 54px rgba(10, 10, 11, 0.05);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .player-stage {
+      position: relative; width: 100%; height: 590px; background: #0C0E12; overflow: hidden;
+    }
+    .player-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    #scan-beam {
+      position: absolute; top: 0; bottom: 0; width: 4px; left: 0%;
+      background: #7A94B0; box-shadow: 0 0 28px 6px rgba(122, 148, 176, 0.72);
+      opacity: 0; z-index: 6;
+    }
+    .player-hud-top {
+      position: absolute; top: 20px; left: 20px; right: 20px; z-index: 8;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .p-badge {
+      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700;
+      padding: 7px 14px; border-radius: 7px; letter-spacing: 0.05em;
+      background: rgba(8, 9, 10, 0.80); color: #FAFAFA; border: 1px solid rgba(255,255,255,0.14);
+    }
+    .defect-callout {
+      position: absolute; bottom: 22px; left: 22px; right: 22px; z-index: 9;
+      padding: 16px 22px; border-radius: 12px;
+      background: rgba(8, 9, 10, 0.88); border: 1.5px solid rgba(195, 208, 222, 0.28);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      opacity: 0;
+    }
+    .dc-time {
+      font-family: "Geist Mono", monospace; font-size: 16px; font-weight: 800;
+      padding: 6px 12px; border-radius: 7px; background: var(--slate-dark); color: #FAFAFA;
+      flex-shrink: 0;
+    }
+    .dc-text { flex: 1; font-size: 19px; font-weight: 600; color: #FAFAFA; }
+    .dc-sev {
+      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 800;
+      padding: 6px 12px; border-radius: 6px; letter-spacing: 0.05em;
+      background: rgba(212, 161, 122, 0.22); color: #E2B48D; border: 1px solid rgba(212, 161, 122, 0.45);
+    }
+
+    /* Filmstrip & Timeline */
+    .filmstrip-area {
+      flex: 1; padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .fs-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700; color: var(--sub-light);
+    }
+    .fs-strip {
+      position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+      padding: 8px; background: #F5F6F9; border-radius: 12px; border: 1px solid var(--ln-light);
+    }
+    .fs-thumb {
+      position: relative; height: 92px; border-radius: 7px; overflow: hidden; border: 2px solid transparent;
+    }
+    .fs-thumb.pin { border-color: var(--slate-mid); }
+    .fs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fs-ts {
+      position: absolute; bottom: 4px; left: 6px; font-family: "Geist Mono", monospace;
+      font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+      background: rgba(8, 9, 10, 0.78); color: #FAFAFA;
+    }
+    #playhead {
+      position: absolute; top: 0; bottom: 0; width: 3px; background: var(--slate-dark);
+      left: 2%; z-index: 6;
+    }
+    .pin-row {
+      display: flex; gap: 12px; margin-top: 8px;
+    }
+    .pin-chip {
+      flex: 1; padding: 12px 14px; border-radius: 10px; background: #F8F9FB;
+      border: 1.5px solid var(--ln-light); opacity: 0;
+    }
+    .pin-chip.active { background: var(--slate-tint); border-color: var(--slate-mid); }
+    .pin-chip-t { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 800; color: var(--slate-dark); }
+    .pin-chip-d { font-size: 14px; font-weight: 600; color: #2D333B; margin-top: 4px; }
+
+    /* Right Scorecard Panel */
+    .score-panel { padding: 26px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .verdict-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 18px; border-bottom: 1.5px solid var(--ln-light);
+    }
+    .v-kicker { font-family: "Geist Mono", monospace; font-size: 12.5px; font-weight: 700; color: var(--sub-light); letter-spacing: 0.06em; }
+    .v-title { font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin-top: 4px; }
+    .verdict-pill {
+      font-family: "Geist Mono", monospace; font-size: 18px; font-weight: 800;
+      padding: 10px 20px; border-radius: 10px; letter-spacing: 0.06em;
+      background: var(--warn-bg-light); color: var(--warn-light); border: 1.5px solid rgba(138, 79, 36, 0.35);
+      opacity: 0;
+    }
+    .kpi-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .kpi-box {
+      padding: 16px 14px; border-radius: 12px; background: #F8F9FB; border: 1.5px solid var(--ln-light);
+    }
+    .kpi-lbl { font-family: "Geist Mono", monospace; font-size: 11.5px; font-weight: 700; color: var(--sub-light); letter-spacing: 0.05em; }
+    .kpi-val { font-size: 40px; font-weight: 900; letter-spacing: -0.03em; color: var(--ink-dark); margin-top: 4px; }
+    .checks-list { display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .check-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; border-radius: 11px; background: #FFFFFF; border: 1.5px solid var(--ln-light);
+      opacity: 0;
+    }
+    .cr-left { display: flex; flex-direction: column; gap: 3px; }
+    .cr-name { font-size: 16px; font-weight: 700; color: var(--ink-dark); }
+    .cr-note { font-size: 13px; color: var(--sub-light); }
+    .cr-right { display: flex; align-items: center; gap: 12px; }
+    .cr-score { font-family: "Geist Mono", monospace; font-size: 19px; font-weight: 800; color: var(--ink-dark); }
+    .cr-tag {
+      font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 800;
+      padding: 5px 10px; border-radius: 6px; letter-spacing: 0.05em;
+    }
+    .cr-tag.pass { background: var(--good-bg-light); color: var(--good-light); }
+    .cr-tag.fail { background: var(--warn-bg-light); color: var(--warn-light); }
+
+    /* ---- SCENE 3: OBSIDIAN MULTI-REF REVIEW CHAT (19.2 -> 27.1s) ---- */
+    #sc-chat {
+      background: var(--bg-dark); color: var(--ink-light);
+      padding: 108px 80px 64px;
+    }
+    .chat-layout {
+      display: grid; grid-template-columns: 740px 1fr; gap: 32px; height: 900px;
+    }
+    .dark-panel {
+      background: var(--card-dark); border: 1.5px solid var(--ln-dark);
+      border-radius: 18px; padding: 28px 30px; display: flex; flex-direction: column; gap: 20px;
+    }
+    .dp-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700; color: var(--slate-light);
+      letter-spacing: 0.06em;
+    }
+    .ref-stack { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .ref-card {
+      display: grid; grid-template-columns: 230px 1fr; gap: 18px; align-items: center;
+      padding: 14px; border-radius: 14px; background: #151922; border: 1.5px solid #242C38;
+      opacity: 0;
+    }
+    .ref-card.winner { border-color: var(--good-dark); background: rgba(47, 106, 76, 0.14); }
+    .ref-card img { width: 230px; height: 130px; object-fit: cover; border-radius: 9px; display: block; }
+    .rc-tag { font-family: "Geist Mono", monospace; font-size: 12.5px; font-weight: 800; color: var(--slate-light); }
+    .rc-title { font-size: 21px; font-weight: 800; margin-top: 4px; color: #FFFFFF; }
+    .rc-meta { font-family: "Geist Mono", monospace; font-size: 14px; color: #9CA3AF; margin-top: 8px; }
+    .rc-win-pill {
+      display: inline-block; margin-top: 10px; font-family: "Geist Mono", monospace;
+      font-size: 12.5px; font-weight: 800; padding: 5px 11px; border-radius: 6px;
+      background: var(--good-bg-dark); color: var(--good-dark); border: 1px solid rgba(147, 194, 166, 0.45);
+    }
+
+    .chat-messages { display: flex; flex-direction: column; gap: 20px; flex: 1; }
+    .msg-user {
+      align-self: flex-end; max-width: 82%; padding: 20px 24px; border-radius: 16px;
+      background: #1B2532; border: 1.5px solid #35475E; font-size: 23px; font-weight: 600; color: #FAFAFA;
+      opacity: 0;
+    }
+    .msg-ai {
+      padding: 26px 28px; border-radius: 16px; background: #141820; border: 1.5px solid #26303D;
+      display: flex; flex-direction: column; gap: 16px; opacity: 0;
+    }
+    .ai-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700; color: var(--slate-light);
+    }
+    .ai-lead { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+    .ai-points { display: flex; flex-direction: column; gap: 12px; }
+    .ai-pt {
+      display: flex; gap: 14px; align-items: baseline; font-size: 19px; color: #D5DCE6; line-height: 1.4;
+      opacity: 0;
+    }
+    .ai-pt span {
+      font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 800;
+      padding: 4px 10px; border-radius: 6px; background: #1F2A38; color: var(--slate-pale); flex-shrink: 0;
+    }
+
+    /* ---- SCENE 4: 50-VIDEO BATCH QC + JSON PIPELINE (27.1 -> 36.6s) ---- */
+    #sc-batch {
+      background: var(--bg-dark); color: var(--ink-light);
+      padding: 108px 80px 64px;
+    }
+    .batch-layout {
+      display: grid; grid-template-columns: 1020px 1fr; gap: 30px; height: 900px;
+    }
+    .batch-summary-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .bs-box {
+      padding: 18px 20px; border-radius: 12px; background: #141820; border: 1.5px solid #232B36;
+    }
+    .bs-lbl { font-family: "Geist Mono", monospace; font-size: 12.5px; font-weight: 700; color: var(--sub-dark); letter-spacing: 0.06em; }
+    .bs-val { font-size: 46px; font-weight: 900; letter-spacing: -0.03em; margin-top: 6px; color: #FFFFFF; }
+    .bs-val.good { color: var(--good-dark); }
+    .bs-val.slate { color: var(--slate-light); }
+    .bs-val.warn { color: var(--warn-dark); }
+    .batch-grid-50 {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; flex: 1; align-content: start;
+      margin-top: 6px;
+    }
+    .b-cell {
+      height: 106px; border-radius: 10px; background: #141820; border: 1.5px solid #222934;
+      padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .b-cell.pass { background: rgba(47, 106, 76, 0.16); border-color: rgba(147, 194, 166, 0.45); }
+    .b-cell.revise { background: rgba(79, 103, 130, 0.20); border-color: rgba(122, 148, 176, 0.55); }
+    .b-cell.reject { background: rgba(138, 79, 36, 0.26); border-color: rgba(212, 161, 122, 0.65); }
+    .bc-id { font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 700; color: #9CA3AF; }
+    .bc-st { font-family: "Geist Mono", monospace; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; color: #FAFAFA; }
+    .b-cell.pass .bc-st { color: var(--good-dark); }
+    .b-cell.revise .bc-st { color: var(--slate-pale); }
+    .b-cell.reject .bc-st { color: var(--warn-dark); }
+
+    .json-pre {
+      font-family: "Geist Mono", monospace; font-size: 16.5px; line-height: 1.68;
+      color: #D7E0EA; white-space: pre; overflow: hidden; flex: 1;
+      padding: 22px 24px; border-radius: 12px; background: #0A0C10; border: 1.5px solid #1E242E;
+    }
+    .jk { color: #7A94B0; }
+    .js { color: #93C2A6; }
+    .jn { color: #FFFFFF; font-weight: 700; }
+    .jw { color: #D4A17A; font-weight: 700; }
+
+    /* ---- SCENE 5: PRICING + STARK OBSIDIAN END CARD (36.6 -> 46.8s) ---- */
+    #sc-finale {
+      background: var(--bg-dark); color: var(--ink-light);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    #offer-card, #end-card {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; opacity: 0;
+    }
+    .ec-rule { position: absolute; left: 160px; right: 160px; height: 2px; background: #1E232B; }
+    .ec-rule.top { top: 124px; }
+    .ec-rule.bot { bottom: 124px; }
+    .of-kicker {
+      font-family: "Geist Mono", monospace; font-size: 21px; font-weight: 700;
+      letter-spacing: 0.09em; color: var(--slate-light); margin-bottom: 24px;
+    }
+    .of-price { font-size: 152px; font-weight: 900; letter-spacing: -0.045em; color: #FFFFFF; line-height: 1.0; }
+    .of-sub { margin-top: 18px; font-size: 32px; font-weight: 500; color: #CFD6DF; }
+    .of-tiles { margin-top: 62px; display: flex; gap: 22px; }
+    .of-tile {
+      padding: 22px 34px; border-radius: 14px; background: #101318;
+      border: 1.5px solid #26303D; text-align: center;
+    }
+    .ot-n { font-family: "Geist Mono", monospace; font-size: 32px; font-weight: 800; color: #FFFFFF; }
+    .ot-l { margin-top: 8px; font-family: "Geist Mono", monospace; font-size: 14.5px; font-weight: 700; color: #9DB3C9; letter-spacing: 0.06em; }
+
+    .ec-title { font-size: 122px; font-weight: 900; letter-spacing: -0.045em; color: #FFFFFF; line-height: 1.0; }
+    .ec-sub { margin-top: 26px; font-size: 32px; font-weight: 500; color: #CFD6DF; }
+    .ec-cta {
+      margin-top: 52px; padding: 24px 86px; border-radius: 14px; background: #FFFFFF; color: #08090A;
+      font-size: 42px; font-weight: 800; letter-spacing: -0.02em;
+      box-shadow: 0 0 48px rgba(122, 148, 176, 0.34), 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .ec-foot {
+      margin-top: 32px; font-family: "Geist Mono", monospace; font-size: 21px;
+      font-weight: 600; color: var(--sub-dark); letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- ACTS 1 & 2: REAL LIVE POST /v1/video-qc INSPECTOR (Gallery White #FCFCFC) -->
+    <div id="sc-inspector" class="scene">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="brand-name">Footage Analysis</span>
+        </div>
+        <div class="pills">
+          <span class="pill active">POST /V1/VIDEO-QC</span>
+          <span class="pill active">PRESET · YOUTUBE LONG-FORM</span>
+          <span class="pill">MODEL · QC-STANDARD</span>
+        </div>
+      </div>
+
+      <div class="insp-grid">
+        <div class="panel">
+          <div class="player-stage">
+            <img id="main-frame" src="/thumbs/f00.jpg" alt="" />
+            <div id="scan-beam"></div>
+            <div class="player-hud-top">
+              <div class="p-badge" id="p-file">sam_edit_cut_01.mp4  ·  0:08</div>
+              <div class="p-badge" id="p-status">SCANNING FRAMES</div>
+            </div>
+            <div class="defect-callout" id="defect-callout">
+              <div class="dc-time" id="dc-time">0:00.2</div>
+              <div class="dc-text" id="dc-text">Missing on-screen captions on opening hook</div>
+              <div class="dc-sev" id="dc-sev">HIGH PRIORITY</div>
+            </div>
+          </div>
+
+          <div class="filmstrip-area">
+            <div class="fs-head">
+              <span>FRAME TIMELINE  ·  EXACT SECOND PINS</span>
+              <span id="fs-tc">00:00.20 / 00:08.04</span>
+            </div>
+            <div class="fs-strip">
+              <div id="playhead"></div>
+              <div class="fs-thumb" id="ft-0"><img src="/thumbs/f00.jpg" alt="" /><span class="fs-ts">0:00.2</span></div>
+              <div class="fs-thumb" id="ft-1"><img src="/thumbs/f01.jpg" alt="" /><span class="fs-ts">0:01.8</span></div>
+              <div class="fs-thumb" id="ft-2"><img src="/thumbs/f02.jpg" alt="" /><span class="fs-ts">0:03.0</span></div>
+              <div class="fs-thumb" id="ft-3"><img src="/thumbs/f03.jpg" alt="" /><span class="fs-ts">0:04.6</span></div>
+              <div class="fs-thumb" id="ft-4"><img src="/thumbs/f04.jpg" alt="" /><span class="fs-ts">0:06.4</span></div>
+              <div class="fs-thumb" id="ft-5"><img src="/thumbs/f05.jpg" alt="" /><span class="fs-ts">0:07.4</span></div>
+            </div>
+            <div class="pin-row">
+              <div class="pin-chip" id="pin-0"><div class="pin-chip-t">0:00.2 · FIX CAPTIONS</div><div class="pin-chip-d">Add hook captions for silent scrollers</div></div>
+              <div class="pin-chip" id="pin-1"><div class="pin-chip-t">0:03.0 · PATTERN INTERRUPT</div><div class="pin-chip-d">Static framing needs B-roll cutaway</div></div>
+              <div class="pin-chip" id="pin-2"><div class="pin-chip-t">0:06.4 · AI ARTIFACT + TRIM</div><div class="pin-chip-d">Finger softness on nose pinch &amp; dead air</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel score-panel">
+          <div class="verdict-header">
+            <div>
+              <div class="v-kicker">PUBLISH GATE VERDICT</div>
+              <div class="v-title">Live QC Scorecard</div>
+            </div>
+            <div class="verdict-pill" id="verdict-pill">REVISE</div>
+          </div>
+
+          <div class="kpi-trio">
+            <div class="kpi-box"><div class="kpi-lbl">READINESS</div><div class="kpi-val" id="k-ready">0</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">HOOK (3S)</div><div class="kpi-val" id="k-hook">0</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">SLOP SCORE</div><div class="kpi-val" id="k-slop">0</div></div>
+          </div>
+
+          <div class="checks-list">
+            <div class="check-row" id="chk-0">
+              <div class="cr-left"><div class="cr-name">Visual Continuity</div><div class="cr-note">Consistent lighting, props &amp; character</div></div>
+              <div class="cr-right"><span class="cr-score">90</span><span class="cr-tag pass">PASS</span></div>
+            </div>
+            <div class="check-row" id="chk-1">
+              <div class="cr-left"><div class="cr-name">Prompt Adherence</div><div class="cr-note">Matches 3 AM editor script brief</div></div>
+              <div class="cr-right"><span class="cr-score">88</span><span class="cr-tag pass">PASS</span></div>
+            </div>
+            <div class="check-row" id="chk-2">
+              <div class="cr-left"><div class="cr-name">Audio-Video Sync</div><div class="cr-note">Clean lip-sync alignment throughout</div></div>
+              <div class="cr-right"><span class="cr-score">85</span><span class="cr-tag pass">PASS</span></div>
+            </div>
+            <div class="check-row" id="chk-3">
+              <div class="cr-left"><div class="cr-name">AI Artifacts</div><div class="cr-note">Minor finger softness flagged at 0:06.4</div></div>
+              <div class="cr-right"><span class="cr-score">82</span><span class="cr-tag pass">PASS</span></div>
+            </div>
+            <div class="check-row" id="chk-4">
+              <div class="cr-left"><div class="cr-name">Pacing &amp; Retention</div><div class="cr-note">1.7s trailing dead air from 0:06.3</div></div>
+              <div class="cr-right"><span class="cr-score">52</span><span class="cr-tag fail">FAIL</span></div>
+            </div>
+            <div class="check-row" id="chk-5">
+              <div class="cr-left"><div class="cr-name">Text &amp; Captions</div><div class="cr-note">No burned-in captions on opening hook</div></div>
+              <div class="cr-right"><span class="cr-score">40</span><span class="cr-tag fail">FAIL</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 3: MULTI-REFERENCE REVIEW CHAT (Deep Obsidian #08090A) -->
+    <div id="sc-chat" class="scene">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark dark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="brand-name">Interactive Review Chat</span>
+        </div>
+        <div class="pills">
+          <span class="pill dark active">POST /V1/VIDEO-QC/CHATS</span>
+          <span class="pill dark">UP TO 5 EXTRA REFERENCES</span>
+          <span class="pill dark">24 TURNS</span>
+        </div>
+      </div>
+
+      <div class="chat-layout">
+        <div class="dark-panel">
+          <div class="dp-head"><span>ATTACHED REFERENCE MEDIA</span><span>3 / 5 SLOTS</span></div>
+          <div class="ref-stack">
+            <div class="ref-card" id="ref-0">
+              <img src="/thumbs/f00.jpg" alt="" />
+              <div>
+                <div class="rc-tag">PRIMARY CLIP · TAKE A</div>
+                <div class="rc-title">Raw Uncaptioned Cut</div>
+                <div class="rc-meta">HOOK 66  ·  READINESS 68</div>
+              </div>
+            </div>
+            <div class="ref-card winner" id="ref-1">
+              <img src="/thumbs/f02.jpg" alt="" />
+              <div>
+                <div class="rc-tag">REFERENCE 01 · TAKE B</div>
+                <div class="rc-title">Captioned + Tight Cut</div>
+                <div class="rc-meta">HOOK 89  ·  READINESS 91</div>
+                <div class="rc-win-pill">RECOMMENDED TO SHIP</div>
+              </div>
+            </div>
+            <div class="ref-card" id="ref-2">
+              <img src="/thumbs/f04.jpg" alt="" />
+              <div>
+                <div class="rc-tag">REFERENCE 02 · SCRIPT BRIEF</div>
+                <div class="rc-title">Expected Spoken Script</div>
+                <div class="rc-meta">100% VERBATIM MATCH</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dark-panel">
+          <div class="dp-head"><span>SENIOR EDITOR REVIEW THREAD</span><span>QC-DEEP</span></div>
+          <div class="chat-messages">
+            <div class="msg-user" id="msg-u">Compare Take A and Take B against my script. Which cut has the stronger 3-second hook?</div>
+            <div class="msg-ai" id="msg-a">
+              <div class="ai-hdr"><span>TUBEAPI FOOTAGE REVIEWER</span><span>VERDICT · SHIP TAKE B</span></div>
+              <div class="ai-lead">Ship Take B: 23 points higher first-3-second retention</div>
+              <div class="ai-points">
+                <div class="ai-pt" id="ap-0"><span>0:00.2</span>Take B lands clean white captions on frame zero with zero dead air</div>
+                <div class="ai-pt" id="ap-1"><span>0:03.0</span>Cutaway matches the script cue right as the speaker mentions layers</div>
+                <div class="ai-pt" id="ap-2"><span>0:06.4</span>Take B trims cleanly before minor finger softness on Take A</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 4: 50-VIDEO BATCH QC + DETERMINISTIC JSON -->
+    <div id="sc-batch" class="scene">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark dark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="brand-name">50-Video Batch Publish Gate</span>
+        </div>
+        <div class="pills">
+          <span class="pill dark active">POST /V1/VIDEO-QC/BATCH</span>
+          <span class="pill dark">FAST SCREEN · 150 RPM</span>
+          <span class="pill dark">REST · N8N · MAKE</span>
+        </div>
+      </div>
+
+      <div class="batch-layout">
+        <div class="dark-panel">
+          <div class="batch-summary-row">
+            <div class="bs-box"><div class="bs-lbl">SCREENED</div><div class="bs-val" id="b-tot">0 / 50</div></div>
+            <div class="bs-box"><div class="bs-lbl">PASS</div><div class="bs-val good" id="b-pass">0</div></div>
+            <div class="bs-box"><div class="bs-lbl">REVISE</div><div class="bs-val slate" id="b-rev">0</div></div>
+            <div class="bs-box"><div class="bs-lbl">REJECT</div><div class="bs-val warn" id="b-rej">0</div></div>
+          </div>
+          <div class="batch-grid-50" id="batch-grid"></div>
+        </div>
+
+        <div class="dark-panel">
+          <div class="dp-head"><span>DETERMINISTIC PIPELINE JSON</span><span>SCHEMA 1.1</span></div>
+          <div class="json-pre" id="json-pre"><span class="jk">"id"</span>: <span class="js">"vin_c56d8852fa43"</span>,
+<span class="jk">"model"</span>: <span class="js">"qc-standard"</span>,
+<span class="jk">"decision"</span>: <span class="jw">"revise"</span>,
+<span class="jk">"publish_readiness"</span>: <span class="jn">68</span>,
+<span class="jk">"slop_score"</span>: <span class="jn">28</span>,
+<span class="jk">"hook_score"</span>: <span class="jn">66</span>,
+<span class="jk">"checks"</span>: {
+  <span class="jk">"visual_continuity"</span>: <span class="jn">90</span>,
+  <span class="jk">"audio_video_sync"</span>: <span class="jn">85</span>,
+  <span class="jk">"ai_artifacts"</span>: <span class="jn">82</span>,
+  <span class="jk">"pacing_and_retention"</span>: <span class="jw">52</span>,
+  <span class="jk">"text_and_captions"</span>: <span class="jw">40</span>
+},
+<span class="jk">"defects"</span>: [
+  {
+    <span class="jk">"at_seconds"</span>: <span class="jn">0.2</span>,
+    <span class="jk">"action"</span>: <span class="js">"fix_captions"</span>
+  },
+  {
+    <span class="jk">"at_seconds"</span>: <span class="jn">6.4</span>,
+    <span class="jk">"category"</span>: <span class="js">"ai_artifacts"</span>
+  }
+]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 5: PRICING + STARK OBSIDIAN END CARD -->
+    <div id="sc-finale" class="scene">
+      <div id="offer-card">
+        <div class="of-kicker">INCLUDED IN PLANS  ·  OR PAY AS YOU GO</div>
+        <div class="of-price">$0.06</div>
+        <div class="of-sub">per minute on Fast Screen</div>
+        <div class="of-tiles">
+          <div class="of-tile"><div class="ot-n">6</div><div class="ot-l">HARD QC CHECKS</div></div>
+          <div class="of-tile"><div class="ot-n">50</div><div class="ot-l">BATCH VIDEOS</div></div>
+          <div class="of-tile"><div class="ot-n">5 REFS</div><div class="ot-l">REVIEW CHAT</div></div>
+          <div class="of-tile"><div class="ot-n">1 FREE</div><div class="ot-l">ON SIGN-UP</div></div>
+        </div>
+      </div>
+      <div id="end-card">
+        <div class="ec-rule top"></div>
+        <div class="of-kicker">PUBLISH GATE  ·  REVIEW CHAT  ·  50-VIDEO BATCH QC</div>
+        <div class="ec-title">FOOTAGE ANALYSIS</div>
+        <div class="ec-sub">See what your video does before you publish</div>
+        <div class="ec-cta">tubeapi.io</div>
+        <div class="ec-foot">1 free review on sign-up  ·  Included in monthly plans</div>
+        <div class="ec-rule bot"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+    const easeInOut = (x) => { const c = clamp(x); return c < 0.5 ? 4*c*c*c : 1 - Math.pow(-2*c+2, 3)/2; };
+
+    // Build 50 deterministic batch cells (42 PASS, 6 REVISE, 2 REJECT)
+    const batchStates = [];
+    const reviseIdx = new Set([6, 14, 23, 31, 38, 45]);
+    const rejectIdx = new Set([18, 41]);
+    const batchGrid = document.getElementById("batch-grid");
+    const bCells = [];
+    for (let i = 0; i < 50; i++) {
+      const st = rejectIdx.has(i) ? "reject" : (reviseIdx.has(i) ? "revise" : "pass");
+      batchStates.push(st);
+      const el = document.createElement("div");
+      el.className = "b-cell";
+      el.innerHTML = `<div class="bc-id">#${String(i + 1).padStart(2, "0")}</div><div class="bc-st">QUEUED</div>`;
+      batchGrid.appendChild(el);
+      bCells.push(el);
+    }
+
+    const scInsp = document.getElementById("sc-inspector");
+    const scChat = document.getElementById("sc-chat");
+    const scBatch = document.getElementById("sc-batch");
+    const scFin = document.getElementById("sc-finale");
+
+    const mainFrame = document.getElementById("main-frame");
+    const scanBeam = document.getElementById("scan-beam");
+    const pStatus = document.getElementById("p-status");
+    const fsTc = document.getElementById("fs-tc");
+    const playhead = document.getElementById("playhead");
+    const defectCallout = document.getElementById("defect-callout");
+    const dcTime = document.getElementById("dc-time");
+    const dcText = document.getElementById("dc-text");
+    const dcSev = document.getElementById("dc-sev");
+    const verdictPill = document.getElementById("verdict-pill");
+    const kReady = document.getElementById("k-ready");
+    const kHook = document.getElementById("k-hook");
+    const kSlop = document.getElementById("k-slop");
+
+    const chks = [0,1,2,3,4,5].map((i) => document.getElementById(`chk-${i}`));
+    const pins = [0,1,2].map((i) => document.getElementById(`pin-${i}`));
+    const thumbs = [0,1,2,3,4,5].map((i) => document.getElementById(`ft-${i}`));
+    const refs = [0,1,2].map((i) => document.getElementById(`ref-${i}`));
+    const msgU = document.getElementById("msg-u");
+    const msgA = document.getElementById("msg-a");
+    const aps = [0,1,2].map((i) => document.getElementById(`ap-${i}`));
+    const bTot = document.getElementById("b-tot");
+    const bPass = document.getElementById("b-pass");
+    const bRev = document.getElementById("b-rev");
+    const bRej = document.getElementById("b-rej");
+    const offerCard = document.getElementById("offer-card");
+    const endCard = document.getElementById("end-card");
+
+    const FRAME_URLS = ["/thumbs/f00.jpg","/thumbs/f01.jpg","/thumbs/f02.jpg","/thumbs/f03.jpg","/thumbs/f04.jpg","/thumbs/f05.jpg"];
+
+    // Preload all thumbs
+    Promise.all([
+      document.fonts.ready,
+      ...FRAME_URLS.map((u) => new Promise((r) => { const im = new Image(); im.onload = r; im.onerror = r; im.src = u; })),
+    ]).then(() => {
+      window.__setTime(0);
+      window.__READY = true;
+    });
+
+    window.__setTime = (t) => {
+      scInsp.style.opacity = "0";
+      scChat.style.opacity = "0";
+      scBatch.style.opacity = "0";
+      scFin.style.opacity = "0";
+
+      if (t < 19.30) {
+        // ACTS 1 & 2: LIVE FOOTAGE INSPECTOR (0.00 -> 19.30)
+        const fadeOut = t > 18.85 ? 1 - easeInOut((t - 18.85) / 0.42) : 1;
+        scInsp.style.opacity = String(fadeOut);
+
+        // Sweeping scan beam during 0.5 -> 5.8s
+        if (t < 6.0) {
+          const su = clamp((t - 0.35) / 5.2);
+          scanBeam.style.opacity = String(Math.sin(su * Math.PI));
+          scanBeam.style.left = `${(su * 100).toFixed(2)}%`;
+          pStatus.textContent = "ANALYZING VIDEO  ·  6 PUBLISH CHECKS";
+          playhead.style.left = `${(2 + su * 94).toFixed(1)}%`;
+          fsTc.textContent = `00:0${(su * 8.04).toFixed(2)} / 00:08.04`;
+          const fi = Math.min(5, Math.floor(su * 6));
+          mainFrame.src = FRAME_URLS[fi];
+        } else {
+          scanBeam.style.opacity = "0";
+          pStatus.textContent = "REPORT READY  ·  3 TIMESTAMPED FIXES";
+        }
+
+        // KPI roll-up (3.5 -> 7.2s)
+        const ku = easeOut((t - 3.2) / 3.4);
+        kReady.textContent = String(Math.round(68 * ku));
+        kHook.textContent = String(Math.round(66 * ku));
+        kSlop.textContent = String(Math.round(28 * ku));
+        verdictPill.style.opacity = String(easeOut((t - 6.0) / 0.45));
+
+        // 6 Check rows animate in (7.8 -> 13.8s)
+        for (let i = 0; i < 6; i++) {
+          const ci = easeOut((t - (7.6 + i * 0.65)) / 0.45);
+          chks[i].style.opacity = String(ci);
+          chks[i].style.transform = `translate3d(0, ${((1 - ci) * 14).toFixed(1)}px, 0)`;
+        }
+
+        // Pin highlights cycling through exact real timestamps (10.5 -> 18.8s)
+        thumbs.forEach((th) => th.classList.remove("pin"));
+        pins.forEach((p, idx) => {
+          const pi = easeOut((t - (9.2 + idx * 0.55)) / 0.45);
+          p.style.opacity = String(pi);
+          p.classList.remove("active");
+        });
+
+        if (t >= 11.2 && t < 13.8) {
+          defectCallout.style.opacity = String(easeOut((t - 11.2) / 0.35));
+          dcTime.textContent = "0:00.2";
+          dcText.textContent = "Missing burned-in captions on opening hook";
+          dcSev.textContent = "HIGH PRIORITY";
+          mainFrame.src = FRAME_URLS[0];
+          thumbs[0].classList.add("pin");
+          pins[0].classList.add("active");
+          playhead.style.left = "4%";
+          fsTc.textContent = "00:00.20 / 00:08.04";
+        } else if (t >= 13.8 && t < 16.3) {
+          defectCallout.style.opacity = "1";
+          dcTime.textContent = "0:03.0";
+          dcText.textContent = "Static medium shot needs visual cutaway for retention";
+          dcSev.textContent = "MEDIUM";
+          mainFrame.src = FRAME_URLS[2];
+          thumbs[2].classList.add("pin");
+          pins[1].classList.add("active");
+          playhead.style.left = "40%";
+          fsTc.textContent = "00:03.00 / 00:08.04";
+        } else if (t >= 16.3) {
+          defectCallout.style.opacity = "1";
+          dcTime.textContent = "0:06.4";
+          dcText.textContent = "Minor finger softness on nose pinch + 1.7s trailing dead air";
+          dcSev.textContent = "TRIM AT 0:06.5";
+          mainFrame.src = FRAME_URLS[4];
+          thumbs[4].classList.add("pin");
+          pins[2].classList.add("active");
+          playhead.style.left = "80%";
+          fsTc.textContent = "00:06.40 / 00:08.04";
+        } else {
+          defectCallout.style.opacity = "0";
+        }
+      } else if (t < 27.20) {
+        // ACT 3: INTERACTIVE MULTI-REFERENCE REVIEW CHAT (19.30 -> 27.20)
+        const lt = t - 19.30;
+        const fIn = easeOut(lt / 0.38);
+        const fOut = t > 26.75 ? 1 - easeInOut((t - 26.75) / 0.42) : 1;
+        scChat.style.opacity = String(fIn * fOut);
+
+        for (let i = 0; i < 3; i++) {
+          const ri = easeOut((lt - i * 0.32) / 0.45);
+          refs[i].style.opacity = String(ri);
+          refs[i].style.transform = `translate3d(0, ${((1 - ri) * 16).toFixed(1)}px, 0)`;
+        }
+        const mu = easeOut((lt - 0.85) / 0.45);
+        msgU.style.opacity = String(mu);
+        msgU.style.transform = `translate3d(0, ${((1 - mu) * 14).toFixed(1)}px, 0)`;
+
+        const ma = easeOut((lt - 2.15) / 0.50);
+        msgA.style.opacity = String(ma);
+        msgA.style.transform = `translate3d(0, ${((1 - ma) * 16).toFixed(1)}px, 0)`;
+
+        for (let i = 0; i < 3; i++) {
+          aps[i].style.opacity = String(easeOut((lt - (3.0 + i * 0.72)) / 0.45));
+        }
+      } else if (t < 36.70) {
+        // ACT 4: 50-VIDEO BATCH QC + JSON PIPELINE (27.20 -> 36.70)
+        const lt = t - 27.20;
+        const fIn = easeOut(lt / 0.38);
+        const fOut = t > 36.25 ? 1 - easeInOut((t - 36.25) / 0.42) : 1;
+        scBatch.style.opacity = String(fIn * fOut);
+
+        const doneCount = Math.min(50, Math.floor(easeOut(lt / 4.2) * 50.9));
+        let nP = 0, nRv = 0, nRj = 0;
+        for (let i = 0; i < 50; i++) {
+          const cell = bCells[i];
+          const stEl = cell.querySelector(".bc-st");
+          if (i < doneCount) {
+            const st = batchStates[i];
+            cell.className = `b-cell ${st}`;
+            stEl.textContent = st.toUpperCase();
+            if (st === "pass") nP++; else if (st === "revise") nRv++; else nRj++;
+          } else {
+            cell.className = "b-cell";
+            stEl.textContent = "QUEUED";
+          }
+        }
+        bTot.textContent = `${doneCount} / 50`;
+        bPass.textContent = String(nP);
+        bRev.textContent = String(nRv);
+        bRej.textContent = String(nRj);
+        // Subtle live JSON typing/reveal motion during batch screening
+        const jEl = document.getElementById("json-pre");
+        const jRev = easeOut((lt - 0.35) / 3.8);
+        jEl.style.clipPath = `inset(0 0 ${((1 - jRev) * 100).toFixed(1)}% 0)`;
+      } else {
+        // ACT 5: PRICING & STARK OBSIDIAN END CARD (36.70 -> 46.80)
+        const lt = t - 36.70;
+        scFin.style.opacity = String(easeOut(lt / 0.35));
+
+        const ofIn = easeOut(lt / 0.42);
+        const ofOut = lt > 4.25 ? 1 - easeInOut((lt - 4.25) / 0.42) : 1;
+        offerCard.style.opacity = String(ofIn * ofOut);
+        offerCard.style.transform = `translate3d(0, ${((1 - ofIn) * 20).toFixed(1)}px, 0)`;
+
+        if (lt >= 4.55) {
+          endCard.style.opacity = String(easeOut((lt - 4.55) / 0.42));
+        } else {
+          endCard.style.opacity = "0";
+        }
+      }
+    };
+  </script>
+</body>
+</html>

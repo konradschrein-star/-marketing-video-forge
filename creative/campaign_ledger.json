@@ -235,6 +235,58 @@
         "tubeapi_music_nb3_museum_piano_orchestra",
         "dry_dialogue_editsuite_roomtone_only"
       ]
+    },
+    {
+      "campaign": "tubeapi-song-gen",
+      "date": "2026-12-09",
+      "status": "shipped_2pack_verified_9_4_and_9_6",
+      "product": "TubeAPI Music / Song Generation (POST /v1/music/generate: Full Vocal Songs, Custom Lyrics, Exact BPM, 4 Stems, Zero Content ID)",
+      "formats": [
+        "live-audio-genre-and-4stem-studio-film",
+        "grounded-podcast-studio-content-id-drama"
+      ],
+      "worlds": [
+        "tubeapi_music_studio_4stem_daw",
+        "daylight_oak_podcast_recording_studio"
+      ],
+      "characters": [
+        "theo_youtube_creator",
+        "nadia_creative_director"
+      ],
+      "twists": [
+        "live_stadium_vocal_chorus_and_4_isolated_stems_generated_on_tubeapi"
+      ],
+      "tracks": [
+        "tubeapi_song01_skyline_glow_full_vocal_mus_b4c0482f",
+        "tubeapi_song02_lofi_82bpm_mus_4cc1e44b",
+        "tubeapi_song03_orchestral_88bpm_mus_ae6f3d4b",
+        "dry_dialogue_podcast_roomtone_only"
+      ]
+    },
+    {
+      "campaign": "tubeapi-footage-analysis",
+      "date": "2026-12-09",
+      "status": "shipped_2pack_verified",
+      "product": "TubeAPI Footage Analysis (POST /v1/video-qc: 6 Publish-Gate Checks, Timestamped Fixes, 5-Ref Review Chat, 50-Video Batch QC, $0.06/min, 1 Free Review)",
+      "formats": [
+        "real-live-qc-report-launch-film",
+        "grounded-nordic-agency-retainer-drama"
+      ],
+      "worlds": [
+        "tubeapi_footage_analysis_live_scorecard_studio",
+        "nordic_glass_concrete_agency_bullpen"
+      ],
+      "characters": [
+        "julian_agency_founder",
+        "clara_scandinavian_ops_lead"
+      ],
+      "twists": [
+        "real_live_video_qc_json_and_50_short_auto_reject_laptop_cutaway"
+      ],
+      "tracks": [
+        "tubeapi_music_qc_launch_bed_v2_mus_c5ab702b",
+        "dry_dialogue_nordic_office_roomtone_only"
+      ]
     }
   ]
 }

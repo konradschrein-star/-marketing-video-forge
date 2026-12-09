@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI Music — Full Songs, Custom Lyrics & 4 Stems</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg-light: #FCFCFC;
+      --bg-dark: #08090A;
+      --card-dark: #101318;
+      --ink-dark: #0A0A0B;
+      --ink-light: #FAFAFA;
+      --sub-light: #636973;
+      --sub-dark: #9CA3AF;
+      --slate-dark: #22303F;
+      --slate-mid: #4F6782;
+      --slate-light: #7A94B0;
+      --slate-pale: #C3D0DE;
+      --slate-tint: #EEF2F6;
+      --good-dark: #93C2A6;
+      --ln-light: #E2E5EC;
+      --ln-dark: #1E242E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden; background: var(--bg-dark);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums; text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .scene { position: absolute; inset: 0; width: 1920px; height: 1080px; opacity: 0; pointer-events: none; }
+
+    .top-bar {
+      position: absolute; top: 36px; left: 80px; right: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 9px; background: var(--slate-dark);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-mark.dark { background: #161C24; border: 1px solid #2A3544; }
+    .brand-name { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; }
+    .pills { display: flex; gap: 10px; }
+    .pill {
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      letter-spacing: 0.04em; padding: 7px 14px; border-radius: 8px;
+      border: 1.5px solid var(--ln-light); color: var(--sub-light); background: #FFFFFF;
+    }
+    .pill.active { background: var(--slate-tint); border-color: var(--slate-pale); color: var(--slate-dark); }
+    .pill.dark { background: #101318; border-color: #242C38; color: #9CA3AF; }
+    .pill.dark.active { background: #182230; border-color: #4F6782; color: #FAFAFA; }
+
+    /* ---- ACT 1: GALLERY WHITE SONG STUDIO (0 -> 16.4s) ---- */
+    #sc-vocal { background: var(--bg-light); color: var(--ink-dark); padding: 108px 80px 58px; }
+    .vocal-grid { display: grid; grid-template-columns: 760px 1fr; gap: 28px; height: 906px; }
+    .w-card {
+      background: #FFFFFF; border: 1.5px solid var(--ln-light); border-radius: 18px;
+      box-shadow: 0 22px 56px rgba(10, 10, 11, 0.05); padding: 30px 32px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .lbl { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--slate-mid); }
+    .prompt-box {
+      padding: 18px 20px; border-radius: 12px; background: #F7F8FA; border: 1.5px solid var(--ln-light);
+      font-size: 20px; font-weight: 600; color: var(--ink-dark); line-height: 1.45; min-height: 112px;
+    }
+    .lyrics-box {
+      flex: 1; padding: 22px 24px; border-radius: 14px; background: #F7F8FA; border: 1.5px solid var(--ln-light);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .lyr-tag { font-family: "Geist Mono", monospace; font-size: 12.5px; font-weight: 800; color: var(--slate-mid); }
+    .lyr-line { font-size: 23px; font-weight: 600; color: #636973; line-height: 1.4; transition: none; }
+    .lyr-line.hot { color: #0A0A0B; font-weight: 800; }
+    .meta-strip { display: flex; gap: 10px; }
+    .m-chip {
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      padding: 8px 14px; border-radius: 8px; background: var(--slate-tint); color: var(--slate-dark);
+      border: 1.5px solid var(--slate-pale);
+    }
+    .gen-row { display: flex; justify-content: space-between; align-items: center; }
+    .gen-btn {
+      padding: 16px 34px; border-radius: 12px; background: var(--slate-dark); color: #FFFFFF;
+      font-size: 19px; font-weight: 800; letter-spacing: -0.01em;
+    }
+    .gen-status { font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700; color: var(--sub-light); }
+
+    /* Live Player Panel (Right side of Act 1) */
+    .dark-player {
+      background: #08090A; color: #FAFAFA; border-radius: 18px; padding: 34px 36px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1.5px solid #1E242E; position: relative; overflow: hidden;
+    }
+    .dp-top { display: flex; justify-content: space-between; align-items: center; }
+    .dp-pill {
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 800;
+      padding: 8px 14px; border-radius: 8px; background: #141B24; border: 1px solid #2F4054; color: #C3D0DE;
+    }
+    .dp-pill.live { background: rgba(47, 106, 76, 0.22); border-color: rgba(147, 194, 166, 0.45); color: #93C2A6; }
+    .track-title { font-size: 52px; font-weight: 900; letter-spacing: -0.035em; color: #FFFFFF; margin-top: 16px; }
+    .track-sub { font-family: "Geist Mono", monospace; font-size: 16px; font-weight: 600; color: #7A94B0; margin-top: 8px; }
+    .live-lyric-hero {
+      margin: 26px 0; min-height: 144px; display: flex; flex-direction: column; justify-content: center;
+      font-size: 40px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.2; color: #FFFFFF;
+    }
+    .live-lyric-kicker {
+      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700;
+      color: #7A94B0; letter-spacing: 0.08em; margin-bottom: 10px;
+    }
+    .wave-bars {
+      height: 196px; display: flex; align-items: flex-end; gap: 6px; padding: 14px 0;
+    }
+    .wbar {
+      flex: 1; border-radius: 4px; background: #263445; height: 12%;
+    }
+    .wbar.hot { background: #C3D0DE; }
+    .dp-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 18px; border-top: 1px solid #1E242E;
+      font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700; color: #8B95A5;
+    }
+
+    /* ---- ACTS 2 & 3: GENRE PIVOT SHOWCASE (Lo-Fi 82 BPM & Orchestral 88 BPM) ---- */
+    #sc-genre { background: #08090A; color: #FAFAFA; padding: 112px 96px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+    .genre-card {
+      flex: 1; margin-top: 16px; background: #0F1218; border: 1.5px solid #222B37; border-radius: 22px;
+      padding: 52px 60px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .g-meta-row { display: flex; justify-content: space-between; align-items: center; }
+    .g-kicker { font-family: "Geist Mono", monospace; font-size: 18px; font-weight: 800; letter-spacing: 0.08em; color: #7A94B0; }
+    .g-bpm {
+      font-family: "Geist Mono", monospace; font-size: 26px; font-weight: 900;
+      padding: 12px 24px; border-radius: 10px; background: #161F2A; border: 1.5px solid #35475E; color: #FFFFFF;
+    }
+    .g-title { font-size: 92px; font-weight: 900; letter-spacing: -0.04em; color: #FFFFFF; line-height: 1.02; margin-top: 12px; }
+    .g-desc { font-size: 27px; font-weight: 500; color: #B8C2CE; margin-top: 14px; max-width: 1100px; }
+    .g-wave { height: 240px; display: flex; align-items: flex-end; gap: 8px; margin: 16px 0; }
+    .gw-bar { flex: 1; border-radius: 5px; background: #263445; height: 14%; }
+    .gw-bar.active { background: #7A94B0; }
+    .g-foot { display: flex; justify-content: space-between; font-family: "Geist Mono", monospace; font-size: 16px; font-weight: 700; color: #7A94B0; }
+
+    /* ---- ACT 4: LIVE 4-STEM DAW BREAKDOWN (33.4 -> 44.5s) ---- */
+    #sc-stems { background: #08090A; color: #FAFAFA; padding: 108px 80px 58px; display: flex; flex-direction: column; gap: 22px; }
+    .st-head { display: flex; justify-content: space-between; align-items: flex-end; }
+    .st-title { font-size: 56px; font-weight: 900; letter-spacing: -0.035em; color: #FFFFFF; }
+    .st-mode-badge {
+      font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 800; letter-spacing: 0.06em;
+      padding: 12px 26px; border-radius: 10px; background: #182330; border: 1.5px solid #4F6782; color: #FFFFFF;
+    }
+    .stem-lanes { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .stem-lane {
+      flex: 1; border-radius: 16px; background: #0F1319; border: 1.5px solid #1E2530;
+      padding: 0 32px; display: grid; grid-template-columns: 310px 1fr 150px; align-items: center; gap: 28px;
+      opacity: 0.34;
+    }
+    .stem-lane.solo {
+      opacity: 1.0; background: #141C26; border-color: #7A94B0;
+      box-shadow: 0 0 36px rgba(122, 148, 176, 0.22);
+    }
+    .sl-info { display: flex; flex-direction: column; gap: 6px; }
+    .sl-num { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700; color: #7A94B0; letter-spacing: 0.07em; }
+    .sl-name { font-size: 32px; font-weight: 900; letter-spacing: -0.025em; color: #FFFFFF; }
+    .sl-wave { height: 92px; display: flex; align-items: center; gap: 6px; }
+    .sl-bar { flex: 1; border-radius: 3px; background: #2D3B4C; height: 14%; }
+    .stem-lane.solo .sl-bar { background: #C3D0DE; }
+    .sl-pill {
+      text-align: center; font-family: "Geist Mono", monospace; font-size: 15px; font-weight: 800;
+      padding: 11px 16px; border-radius: 8px; background: #181E27; color: #6E7887; letter-spacing: 0.06em;
+    }
+    .stem-lane.solo .sl-pill { background: #FFFFFF; color: #08090A; }
+
+    /* ---- ACT 5: SPECS + STARK OBSIDIAN END CARD ---- */
+    #sc-finale { background: #08090A; color: #FAFAFA; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #fin-specs, #fin-end {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
+    }
+    .ec-rule { position: absolute; left: 160px; right: 160px; height: 2px; background: #1E232B; }
+    .ec-rule.top { top: 124px; }
+    .ec-rule.bot { bottom: 124px; }
+    .f-kicker { font-family: "Geist Mono", monospace; font-size: 21px; font-weight: 700; letter-spacing: 0.09em; color: #7A94B0; margin-bottom: 24px; }
+    .f-hero { font-size: 118px; font-weight: 900; letter-spacing: -0.045em; color: #FFFFFF; line-height: 1.02; text-align: center; }
+    .f-sub { margin-top: 22px; font-size: 32px; font-weight: 500; color: #CFD6DF; }
+    .f-tiles { margin-top: 56px; display: flex; gap: 22px; }
+    .f-tile { padding: 22px 34px; border-radius: 14px; background: #101318; border: 1.5px solid #26303D; text-align: center; }
+    .ft-n { font-family: "Geist Mono", monospace; font-size: 30px; font-weight: 800; color: #FFFFFF; }
+    .ft-l { margin-top: 8px; font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700; color: #9DB3C9; letter-spacing: 0.06em; }
+    .ec-cta {
+      margin-top: 52px; padding: 24px 92px; border-radius: 14px; background: #FFFFFF; color: #08090A;
+      font-size: 46px; font-weight: 800; letter-spacing: -0.02em;
+      box-shadow: 0 0 48px rgba(122, 148, 176, 0.34), 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .ec-foot { margin-top: 32px; font-family: "Geist Mono", monospace; font-size: 21px; font-weight: 600; color: #9CA3AF; letter-spacing: 0.04em; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- ACT 1: GALLERY WHITE FULL VOCAL SONG STUDIO (0 -> 16.4s) -->
+    <div id="sc-vocal" class="scene">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="brand-name">TubeAPI Music Studio</span>
+        </div>
+        <div class="pills">
+          <span class="pill active">POST /V1/MUSIC/GENERATE</span>
+          <span class="pill active">FULL SONG + VOCALS</span>
+          <span class="pill">ZERO CONTENT ID</span>
+        </div>
+      </div>
+
+      <div class="vocal-grid">
+        <div class="w-card">
+          <div class="lbl">STYLE PROMPT</div>
+          <div class="prompt-box" id="sg-prompt">Modern indie synth-pop anthem, charismatic male lead vocal, driving bass, shimmering analog synths</div>
+          <div class="meta-strip">
+            <span class="m-chip">MODE · FULL SONG</span>
+            <span class="m-chip">120 BPM</span>
+            <span class="m-chip">48KHZ STEREO WAV</span>
+          </div>
+          <div class="lbl">CUSTOM LYRICS</div>
+          <div class="lyrics-box">
+            <div class="lyr-tag">[CHORUS]</div>
+            <div class="lyr-line" id="ly-0">We're building worlds from nothing, watch the skyline glow</div>
+            <div class="lyr-line" id="ly-1">Turn the volume higher, let the whole world know</div>
+            <div class="lyr-line" id="ly-2">No static in the signal, every beat is ours tonight</div>
+          </div>
+          <div class="gen-row">
+            <span class="gen-status" id="gen-st">GENERATING LIVE AUDIO</span>
+            <div class="gen-btn" id="gen-btn">Generate Song</div>
+          </div>
+        </div>
+
+        <div class="dark-player">
+          <div>
+            <div class="dp-top">
+              <span class="dp-pill">LIVE TUBEAPI OUTPUT</span>
+              <span class="dp-pill live" id="live-pill">READY</span>
+            </div>
+            <div class="track-title">Skyline Glow</div>
+            <div class="track-sub">MODERN INDIE SYNTH-POP  ·  120 BPM  ·  ORIGINAL VOCALS</div>
+          </div>
+          <div class="live-lyric-hero">
+            <div class="live-lyric-kicker" id="hero-kicker">LIVE GENERATED VOCALS</div>
+            <div id="hero-lyric">Waiting for drop</div>
+          </div>
+          <div class="wave-bars" id="vocal-bars"></div>
+          <div class="dp-foot">
+            <span id="v-time">00:30.0 / 02:41.2</span>
+            <span>ROYALTY-FREE  ·  ZERO COPYRIGHT CLAIMS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTS 2 & 3: GENRE PIVOT SHOWCASE (Lo-Fi & Orchestral) -->
+    <div id="sc-genre" class="scene">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark dark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="brand-name">TubeAPI Music Studio</span>
+        </div>
+        <div class="pills">
+          <span class="pill dark active" id="gp-pill-1">INSTRUMENTAL BED</span>
+          <span class="pill dark" id="gp-pill-2">AUTO-DUCKED FOR VOICEOVER</span>
+        </div>
+      </div>
+
+      <div class="genre-card">
+        <div>
+          <div class="g-meta-row">
+            <div class="g-kicker" id="g-kicker">LIVE GENERATED TRACK 02</div>
+            <div class="g-bpm" id="g-bpm">82 BPM</div>
+          </div>
+          <div class="g-title" id="g-title">Midnight Lo-Fi Beat</div>
+          <div class="g-desc" id="g-desc">Warm dusty Rhodes chords, crisp boom-bap groove, deep sub-bass</div>
+        </div>
+        <div class="g-wave" id="g-wave"></div>
+        <div class="g-foot">
+          <span id="g-foot-l">LIVE TUBEAPI AUDIO OUTPUT  ·  48KHZ STEREO</span>
+          <span>100% ORIGINAL  ·  ZERO CONTENT ID</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 4: LIVE 4-STEM DAW BREAKDOWN -->
+    <div id="sc-stems" class="scene">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark dark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="brand-name">Native 4-Stem Separation</span>
+        </div>
+        <div class="pills">
+          <span class="pill dark active">POST /V1/MUSIC/JOBS/:ID/STEMS</span>
+          <span class="pill dark">WAV &amp; MP3</span>
+        </div>
+      </div>
+
+      <div class="st-head" style="margin-top: 6px;">
+        <div class="st-title">4 Isolated Mix Stems</div>
+        <div class="st-mode-badge" id="st-mode">LIVE STEM ISOLATION</div>
+      </div>
+
+      <div class="stem-lanes">
+        <div class="stem-lane" id="lane-vocals">
+          <div class="sl-info"><div class="sl-num">STEM 01</div><div class="sl-name">Vocals</div></div>
+          <div class="sl-wave" id="sw-vocals"></div>
+          <div class="sl-pill" id="sp-vocals">MUTED</div>
+        </div>
+        <div class="stem-lane" id="lane-drums">
+          <div class="sl-info"><div class="sl-num">STEM 02</div><div class="sl-name">Drums</div></div>
+          <div class="sl-wave" id="sw-drums"></div>
+          <div class="sl-pill" id="sp-drums">MUTED</div>
+        </div>
+        <div class="stem-lane" id="lane-bass">
+          <div class="sl-info"><div class="sl-num">STEM 03</div><div class="sl-name">Bass</div></div>
+          <div class="sl-wave" id="sw-bass"></div>
+          <div class="sl-pill" id="sp-bass">MUTED</div>
+        </div>
+        <div class="stem-lane" id="lane-other">
+          <div class="sl-info"><div class="sl-num">STEM 04</div><div class="sl-name">Synths &amp; Keys</div></div>
+          <div class="sl-wave" id="sw-other"></div>
+          <div class="sl-pill" id="sp-other">MUTED</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 5: ZERO CONTENT ID + STARK OBSIDIAN END CARD -->
+    <div id="sc-finale" class="scene">
+      <div id="fin-specs">
+        <div class="f-kicker">ONE API KEY  ·  VIDEO  ·  IMAGES  ·  VOICE  ·  MUSIC</div>
+        <div class="f-hero">Zero Copyright Claims</div>
+        <div class="f-sub">Generate, refine, extend, and split stems on demand</div>
+        <div class="f-tiles">
+          <div class="f-tile"><div class="ft-n">FULL SONGS</div><div class="ft-l">CUSTOM LYRICS</div></div>
+          <div class="f-tile"><div class="ft-n">40-240</div><div class="ft-l">EXACT BPM</div></div>
+          <div class="f-tile"><div class="ft-n">4 STEMS</div><div class="ft-l">WAV &amp; MP3</div></div>
+          <div class="f-tile"><div class="ft-n">-26 LUFS</div><div class="ft-l">AVATAR BEDS</div></div>
+        </div>
+      </div>
+      <div id="fin-end">
+        <div class="ec-rule top"></div>
+        <div class="f-kicker">FULL SONGS  ·  CUSTOM LYRICS  ·  INSTRUMENTALS  ·  4 STEMS</div>
+        <div class="f-hero" style="font-size:132px;">TUBEAPI MUSIC</div>
+        <div class="f-sub">Original songs and scores with zero Content ID strikes</div>
+        <div class="ec-cta">tubeapi.io</div>
+        <div class="ec-foot">Live now  ·  POST /v1/music/generate</div>
+        <div class="ec-rule bot"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+    const easeInOut = (x) => { const c = clamp(x); return c < 0.5 ? 4*c*c*c : 1 - Math.pow(-2*c+2, 3)/2; };
+
+    // Build waveform bar elements
+    function makeBars(containerId, n, cls) {
+      const el = document.getElementById(containerId);
+      const arr = [];
+      for (let i = 0; i < n; i++) {
+        const b = document.createElement("div");
+        b.className = cls;
+        el.appendChild(b);
+        arr.push(b);
+      }
+      return arr;
+    }
+    const vocalBars = makeBars("vocal-bars", 52, "wbar");
+    const genreBars = makeBars("g-wave", 56, "gw-bar");
+    const stemBars = {
+      vocals: makeBars("sw-vocals", 44, "sl-bar"),
+      drums: makeBars("sw-drums", 44, "sl-bar"),
+      bass: makeBars("sw-bass", 44, "sl-bar"),
+      other: makeBars("sw-other", 44, "sl-bar"),
+    };
+
+    let ENV = null;
+    fetch("/master_work/sg_v1_envelopes.json")
+      .then((r) => r.json())
+      .then((data) => { ENV = data; return document.fonts.ready; })
+      .then(() => { window.__setTime(0); window.__READY = true; });
+
+    function envAt(arr, t) {
+      if (!arr || arr.length === 0) return 0.15;
+      const idx = Math.max(0, Math.min(arr.length - 1, Math.floor(t * 30)));
+      return arr[idx];
+    }
+
+    function driveWave(bars, energy, t, seed, hotMode) {
+      const n = bars.length;
+      for (let i = 0; i < n; i++) {
+        const u = i / n;
+        const arch = Math.sin(u * Math.PI);
+        const mod = 0.55 + 0.45 * Math.sin(t * (7.5 + (i % 5) * 1.4) + i * 0.58 + seed);
+        const h = clamp(0.10 + energy * (0.28 + 0.68 * arch) * mod, 0.08, 0.98);
+        bars[i].style.height = `${(h * 100).toFixed(1)}%`;
+        if (hotMode !== null) {
+          if (hotMode) bars[i].classList.add("hot");
+          else bars[i].classList.remove("hot");
+        }
+      }
+    }
+
+    const scVocal = document.getElementById("sc-vocal");
+    const scGenre = document.getElementById("sc-genre");
+    const scStems = document.getElementById("sc-stems");
+    const scFinale = document.getElementById("sc-finale");
+    const ly = [0,1,2].map((i) => document.getElementById(`ly-${i}`));
+    const genSt = document.getElementById("gen-st");
+    const genBtn = document.getElementById("gen-btn");
+    const livePill = document.getElementById("live-pill");
+    const heroKicker = document.getElementById("hero-kicker");
+    const heroLyric = document.getElementById("hero-lyric");
+    const vTime = document.getElementById("v-time");
+
+    const gKicker = document.getElementById("g-kicker");
+    const gBpm = document.getElementById("g-bpm");
+    const gTitle = document.getElementById("g-title");
+    const gDesc = document.getElementById("g-desc");
+    const gFootL = document.getElementById("g-foot-l");
+    const gp1 = document.getElementById("gp-pill-1");
+    const gp2 = document.getElementById("gp-pill-2");
+
+    const stMode = document.getElementById("st-mode");
+    const lanes = {
+      vocals: document.getElementById("lane-vocals"),
+      drums: document.getElementById("lane-drums"),
+      bass: document.getElementById("lane-bass"),
+      other: document.getElementById("lane-other"),
+    };
+    const sp = {
+      vocals: document.getElementById("sp-vocals"),
+      drums: document.getElementById("sp-drums"),
+      bass: document.getElementById("sp-bass"),
+      other: document.getElementById("sp-other"),
+    };
+    const finSpecs = document.getElementById("fin-specs");
+    const finEnd = document.getElementById("fin-end");
+
+    // Timeline synced 100% to build_sg_v1_and_cutaway.py (total 55.20s):
+    //   0.00 -> 16.90 : ACT 1 — Studio typing + FULL LIVE STADIUM VOCAL CHORUS DROP at 10.90s -> 16.90s!
+    //  16.90 -> 25.10 : ACT 2 — 82 BPM Midnight Lo-Fi Beat (drop at 20.90s -> 25.10s)
+    //  25.10 -> 34.40 : ACT 3 — 88 BPM Widescreen Orchestral Score (drop at 29.80s -> 34.40s)
+    //  34.40 -> 45.20 : ACT 4 — REAL 4-STEM SOLO BREAKDOWN:
+    //                    34.40 -> 37.80 intro ("And every track splits cleanly into four isolated stems")
+    //                    37.80 -> 39.85 SOLO VOCALS
+    //                    39.85 -> 41.75 SOLO DRUMS
+    //                    41.75 -> 43.45 SOLO BASS
+    //                    43.45 -> 46.20 FULL MIX EXPLOSION!
+    //  46.20 -> 57.60 : ACT 5 — Zero Copyright Claims Specs -> Stark Obsidian End Card
+    window.__setTime = (t) => {
+      scVocal.style.opacity = "0";
+      scGenre.style.opacity = "0";
+      scStems.style.opacity = "0";
+      scFinale.style.opacity = "0";
+
+      const eMix = ENV ? envAt(ENV.mix, t) : 0.3;
+
+      if (t < 16.90) {
+        const fOut = t > 16.50 ? 1 - easeInOut((t - 16.50) / 0.38) : 1;
+        scVocal.style.opacity = String(fOut);
+
+        ly.forEach((el) => el.classList.remove("hot"));
+        if (t < 10.85) {
+          genSt.textContent = t < 5.5 ? "COMPOSING MELODY & VOCALS" : "MASTERING 48KHZ STEREO WAV";
+          genBtn.style.transform = (t > 4.0 && t < 4.25) ? "scale(0.95)" : "scale(1)";
+          livePill.textContent = t < 9.8 ? "RENDERING" : "TRACK READY";
+          heroKicker.textContent = "ONE API CALL  ·  CUSTOM LYRICS";
+          heroLyric.textContent = t < 5.5 ? "Full original songs with real vocals" : "Dropping live generated chorus...";
+          driveWave(vocalBars, 0.14 + eMix * 0.45, t, 1.0, false);
+          vTime.textContent = "00:30.0 / 02:41.2";
+        } else {
+          genSt.textContent = "PLAYING LIVE GENERATED SONG";
+          livePill.textContent = "LIVE AUDIO";
+          heroKicker.textContent = "PLAYING  ·  100% TUBEAPI GENERATED";
+          const ct = t - 10.85;
+          vTime.textContent = `00:${(30.2 + ct).toFixed(1)} / 02:41.2`;
+          if (ct < 3.10) {
+            ly[0].classList.add("hot");
+            heroLyric.textContent = "We're building worlds from nothing, watch the skyline glow";
+          } else {
+            ly[1].classList.add("hot");
+            heroLyric.textContent = "Turn the volume higher, let the whole world know";
+          }
+          driveWave(vocalBars, clamp(eMix * 1.45, 0.25, 1.0), t, 1.0, true);
+        }
+      } else if (t < 34.40) {
+        const isLofi = t < 25.10;
+        const fIn = isLofi ? easeOut((t - 16.90) / 0.32) : easeOut((t - 25.10) / 0.32);
+        const fOut = isLofi
+          ? (t > 24.75 ? 1 - easeInOut((t - 24.75) / 0.32) : 1)
+          : (t > 34.05 ? 1 - easeInOut((t - 34.05) / 0.32) : 1);
+        scGenre.style.opacity = String(fIn * fOut);
+
+        if (isLofi) {
+          gKicker.textContent = "LIVE GENERATED TRACK 02  ·  INSTANT GENRE SWITCH";
+          gBpm.textContent = "82 BPM";
+          gTitle.textContent = "Midnight Lo-Fi Beat";
+          gDesc.textContent = "Dusty Rhodes electric piano, boom-bap rimshots, deep warm sub-bass";
+          gFootL.textContent = "PRESET · LO-FI STUDY / PODCAST  ·  48KHZ STEREO";
+          gp1.textContent = "LO-FI HIP-HOP";
+          gp2.textContent = "82 BPM EXACT";
+        } else {
+          gKicker.textContent = "LIVE GENERATED TRACK 03  ·  DOCUMENTARY SCORE";
+          gBpm.textContent = "88 BPM";
+          gTitle.textContent = "Widescreen Orchestra";
+          gDesc.textContent = "Pulsing cellos, soaring violin melody, French horns, resonant percussion";
+          gFootL.textContent = "PRESET · DRAMATIC CINEMA REVEAL  ·  48KHZ STEREO";
+          gp1.textContent = "CINEMATIC ORCHESTRAL";
+          gp2.textContent = "88 BPM · -26 LUFS";
+        }
+        const dropHot = isLofi ? (t >= 20.85) : (t >= 29.75);
+        for (let i = 0; i < genreBars.length; i++) {
+          const u = i / genreBars.length;
+          const arch = Math.sin(u * Math.PI);
+          const mod = 0.50 + 0.50 * Math.sin(t * (isLofi ? 5.8 : 6.6) + i * 0.45);
+          const h = clamp(0.10 + (dropHot ? eMix * 1.45 : eMix * 0.55) * (0.30 + 0.70 * arch) * mod, 0.08, 0.96);
+          genreBars[i].style.height = `${(h * 100).toFixed(1)}%`;
+          if (dropHot) genreBars[i].classList.add("active"); else genreBars[i].classList.remove("active");
+        }
+      } else if (t < 46.20) {
+        const fIn = easeOut((t - 34.40) / 0.35);
+        const fOut = t > 45.80 ? 1 - easeInOut((t - 45.80) / 0.38) : 1;
+        scStems.style.opacity = String(fIn * fOut);
+
+        let activeKeys = [];
+        let modeText = "SPLITTING 4 STEMS";
+        if (t < 37.85) {
+          activeKeys = ["vocals", "drums", "bass", "other"];
+          modeText = "4 ISOLATED STEMS READY";
+        } else if (t < 39.95) {
+          activeKeys = ["vocals"];
+          modeText = "SOLO  ·  VOCALS STEM";
+        } else if (t < 41.90) {
+          activeKeys = ["drums"];
+          modeText = "SOLO  ·  DRUMS STEM";
+        } else if (t < 43.70) {
+          activeKeys = ["bass"];
+          modeText = "SOLO  ·  BASS STEM";
+        } else {
+          activeKeys = ["vocals", "drums", "bass", "other"];
+          modeText = "FULL MIX  ·  ALL 4 STEMS";
+        }
+        stMode.textContent = modeText;
+
+        const keys = ["vocals", "drums", "bass", "other"];
+        keys.forEach((k, idx) => {
+          const on = activeKeys.includes(k);
+          lanes[k].classList.toggle("solo", on);
+          sp[k].textContent = on ? (activeKeys.length === 1 ? "SOLO" : "ACTIVE") : "MUTED";
+          const stEnergy = ENV && ENV[k] ? envAt(ENV[k], t) : eMix;
+          driveWave(stemBars[k], on ? clamp(stEnergy * 1.55, 0.22, 0.98) : 0.06, t, idx * 2.1, null);
+        });
+      } else {
+        const lt = t - 46.20;
+        scFinale.style.opacity = String(easeOut(lt / 0.35));
+        const spIn = easeOut(lt / 0.42);
+        const spOut = lt > 5.45 ? 1 - easeInOut((lt - 5.45) / 0.42) : 1;
+        finSpecs.style.opacity = String(spIn * spOut);
+        finSpecs.style.transform = `translate3d(0, ${((1 - spIn) * 20).toFixed(1)}px, 0)`;
+        if (lt >= 5.75) {
+          finEnd.style.opacity = String(easeOut((lt - 5.75) / 0.42));
+        } else {
+          finEnd.style.opacity = "0";
+        }
+      }
+    };
+  </script>
+</body>
+</html>

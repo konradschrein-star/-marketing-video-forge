@@ -1,0 +1,110 @@
+[
+  {
+    "name": "sg01_theo_strike",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Theo",
+    "line": "Nadia, our two million view documentary just got demonetized. The stock library licensed a loop that triggered a copyright strike.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\portraits\\theo_creator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Theo",
+        "voiceId": "cv_6ab6e59221c04edd4411dee6"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, bright modern daylight YouTube podcast and recording studio with vertical warm acoustic wood-and-felt wall panels, matte black broadcast microphone arm, natural daylight window lighting, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Theo sits stressed at the daylight podcast studio desk clutching his matte black smartphone beside the broadcast microphone arm, looking off-camera right toward Nadia in genuine frustration. @Theo begins speaking immediately at frame zero in one urgent, natural conversational breath with ZERO pauses: \"Nadia, our two million view documentary just got demonetized. The stock library licensed a loop that triggered a copyright strike.\" Right as he finishes, he sets the phone down on the oak desk and exhales in disbelief. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "sg02_nadia_switched",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Nadia",
+    "line": "Again? I canceled our stock music license last month. Every single track in episode four was generated on TubeAPI.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\portraits\\nadia_director.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Nadia",
+        "voiceId": "cv_e11a2cb4f1e0d6443a303882"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, bright modern daylight YouTube podcast and recording studio with vertical warm acoustic wood-and-felt wall panels, matte black broadcast microphone arm, natural daylight window lighting, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Nadia sits calmly across the oak desk in her cream knit sweater with studio headphones resting around her neck, looking off-camera left toward Theo with an amused, calm smirk. @Nadia begins speaking immediately at frame zero in a relaxed, confident tone with ZERO pauses: \"Again? I canceled our stock music license last month. Every single track in episode four was generated on TubeAPI.\" Right as she finishes, she tilts her head slightly with quiet confidence. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "sg03_theo_skeptic",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Theo",
+    "line": "Wait, like generic elevator synth loops? I need real hooks, custom lyrics for our intros, and clean instrumental beds.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\portraits\\theo_creator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Theo",
+        "voiceId": "cv_6ab6e59221c04edd4411dee6"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, bright modern daylight YouTube podcast and recording studio with vertical warm acoustic wood-and-felt wall panels, matte black broadcast microphone arm, natural daylight window lighting, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Theo leans slightly forward at the oak studio desk beside the microphone arm, eyebrows furrowed skeptically as he looks off-camera right at Nadia and gestures naturally with one hand. @Theo begins speaking immediately at frame zero in one brisk skeptical breath with ZERO pauses: \"Wait, like generic elevator synth loops? I need real hooks, custom lyrics for our intros, and clean instrumental beds.\" Right as he finishes, he waits skeptically for her reply. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "sg04_nadia_stems",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Nadia",
+    "line": "Full songs with vocals, custom lyrics, exact BPM, and four separate stems. Listen to the track I generated for Friday.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\portraits\\nadia_director.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Nadia",
+        "voiceId": "cv_e11a2cb4f1e0d6443a303882"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, bright modern daylight YouTube podcast and recording studio with vertical warm acoustic wood-and-felt wall panels, matte black broadcast microphone arm, natural daylight window lighting, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Nadia sits poised at the oak studio desk with studio headphones around her neck, gesturing subtly toward the laptop edge while looking off-camera left at Theo. @Nadia begins speaking immediately at frame zero in a crisp, clear conversational cadence with ZERO pauses: \"Full songs with vocals, custom lyrics, exact BPM, and four separate stems. Listen to the track I generated for Friday.\" Right as she finishes, she reaches down cleanly to press spacebar off-frame. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "sg05_theo_floored",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Theo",
+    "line": "Hold on. That's an actual radio-ready hook with real vocals. And nobody can ever hit us with a claim?",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\portraits\\theo_creator.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Theo",
+        "voiceId": "cv_6ab6e59221c04edd4411dee6"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, bright modern daylight YouTube podcast and recording studio with vertical warm acoustic wood-and-felt wall panels, matte black broadcast microphone arm, natural daylight window lighting, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Theo looks down momentarily toward the desk speakers then looks back up off-camera right at Nadia with wide amazed eyes and a slow impressed nod. @Theo begins speaking immediately at frame zero in genuine stunned awe with ZERO pauses: \"Hold on. That's an actual radio-ready hook with real vocals. And nobody can ever hit us with a claim?\" Right as he finishes, he leans back slowly, completely won over. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "sg06_nadia_closer",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Nadia",
+    "line": "Zero copyright strikes. Same TubeAPI key as our voices and video. Put that stock library invoice in the trash, Theo.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-song-gen\\portraits\\nadia_director.jpg"
+    ],
+    "voices": [
+      {
+        "tag": "Nadia",
+        "voiceId": "cv_e11a2cb4f1e0d6443a303882"
+      }
+    ],
+    "prompt": "Continuous unbroken 50mm cinema reverse-angle medium close-up, no scene cuts. RAW UNCAPTIONED 35MM CINEMA FILM FOOTAGE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Ultra-photorealistic ARRI Alexa Mini LF 50mm f/2.0 cinema lens, Kodak Vision3 250D natural film grain, bright modern daylight YouTube podcast and recording studio with vertical warm acoustic wood-and-felt wall panels, matte black broadcast microphone arm, natural daylight window lighting, authentic human skin texture, subtle natural handheld breath, zero AI gloss, zero watermark, no logos. @Nadia smiles warmly with sharp understated confidence, resting one hand lightly on her studio headphones while looking off-camera left at Theo. @Nadia begins speaking immediately at frame zero in one clean, dry punchline breath with ZERO pauses: \"Zero copyright strikes. Same TubeAPI key as our voices and video. Put that stock library invoice in the trash, Theo.\" Right as she finishes, she gives a slight satisfied smirk and holds eye contact. Audio design: crisp natural lip-synced English voice acting and faint quiet natural room tone ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]
