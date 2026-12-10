@@ -1,0 +1,266 @@
+[
+  {
+    "name": "qw_hw_01_racks",
+    "group": "qwen_hw",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous high-speed tracking shot, no scene cuts. RAW UNCAPTIONED LIVE-ACTION CINEMA FOOTAGE \u2014 ABSOLUTELY NO TEXT, NO LETTERS, NO NUMBERS, NO LOGOS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Ultra-sharp 35mm IMAX dark industrial hardware cinematography, extreme chiaroscuro lighting, stark obsidian blacks, brushed gunmetal titanium, piercing cold white & subtle molten amber rim highlights, high-speed dynamic camera movement, tactile metallic reflections, zero anime, zero cartoon, zero purple/neon glow, full-bleed 16:9. Camera races fast down a monumental dark concrete hyperscale AI data center corridor lined with towering matte-black liquid-cooled GPU server racks. Sharp white status LEDs strobe rhythmically in perspective, heat haze shimmers through piercing overhead white volumetric light shafts, cooling fans spin intensely. Audio: deep mechanical turbine hum and server airflow only, no speech, no music."
+  },
+  {
+    "name": "qw_hw_02_silicon",
+    "group": "qwen_hw",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous extreme macro flyover shot, no scene cuts. RAW UNCAPTIONED LIVE-ACTION CINEMA FOOTAGE \u2014 ABSOLUTELY NO TEXT, NO LETTERS, NO NUMBERS, NO LOGOS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Ultra-sharp 35mm IMAX dark industrial hardware cinematography, extreme chiaroscuro lighting, stark obsidian blacks, brushed gunmetal titanium, piercing cold white & subtle molten amber rim highlights, high-speed dynamic camera movement, tactile metallic reflections, zero anime, zero cartoon, zero purple/neon glow, full-bleed 16:9. Camera swoops aggressively inches above a colossal gleaming obsidian-black and brushed-gold AI GPU silicon die and towering HBM3e memory stacks. Blinding white and warm amber micro-electrical pulses surge visibly across dense metallic circuit pathways like lightning across a dark city grid. Shallow depth of field, razor-sharp focus. Audio: subtle sub-frequency electrical hum only, no speech, no music."
+  },
+  {
+    "name": "qw_hw_03_blades",
+    "group": "qwen_hw",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous dynamic low-angle orbital shot, no scene cuts. RAW UNCAPTIONED LIVE-ACTION CINEMA FOOTAGE \u2014 ABSOLUTELY NO TEXT, NO LETTERS, NO NUMBERS, NO LOGOS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Ultra-sharp 35mm IMAX dark industrial hardware cinematography, extreme chiaroscuro lighting, stark obsidian blacks, brushed gunmetal titanium, piercing cold white & subtle molten amber rim highlights, high-speed dynamic camera movement, tactile metallic reflections, zero anime, zero cartoon, zero purple/neon glow, full-bleed 16:9. A massive heavy industrial black-steel GPU compute monolith with exposed precision copper heat pipes and machined aluminum heatsink fins locks violently into a dark hydraulic server chassis with a sharp burst of white cryogenic cooling mist venting across stark backlit shadows. Audio: crisp metallic mechanical lock and pneumatic hiss only, no speech, no music."
+  },
+  {
+    "name": "qw_hw_04_fibers",
+    "group": "qwen_hw",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous kinetic forward dolly shot, no scene cuts. RAW UNCAPTIONED LIVE-ACTION CINEMA FOOTAGE \u2014 ABSOLUTELY NO TEXT, NO LETTERS, NO NUMBERS, NO LOGOS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Ultra-sharp 35mm IMAX dark industrial hardware cinematography, extreme chiaroscuro lighting, stark obsidian blacks, brushed gunmetal titanium, piercing cold white & subtle molten amber rim highlights, high-speed dynamic camera movement, tactile metallic reflections, zero anime, zero cartoon, zero purple/neon glow, full-bleed 16:9. Camera pushes rapidly through a cavernous dark steel server bridge where hundreds of thick braided matte-black high-bandwidth fiber-optic cables converge into a central illuminated switching core, pulsing bursts of blinding pure white light racing down transparent optical conduits toward the lens. Audio: low resonant electrical surge only, no speech, no music."
+  },
+  {
+    "name": "qw_hw_05_console",
+    "group": "qwen_hw",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "prompt": "Continuous dramatic close-up shot, no scene cuts. RAW UNCAPTIONED LIVE-ACTION CINEMA FOOTAGE \u2014 ABSOLUTELY NO TEXT, NO LETTERS, NO NUMBERS, NO LOGOS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Ultra-sharp 35mm IMAX dark industrial hardware cinematography, extreme chiaroscuro lighting, stark obsidian blacks, brushed gunmetal titanium, piercing cold white & subtle molten amber rim highlights, high-speed dynamic camera movement, tactile metallic reflections, zero anime, zero cartoon, zero purple/neon glow, full-bleed 16:9. Tight dark cinematic shot of an engineer's hands decisively slamming the Enter key on a heavy brushed-aluminum mechanical keyboard in a pitch-dark concrete command bunker, instantly triggering blinding white light sweeping across metallic server racks behind the desk as cooling turbines roar alive. Audio: sharp crisp mechanical keystroke thock and rising server turbine roar only, no speech, no music."
+  },
+  {
+    "name": "nb3_nat_01",
+    "group": "ps2_nb3",
+    "campaign": "nb3",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Rico",
+    "line": "Boss! Twenty Photoshop editors just quit! We owe ten 3D Normandy scenes by midnight!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\rico_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Dynamic medium close-up on the panicked young man in the burgundy velvet blazer slamming BOTH palms hard onto the black marble penthouse desk at frame zero, eyes bulging in terror and sweating. The character speaks immediately at frame zero in a frantic, high-energy, cracking 28-year-old panicked young crook voice shouting with genuine desperate terror, breathless gasps, and comedic emotional meltdown, performing with explosive frantic panic, loud shouting and breathless desperation, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Boss! Twenty Photoshop editors just quit! We owe ten 3D Normandy scenes by midnight!\" Right as the final word lands, he throws both hands onto his head and groans in total meltdown. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "nb3_nat_02",
+    "group": "ps2_nb3",
+    "campaign": "nb3",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Sloane",
+    "line": "Ha! Twenty editors? Cute. I fired my entire art department yesterday.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\sloane_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Sharp medium close-up on the auburn-haired woman in the ivory blazer and dark cat-eye sunglasses perched slightly down, letting out a sharp amused scoff and raising one eyebrow with icy contempt. The character speaks immediately at frame zero in a razor-sharp, cold, sarcastic 31-year-old billionaire woman voice with a sly scoffing smirk, biting contempt, and effortlessly dominant charisma, performing with amused, cutting, ice-cold sarcastic laugh followed by effortless smug superiority, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Ha! Twenty editors? Cute. I fired my entire art department yesterday.\" Right as the final word lands, she slowly pushes her dark cat-eye sunglasses back up her nose with a ruthless smirk. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "nb3_nat_03",
+    "group": "ps2_nb3",
+    "campaign": "nb3",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Vito",
+    "line": "Show him, Sloane. How does a billionaire animate one still image?",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\vito_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Symmetrical power close-up on the silver-templed mafia boss in the charcoal pinstripe suit seated in his massive leather wingback chair, fingers steepled under his chin, leaning slightly forward. The character speaks immediately at frame zero in a deep, gravelly, raspy 52-year-old Italian-American mafia billionaire boss voice dripping with raw emotional intensity, menacing pauses, and ruthless power, performing with low, rumbling, dangerously calm mafia boss gravitas with subtle menacing amusement, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Show him, Sloane. How does a billionaire animate one still image?\" Right as the final word lands, he gives one slow, intimidating half-nod without blinking. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "nb3_nat_04",
+    "group": "ps2_nb3",
+    "campaign": "nb3",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Sloane",
+    "line": "NB 3 Studio! Native 4K, fourteen ratios, and one click explodes it into four 3D PNG layers!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\sloane_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Tight charismatic close-up on the woman in the ivory blazer leaning forward with a sharp commanding point toward an off-screen monitor. The character speaks immediately at frame zero in a razor-sharp, cold, sarcastic 31-year-old billionaire woman voice with a sly scoffing smirk, biting contempt, and effortlessly dominant charisma, performing with punchy, electric, triumphant executive confidence building to a crisp snap, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"NB 3 Studio! Native 4K, fourteen ratios, and one click explodes it into four 3D PNG layers!\" Right as the final word lands, she snaps her fingers crisply with a loud audible snap and a victorious cold smile. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "nb3_nat_05",
+    "group": "ps2_nb3",
+    "campaign": "nb3",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Rico",
+    "line": "Wait, those planes are floating in 3D?! How many thousands did that cost?!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\rico_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Tight dramatic close-up on the young crook in the burgundy blazer gripping the marble desk, jaw dropping wide in wild bug-eyed PS2 shock and genuine awe. The character speaks immediately at frame zero in a frantic, high-energy, cracking 28-year-old panicked young crook voice shouting with genuine desperate terror, breathless gasps, and comedic emotional meltdown, performing with gasping, loud, shrill disbelief and mind-blown excitement, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Wait, those planes are floating in 3D?! How many thousands did that cost?!\" Right as the final word lands, he stares off-screen blinking wildly with his mouth hanging open. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "nb3_nat_06",
+    "group": "ps2_nb3",
+    "campaign": "nb3",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Vito",
+    "line": "Three tenths of a cent on TubeAPI. You're fired, Rico. Get out of my penthouse.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\vito_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Symmetrical intimidating close-up on the pinstripe mafia boss leaning forward with an icy, stone-cold scowl straight ahead. The character speaks immediately at frame zero in a deep, gravelly, raspy 52-year-old Italian-American mafia billionaire boss voice dripping with raw emotional intensity, menacing pauses, and ruthless power, performing with deep, gravelly, merciless chilling contempt dropping hard on 'You're fired', delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Three tenths of a cent on TubeAPI. You're fired, Rico. Get out of my penthouse.\" Right as the final word lands, he flicks one hand dismissively toward the door with a ruthless sneer. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "sg_nat_01",
+    "group": "ps2_song_gen",
+    "campaign": "song_gen",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Rico",
+    "line": "Boss! Record label lawyers just froze our half-million-dollar YouTube payout over a stock beat!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\rico_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Urgent medium close-up on the panicked man in the burgundy blazer waving a stiff printed legal notice frantically over the marble desk, sweating in pure dread. The character speaks immediately at frame zero in a frantic, high-energy, cracking 28-year-old panicked young crook voice shouting with genuine desperate terror, breathless gasps, and comedic emotional meltdown, performing with high-pitched frantic terror, voice cracking with panic, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Boss! Record label lawyers just froze our half-million-dollar YouTube payout over a stock beat!\" Right as the final word lands, he slams the legal letter flat onto the marble desk with a loud slap. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "sg_nat_02",
+    "group": "ps2_song_gen",
+    "campaign": "song_gen",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Vito",
+    "line": "You paid a stock library, and let lawyers touch my money?",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\vito_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Dead-center ominous close-up on the silver-templed boss sitting dead still in his leather chair, heavy brows lowering into volcanic quiet fury. The character speaks immediately at frame zero in a deep, gravelly, raspy 52-year-old Italian-American mafia billionaire boss voice dripping with raw emotional intensity, menacing pauses, and ruthless power, performing with whisper-quiet volcanic rage, slow gravelly menacing growl boiling underneath, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"You paid a stock library, and let lawyers touch my money?\" Right as the final word lands, he slams one index finger heavily onto the marble desk staring daggers. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "sg_nat_03",
+    "group": "ps2_song_gen",
+    "campaign": "song_gen",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Sloane",
+    "line": "Amateur hour. TubeAPI generates full radio songs, custom lyrics, and four isolated stems in one call. Listen.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\sloane_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Sleek medium close-up on the woman in the ivory blazer standing by the sunset penthouse windows holding up a dark smartphone with a sharp smug grin. The character speaks immediately at frame zero in a razor-sharp, cold, sarcastic 31-year-old billionaire woman voice with a sly scoffing smirk, biting contempt, and effortlessly dominant charisma, performing with sly, dismissive, effortlessly cool confidence ending with a teasing commanding drop, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Amateur hour. TubeAPI generates full radio songs, custom lyrics, and four isolated stems in one call. Listen.\" Right as the final word lands, she taps the phone screen crisply once and tilts her chin up smugly. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "sg_nat_04",
+    "group": "ps2_song_gen",
+    "campaign": "song_gen",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Rico",
+    "line": "Hold on, that's AI?! Real vocals, real chorus, and zero copyright strikes?!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\rico_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Tight medium close-up on the burgundy-blazer crook whipping his head up in wild bug-eyed PS2 astonishment and grabbing both sides of his head. The character speaks immediately at frame zero in a frantic, high-energy, cracking 28-year-old panicked young crook voice shouting with genuine desperate terror, breathless gasps, and comedic emotional meltdown, performing with breathless, loud, jaw-dropped comedic shock and disbelief, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Hold on, that's AI?! Real vocals, real chorus, and zero copyright strikes?!\" Right as the final word lands, he clutches his temples staring off-screen completely floored. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "sg_nat_05",
+    "group": "ps2_song_gen",
+    "campaign": "song_gen",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Vito",
+    "line": "Zero Content ID claims. Same TubeAPI key as our video and voice. Send the lawyers my regards.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\vito_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Symmetrical power close-up on the mafia boss leaning back comfortably into his leather throne with a ruthless, triumphant billionaire smirk. The character speaks immediately at frame zero in a deep, gravelly, raspy 52-year-old Italian-American mafia billionaire boss voice dripping with raw emotional intensity, menacing pauses, and ruthless power, performing with deep, smooth, swaggering mob-boss victory and icy dark humor, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Zero Content ID claims. Same TubeAPI key as our video and voice. Send the lawyers my regards.\" Right as the final word lands, he adjusts his slate tie smoothly and holds a cold satisfied smirk. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "fa_nat_01",
+    "group": "ps2_footage_analysis",
+    "campaign": "footage_analysis",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Vito",
+    "line": "Rico! The billionaire client canceled our contract! Your AI Short had six fingers and broken captions!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\vito_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Intense medium close-up on the silver-templed mafia boss slamming his closed fist violently onto the black marble desk at frame zero with explosive fury. The character speaks immediately at frame zero in a deep, gravelly, raspy 52-year-old Italian-American mafia billionaire boss voice dripping with raw emotional intensity, menacing pauses, and ruthless power, performing with booming, furious, intimidating mob-boss shouting anger, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Rico! The billionaire client canceled our contract! Your AI Short had six fingers and broken captions!\" Right as the final word lands, he jabs one accusing finger sharply forward with a furious scowl. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "fa_nat_02",
+    "group": "ps2_footage_analysis",
+    "campaign": "footage_analysis",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Rico",
+    "line": "Boss, we shipped fifty videos at midnight! No human alive can watch every single frame!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\rico_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Frantic medium close-up on the sweating crook in the burgundy blazer throwing both arms wide in desperate pleading panic. The character speaks immediately at frame zero in a frantic, high-energy, cracking 28-year-old panicked young crook voice shouting with genuine desperate terror, breathless gasps, and comedic emotional meltdown, performing with fast, breathless, defensive yelling and frantic desperation, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Boss, we shipped fifty videos at midnight! No human alive can watch every single frame!\" Right as the final word lands, he wipes sweat off his forehead with wide terrified eyes. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "fa_nat_03",
+    "group": "ps2_footage_analysis",
+    "campaign": "footage_analysis",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Sloane",
+    "line": "Then stop using humans. TubeAPI Footage Analysis screens fifty videos in one batch and auto-rejects slop!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\sloane_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Sharp medium close-up on the ivory-blazer woman crossing her arms coolly in front of the golden skyline, peering over her cat-eye sunglasses with biting disdain. The character speaks immediately at frame zero in a razor-sharp, cold, sarcastic 31-year-old billionaire woman voice with a sly scoffing smirk, biting contempt, and effortlessly dominant charisma, performing with brisk, cutting, ice-cold contempt and razor-sharp billionaire authority, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Then stop using humans. TubeAPI Footage Analysis screens fifty videos in one batch and auto-rejects slop!\" Right as the final word lands, she pushes her cat-eye sunglasses back up with a cold triumphant smirk. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "fa_nat_04",
+    "group": "ps2_footage_analysis",
+    "campaign": "footage_analysis",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Rico",
+    "line": "Wait, it catches six-finger glitches, bad captions, and weak hooks automatically?! What does that cost?!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\rico_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Tight medium close-up on the burgundy-blazer crook leaning hard across the marble desk with wide bug-eyed realization. The character speaks immediately at frame zero in a frantic, high-energy, cracking 28-year-old panicked young crook voice shouting with genuine desperate terror, breathless gasps, and comedic emotional meltdown, performing with rapid-fire stunned amazement and frantic curiosity, delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Wait, it catches six-finger glitches, bad captions, and weak hooks automatically?! What does that cost?!\" Right as the final word lands, he slaps both palms onto the marble desk staring in pure disbelief. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "fa_nat_05",
+    "group": "ps2_footage_analysis",
+    "campaign": "footage_analysis",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Vito",
+    "line": "Six cents a minute, and one free review on sign-up at TubeAPI. Pack your desk, Rico.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\portraits\\vito_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken medium shot, zero scene cuts, zero black borders, full-bleed frame. RAW UNCAPTIONED VIDEO GAME CUTSCENE \u2014 ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO TEXT OVERLAYS, NO HUD, NO WATERMARK ANYWHERE ON SCREEN. Early-2000s PlayStation 2 era stylized 3D CGI video game cutscene, crisp angular low-poly character models with smooth slightly glossy Gouraud shading, chiseled stylized GTA and Mafia City 2005 game facial geometry, highly expressive dramatic animated eyebrows and wide mouth lip-sync, warm golden sunset skyscraper penthouse lighting, zero photorealism, clean full-bleed 16:9 frame with zero black borders. Inside a lavish early-2000s PS2 billionaire skyscraper penthouse office at golden hour sunset, floor-to-ceiling glass windows overlooking stylized low-poly amber city skyscrapers, dark mahogany and black marble executive desk, tufted brown leather chair, rich wood wall paneling. Symmetrical executive close-up on the pinstripe boss sitting tall with hands clasped calmly on the marble desk, uttering cold ruthless dismissal. The character speaks immediately at frame zero in a deep, gravelly, raspy 52-year-old Italian-American mafia billionaire boss voice dripping with raw emotional intensity, menacing pauses, and ruthless power, performing with deep, gravelly, ice-cold deadpan finality dropping hard on 'Pack your desk, Rico', delivering this exact line with raw human emotion, natural volume shifts, and dramatic timing without repeating words: \"Six cents a minute, and one free review on sign-up at TubeAPI. Pack your desk, Rico.\" Right as the final word lands, he turns his head slowly away in cold merciless billionaire dismissal. Audio: raw expressive lip-synced voice acting and natural physical foley (desk slams, paper crinkles, breaths) ONLY. Strictly NO background music, NO soundtrack."
+  }
+]

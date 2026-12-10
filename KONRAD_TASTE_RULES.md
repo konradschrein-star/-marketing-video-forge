@@ -83,3 +83,28 @@
   - **Visual Style:** Iconic **Early-2000s PlayStation 2 / GTA / Mafia City 3D CGI cutscene graphics** — crisp angular low-poly faceted shading, glossy Gouraud highlights, sharp chiseled anime-western geometry, exaggerated soap-opera shock/smirk expressions, dark sunglasses, sharp billionaire suits, lavish sunset penthouse/mafia aesthetics. Instantly recognizable as our signature ad format!
   - **Pacing & Story Arc:** Fast-paced, addictive **`28–36s`**, snappy **`3–5s` cuts**! High-stakes humiliation / firing / Lv.1 Crook disaster -> outrageous Lv.100 Boss product flex -> bug-eyed jaw-drop shock -> ruthless billionaire closer (*"You're fired, Rico. Pack your desk."*).
 - **NARRATED LAUNCH VIDEO MUSIC LEVEL RULE:** Background music under voiceover MUST sit **-14 to -18 dB below active speech** (smoothly sidechain-ducked under every single spoken line, only blooming gently in silent visual moments or end cards). NEVER let loud music fight or drown out the narrator (as happened in the first NB 3 launch mix)!
+
+
+## 13. TALKING-CHARACTER AUDIO RULE (NO EXTERNAL TTS / NO STERILE VOICE CLONES OVER CHARACTERS)
+- **HARD RULE:** Whenever an on-screen character speaks, **NEVER** dub over them with separate external TTS AND **NEVER** lock Omni 1.2 Flash to flat/monotone Gemini TTS preset voices (`voices: [{voiceId: "charon/puck/kore"}]`) that strip away authentic emotional video-model acting and natural room/foley performance!
+- **USE NATURAL NATIVE VIDEO-MODEL AUDIO:** Let Omni 1.2 Flash generate the character's **natural expressive emotional voice acting + natural foley (desk slams, sighs, shouting, dramatic pauses)** directly without forcing flat TTS voice clones! External TTS is **ONLY** allowed over B-roll or product/UI demos when explicitly appropriate — and NEVER add unrequested TTS narration to a hard music/phonk edit!
+
+## 14. PERMANENT SIGNATURE PS2 DRAMA MUSIC TRACK
+- **STORED PERMANENTLY AT:** `C:\Projekte\marketing-video-forge\assets\music\ps2_drama_still_love_you_slowed.mp3` (and `.wav`).
+- **ALWAYS** use this exact track (`still love you (Slowed) GLM-RST tiktok`) underneath ALL PlayStation 2 / Mafia City / Billionaire Drama edits so they carry genuine emotional weight, nostalgic billionaire-drama atmosphere, and real viral TikTok/X rhythm (mixed cleanly underneath the raw expressive character acting!).
+
+## 15. REFERENCE VIDEO DISCIPLINE (COPY EDITING CRAFT, NOT UNRELATED FANDOM!)
+- When Konrad attaches a reference video (e.g., an Attack on Titan AMV edit), he is showing the **EDITING STYLE, BEAT-SYNC, VELOCITY RAMPS, TRANSITIONS, AND ENERGY** — **NEVER** inject the reference video's unrelated anime/fandom characters onto a completely unrelated product (e.g., anime ninjas on rooftops for a Qwen4-35B Colab GPU Hoster repo!).
+- Visuals MUST be 100% relevant, authentic, jaw-dropping visuals of the **ACTUAL PRODUCT / HARDWARE / CAPABILITY** being marketed!
+
+## 16. ZERO "VIBE-CODED" TRANSLUCENT BOX LABELS
+- **HARD BAN (Explicit Rejected Anti-Pattern):** NEVER slap ugly semi-transparent dark grey rectangles with red/colored borders and crammed technical text over footage (e.g. `ENOSPC · DISK OVERFLOW (206.5 GB) / CUDA OUT OF MEMORY` inside a translucent bordered box). Nobody reads it and it looks cheaply vibe-coded!
+- Use crisp, borderless, high-impact 1-to-3 word editorial typography OR authentic clean native UI — never clumsy boxed labels over art.
+
+## 17. 2.5D / 3D PARALLAX LAYER HOLE-FILL MANDATE
+- **HARD VISUAL GATE:** Raw segmented RGBA PNG layers (like NB 3's 4-layer split) naturally contain empty cutouts where foreground objects (e.g. cliff/soldier) overlapped mid/background terrain. If you pan a 3D camera across un-inpainted layers, **GIANT MISSING HOLES** appear behind foreground edges!
+- **MANDATORY FIX BEFORE ANY 3D PARALLAX RENDER:** Always seamlessly inpaint/fill hidden occlusion holes on background & mid-ground layers (`layer_00`, `layer_01`) behind foreground alpha masks (e.g., OpenCV Telea/Navier-Stokes inpaint + clean-plate backing) AND visually inspect maximum-parallax frames at full resolution to verify **ZERO missing terrain / ZERO holes**!
+
+## 18. INSTANT-EMOTION / ZERO-DELAY HOOK FOR SHOWCASE VIDEOS
+- **NEVER** postpone the mind-blowing product capability behind a slow 15-second talking setup (rejected NB 3 Museum Video 3 anti-pattern: *"doesn't spark any emotion, postpones the cool capabilities for way too long"*).
+- Show the single craziest **"WAIT, YOU CAN DO *THAT*?!"** visual transformation within **seconds 0.0 – 2.5**!

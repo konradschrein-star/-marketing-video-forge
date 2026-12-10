@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-10",
+  "tracks": [
+    {
+      "id": "ps2_drama_still_love_you_slowed",
+      "file_wav": "assets/music/ps2_drama_still_love_you_slowed.wav",
+      "file_mp3": "assets/music/ps2_drama_still_love_you_slowed.mp3",
+      "source_name": "still love you (Slowed) GLM-RST tiktok.mp3",
+      "duration_s": 78.88,
+      "structure": {
+        "intro_harp_s": [0.0, 4.2],
+        "moody_synth_build_s": [4.2, 21.5],
+        "heavy_slowed_bass_groove_s": [21.5, 78.88]
+      },
+      "default_use": "MANDATORY permanent soundtrack for ALL PlayStation 2 / Mafia City / Billionaire Drama edits (KONRAD_TASTE_RULES.md §14).",
+      "mix_recipe": "Level base bloom to -21.5 dBFS; smooth sidechain-duck by -9.4 dB under raw native character dialogue; mute completely during live music product demos."
+    },
+    {
+      "id": "s3lf_d3struct1on_instrumental",
+      "file_wav": "assets/music/s3lf_d3struct1on_instrumental.wav",
+      "source_name": "s3lf-d3struct1on (Demucs clean instrumental from reference edit)",
+      "duration_s": 15.956,
+      "bpm": 180.0,
+      "beat_dt_s": 0.33333,
+      "drop_t_s": 6.615,
+      "structure": {
+        "staccato_buildup_s": [0.0, 5.27],
+        "sub_vacuum_riser_s": [5.27, 6.615],
+        "nuclear_bass_drop_s": [6.615, 14.0],
+        "reverb_decay_tail_s": [14.0, 15.956]
+      },
+      "default_use": "Hard 60fps 180 BPM phonk/industrial hardware & open-source launch edits (zero unrequested lecture TTS; optional 1-word drop callout at 5.64s)."
+    },
+    {
+      "id": "s3lf_d3struct1on_kenyyy_ref",
+      "file_wav": "assets/music/s3lf_d3struct1on_kenyyy_ref.wav",
+      "source_name": "KENNYYY // song: s3lf-d3struct1on raw reference audio",
+      "duration_s": 15.956,
+      "bpm": 180.0,
+      "drop_t_s": 6.615,
+      "default_use": "Archived raw reference audio (use s3lf_d3struct1on_instrumental for non-anime edits)."
+    }
+  ]
+}
