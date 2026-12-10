@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Qwen4-35B-A3B-OBLITERATED — Colab GPU Hoster Hard Edit (60fps)</title>
+<style>
+  @font-face { font-family: 'Inter'; font-weight: 500; src: url('/vendor/fonts/inter/500.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 700; src: url('/vendor/fonts/inter/700.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 800; src: url('/vendor/fonts/inter/800.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 900; src: url('/vendor/fonts/inter/900.woff2') format('woff2'); }
+  @font-face { font-family: 'GeistMono'; font-weight: 700; src: url('/vendor/fonts/geist-mono/700.woff2') format('woff2'); }
+  @font-face { font-family: 'GeistMono'; font-weight: 800; src: url('/vendor/fonts/geist-mono/800.woff2') format('woff2'); }
+  @font-face { font-family: 'GeistMono'; font-weight: 900; src: url('/vendor/fonts/geist-mono/900.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #stage { position: fixed; inset: 0; width: 1920px; height: 1080px; display: block; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+
+<script type="module">
+import * as THREE from '/vendor/three/build/three.module.js';
+
+const W = 1920;
+const H = 1080;
+const stage = document.getElementById('stage');
+const ctx = stage.getContext('2d', { willReadFrequently: false });
+
+// Offscreen render buffers for clean 60fps post-FX (radial blur, vertical distortion warp, impact negative)
+const sceneBuf = document.createElement('canvas');
+sceneBuf.width = W; sceneBuf.height = H;
+const sctx = sceneBuf.getContext('2d');
+
+const blurBuf = document.createElement('canvas');
+blurBuf.width = W; blurBuf.height = H;
+const bctx = blurBuf.getContext('2d');
+
+// ---------------------------------------------------------------------------
+// 1. DETERMINISTIC PRNG (100% seek-safe, identical across every frame)
+// ---------------------------------------------------------------------------
+function hash(n) {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+  return x - Math.floor(x);
+}
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function easeOutExpo(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t, 0, 1)); }
+function easeInExpo(t) { return t <= 0 ? 0 : Math.pow(2, 10 * (clamp(t, 0, 1) - 1)); }
+
+// Exact 180.00 BPM audio beat timestamps verified by scipy sub-bass onset detection
+const DROP_T = 6.615;
+const BEAT_DT = 1.0 / 3.0; // 180 BPM = 0.333333s per beat
+const DROP_BEATS = [
+  6.615, 7.000, 7.333, 7.667,
+  8.000, 8.333, 8.667, 9.000,
+  9.333, 9.667, 10.000, 10.333,
+  10.667, 11.000, 11.333, 11.667,
+  12.000, 12.333, 12.667, 13.000,
+  13.333, 13.667, 14.000
+];
+const BUILD_BEATS = [
+  0.27, 0.61, 0.94, 1.27, 1.61, 1.94, 2.27, 2.61,
+  2.94, 3.27, 3.60, 3.94, 4.27, 4.61, 4.94, 5.27
+];
+const MAJOR_IMPACTS = [6.615, 8.000, 8.667, 9.333, 10.000, 10.667, 11.333, 12.000, 13.333];
+
+function beatPulse(t, beats, decay = 15.0) {
+  let p = 0;
+  for (let i = 0; i < beats.length; i++) {
+    const dt = t - beats[i];
+    if (dt >= 0 && dt < 0.45) {
+      const v = Math.exp(-dt * decay);
+      if (v > p) p = v;
+    }
+  }
+  return p;
+}
+
+function nearestBeatIndex(t, beats) {
+  let idx = -1;
+  for (let i = 0; i < beats.length; i++) {
+    if (t >= beats[i]) idx = i;
+  }
+  return idx;
+}
+
+// ---------------------------------------------------------------------------
+// 2. PRELOAD BESPOKE MONOCHROME-SEPIA MANGA ARTWORKS
+// ---------------------------------------------------------------------------
+const ART = {};
+function loadImg(key, url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => { ART[key] = img; resolve(); };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 3. LIVE THREE.JS WEBGL 3D ENGINE (GPU MONOLITH + MULTI-ACCOUNT ROUTER)
+// ---------------------------------------------------------------------------
+const glCanvas = document.createElement('canvas');
+glCanvas.width = W; glCanvas.height = H;
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.35;
+
+const glScene = new THREE.Scene();
+glScene.background = new THREE.Color(0x050504);
+glScene.fog = new THREE.FogExp2(0x0c0b09, 0.042);
+
+const glCam = new THREE.PerspectiveCamera(48, W / H, 0.1, 120);
+
+// Dramatic monochrome-sepia rim lighting
+const keyLight = new THREE.DirectionalLight(0xfff1dc, 4.4);
+keyLight.position.set(6, 10, 7);
+glScene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0xffffff, 5.2);
+rimLight.position.set(-9, -4, -8);
+glScene.add(rimLight);
+
+const warmCoreLight = new THREE.PointLight(0xffddb0, 12, 35);
+warmCoreLight.position.set(0, 0, 4);
+glScene.add(warmCoreLight);
+
+// --- 3D GROUP A: MONOLITHIC GPU BLADE CLUSTER (Blackwell G4 / H100 / A100 / L4) ---
+const monolithGroup = new THREE.Group();
+glScene.add(monolithGroup);
+
+const obsidianMat = new THREE.MeshStandardMaterial({ color: 0x101010, metalness: 0.88, roughness: 0.24 });
+const chromeMat = new THREE.MeshStandardMaterial({ color: 0xd8d0c4, metalness: 0.94, roughness: 0.16 });
+const glowWhiteMat = new THREE.MeshBasicMaterial({ color: 0xfff6e8 });
+const wireMat = new THREE.LineBasicMaterial({ color: 0xeae0d0, transparent: true, opacity: 0.42 });
+
+// 8 stacked brutalist GPU compute blades with glowing inter-GPU NVLink spines & wireframe cages
+const blades = [];
+for (let i = 0; i < 8; i++) {
+  const g = new THREE.Group();
+  const y = (i - 3.5) * 0.92;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.56, 3.1), obsidianMat);
+  g.add(body);
+
+  // Machined metallic heatsink fins
+  for (let f = -5; f <= 5; f++) {
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.62, 3.22), chromeMat);
+    fin.position.x = f * 0.44;
+    g.add(fin);
+  }
+  // Glowing compute bus strip
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(5.72, 0.075, 0.12), glowWhiteMat);
+  strip.position.set(0, 0, 1.58);
+  g.add(strip);
+
+  // Subtle architectural wireframe halo
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(5.85, 0.68, 3.35)), wireMat);
+  g.add(edges);
+
+  g.position.y = y;
+  monolithGroup.add(g);
+  blades.push(g);
+}
+
+// Orbiting sharp shard rings around the GPU monolith
+const shardRing = new THREE.Group();
+for (let i = 0; i < 42; i++) {
+  const ang = (i / 42) * Math.PI * 2;
+  const r = 4.6 + hash(i * 11) * 3.8;
+  const shard = new THREE.Mesh(
+    new THREE.BoxGeometry(0.12 + hash(i * 3) * 0.35, 0.06, 0.9 + hash(i * 7) * 2.2),
+    i % 3 === 0 ? glowWhiteMat : chromeMat
+  );
+  shard.position.set(Math.cos(ang) * r, (hash(i * 5) - 0.5) * 8.0, Math.sin(ang) * r);
+  shard.rotation.set(hash(i * 13) * 3, ang, hash(i * 17) * 3);
+  shardRing.add(shard);
+}
+monolithGroup.add(shardRing);
+
+// --- 3D GROUP B: MULTI-ACCOUNT COLAB ROUTER CONSTELLATION ---
+const routerGroup = new THREE.Group();
+glScene.add(routerGroup);
+
+const coreIco = new THREE.Mesh(new THREE.OctahedronGeometry(1.55, 0), obsidianMat);
+const coreWire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.82, 1)), new THREE.LineBasicMaterial({ color: 0xffffff }));
+const coreInner = new THREE.Mesh(new THREE.OctahedronGeometry(0.75, 0), glowWhiteMat);
+routerGroup.add(coreIco, coreWire, coreInner);
+
+const nodeGroups = [];
+const beamLines = [];
+for (let i = 0; i < 6; i++) {
+  const ang = (i / 6) * Math.PI * 2;
+  const radius = 5.4;
+  const ng = new THREE.Group();
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.65, 1.05, 0.65), obsidianMat);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.78, 1.18, 0.78)), new THREE.LineBasicMaterial({ color: 0xf4eadc }));
+  const led = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 0.72), glowWhiteMat);
+  ng.add(box, edge, led);
+  ng.position.set(Math.cos(ang) * radius, Math.sin(ang * 2) * 1.4, Math.sin(ang) * radius);
+  ng.lookAt(0, 0, 0);
+  routerGroup.add(ng);
+  nodeGroups.push({ g: ng, ang, radius });
+
+  const pts = [new THREE.Vector3(0, 0, 0), ng.position.clone()];
+  const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  const ln = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffffff }));
+  routerGroup.add(ln);
+  beamLines.push(ln);
+}
+
+// Orbiting energy ring for router
+const rRingGeo = new THREE.TorusGeometry(5.4, 0.028, 8, 96);
+const rRing = new THREE.Mesh(rRingGeo, glowWhiteMat);
+rRing.rotation.x = Math.PI * 0.5;
+routerGroup.add(rRing);
+
+function renderThreeScene(mode, t, beatP) {
+  monolithGroup.visible = mode === 'monolith';
+  routerGroup.visible = mode === 'router';
+
+  if (mode === 'monolith') {
+    const dt = t - 6.615;
+    glCam.position.set(
+      Math.sin(dt * 1.65) * (9.2 - beatP * 2.2),
+      Math.cos(dt * 1.15) * 2.4 - 0.8 + dt * 0.55,
+      Math.cos(dt * 1.65) * (9.2 - beatP * 2.2)
+    );
+    glCam.lookAt(0, 0, 0);
+    glCam.rotation.z += Math.sin(dt * 4.5) * 0.12 + (beatP * 0.08);
+    // Explode GPU blades apart along Y & twist on every bass kick!
+    blades.forEach((b, i) => {
+      const spread = 1.0 + beatP * 0.48 + Math.sin(dt * 3.0 + i) * 0.08;
+      b.position.y = (i - 3.5) * 0.92 * spread;
+      b.rotation.y = dt * (0.45 + (i % 2 === 0 ? 0.35 : -0.35)) + beatP * (i % 2 === 0 ? 0.25 : -0.25);
+    });
+    shardRing.rotation.y = -dt * 2.6;
+    shardRing.rotation.x = dt * 0.7;
+    warmCoreLight.intensity = 10 + beatP * 26;
+  } else {
+    const dt = t - 10.667;
+    const camR = 11.2 - dt * 2.1 - beatP * 1.8;
+    glCam.position.set(Math.cos(dt * 1.9) * camR, 2.8 - dt * 1.0, Math.sin(dt * 1.9) * camR);
+    glCam.lookAt(0, 0, 0);
+    coreIco.rotation.set(dt * 2.2, dt * 3.1, 0);
+    coreWire.rotation.set(-dt * 1.8, dt * 2.4, 0);
+    const pulseS = 1.0 + beatP * 0.38;
+    coreIco.scale.setScalar(pulseS);
+    coreWire.scale.setScalar(pulseS * 1.08);
+    nodeGroups.forEach((n, i) => {
+      const a = n.ang + dt * 1.15;
+      const rr = n.radius + beatP * 0.85;
+      n.g.position.set(Math.cos(a) * rr, Math.sin(a * 2 + dt * 3) * 1.45, Math.sin(a) * rr);
+      n.g.lookAt(0, 0, 0);
+      const posAttr = beamLines[i].geometry.attributes.position;
+      posAttr.setXYZ(1, n.g.position.x, n.g.position.y, n.g.position.z);
+      posAttr.needsUpdate = true;
+    });
+    rRing.scale.setScalar(1.0 + beatP * 0.14);
+    warmCoreLight.intensity = 14 + beatP * 30;
+  }
+  renderer.render(glScene, glCam);
+}
+
+// ---------------------------------------------------------------------------
+// 4. CANVAS 2D AMV DRAWING PRIMITIVES (SEPIA GRADE, SLASHES, EMBERS, TERMINAL)
+// ---------------------------------------------------------------------------
+function drawCoverImage(c, img, scale, dx, dy, rotRad, filterStr) {
+  c.save();
+  if (filterStr) c.filter = filterStr;
+  c.translate(W / 2 + dx, H / 2 + dy);
+  c.rotate(rotRad);
+  const iw = img.naturalWidth || 1920;
+  const ih = img.naturalHeight || 1080;
+  const base = Math.max(W / iw, H / ih) * scale;
+  const dw = iw * base;
+  const dh = ih * base;
+  c.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+  c.restore();
+}
+
+function drawEnergyRibbons(c, t, intensity, count = 7) {
+  c.save();
+  c.globalCompositeOperation = 'screen';
+  for (let i = 0; i < count; i++) {
+    const phase = t * (2.6 + (i % 3) * 0.9) + i * 1.7;
+    const yBase = H * (0.18 + 0.65 * hash(i * 19));
+    const amp = 140 + 180 * hash(i * 23);
+    c.beginPath();
+    const x0 = ((phase * 420) % (W + 900)) - 450;
+    c.moveTo(x0 - 380, yBase + Math.sin(phase) * amp);
+    c.bezierCurveTo(
+      x0 - 120, yBase - Math.cos(phase * 1.3) * amp * 1.2,
+      x0 + 180, yBase + Math.sin(phase * 1.5) * amp * 1.1,
+      x0 + 460, yBase - Math.cos(phase) * amp * 0.7
+    );
+    c.strokeStyle = `rgba(255, 246, 232, ${0.42 * intensity})`;
+    c.lineWidth = (3 + hash(i * 7) * 9) * intensity;
+    c.shadowColor = 'rgba(255, 240, 210, 0.9)';
+    c.shadowBlur = 24;
+    c.stroke();
+  }
+  c.restore();
+}
+
+function drawEmbers(c, t, intensity, count = 75) {
+  c.save();
+  c.globalCompositeOperation = 'screen';
+  for (let i = 0; i < count; i++) {
+    const speed = 0.45 + hash(i * 13) * 1.2;
+    const life = (t * speed + hash(i * 7)) % 1.0;
+    const x = hash(i * 3) * W + Math.sin(life * 8 + i) * 70 + life * 260;
+    const y = H * 1.08 - life * H * 1.22;
+    const sz = (2.2 + hash(i * 17) * 7.5) * (1.0 - life * 0.55);
+    const alpha = Math.sin(life * Math.PI) * intensity;
+    const warm = hash(i * 29) > 0.35;
+    c.fillStyle = warm
+      ? `rgba(255, 212, 148, ${alpha})`
+      : `rgba(255, 252, 244, ${alpha})`;
+    c.shadowColor = warm ? 'rgba(255, 160, 70, 0.95)' : 'rgba(255, 255, 255, 0.9)';
+    c.shadowBlur = 14;
+    // Streak elongated embers along velocity vector
+    c.beginPath();
+    c.ellipse(x, y, sz * 2.8, sz * 0.65, -0.55, 0, Math.PI * 2);
+    c.fill();
+  }
+  c.restore();
+}
+
+function drawCrimsonTracers(c, t, beatP) {
+  c.save();
+  c.globalCompositeOperation = 'screen';
+  const n = 5;
+  for (let i = 0; i < n; i++) {
+    const cyc = (t * 4.2 + i * 0.23) % 1.0;
+    const y0 = H * (0.15 + hash(i * 41) * 0.7);
+    const ang = -0.28 + (hash(i * 53) - 0.5) * 0.45;
+    const x = lerp(-400, W + 400, cyc);
+    const len = 340 + beatP * 380;
+    c.strokeStyle = `rgba(255, 72, 62, ${0.72 * (0.35 + beatP * 0.65)})`;
+    c.lineWidth = 3.5 + beatP * 3.5;
+    c.shadowColor = 'rgba(255, 45, 35, 0.95)';
+    c.shadowBlur = 18;
+    c.beginPath();
+    c.moveTo(x, y0);
+    c.lineTo(x + Math.cos(ang) * len, y0 + Math.sin(ang) * len);
+    c.stroke();
+  }
+  c.restore();
+}
+
+function drawActionSlashes(c, t, beatP) {
+  if (beatP < 0.12) return;
+  c.save();
+  c.globalCompositeOperation = 'screen';
+  const seed = Math.floor(t * 6);
+  for (let i = 0; i < 4; i++) {
+    const a = (hash(seed * 17 + i * 31) - 0.5) * Math.PI * 0.9;
+    const cx = W * (0.2 + hash(seed * 11 + i * 7) * 0.6);
+    const cy = H * (0.2 + hash(seed * 13 + i * 19) * 0.6);
+    const r = 360 + hash(i * 23) * 440;
+    c.beginPath();
+    c.arc(cx, cy, r, a - 0.65, a + 0.65);
+    c.strokeStyle = `rgba(255, 250, 240, ${beatP * 0.85})`;
+    c.lineWidth = 4 + beatP * 14;
+    c.shadowColor = '#ffffff';
+    c.shadowBlur = 22;
+    c.stroke();
+  }
+  c.restore();
+}
+
+function drawMangaSpeedLines(c, t, alpha, color = '#ffffff') {
+  if (alpha <= 0.02) return;
+  c.save();
+  c.translate(W / 2, H / 2);
+  c.strokeStyle = color;
+  c.globalAlpha = alpha;
+  const seed = Math.floor(t * 24);
+  const count = 84;
+  for (let i = 0; i < count; i++) {
+    const ang = (i / count) * Math.PI * 2 + hash(seed + i * 3) * 0.04;
+    const r0 = 260 + hash(seed * 5 + i * 11) * 320;
+    const r1 = 1280;
+    c.lineWidth = 1.5 + hash(i * 19) * 5.5;
+    c.beginPath();
+    c.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
+    c.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+    c.stroke();
+  }
+  c.restore();
+}
+
+function drawMonochromeTerminalScene(c, t, beatP) {
+  // Stark crushed monochrome high-contrast command matrix + dual engine telemetry
+  c.fillStyle = '#070706';
+  c.fillRect(0, 0, W, H);
+
+  // Background dim reactor artwork warped subtly behind terminal
+  c.save();
+  c.globalAlpha = 0.24;
+  drawCoverImage(c, ART.reactor, 1.12 + beatP * 0.08, 0, 0, -0.04, 'grayscale(100%) contrast(185%)');
+  c.restore();
+
+  // Horizontal subtle scanlines
+  c.fillStyle = 'rgba(255,250,240,0.03)';
+  for (let y = 0; y < H; y += 6) c.fillRect(0, y, W, 2);
+
+  // Brutalist full-bleed terminal block centered cleanly
+  const isVllm = t >= 10.00;
+  const bx = 130, by = 140, bw = W - 260, bh = H - 280;
+  c.save();
+  c.fillStyle = 'rgba(8, 9, 10, 0.88)';
+  c.strokeStyle = 'rgba(240, 232, 220, 0.55)';
+  c.lineWidth = 2;
+  c.fillRect(bx, by, bw, bh);
+  c.strokeRect(bx, by, bw, bh);
+
+  // Top terminal header bar
+  c.fillStyle = '#ede6dc';
+  c.fillRect(bx, by, bw, 52);
+  c.fillStyle = '#08090a';
+  c.font = '800 22px GeistMono';
+  c.fillText(
+    isVllm
+      ? 'ENGINE 02 // vLLM NIGHTLY 0.36+  ·  BF16 + VISION + NVFP4 KV'
+      : 'ENGINE 01 // llama-server CUDA  ·  Q8_0 + 20B PLE -> CPU RAM',
+    bx + 28,
+    by + 34
+  );
+
+  const lines = isVllm ? [
+    '$ python3 scripts/colab/qwen_colab_fleet.py start -s qwen4-vllm-01 \\',
+    '    --gpu G4 --fallback-gpus H100 --engine vllm --quant BF16',
+    '',
+    '[WEIGHTS] Selective staging: ignoring gguf/*  ->  111.93 GB BF16 ONLY',
+    '[CUDA]    RTX PRO 6000 Blackwell 96 GB detected  |  FlashInfer READY',
+    '[KV]      --kv-cache-dtype nvfp4  |  --speculative-config mtp=3',
+    '[VISION]  27-layer ViT encoder active (Qwen4MoeForConditionalGeneration)',
+    '[STATUS]  LIVE HTTPS  ->  https://qwen4-cluster.trycloudflare.com/v1',
+  ] : [
+    '$ python3 scripts/colab/qwen_colab_fleet.py start -s qwen4-01 \\',
+    '    --gpu A100 --fallback-gpus H100,G4,L4 --wait-ready',
+    '',
+    '[WEIGHTS] Skipped 206.5 GB full dump -> staged 35.5 GB Q4_K_M / 59.1 GB Q8_0',
+    '[MEM]     -ot per_layer_token_embd=CPU  ->  20B PLE offloaded to Host RAM',
+    '[ENGINE]  Flash Attention + Q8_0 KV + --spec-type draft-mtp  (60-90s boot)',
+    '[API]     OpenAI /v1/chat/completions  +  Anthropic /v1/messages (Claude Code)',
+    '[STATUS]  0 ENOSPC  ·  0 OOM  ·  4 CONCURRENT SLOTS READY',
+  ];
+
+  const elapsed = isVllm ? (t - 10.00) : (t - 9.333);
+  const visibleLines = Math.min(lines.length, Math.floor(elapsed * 22) + 3);
+  c.font = '700 25px GeistMono';
+  for (let i = 0; i < visibleLines; i++) {
+    const txt = lines[i];
+    const isHighlight = txt.startsWith('[STATUS]') || txt.startsWith('$');
+    c.fillStyle = isHighlight ? '#ffffff' : 'rgba(226, 218, 206, 0.84)';
+    c.fillText(txt, bx + 36, by + 114 + i * 52);
+  }
+  c.restore();
+}
+
+function drawItalicSub(c, text, t, tStart, big = false) {
+  const dt = t - tStart;
+  const pop = 1.0 + 0.16 * Math.exp(-dt * 24);
+  c.save();
+  c.translate(W / 2, H * 0.52);
+  c.scale(pop, pop);
+  c.font = big ? 'italic 900 112px Inter' : 'italic 800 76px Inter';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  // Heavy black drop shadow exact Kenny subtitle match
+  c.shadowColor = 'rgba(0, 0, 0, 0.98)';
+  c.shadowBlur = 24;
+  c.shadowOffsetX = 0;
+  c.shadowOffsetY = 6;
+  c.lineWidth = big ? 12 : 9;
+  c.strokeStyle = 'rgba(0, 0, 0, 0.95)';
+  c.strokeText(text, 0, 0);
+  c.fillStyle = '#ffffff';
+  c.fillText(text, 0, 0);
+  c.restore();
+}
+
+function drawGiantImpactTitle(c, headline, subline, beatP, yPos = H * 0.50) {
+  const sc = 1.0 + beatP * 0.11;
+  c.save();
+  c.translate(W / 2, yPos);
+  c.scale(sc, sc);
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+
+  // Stark dark backing shadow for 100% legibility over high-contrast anime action
+  c.shadowColor = 'rgba(0, 0, 0, 0.96)';
+  c.shadowBlur = 32;
+  c.shadowOffsetY = 10;
+  c.font = '900 132px Inter';
+  c.lineWidth = 14;
+  c.strokeStyle = 'rgba(4, 4, 5, 0.96)';
+  c.strokeText(headline, 0, 0);
+  c.fillStyle = '#ffffff';
+  c.fillText(headline, 0, 0);
+
+  if (subline) {
+    c.shadowBlur = 18;
+    c.font = '800 32px GeistMono';
+    const mw = c.measureText(subline).width;
+    c.fillStyle = 'rgba(8, 9, 10, 0.90)';
+    c.fillRect(-mw / 2 - 26, 78, mw + 52, 54);
+    c.strokeStyle = 'rgba(255, 246, 234, 0.72)';
+    c.lineWidth = 2;
+    c.strokeRect(-mw / 2 - 26, 78, mw + 52, 54);
+    c.fillStyle = '#f5eee4';
+    c.fillText(subline, 0, 106);
+  }
+  c.restore();
+}
+
+function drawSepiaGradeAndVignette(c, intensity = 1.0) {
+  c.save();
+  // Subtle warm sepia highlight wash matching Attack on Titan AMV grade
+  c.globalCompositeOperation = 'color';
+  c.fillStyle = `rgba(196, 176, 148, ${0.28 * intensity})`;
+  c.fillRect(0, 0, W, H);
+  // Heavy cinematic edge vignette
+  c.globalCompositeOperation = 'source-over';
+  const g = c.createRadialGradient(W / 2, H / 2, H * 0.30, W / 2, H / 2, W * 0.68);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, `rgba(0,0,0,${0.72 * intensity})`);
+  c.fillStyle = g;
+  c.fillRect(0, 0, W, H);
+  c.restore();
+}
+
+// ---------------------------------------------------------------------------
+// 5. MAIN DETERMINISTIC 60FPS FRAME RENDERER (`window.__setTime(t)`)
+// ---------------------------------------------------------------------------
+function renderBaseScene(c, t) {
+  c.clearRect(0, 0, W, H);
+  c.fillStyle = '#000';
+  c.fillRect(0, 0, W, H);
+
+  const dropBeatP = beatPulse(t, DROP_BEATS, 15.0);
+  const buildBeatP = beatPulse(t, BUILD_BEATS, 16.0);
+
+  // =========================================================================
+  // PHASE 0 (0.00 - 0.67s): OPENING SHOCK + TERMINAL OOM CRASH
+  // =========================================================================
+  if (t < 0.67) {
+    const p = t / 0.67;
+    const zoom = 1.18 - 0.08 * easeOutExpo(p) + buildBeatP * 0.06;
+    drawCoverImage(c, ART.standoff, zoom, -40, 20, -0.02, 'grayscale(100%) contrast(155%) sepia(24%)');
+    // Stark error crash flash
+    if (t > 0.16) {
+      c.save();
+      c.fillStyle = 'rgba(0,0,0,0.72)';
+      c.fillRect(W / 2 - 460, H / 2 - 95, 920, 190);
+      c.strokeStyle = '#ff4a40';
+      c.lineWidth = 4;
+      c.strokeRect(W / 2 - 460, H / 2 - 95, 920, 190);
+      c.textAlign = 'center';
+      c.font = '800 34px GeistMono';
+      c.fillStyle = '#ff5e55';
+      c.fillText('ENOSPC · DISK OVERFLOW (206.5 GB)', W / 2, H / 2 - 26);
+      c.font = '900 58px Inter';
+      c.fillStyle = '#ffffff';
+      c.fillText('CUDA OUT OF MEMORY', W / 2, H / 2 + 42);
+      c.restore();
+    }
+    drawSepiaGradeAndVignette(c, 0.9);
+    return { radial: buildBeatP * 0.28, shake: buildBeatP * 14, distort: 0, impactInv: false, flash: t < 0.05 ? 1 : 0 };
+  }
+
+  // =========================================================================
+  // PHASE 1 (0.67 - 4.30s): MENACING STANDOFF + EXACT KENNY ITALIC SUBTITLES
+  // =========================================================================
+  if (t < 4.30) {
+    const p = (t - 0.67) / (4.30 - 0.67);
+    const zoom = 1.04 + p * 0.24 + buildBeatP * 0.035;
+    const dx = lerp(45, -55, p);
+    const dy = lerp(18, -28, p);
+    const rot = lerp(-0.025, 0.02, p);
+    drawCoverImage(c, ART.standoff, zoom, dx, dy, rot, 'grayscale(100%) contrast(165%) sepia(28%) brightness(0.95)');
+    drawEnergyRibbons(c, t, 0.95, 8);
+    drawSepiaGradeAndVignette(c, 1.0);
+
+    // Exact Whisper-verified word-synced italic white subtitles!
+    if (t >= 0.72 && t < 1.50) drawItalicSub(c, '206.5 gigabytes', t, 0.72);
+    else if (t >= 1.50 && t < 2.28) drawItalicSub(c, 'one huggingface repo', t, 1.50);
+    else if (t >= 2.28 && t < 3.12) drawItalicSub(c, 'google colab said', t, 2.28);
+    else if (t >= 3.12 && t < 4.25) drawItalicSub(c, 'out of memory', t, 3.12, true);
+
+    return { radial: buildBeatP * 0.18, shake: buildBeatP * 7, distort: 0, impactInv: false, flash: t < 0.72 ? 0.55 : 0 };
+  }
+
+  // =========================================================================
+  // PHASE 2 (4.30 - 6.615s): AWAKENING GLARE + EMBERS + "OBLITERATE IT!" WARP
+  // =========================================================================
+  if (t < DROP_T) {
+    const p = (t - 4.30) / (DROP_T - 4.30);
+    // Exponential acceleration zoom straight into furious eyes right before the drop!
+    const zoom = 1.06 + easeInExpo(p) * 0.58 + buildBeatP * 0.05;
+    const dx = Math.sin(t * 28) * (p > 0.58 ? 12 : 2);
+    const dy = lerp(24, -18, p);
+    const rot = lerp(0.03, -0.055, p);
+    drawCoverImage(c, ART.awakening, zoom, dx, dy, rot, 'grayscale(100%) contrast(178%) sepia(26%)');
+    drawEmbers(c, t, 1.0, 90);
+    drawMangaSpeedLines(c, t, p > 0.50 ? (p - 0.50) * 1.4 : 0.15, '#fff4e0');
+    drawSepiaGradeAndVignette(c, 1.0);
+
+    if (t >= 4.32 && t < 4.94) drawGiantImpactTitle(c, '20B PLE -> CPU', 'HOST RAM OFFLOAD · ZERO VRAM OOM', buildBeatP, H * 0.76);
+    else if (t >= 4.94 && t < 5.56) drawGiantImpactTitle(c, '35.5 GB ONLY', 'SELECTIVE GGUF STAGING · ZERO ENOSPC', buildBeatP, H * 0.76);
+    else if (t >= 5.56) {
+      const sp = clamp((t - 5.56) / 1.0, 0, 1);
+      drawGiantImpactTitle(c, 'OBLITERATE IT', null, sp * 1.4, H * 0.52);
+    }
+
+    const distortAmt = t >= 5.65 ? clamp((t - 5.65) / 0.88, 0, 1) : 0;
+    const preFlash = t >= 6.55 ? 1.0 : 0.0;
+    const preInv = t >= 6.49 && t < 6.55;
+    return {
+      radial: 0.15 + easeInExpo(p) * 0.85,
+      shake: p > 0.55 ? 24 * p : buildBeatP * 9,
+      distort: distortAmt,
+      impactInv: preInv,
+      flash: preFlash
+    };
+  }
+
+  // =========================================================================
+  // PHASE 3 (6.615 - 8.00s): NUCLEAR DROP BAR 1 — 3D GPU MONOLITH FLYTHROUGH
+  // =========================================================================
+  if (t < 8.00) {
+    renderThreeScene('monolith', t, dropBeatP);
+    c.drawImage(glCanvas, 0, 0);
+    drawActionSlashes(c, t, dropBeatP);
+    drawMangaSpeedLines(c, t, 0.25 + dropBeatP * 0.45, '#fff6ea');
+    drawEmbers(c, t, 0.65, 45);
+    drawSepiaGradeAndVignette(c, 0.85);
+
+    if (t < 7.333) {
+      drawGiantImpactTitle(c, 'QWEN4-35B', '3B ACTIVE MoE  ·  1M CONTEXT  ·  OBLITERATED', dropBeatP, H * 0.50);
+    } else {
+      drawGiantImpactTitle(c, 'ON COLAB GPUs', '60-90s COLD BOOT  ·  ZERO OOM', dropBeatP, H * 0.50);
+    }
+
+    const isInv = (t >= 6.615 && t < 6.655) || (t >= 7.333 && t < 7.362);
+    const fl = (t >= 6.655 && t < 6.73) ? 1.0 - (t - 6.655) / 0.075 : 0;
+    return { radial: 0.20 + dropBeatP * 0.95, shake: 6 + dropBeatP * 28, distort: 0, impactInv: isInv, flash: fl };
+  }
+
+  // =========================================================================
+  // PHASE 4 (8.00 - 9.333s): DROP BAR 2 — GPU REACTOR SHATTERING CHAINS + TIERS
+  // =========================================================================
+  if (t < 9.333) {
+    const p = (t - 8.00) / 1.333;
+    const zoom = 1.08 + p * 0.26 + dropBeatP * 0.14;
+    const rot = lerp(-0.07, 0.06, p) + (dropBeatP * 0.04 * (Math.floor(t * 6) % 2 ? 1 : -1));
+    drawCoverImage(c, ART.reactor, zoom, Math.sin(p * 12) * 28, lerp(30, -30, p), rot, 'grayscale(100%) contrast(178%) sepia(24%)');
+    drawActionSlashes(c, t, dropBeatP);
+    drawCrimsonTracers(c, t, dropBeatP);
+    drawMangaSpeedLines(c, t, 0.30 + dropBeatP * 0.5, '#ffffff');
+    drawSepiaGradeAndVignette(c, 0.88);
+
+    if (t < 8.667) {
+      drawGiantImpactTitle(c, 'G4 BLACKWELL 96GB', 'H100 80GB  ·  A100 80GB / 40GB  ·  L4 24GB', dropBeatP, H * 0.50);
+    } else {
+      drawGiantImpactTitle(c, '4x GPU TIERS', 'AUTO FALLBACK  ·  MTP SPECULATIVE DECODE', dropBeatP, H * 0.50);
+    }
+
+    // Strobe B&W negative impacts matching 8.67s & 9.00s of Konrad's reference!
+    const isInv = (t >= 8.00 && t < 8.035) || (t >= 8.667 && t < 8.705) || (t >= 9.00 && t < 9.035);
+    const fl = (t >= 8.035 && t < 8.11) ? 1.0 - (t - 8.035) / 0.075 : 0;
+    return { radial: 0.22 + dropBeatP * 0.95, shake: 8 + dropBeatP * 26, distort: 0, impactInv: isInv, flash: fl };
+  }
+
+  // =========================================================================
+  // PHASE 5 (9.333 - 10.667s): DROP BAR 3 — DUAL ENGINE TERMINAL OVERLOAD
+  // =========================================================================
+  if (t < 10.667) {
+    drawMonochromeTerminalScene(c, t, dropBeatP);
+    drawCrimsonTracers(c, t, dropBeatP);
+    drawActionSlashes(c, t, dropBeatP * 0.8);
+    drawSepiaGradeAndVignette(c, 0.65);
+
+    if (t < 10.00) {
+      drawGiantImpactTitle(c, 'llama.cpp Q8_0', 'FLASH ATTENTION  ·  NATIVE <think>  ·  MTP', dropBeatP, H * 0.78);
+    } else {
+      drawGiantImpactTitle(c, 'vLLM BF16 + VISION', '27-LAYER ViT  ·  NVFP4 KV CACHE', dropBeatP, H * 0.78);
+    }
+
+    const isInv = (t >= 9.333 && t < 9.365) || (t >= 10.00 && t < 10.035);
+    const fl = (t >= 10.035 && t < 10.10) ? 0.9 * (1 - (t - 10.035) / 0.065) : 0;
+    return { radial: 0.14 + dropBeatP * 0.75, shake: 5 + dropBeatP * 22, distort: 0, impactInv: isInv, flash: fl };
+  }
+
+  // =========================================================================
+  // PHASE 6 (10.667 - 12.00s): DROP BAR 4 — 3D MULTI-ACCOUNT ROUTER POOL
+  // =========================================================================
+  if (t < 12.00) {
+    renderThreeScene('router', t, dropBeatP);
+    c.drawImage(glCanvas, 0, 0);
+    drawActionSlashes(c, t, dropBeatP);
+    drawMangaSpeedLines(c, t, 0.28 + dropBeatP * 0.45, '#ffffff');
+    drawSepiaGradeAndVignette(c, 0.78);
+
+    if (t < 11.333) {
+      drawGiantImpactTitle(c, 'MULTI-ACCOUNT POOL', '1..N COLAB GPUs  ·  LEAST-LOADED FAILOVER', dropBeatP, H * 0.50);
+    } else {
+      drawGiantImpactTitle(c, 'ONE HTTPS ENDPOINT', 'OPENAI /v1/chat  ·  CLAUDE CODE /v1/messages', dropBeatP, H * 0.50);
+    }
+
+    const isInv = (t >= 10.667 && t < 10.708) || (t >= 11.333 && t < 11.375);
+    const fl = (t >= 10.708 && t < 10.78) ? 0.95 * (1 - (t - 10.708) / 0.072) : 0;
+    return { radial: 0.22 + dropBeatP * 0.95, shake: 8 + dropBeatP * 26, distort: 0, impactInv: isInv, flash: fl };
+  }
+
+  // =========================================================================
+  // PHASE 7 (12.00 - 13.333s): DROP BAR 5 — EXACT TRI-PANEL HORIZONTAL SPLIT!
+  // =========================================================================
+  if (t < 13.333) {
+    const p = (t - 12.00) / 1.333;
+    const stripH = H / 3;
+    const panels = [
+      { img: ART.standoff, label: '1-CLICK COLAB NOTEBOOK', dir: 1, filter: 'grayscale(100%) contrast(175%) sepia(28%)' },
+      { img: ART.reactor, label: 'HEADLESS GPU SNIPING WATCHDOG', dir: -1, filter: 'grayscale(82%) contrast(175%) hue-rotate(175deg) saturate(155%)' },
+      { img: ART.awakening, label: '3-LAYER CU ANTI-BURN GUARDRAILS', dir: 1, filter: 'grayscale(100%) contrast(195%)' },
+    ];
+
+    panels.forEach((pan, i) => {
+      const y0 = i * stripH;
+      c.save();
+      c.beginPath();
+      c.rect(0, y0, W, stripH);
+      c.clip();
+      const sc = 1.18 + p * 0.22 + dropBeatP * 0.14;
+      const dx = pan.dir * lerp(-110, 110, p);
+      drawCoverImage(c, pan.img, sc, dx, (i - 1) * 45, pan.dir * 0.025, pan.filter);
+
+      // Subtle slash streak inside panel
+      c.fillStyle = 'rgba(0,0,0,0.48)';
+      c.fillRect(0, y0 + stripH / 2 - 44, W, 88);
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.font = '900 58px Inter';
+      c.fillStyle = '#ffffff';
+      c.shadowColor = '#000';
+      c.shadowBlur = 18;
+      c.fillText(pan.label, W / 2 + pan.dir * (1 - easeOutExpo(p * 3)) * 120, y0 + stripH / 2 + 2);
+      c.restore();
+
+      // Thick black manga panel divider lines
+      if (i > 0) {
+        c.fillStyle = '#000000';
+        c.fillRect(0, y0 - 5, W, 10);
+        c.fillStyle = '#ffffff';
+        c.fillRect(0, y0 - 1, W, 2);
+      }
+    });
+
+    const isInv = (t >= 12.00 && t < 12.035) || (t >= 12.667 && t < 12.70);
+    return { radial: 0.12 + dropBeatP * 0.65, shake: 4 + dropBeatP * 18, distort: 0, impactInv: isInv, flash: 0 };
+  }
+
+  // =========================================================================
+  // PHASE 8 (13.333 - 15.08s): PURE B&W MANGA INK FREEZE ON SOLID #FFFFFF WHITE!
+  // =========================================================================
+  if (t < 15.08) {
+    const p = (t - 13.333) / (15.08 - 13.333);
+    c.fillStyle = '#ffffff';
+    c.fillRect(0, 0, W, H);
+
+    // Subtle ultra-clean settle 1.05 -> 1.00 on our pure B&W manga architect artwork!
+    const sc = 1.05 - 0.05 * easeOutExpo(p * 1.4);
+    drawCoverImage(c, ART.mangaEnd, sc, 0, -28, 0, 'grayscale(100%) contrast(135%)');
+
+    // Crisp editorial manga ink header & GitHub repo bar on solid white negative space
+    c.save();
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+
+    // Top crisp monochrome badge
+    c.fillStyle = '#08090a';
+    c.fillRect(W / 2 - 420, 42, 840, 46);
+    c.font = '800 21px GeistMono';
+    c.fillStyle = '#ffffff';
+    c.fillText('OPEN SOURCE  ·  OBLITERATUS / QWEN4-35B-A3B-OBLITERATED', W / 2, 66);
+
+    // Bottom crisp pure-white backing bar + stark obsidian typography so zero cables collide with repo URL
+    c.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    c.fillRect(0, H - 196, W, 196);
+    c.fillStyle = '#08090a';
+    c.fillRect(140, H - 196, W - 280, 4);
+
+    c.font = '900 72px Inter';
+    c.fillStyle = '#08090a';
+    c.fillText('QWEN4-35B COLAB HOSTER', W / 2, H - 126);
+
+    c.font = '800 28px GeistMono';
+    c.fillStyle = '#1d242c';
+    c.fillText('github.com/konradschrein-star/qwen-35b-hoster-on-colab-gpus', W / 2, H - 56);
+    c.restore();
+
+    const isInv = (t >= 13.333 && t < 13.375);
+    const endFlash = (t >= 15.02) ? 1.0 : 0.0;
+    return { radial: t < 13.55 ? (1 - (t - 13.333) / 0.217) * 0.55 : 0, shake: t < 13.48 ? 14 : 0, distort: 0, impactInv: isInv, flash: endFlash };
+  }
+
+  // =========================================================================
+  // PHASE 9 (15.08 - 15.956s): CRISP CUT TO PURE BLACK AS REVERB DECAYS
+  // =========================================================================
+  c.fillStyle = '#000000';
+  c.fillRect(0, 0, W, H);
+  return { radial: 0, shake: 0, distort: 0, impactInv: false, flash: 0 };
+}
+
+// ---------------------------------------------------------------------------
+// 6. FULL POST-FX COMPOSITOR PASS (SHAKE + RADIAL ZOOM BLUR + DISTORTION + INVERT)
+// ---------------------------------------------------------------------------
+function renderFrame(t) {
+  const fx = renderBaseScene(sctx, t);
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, W, H);
+
+  // Camera shake offset (deterministic high-frequency tremor)
+  const sx = fx.shake > 0 ? (hash(Math.floor(t * 60) * 17 + 1) - 0.5) * 2.0 * fx.shake : 0;
+  const sy = fx.shake > 0 ? (hash(Math.floor(t * 60) * 31 + 2) - 0.5) * 2.0 * fx.shake : 0;
+
+  if (fx.distort > 0.02) {
+    // Vertical distortion warp bars right before the drop (exact reference 0:05.5-0:06.5 effect!)
+    const strips = 36;
+    const sw = W / strips;
+    for (let i = 0; i < strips; i++) {
+      const wave = Math.sin(i * 0.9 + t * 44) * fx.distort * 115 + (hash(i * 19 + Math.floor(t * 60)) - 0.5) * fx.distort * 95;
+      const vScale = 1.0 + fx.distort * 0.35 * Math.abs(Math.sin(i * 0.5 + t * 20));
+      ctx.drawImage(
+        sceneBuf,
+        i * sw, 0, sw, H,
+        i * sw + sx, wave + sy - (H * (vScale - 1)) / 2, sw + 1, H * vScale
+      );
+    }
+  } else {
+    // Base frame with subtle overscan so camera shake never exposes black borders
+    const ov = fx.shake > 0 ? 1.04 : 1.0;
+    ctx.save();
+    ctx.translate(W / 2 + sx, H / 2 + sy);
+    ctx.scale(ov, ov);
+    ctx.drawImage(sceneBuf, -W / 2, -H / 2);
+    ctx.restore();
+  }
+
+  // Multi-sample radial zoom motion blur burst on beat hits (silky 60fps CC Radial Fast Blur!)
+  if (fx.radial > 0.05) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const steps = 6;
+    for (let k = 1; k <= steps; k++) {
+      const frac = k / steps;
+      const sc = 1.0 + frac * fx.radial * 0.14;
+      ctx.globalAlpha = (1.0 - frac * 0.72) * fx.radial * 0.13;
+      ctx.save();
+      ctx.translate(W / 2 + sx, H / 2 + sy);
+      ctx.scale(sc, sc);
+      ctx.drawImage(sceneBuf, -W / 2, -H / 2);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // True 1-2 frame stark inverted B&W Anime Impact Frame!
+  if (fx.impactInv) {
+    ctx.save();
+    ctx.filter = 'grayscale(100%) contrast(320%) invert(100%)';
+    ctx.drawImage(sceneBuf, 0, 0);
+    ctx.restore();
+    drawMangaSpeedLines(ctx, t, 0.85, '#000000');
+  }
+
+  // Blinding impact white flash decay
+  if (fx.flash > 0.01) {
+    ctx.save();
+    ctx.fillStyle = `rgba(255, 255, 255, ${clamp(fx.flash, 0, 1)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+}
+
+window.__setTime = (t) => {
+  renderFrame(t);
+};
+
+async function init() {
+  await Promise.all([
+    document.fonts.ready,
+    loadImg('standoff', 'assets/art_01_standoff.jpg'),
+    loadImg('awakening', 'assets/art_02_awakening.jpg'),
+    loadImg('reactor', 'assets/art_03_reactor.jpg'),
+    loadImg('mangaEnd', 'assets/art_04_manga_end.jpg'),
+  ]);
+  renderFrame(0);
+  window.__READY = true;
+}
+
+init();
+</script>
+</body>
+</html>

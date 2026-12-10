@@ -81,8 +81,9 @@ def build_v1_audio_mix() -> np.ndarray:
             duck_windows.append((t_start, t_start + nc / SR))
 
     # Seamless 2-pass crossfade of raw untouched qc_launch_bed_v2.wav (30.72s) across 46.80s
+    # Leveled cleanly so music sits ~16 dB below narration when ducked (voice-first broadcast mix)
     bed_raw = read_stereo_f64(AUDIO_DIR / "qc_launch_bed_v2.wav")
-    bed_raw = level_rms(bed_raw, target_dbfs=-17.5)
+    bed_raw = level_rms(bed_raw, target_dbfs=-25.5)
     xf = int(1.60 * SR)
     ramp = np.linspace(0.0, 1.0, xf)[:, None]
     fi = 0.5 * (1.0 - np.cos(np.pi * ramp))
@@ -100,22 +101,21 @@ def build_v1_audio_mix() -> np.ndarray:
     m_slice = apply_raised_cosine_fades(m_slice, fade_in_s=0.18, fade_out_s=1.40)
     music_bus[:n_m] += m_slice
 
-    # Smooth musical ducking under speech (-7.0 dB), blooms gently in transitions & end card
+    # Smooth musical ducking under speech (-6.7 dB -> -32.2 dBFS music vs -16.0 dBFS voice = 16.2 dB clarity)
     duck = np.ones(total_samples, dtype=np.float64)
     for a, b in duck_windows:
-        duck[max(0, int((a - 0.08) * SR)) : min(total_samples, int((b + 0.10) * SR))] = 0.44
+        duck[max(0, int((a - 0.08) * SR)) : min(total_samples, int((b + 0.10) * SR))] = 0.46
     k = int(0.12 * SR)
     kern = np.ones(k, dtype=np.float64) / float(k)
     duck = np.convolve(np.convolve(duck, kern, mode="same"), kern, mode="same")
     music_bus *= duck[:, None]
 
-    # Subtle crisp tactile ticks on key UI state reveals (pin drops, chat reply, batch completion)
-    rng = np.random.default_rng(404)
+    # Subtle crisp pure-tonal ticks on key UI state reveals (zero synthetic white noise)
     for tick_t in (6.05, 11.25, 13.85, 16.35, 19.35, 27.25, 31.45, 36.75):
         i0 = int(round(tick_t * SR))
         tn = int(0.018 * SR)
         tt = np.arange(tn) / SR
-        tk = (np.sin(2 * np.pi * 2200 * tt) * np.exp(-tt * 360) * 0.5 + rng.standard_normal(tn) * np.exp(-tt * 550) * 0.15) * 0.12
+        tk = (np.sin(2 * np.pi * 2200 * tt) * np.exp(-tt * 380) * 0.55) * 0.10
         if i0 + tn < total_samples:
             sfx_bus[i0 : i0 + tn, 0] += tk
             sfx_bus[i0 : i0 + tn, 1] += tk

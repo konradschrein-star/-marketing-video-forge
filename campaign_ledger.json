@@ -1,0 +1,56 @@
+{
+  "campaigns": [
+    {
+      "id": "ps2-billionaire-dramas-2026-12-10",
+      "date": "2026-12-10T10:01:56Z",
+      "format": "PlayStation 2 / Mafia City / Billionaire Drama CGI Cutscene (Recurring Cast: Vito, Rico, Sloane)",
+      "audio_policy": "ZERO synthetic white/Gaussian room-air noise; pure Demucs-isolated dialogue (-62 to -68 dBFS floor) + real product cutaways + pure-tonal Boss end-card hit",
+      "deliverables": [
+        {
+          "name": "02_nb3_studio_drama_16x9.mp4",
+          "path": "campaigns/nb3-studio-launch/out/02_nb3_studio_drama_16x9.mp4",
+          "dur_s": 46.03,
+          "lufs": -14.4,
+          "p10_floor_dbfs": -64.78
+        },
+        {
+          "name": "02_tubeapi_song_gen_drama_16x9.mp4",
+          "path": "campaigns/tubeapi-song-gen/out/02_tubeapi_song_gen_drama_16x9.mp4",
+          "dur_s": 42.7,
+          "lufs": -14.15,
+          "p10_floor_dbfs": -66.32,
+          "gemini_score": 8.8
+        },
+        {
+          "name": "02_tubeapi_footage_analysis_drama_16x9.mp4",
+          "path": "campaigns/tubeapi-footage-analysis/out/02_tubeapi_footage_analysis_drama_16x9.mp4",
+          "dur_s": 42.57,
+          "lufs": -14.09,
+          "p10_floor_dbfs": -68.75,
+          "gemini_score": 9.2
+        }
+      ]
+    },
+    {
+      "id": "qwen4-35b-colab-hoster-hard-edit-2026-12-10",
+      "date": "2026-12-10T10:01:56Z",
+      "repo": "https://github.com/konradschrein-star/qwen-35b-hoster-on-colab-gpus",
+      "format": "60fps AMV / Phonk Hard Edit (Monochrome-Sepia Manga + Three.js 3D GPU Monolith & Router + Tri-Panel Split + Solid-White B&W Manga Ending)",
+      "music_stored": [
+        "assets/music/s3lf_d3struct1on_kenyyy_ref.wav",
+        "assets/music/s3lf_d3struct1on_instrumental.wav"
+      ],
+      "deliverables": [
+        {
+          "name": "01_qwen4_35b_colab_hoster_hard_edit_16x9.mp4",
+          "path": "campaigns/qwen-35b-colab/out/01_qwen4_35b_colab_hoster_hard_edit_16x9.mp4",
+          "fps": 60,
+          "dur_s": 15.95,
+          "lufs": -12.6,
+          "true_peak_dbtp": -2.05,
+          "gemini_score": 8.4
+        }
+      ]
+    }
+  ]
+}

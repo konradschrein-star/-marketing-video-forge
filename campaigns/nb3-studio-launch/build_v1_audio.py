@@ -135,13 +135,13 @@ def main() -> None:
             "transcript": vr["transcript"],
         })
 
-    # Music Bus for Video 1:
-    #   Part 1 (0.00 -> 23.20s): m1_launch_groove (0:00 -> 23.20s, sleek modern synth groove!)
-    #   Part 2 (23.00 -> 33.40s): m1_ww2_strings (0:04 -> 14.40s, Band-of-Brothers noble strings & horns swelling!)
-    #   Part 3 (33.10 -> 44.65s): m1_launch_groove soaring finale (19.17 -> 30.72s = exact 11.55s chord swell!)
+    # Music Bus for Video 1 — STRICT -16 dB UNDER NARRATION (smooth sidechain ducking so voice ALWAYS dominates!):
+    #   Part 1 (0.00 -> 23.20s): m1_launch_groove
+    #   Part 2 (23.00 -> 33.40s): m1_ww2_strings (noble WWII strings!)
+    #   Part 3 (33.10 -> 44.65s): m1_launch_groove soaring finale
     music_bus = np.zeros((n_tot, 2), dtype=np.float64)
-    g_raw = level_rms(read_stereo_f64(AUDIO_DIR / "m1_launch_groove.wav"), target_dbfs=-24.5)
-    w_raw = level_rms(read_stereo_f64(AUDIO_DIR / "m1_ww2_strings.wav"), target_dbfs=-22.8)
+    g_raw = level_rms(read_stereo_f64(AUDIO_DIR / "m1_launch_groove.wav"), target_dbfs=-27.5)
+    w_raw = level_rms(read_stereo_f64(AUDIO_DIR / "m1_ww2_strings.wav"), target_dbfs=-26.5)
 
     # Part 1: 0.00 -> 23.30s
     p1_n = int(round(23.30 * SR))
@@ -153,7 +153,7 @@ def main() -> None:
     p2_s0 = int(round(22.95 * SR))
     p2_n = int(round(10.50 * SR))
     p2 = w_raw[w_src0 : w_src0 + p2_n].copy()
-    p2 *= smooth_gain_curve(p2_n, [(0.0, -3.0), (1.0, 0.0), (6.5, +1.5), (9.6, +1.0), (10.5, -32.0)])[:, None]
+    p2 *= smooth_gain_curve(p2_n, [(0.0, -3.0), (1.0, 0.0), (6.5, +1.0), (9.6, +0.5), (10.5, -32.0)])[:, None]
     p2 *= raised_cosine_env(p2_n, 0.45, 0.35)[:, None]
     music_bus[p2_s0 : p2_s0 + p2_n] += p2
 
@@ -163,9 +163,20 @@ def main() -> None:
     g_src0 = max(0, len(g_raw) - p3_n)
     p3 = g_raw[g_src0 : g_src0 + p3_n].copy()
     rel_ec = endcard_s - 33.10
-    p3 *= smooth_gain_curve(p3_n, [(0.0, -2.5), (0.6, 0.0), (rel_ec, +0.5), (rel_ec + 0.3, +4.0), (p3_n / SR - 0.5, +4.0), (p3_n / SR, -40.0)])[:, None]
+    p3 *= smooth_gain_curve(p3_n, [(0.0, -2.5), (0.6, 0.0), (rel_ec, +0.5), (rel_ec + 0.3, +3.5), (p3_n / SR - 0.5, +3.5), (p3_n / SR, -40.0)])[:, None]
     p3 *= raised_cosine_env(p3_n, 0.40, 0.12)[:, None]
     music_bus[p3_s0 : p3_s0 + len(p3)] += p3
+
+    # Smooth sidechain ducking: duck music an extra -6.5 dB whenever narrator speaks (total ~-18 dB below speech!)
+    duck_env = np.ones(n_tot, dtype=np.float64)
+    for row in tl_out:
+        ia = max(0, int(round((row["voice_start"] - 0.08) * SR)))
+        ib = min(n_tot, int(round((row["voice_end"] + 0.12) * SR)))
+        duck_env[ia:ib] = 0.46
+    k = int(0.14 * SR)
+    kern = np.ones(k, dtype=np.float64) / float(k)
+    duck_env = np.convolve(np.convolve(duck_env, kern, mode="same"), kern, mode="same")
+    music_bus *= duck_env[:, None]
 
     stats = master_lufs_to_m4a(
         voice_bus + music_bus,

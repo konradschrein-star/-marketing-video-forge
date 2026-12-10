@@ -1,0 +1,83 @@
+[
+  {
+    "campaign": "nb3",
+    "out_mp4": "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\out\\02_nb3_studio_drama_16x9.mp4",
+    "dur_s": 46.03,
+    "n_cuts": 7,
+    "p10_dialogue_floor_dbfs": -64.78,
+    "stats": {
+      "file": "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\out\\02_nb3_studio_drama_16x9.mp4",
+      "duration_s": 46.033,
+      "size_mb": 37.54,
+      "lufs": -14.4,
+      "true_peak_dbtp": -1.84,
+      "t0_15ms_peak": 0.0
+    },
+    "qc_jpg": "C:\\Projekte\\marketing-video-forge\\campaigns\\nb3-studio-launch\\qa\\02_nb3_ps2_drama_qc.jpg",
+    "audition_mp3": "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-billionaire-dramas\\qa\\02_nb3_ps2_audition.mp3",
+    "shots": [
+      {
+        "kind": "spoken",
+        "clip_name": "nb3_ps2_01",
+        "src_in": 0.0,
+        "tl_start": 0.0,
+        "dur": 7.0333,
+        "last_rel_word": 6.66,
+        "punched": false
+      },
+      {
+        "kind": "spoken",
+        "clip_name": "nb3_ps2_02",
+        "src_in": 0.0,
+        "tl_start": 7.0333,
+        "dur": 5.5667,
+        "last_rel_word": 5.2,
+        "punched": false
+      },
+      {
+        "kind": "spoken",
+        "clip_name": "nb3_ps2_03",
+        "src_in": 0.0,
+        "tl_start": 12.6,
+        "dur": 5.5667,
+        "last_rel_word": 5.24,
+        "punched": false
+      },
+      {
+        "kind": "spoken",
+        "clip_name": "nb3_ps2_04",
+        "src_in": 0.0,
+        "tl_start": 18.1667,
+        "dur": 7.4667,
+        "last_rel_word": 7.12,
+        "punched": false
+      },
+      {
+        "kind": "nb3_cutaway",
+        "clip_name": "v2_monitor_cutaway",
+        "src_in": 0.05,
+        "tl_start": 25.6333,
+        "dur": 4.4667,
+        "last_rel_word": 4.466667
+      },
+      {
+        "kind": "spoken",
+        "clip_name": "nb3_ps2_05",
+        "src_in": 0.0,
+        "tl_start": 30.1,
+        "dur": 5.7,
+        "last_rel_word": 5.36,
+        "punched": true
+      },
+      {
+        "kind": "spoken",
+        "clip_name": "nb3_ps2_06",
+        "src_in": 0.0,
+        "tl_start": 35.8,
+        "dur": 7.5,
+        "last_rel_word": 7.0,
+        "punched": false
+      }
+    ]
+  }
+]
