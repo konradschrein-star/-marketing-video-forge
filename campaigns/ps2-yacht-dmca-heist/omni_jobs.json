@@ -1,0 +1,50 @@
+[
+  {
+    "name": "yacht_01_vance_raid",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Agent Vance",
+    "line": "FREEZE! Copyright Police! That stock beat just triggered a DMCA strike. I'm cutting your power and seizing this yacht!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-yacht-dmca-heist\\portraits\\agent_vance_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s PlayStation 2 / GTA Vice City stylized 3D CGI video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI GAMEPLAY CUTSCENE FOOTAGE — ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic PS2-era low-to-mid-poly angular 3D character mesh, crisp hand-painted Vice City golden sunset textures on a sunlit teak luxury superyacht deck with turquoise Miami bay water, palm trees, and pastel sunset skyline behind. Furious copyright enforcement officer Agent Vance in his black windbreaker with safety-amber shoulder stripes and dark wraparound shades storms aggressively forward gripping massive shiny red metal bolt cutters, clanking the metal jaws shut with wild bug-eyed rage toward off-camera left. He yells immediately at frame zero in one furious high-energy burst with ZERO pauses: \"FREEZE! Copyright Police! That stock beat just triggered a DMCA strike — I'm cutting your power and seizing this yacht!\" Right as he finishes, he raises the red bolt cutters ready to snip cables. Audio design: expressive angry English voice acting, crisp metallic bolt-cutter clank, and gentle ocean breeze ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "yacht_02_enzo_drop",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "DJ Enzo",
+    "line": "Relax, officer. We ditched stock libraries last week. TubeAPI generated this whole track, custom lyrics, and four stems in one call. Drop it.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-yacht-dmca-heist\\portraits\\dj_enzo_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s PlayStation 2 / GTA Vice City stylized 3D CGI video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI GAMEPLAY CUTSCENE FOOTAGE — ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic PS2-era angular 3D character mesh, crisp Vice City golden sunset lighting on the teak superyacht deck with turquoise bay water, palm trees, and sunset bridge behind. Cocky 26-year-old yacht DJ Enzo with tousled dark hair, gold aviator sunglasses, unbuttoned white linen shirt, and black studio headphones around his neck leans effortlessly over dual silver turntables and DJ mixer, looking off-camera right with a cool amused smirk. He speaks immediately at frame zero with smooth relaxed swagger and ZERO pauses: \"Relax, officer. We ditched stock libraries last week. TubeAPI generated this whole track, custom lyrics, and four stems in one call. Drop it.\" Right as he says \"Drop it,\" he confidently taps the play button on the mixer deck. Audio design: expressive cool confident English voice acting, subtle DJ button click, and light sea breeze ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "yacht_03_vance_vibes",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Agent Vance",
+    "line": "Wait... those vocals are AI?! Zero copyright claims?! Man, why is this actually fire?!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-yacht-dmca-heist\\portraits\\agent_vance_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s PlayStation 2 / GTA Vice City stylized 3D CGI video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI GAMEPLAY CUTSCENE FOOTAGE — ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic PS2-era angular 3D character mesh on the golden-sunset sunlit superyacht teak deck with turquoise Miami bay and palm trees behind. Agent Vance in his black windbreaker with amber shoulder stripes freezes completely mid-motion, drops his giant red bolt cutters with a heavy clatter onto the wooden deck, pushes his dark sunglasses down his nose in stunned wide-eyed disbelief, and then involuntarily starts bobbing his head and doing an awkward stiff shoulder dance to an unheard rhythm. He speaks immediately at frame zero transitioning from shocked gasp to begrudging amazed excitement with ZERO long pauses: \"Wait... those vocals are AI?! Zero copyright claims?! Man, why is this actually fire?!\" Audio design: expressive comedic shocked-to-impressed English voice acting, heavy metallic bolt-cutter clatter on wood deck, and gentle ocean breeze ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "yacht_04_sal_overboard",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Captain Sal",
+    "line": "Zero Content ID strikes, same TubeAPI key as our video and voice! Toss the lawyer overboard, full speed ahead!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\ps2-yacht-dmca-heist\\portraits\\captain_sal_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s PlayStation 2 / GTA Vice City stylized 3D CGI video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI GAMEPLAY CUTSCENE FOOTAGE — ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic PS2-era angular 3D character mesh inside the sunlit mahogany yacht bridge wheelhouse overlooking the turquoise Miami bay, palm trees, and pastel Vice City skyline. Gruff 60-year-old Captain Sal with sculpted white beard, gold-braided white peaked captain cap, and double-breasted white uniform jacket grins mischievously at camera while gripping the shiny brass twin-throttle lever. He speaks immediately at frame zero in a booming joyous raspy captain voice with ZERO pauses: \"Zero Content ID strikes, same TubeAPI key as our video and voice! Toss the lawyer overboard — full speed ahead!\" Right as he finishes, he laughs heartily and slams the brass throttle lever all the way forward as a deep yacht horn blasts. Audio design: expressive booming raspy English voice acting, metallic brass throttle slam, hearty laugh, and brief deep yacht foghorn ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

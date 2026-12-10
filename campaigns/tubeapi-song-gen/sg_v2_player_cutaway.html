@@ -52,7 +52,7 @@
 <body>
   <div id="stage">
     <div class="hdr">
-      <div class="hdr-l"><div class="dot"></div><div class="kicker">TUBEAPI MUSIC STUDIO  ·  FRIDAY EPISODE INTRO</div></div>
+      <div class="hdr-l"><div class="dot"></div><div class="kicker">TUBEAPI MUSIC STUDIO  ·  LIVE GENERATED TRACK</div></div>
       <div class="pill">ORIGINAL SONG  ·  ZERO CONTENT ID</div>
     </div>
     <div class="player-card">
@@ -97,11 +97,11 @@
 
     window.__setTime = (t) => {
       const e = ENV ? ENV[Math.min(ENV.length - 1, Math.floor(t * 30))] : 0.7;
-      tc.textContent = `00:${(30.2 + t).toFixed(1)} / 02:41.2`;
-      if (t < 3.45) {
-        lyr.textContent = "We're building worlds from nothing, watch the skyline glow";
+      tc.textContent = `00:${(30.3 + t).toFixed(1)} / 02:41.2`;
+      if (t < 3.35) {
+        lyr.textContent = "We're building worlds from nothing";
       } else {
-        lyr.textContent = "Turn the volume higher, let the whole world know";
+        lyr.textContent = "Watch the skyline glow";
       }
       for (let i = 0; i < bars.length; i++) {
         const u = i / bars.length;

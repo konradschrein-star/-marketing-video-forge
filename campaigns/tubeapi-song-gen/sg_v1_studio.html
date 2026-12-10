@@ -454,17 +454,18 @@
     const finSpecs = document.getElementById("fin-specs");
     const finEnd = document.getElementById("fin-end");
 
-    // Timeline synced 100% to build_sg_v1_and_cutaway.py (total 55.20s):
-    //   0.00 -> 16.90 : ACT 1 — Studio typing + FULL LIVE STADIUM VOCAL CHORUS DROP at 10.90s -> 16.90s!
-    //  16.90 -> 25.10 : ACT 2 — 82 BPM Midnight Lo-Fi Beat (drop at 20.90s -> 25.10s)
-    //  25.10 -> 34.40 : ACT 3 — 88 BPM Widescreen Orchestral Score (drop at 29.80s -> 34.40s)
-    //  34.40 -> 45.20 : ACT 4 — REAL 4-STEM SOLO BREAKDOWN:
-    //                    34.40 -> 37.80 intro ("And every track splits cleanly into four isolated stems")
-    //                    37.80 -> 39.85 SOLO VOCALS
-    //                    39.85 -> 41.75 SOLO DRUMS
-    //                    41.75 -> 43.45 SOLO BASS
-    //                    43.45 -> 46.20 FULL MIX EXPLOSION!
-    //  46.20 -> 57.60 : ACT 5 — Zero Copyright Claims Specs -> Stark Obsidian End Card
+    // Timeline synced 100% to build_sg_v1_and_cutaway.py (tight 52.00s, ZERO chopped words):
+    //   0.00 -> 12.10 : ACT 1 — Direct TubeAPI hook (0.15..6.36s) + EXACT PHRASE CHORUS DROP (6.45..12.00s):
+    //                    "We're building worlds from nothing, watch the skyline glow!"
+    //  12.10 -> 19.25 : ACT 2 — 82 BPM Midnight Lo-Fi Beat (drop at 16.20..19.15s)
+    //  19.25 -> 27.60 : ACT 3 — 88 BPM Widescreen Orchestral Score (drop at 24.65..27.55s)
+    //  27.60 -> 41.45 : ACT 4 — EXACT-PHRASE 4-STEM SOLO BREAKDOWN:
+    //                    27.60 -> 31.00 intro ("And every track splits cleanly into four isolated stems")
+    //                    31.00 -> 33.25 SOLO VOCALS ("Watch the skyline glow!")
+    //                    33.25 -> 35.00 SOLO DRUMS
+    //                    35.00 -> 36.72 SOLO BASS
+    //                    36.72 -> 41.45 FULL MIX EXPLOSION ("Turn the volume higher, let the whole world know!")
+    //  41.45 -> 52.00 : ACT 5 — Zero Copyright Claims Specs -> Stark Obsidian End Card
     window.__setTime = (t) => {
       scVocal.style.opacity = "0";
       scGenre.style.opacity = "0";
@@ -473,40 +474,37 @@
 
       const eMix = ENV ? envAt(ENV.mix, t) : 0.3;
 
-      if (t < 16.90) {
-        const fOut = t > 16.50 ? 1 - easeInOut((t - 16.50) / 0.38) : 1;
+      if (t < 12.10) {
+        const fOut = t > 11.75 ? 1 - easeInOut((t - 11.75) / 0.34) : 1;
         scVocal.style.opacity = String(fOut);
 
         ly.forEach((el) => el.classList.remove("hot"));
-        if (t < 10.85) {
-          genSt.textContent = t < 5.5 ? "COMPOSING MELODY & VOCALS" : "MASTERING 48KHZ STEREO WAV";
-          genBtn.style.transform = (t > 4.0 && t < 4.25) ? "scale(0.95)" : "scale(1)";
-          livePill.textContent = t < 9.8 ? "RENDERING" : "TRACK READY";
+        if (t < 6.45) {
+          genSt.textContent = t < 3.4 ? "COMPOSING MELODY & VOCALS" : "MASTERING 48KHZ STEREO WAV";
+          genBtn.style.transform = (t > 2.6 && t < 2.85) ? "scale(0.95)" : "scale(1)";
+          livePill.textContent = t < 5.8 ? "RENDERING" : "TRACK READY";
           heroKicker.textContent = "ONE API CALL  ·  CUSTOM LYRICS";
-          heroLyric.textContent = t < 5.5 ? "Full original songs with real vocals" : "Dropping live generated chorus...";
+          heroLyric.textContent = t < 3.4 ? "Full original songs with real vocals" : "Dropping live generated chorus";
           driveWave(vocalBars, 0.14 + eMix * 0.45, t, 1.0, false);
-          vTime.textContent = "00:30.0 / 02:41.2";
+          vTime.textContent = "00:30.3 / 02:41.2";
         } else {
           genSt.textContent = "PLAYING LIVE GENERATED SONG";
           livePill.textContent = "LIVE AUDIO";
           heroKicker.textContent = "PLAYING  ·  100% TUBEAPI GENERATED";
-          const ct = t - 10.85;
-          vTime.textContent = `00:${(30.2 + ct).toFixed(1)} / 02:41.2`;
-          if (ct < 3.10) {
-            ly[0].classList.add("hot");
-            heroLyric.textContent = "We're building worlds from nothing, watch the skyline glow";
-          } else {
-            ly[1].classList.add("hot");
-            heroLyric.textContent = "Turn the volume higher, let the whole world know";
-          }
+          const ct = t - 6.45;
+          vTime.textContent = `00:${(30.3 + ct).toFixed(1)} / 02:41.2`;
+          ly[0].classList.add("hot");
+          heroLyric.textContent = ct < 3.35
+            ? "We're building worlds from nothing"
+            : "Watch the skyline glow";
           driveWave(vocalBars, clamp(eMix * 1.45, 0.25, 1.0), t, 1.0, true);
         }
-      } else if (t < 34.40) {
-        const isLofi = t < 25.10;
-        const fIn = isLofi ? easeOut((t - 16.90) / 0.32) : easeOut((t - 25.10) / 0.32);
+      } else if (t < 27.60) {
+        const isLofi = t < 19.25;
+        const fIn = isLofi ? easeOut((t - 12.10) / 0.30) : easeOut((t - 19.25) / 0.30);
         const fOut = isLofi
-          ? (t > 24.75 ? 1 - easeInOut((t - 24.75) / 0.32) : 1)
-          : (t > 34.05 ? 1 - easeInOut((t - 34.05) / 0.32) : 1);
+          ? (t > 18.92 ? 1 - easeInOut((t - 18.92) / 0.32) : 1)
+          : (t > 27.28 ? 1 - easeInOut((t - 27.28) / 0.30) : 1);
         scGenre.style.opacity = String(fIn * fOut);
 
         if (isLofi) {
@@ -526,7 +524,7 @@
           gp1.textContent = "CINEMATIC ORCHESTRAL";
           gp2.textContent = "88 BPM · -26 LUFS";
         }
-        const dropHot = isLofi ? (t >= 20.85) : (t >= 29.75);
+        const dropHot = isLofi ? (t >= 16.20) : (t >= 24.65);
         for (let i = 0; i < genreBars.length; i++) {
           const u = i / genreBars.length;
           const arch = Math.sin(u * Math.PI);
@@ -535,23 +533,23 @@
           genreBars[i].style.height = `${(h * 100).toFixed(1)}%`;
           if (dropHot) genreBars[i].classList.add("active"); else genreBars[i].classList.remove("active");
         }
-      } else if (t < 46.20) {
-        const fIn = easeOut((t - 34.40) / 0.35);
-        const fOut = t > 45.80 ? 1 - easeInOut((t - 45.80) / 0.38) : 1;
+      } else if (t < 41.45) {
+        const fIn = easeOut((t - 27.60) / 0.30);
+        const fOut = t > 41.12 ? 1 - easeInOut((t - 41.12) / 0.32) : 1;
         scStems.style.opacity = String(fIn * fOut);
 
         let activeKeys = [];
         let modeText = "SPLITTING 4 STEMS";
-        if (t < 37.85) {
+        if (t < 31.00) {
           activeKeys = ["vocals", "drums", "bass", "other"];
           modeText = "4 ISOLATED STEMS READY";
-        } else if (t < 39.95) {
+        } else if (t < 33.25) {
           activeKeys = ["vocals"];
           modeText = "SOLO  ·  VOCALS STEM";
-        } else if (t < 41.90) {
+        } else if (t < 35.00) {
           activeKeys = ["drums"];
           modeText = "SOLO  ·  DRUMS STEM";
-        } else if (t < 43.70) {
+        } else if (t < 36.72) {
           activeKeys = ["bass"];
           modeText = "SOLO  ·  BASS STEM";
         } else {
@@ -569,14 +567,14 @@
           driveWave(stemBars[k], on ? clamp(stEnergy * 1.55, 0.22, 0.98) : 0.06, t, idx * 2.1, null);
         });
       } else {
-        const lt = t - 46.20;
-        scFinale.style.opacity = String(easeOut(lt / 0.35));
-        const spIn = easeOut(lt / 0.42);
-        const spOut = lt > 5.45 ? 1 - easeInOut((lt - 5.45) / 0.42) : 1;
+        const lt = t - 41.45;
+        scFinale.style.opacity = String(easeOut(lt / 0.32));
+        const spIn = easeOut(lt / 0.38);
+        const spOut = lt > 5.75 ? 1 - easeInOut((lt - 5.75) / 0.38) : 1;
         finSpecs.style.opacity = String(spIn * spOut);
         finSpecs.style.transform = `translate3d(0, ${((1 - spIn) * 20).toFixed(1)}px, 0)`;
-        if (lt >= 5.75) {
-          finEnd.style.opacity = String(easeOut((lt - 5.75) / 0.42));
+        if (lt >= 6.05) {
+          finEnd.style.opacity = String(easeOut((lt - 6.05) / 0.38));
         } else {
           finEnd.style.opacity = "0";
         }

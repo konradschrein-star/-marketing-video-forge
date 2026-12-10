@@ -1,11 +1,11 @@
-"""Re-cut NB 3 Video 3 into an INSTANT-WOW 29.2s Emotional 3D Worlds Showcase (`03_nb3_museum_3worlds_16x9.mp4`):
-  - ZERO sleepy 16-second museum curator delay!
-  - SECOND 0.00 -> 26.20s: Immediate hole-free Three.js 3D explosion & sweeping camera flight across ALL 3 NB 3 Worlds
-    (Normandy 16:9 -> Ancient Rome 21:9 -> Rainy 1970s Noir 16:9 -> NB 3 Studio capability plate).
-  - SECOND 26.20 -> 29.20s: Stark Obsidian #08090A TubeAPI NB 3 STUDIO end card.
-  - AUDIO: Immediate soaring orchestral/synth swell (`m3_museum_cinematic.wav` starting directly into the emotional bloom!)
-    + crisp B-roll narration (`v3_01_reveal`, `v3_02_worlds`, `v3_03_specs`) cleanly leveled with smooth -6.5 dB sidechain ducking
-    (ZERO synthetic room air, ZERO fan noise, broadcast -14.0 LUFS!).
+"""Rebuild NB 3 Video 3 (`03_nb3_museum_3worlds_16x9.mp4`) with Broadcast Audio Standards (Gen 6 / §20):
+  - Visuals: Hole-free Three.js 3D explosion & sweeping 2.5D camera flight across ALL 3 NB 3 Worlds
+    (0.00->10.60s Normandy 16:9, 10.60->18.20s Ancient Rome 21:9, 18.20->24.00s Rainy 1970s Noir,
+     24.00->26.20s NB 3 Studio Specs -> 26.20->32.50s Stark Obsidian #08090A End Card).
+  - Voiceover: 4 crisp, natural, ZERO-pitch-shift `vx_st_kero` lines frame-locked to the EXACT world cuts:
+      0.30s Normandy | 10.85s Ancient Rome 21:9 | 18.45s Rainy 1970s Noir | 24.15s Closer + TubeAPI.io CTA.
+  - Music: Brand-new sleek Apple-keynote modern electronic underscore (`m3_sleek_modern_pulse.wav`, ZERO clunky piano!)
+    mixed via `duck_and_carve_music_under_voice(-20.0 dB, eq_carve_db=-6.5 dB)` guaranteeing crystal-clear +20 dB speech SNR!
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ from viral_master_lib import (  # noqa: E402
     FPS,
     SR,
     apply_raised_cosine_fades,
+    duck_and_carve_music_under_voice,
     level_rms,
     normalize_lufs_and_mux,
     probe_duration,
@@ -40,7 +41,30 @@ QA_DIR = BASE / "qa"
 OUT_MP4 = OUT_DIR / "03_nb3_museum_3worlds_16x9.mp4"
 
 W, H = 1920, 1080
-ENDCARD_DUR = 3.00
+ENDCARD_DUR = 6.30  # 26.20 + 6.30 = 32.50s -> v3_clean_04_closer (24.15..31.80s) resolves cleanly with 0.7s visual breath!
+
+
+def extend_music_smoothly(m: np.ndarray, target_samples: int) -> np.ndarray:
+    """If track is slightly shorter than target_samples, smoothly crossfade a 2-bar tail before final fade-out."""
+    if len(m) >= target_samples:
+        return m[:target_samples].copy()
+    need = target_samples - len(m)
+    xf = int(0.65 * SR)
+    tail_src = m[max(0, len(m) - need - xf - int(1.0 * SR)) : max(0, len(m) - int(1.0 * SR))].copy()
+    if len(tail_src) < need + xf:
+        pad = np.zeros((target_samples, 2), dtype=np.float64)
+        pad[: len(m)] = m
+        return pad
+    out = np.zeros((target_samples, 2), dtype=np.float64)
+    split = len(m) - xf
+    out[:split] = m[:split]
+    t = np.linspace(0.0, 1.0, xf, dtype=np.float64)[:, None]
+    w_out = 0.5 * (1.0 + np.cos(np.pi * t))
+    w_in = 1.0 - w_out
+    out[split : split + xf] = m[split : split + xf] * w_out + tail_src[:xf] * w_in
+    rem = target_samples - (split + xf)
+    out[split + xf :] = tail_src[xf : xf + rem]
+    return out
 
 
 def main() -> None:
@@ -52,7 +76,6 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
-        # Re-encode v3_three_worlds_3d with clean TV-range bt709 + quick 0.16s fade-out into end card
         w_dur = probe_duration(three_mp4)
         world_seg = work / "s01_instant_3worlds.mp4"
         subprocess.run(
@@ -86,60 +109,56 @@ def main() -> None:
         total_dur = probe_duration(vid_silent)
         total_samples = int(round(total_dur * SR))
         voice_bus = np.zeros((total_samples, 2), dtype=np.float64)
-        music_bus = np.zeros((total_samples, 2), dtype=np.float64)
 
         sos_hp = butter(2, 80.0, btype="highpass", fs=SR, output="sos")
-        # B-roll voiceover tightly locked to the 3D world reveals (0.0s explosion -> Normandy/Rome/Noir -> Specs -> Closer)
+        # 4 natural zero-pitch-shift lines frame-locked to the EXACT Three.js world cut timestamps:
+        #   0.00 -> 10.60s: Normandy 16:9
+        #  10.60 -> 18.20s: Ancient Rome 21:9
+        #  18.20 -> 24.00s: Midnight Bridge 1970s Noir
+        #  24.00 -> 32.50s: Specs Banner -> Stark Obsidian End Card
         placements = [
-            (0.18, AUDIO_DIR / "v3_01_reveal.wav"),   # "Watch what happens when an image actually has depth."
-            (4.80, AUDIO_DIR / "v3_02_worlds.wav"),   # "Normandy at storm-lit dusk. Ancient Rome in 21:9. Rain-soaked 1970s noir."
-            (13.80, AUDIO_DIR / "v3_03_specs.wav"),   # "Three YouTube worlds. Each one started as a single NB 3 prompt..."
+            (0.30, AUDIO_DIR / "v3_clean_01_normandy.wav"),
+            (10.85, AUDIO_DIR / "v3_clean_02_rome.wav"),
+            (18.45, AUDIO_DIR / "v3_clean_03_noir.wav"),
+            (24.15, AUDIO_DIR / "v3_clean_04_closer.wav"),
         ]
-        duck_windows: list[tuple[float, float]] = []
         for t0, wpath in placements:
             if not wpath.exists():
-                continue
+                raise FileNotFoundError(f"Missing clean VO: {wpath}")
             seg = read_stereo_f64(wpath)
             seg = sosfiltfilt(sos_hp, seg, axis=0)
             seg = level_rms(seg, target_dbfs=-15.5)
-            seg = apply_raised_cosine_fades(seg, fade_in_s=0.015, fade_out_s=0.03)
+            seg = apply_raised_cosine_fades(seg, fade_in_s=0.015, fade_out_s=0.035)
             i0 = int(round(t0 * SR))
             nc = min(len(seg), total_samples - i0)
             if nc > 0:
                 voice_bus[i0 : i0 + nc] += seg[:nc]
-                duck_windows.append((t0, t0 + nc / SR))
 
-        # Soaring emotional orchestral swell (skip sleepy silent intro by starting right at 1.2s into m3_museum_cinematic.wav!)
-        m_raw = read_stereo_f64(AUDIO_DIR / "m3_museum_cinematic.wav")
-        m_slice = m_raw[int(1.2 * SR) :].copy()
-        if len(m_slice) < total_samples:
-            # Pad gracefully with last crossfaded phrase if needed
-            pad = np.zeros((total_samples, 2), dtype=np.float64)
-            pad[: len(m_slice)] = m_slice
-            m_slice = pad
-        else:
-            m_slice = m_slice[:total_samples].copy()
-        m_slice = level_rms(m_slice, target_dbfs=-22.5)
-        m_slice = apply_raised_cosine_fades(m_slice, fade_in_s=0.14, fade_out_s=1.20)
-        music_bus += m_slice
+        # Brand-new sleek Apple-keynote modern electronic underscore (ZERO clunky sad piano!)
+        m_raw = read_stereo_f64(AUDIO_DIR / "m3_sleek_modern_pulse.wav")
+        music_bus = extend_music_smoothly(m_raw, total_samples)
+        # Keep un-ducked breathing windows refined & restrained (-22.0 dBFS), then carve -20 dB below voice during speech!
+        music_bus = level_rms(music_bus, target_dbfs=-22.0)
+        music_bus = apply_raised_cosine_fades(music_bus, fade_in_s=0.22, fade_out_s=1.45)
 
-        # Smooth musical ducking (-6.5 dB under VO so voice sits ~14 dB above music, blooming to full goosebumps between lines!)
-        duck = np.ones(total_samples, dtype=np.float64)
-        for a, b in duck_windows:
-            duck[max(0, int((a - 0.10) * SR)) : min(total_samples, int((b + 0.14) * SR))] = 0.46
-        k = int(0.14 * SR)
-        kern = np.ones(k, dtype=np.float64) / float(k)
-        duck = np.convolve(np.convolve(duck, kern, mode="same"), kern, mode="same")
-        music_bus *= duck[:, None]
+        music_carved, snr_stats = duck_and_carve_music_under_voice(
+            voice_bus,
+            music_bus,
+            music_under_vo_db=-20.0,
+            eq_carve_db=-6.5,
+            attack_ms=22.0,
+            release_ms=300.0,
+            min_required_snr_db=18.0,
+        )
 
-        mix = voice_bus + music_bus
+        mix = voice_bus + music_carved
         stats = normalize_lufs_and_mux(video_silent=vid_silent, mix_stereo=mix, out_mp4=OUT_MP4, target_lufs=-14.0)
 
     qc_jpg = QA_DIR / "03_nb3_instant_3worlds_qc.jpg"
     build_qc_contact_sheet(OUT_MP4, qc_jpg)
     aud_mp3 = WORK_DIR / "nb3_v3_instant_audition.mp3"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(OUT_MP4), "-vn", "-c:a", "libmp3lame", "-b:a", "192k", str(aud_mp3)], check=True)
-    print("DONE V3 INSTANT 3D WORLDS:", json.dumps({"stats": stats, "dur": round(total_dur, 2), "qc": str(qc_jpg)}, indent=2))
+    print("DONE V3 SLEEK 3D WORLDS:", json.dumps({"stats": stats, "snr": snr_stats, "dur": round(total_dur, 2), "qc": str(qc_jpg)}, indent=2))
 
 
 if __name__ == "__main__":

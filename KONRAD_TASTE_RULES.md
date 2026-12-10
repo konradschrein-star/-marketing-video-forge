@@ -108,3 +108,14 @@
 ## 18. INSTANT-EMOTION / ZERO-DELAY HOOK FOR SHOWCASE VIDEOS
 - **NEVER** postpone the mind-blowing product capability behind a slow 15-second talking setup (rejected NB 3 Museum Video 3 anti-pattern: *"doesn't spark any emotion, postpones the cool capabilities for way too long"*).
 - Show the single craziest **"WAIT, YOU CAN DO *THAT*?!"** visual transformation within **seconds 0.0 – 2.5**!
+
+
+## 19. ANTI-REPETITION CREATIVE VARIETY RULE (PS2 / DRAMA COMMERCIALS)
+- **HARD BAN ON RECYCLING THE SAME SET + CAST + PLOT FORMULA:** NEVER ship multiple PS2/drama ads using the exact same penthouse marble desk, same 3 characters (`Vito`/`Rico`/`Sloane`), and same `"Boss! Something broke -> Sloane smirks -> You're fired"` template!
+- **EVERY COMMERCIAL MUST BE GENUINELY ORIGINAL & SURPRISING:** Distinct world/location (luxury yacht party, courtroom, live broadcast control bunker, heist vault, movie set, street chase, rooftop launch), distinct characters, fresh comedic escalation, and an unexpected payoff people genuinely look forward to watching.
+
+## 20. BROADCAST AUDIO CLARITY, VOCAL-CARVE EQ & PHRASE-BOUNDARY CUT RULE
+- **MUSIC LEVEL UNDER SPEECH (`SNR >= 16–20 dB`):** Music under ANY narration or dialogue MUST use `duck_and_carve_music_under_voice()` in `tools/viral_master_lib.py` — true envelope-following sidechain ducking (`-18 to -20 dB` below voice RMS) PLUS a `-6.5 dB` dynamic midrange vocal-pocket EQ carve (`350–3400 Hz`). If music ever fights the narrator, FAIL THE BUILD!
+- **ZERO VOCAL-ON-VOCAL COLLISION:** NEVER play a singing vocal track underneath a speaking narrator! Always swap to a verified Demucs `no_vocals` instrumental stem during narration and reserve vocal tracks strictly for narrator-silent demo windows.
+- **CLEAN PHRASE-BOUNDARY AUDIO CUTS:** NEVER hardcode blind `t0..t1` audio slices across singing/music tracks that chop a singer mid-word (`"Turn—"`, `"We're b—"`, `"who—"`). Always inspect Faster-Whisper lyric timestamps & beat bars and cut strictly AFTER a complete word/phrase finishes with a smooth musical release fade!
+- **NATURAL VOICEOVER ONLY (ZERO ODD PITCH-SHIFTING):** Never apply unnatural downward pitch-shifts (`pitch < -0.5`) that make narrators sound robotic/spooky. Audition every generated music bed and voice line directly via `read_file` and regenerate immediately if the track sounds clunky, repetitive, or weird!

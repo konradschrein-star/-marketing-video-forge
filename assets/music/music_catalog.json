@@ -14,7 +14,7 @@
         "heavy_slowed_bass_groove_s": [21.5, 78.88]
       },
       "default_use": "MANDATORY permanent soundtrack for ALL PlayStation 2 / Mafia City / Billionaire Drama edits (KONRAD_TASTE_RULES.md §14).",
-      "mix_recipe": "Level base bloom to -21.5 dBFS; smooth sidechain-duck by -9.4 dB under raw native character dialogue; mute completely during live music product demos."
+      "mix_recipe": "Level base bloom to -22.0 dBFS; run through duck_and_carve_music_under_voice(music_under_vo_db=-20.0, eq_carve_db=-6.5) under raw native character dialogue; mute 100% during live music product demos."
     },
     {
       "id": "s3lf_d3struct1on_instrumental",
@@ -40,6 +40,19 @@
       "bpm": 180.0,
       "drop_t_s": 6.615,
       "default_use": "Archived raw reference audio (use s3lf_d3struct1on_instrumental for non-anime edits)."
+    },
+    {
+      "id": "sleek_modern_apple_pulse_104bpm",
+      "file_wav": "assets/music/sleek_modern_apple_pulse_104bpm.wav",
+      "source_name": "TubeAPI Music /v1/music/generate (tech-product-launch 104 BPM)",
+      "duration_s": 30.72,
+      "bpm": 104.0,
+      "structure": {
+        "warm_atmospheric_pads_s": [0.0, 15.0],
+        "minimalist_sub_pulse_groove_s": [15.0, 30.72]
+      },
+      "default_use": "Sleek Apple-keynote / Linear-grade modern electronic underscore for 3D product showcases and tech launches (zero clunky piano, wide open midrange for narration).",
+      "mix_recipe": "Level base to -22.0 dBFS; run through duck_and_carve_music_under_voice(music_under_vo_db=-20.0, eq_carve_db=-6.5) for >= 18 dB voice SNR."
     }
   ]
 }

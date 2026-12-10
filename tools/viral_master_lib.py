@@ -428,3 +428,118 @@ def concat_video_segments(seg_paths: list[Path], out_mp4: Path) -> None:
         )
     finally:
         list_file.unlink(missing_ok=True)
+
+
+
+def duck_and_carve_music_under_voice(
+    voice_bus: np.ndarray,
+    music_bus: np.ndarray,
+    *,
+    music_under_vo_db: float = -20.0,
+    eq_carve_db: float = -6.5,
+    attack_ms: float = 22.0,
+    release_ms: float = 280.0,
+    voice_thresh_dbfs: float = -34.0,
+    min_required_snr_db: float = 16.0,
+) -> tuple[np.ndarray, dict[str, float]]:
+    """Broadcast-grade voice-over-music mixer (KONRAD_TASTE_RULES.md §20):
+      1. Computes true sample-accurate active speech envelope from `voice_bus` (22ms fast attack, 280ms silky release).
+      2. Dynamically ducks `music_bus` under active speech so music sits `music_under_vo_db` (default -20 dB) below active voice RMS.
+      3. Applies a zero-phase dynamic vocal-pocket EQ carve (-6.5 dB across 350–3400 Hz) strictly while voice is active
+         so synths/piano/guitars NEVER mask human speech intelligibility.
+      4. Measures and verifies effective Speech-to-Music SNR (`>= min_required_snr_db`).
+    Returns `(processed_music_bus, telemetry_dict)`.
+    """
+    from scipy.signal import butter, sosfiltfilt
+
+    n = min(len(voice_bus), len(music_bus))
+    if n < 256:
+        return music_bus.copy(), {"speech_rms_dbfs": -99.0, "music_under_speech_dbfs": -99.0, "snr_db": 99.0}
+
+    vb = voice_bus[:n]
+    mb = music_bus[:n].copy()
+
+    # 1. Measure active speech RMS (frames > voice_thresh_dbfs)
+    hop = int(0.015 * SR)
+    n_f = n // hop
+    v_mono = 0.5 * (vb[:, 0] + vb[:, 1])
+    v_rms_frames = np.array(
+        [math.sqrt(float(np.mean(v_mono[i * hop : (i + 1) * hop] ** 2)) + 1e-14) for i in range(n_f)],
+        dtype=np.float64,
+    )
+    thresh_lin = 10.0 ** (voice_thresh_dbfs / 20.0)
+    active_mask = v_rms_frames > thresh_lin
+    if not np.any(active_mask):
+        return mb, {"speech_rms_dbfs": -99.0, "music_under_speech_dbfs": -99.0, "snr_db": 99.0}
+
+    speech_rms_lin = float(np.sqrt(np.mean(v_rms_frames[active_mask] ** 2) + 1e-14))
+    speech_rms_dbfs = 20.0 * math.log10(max(speech_rms_lin, 1e-9))
+
+    # 2. Build asymmetric smooth speech activity gate [0.0 .. 1.0] (fast attack, smooth natural release + 90ms lookahead)
+    raw_gate = active_mask.astype(np.float64)
+    # Dilate slightly (6 frames = 90ms lookahead, 10 frames = 150ms hold) so music dips smoothly BEFORE the first syllable!
+    look_f = 6
+    hold_f = 10
+    dil = raw_gate.copy()
+    for i in range(n_f):
+        if raw_gate[i] > 0.5:
+            dil[max(0, i - look_f) : min(n_f, i + hold_f + 1)] = 1.0
+
+    atk_alpha = 1.0 - math.exp(-0.015 / max(attack_ms * 0.001, 0.005))
+    rel_alpha = 1.0 - math.exp(-0.015 / max(release_ms * 0.001, 0.020))
+    env_f = np.zeros(n_f, dtype=np.float64)
+    cur = 0.0
+    for i in range(n_f):
+        tgt = dil[i]
+        cur += (tgt - cur) * (atk_alpha if tgt > cur else rel_alpha)
+        env_f[i] = cur
+
+    # Upsample gate cleanly to audio sample rate
+    xp = np.arange(n_f, dtype=np.float64) * hop + hop * 0.5
+    gate = np.interp(np.arange(n, dtype=np.float64), xp, env_f)
+
+    # 3. Compute exact needed duck gain so music under speech hits target `speech_rms_dbfs + music_under_vo_db`
+    m_mono = 0.5 * (mb[:, 0] + mb[:, 1])
+    m_rms_frames = np.array(
+        [math.sqrt(float(np.mean(m_mono[i * hop : (i + 1) * hop] ** 2)) + 1e-14) for i in range(n_f)],
+        dtype=np.float64,
+    )
+    m_under_active = m_rms_frames[active_mask]
+    m_active_rms = float(np.sqrt(np.mean(m_under_active ** 2) + 1e-14))
+    m_active_dbfs = 20.0 * math.log10(max(m_active_rms, 1e-9))
+
+    target_m_under_dbfs = speech_rms_dbfs + music_under_vo_db  # e.g. -15.5 + (-20.0) = -35.5 dBFS!
+    needed_duck_db = min(0.0, target_m_under_dbfs - m_active_dbfs)
+    duck_lin = 10.0 ** (needed_duck_db / 20.0)
+
+    # 4. Dynamic midrange vocal-pocket EQ carve (350–3400 Hz attenuated by eq_carve_db during active speech)
+    sos_mid = butter(2, [350.0, 3400.0], btype="bandpass", fs=SR, output="sos")
+    m_mid = sosfiltfilt(sos_mid, mb, axis=0)
+    carve_scale = 1.0 - 10.0 ** (eq_carve_db / 20.0)  # e.g. -6.5 dB removes ~53% of competing vocal-band energy
+    mb_carved = mb - (m_mid * carve_scale) * gate[:, None]
+
+    # 5. Apply smooth broadband duck gain
+    gain_curve = 1.0 - gate * (1.0 - duck_lin)
+    out_m = mb_carved * gain_curve[:, None]
+
+    # 6. Verify final measured SNR during active speech!
+    om_mono = 0.5 * (out_m[:, 0] + out_m[:, 1])
+    om_frames = np.array(
+        [math.sqrt(float(np.mean(om_mono[i * hop : (i + 1) * hop] ** 2)) + 1e-14) for i in range(n_f)],
+        dtype=np.float64,
+    )
+    final_m_dbfs = 20.0 * math.log10(max(float(np.sqrt(np.mean(om_frames[active_mask] ** 2) + 1e-14)), 1e-9))
+    snr_db = speech_rms_dbfs - final_m_dbfs
+
+    stats = {
+        "speech_rms_dbfs": round(speech_rms_dbfs, 2),
+        "music_before_dbfs": round(m_active_dbfs, 2),
+        "music_under_speech_dbfs": round(final_m_dbfs, 2),
+        "snr_db": round(snr_db, 2),
+        "applied_duck_db": round(needed_duck_db, 2),
+    }
+    if snr_db < min_required_snr_db:
+        raise RuntimeError(
+            f"[AUDIO_SNR_FAIL] Speech-to-music SNR={snr_db:.2f} dB < {min_required_snr_db:.1f} dB minimum! {stats}"
+        )
+    return out_m, stats
