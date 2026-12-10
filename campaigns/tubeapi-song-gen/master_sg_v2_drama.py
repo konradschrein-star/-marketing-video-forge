@@ -277,17 +277,9 @@ def render_endcard(out_png: Path, kicker: str, title: str, subline: str, cta: st
 
 
 def build_room_air(duration_s: float, seed: int) -> np.ndarray:
-    rng = np.random.default_rng(seed)
-    n = int(round(duration_s * SR))
-    white = rng.standard_normal((n, 2))
-    sos = butter(2, [75.0, 1600.0], btype="bandpass", fs=SR, output="sos")
-    bed = sosfiltfilt(sos, white, axis=0)
-    mid = 0.5 * (bed[:, 0] + bed[:, 1])
-    bed[:, 0] = 0.72 * mid + 0.28 * bed[:, 0]
-    bed[:, 1] = 0.72 * mid + 0.28 * bed[:, 1]
-    cur = float(np.sqrt(np.mean(bed**2))) or 1.0
-    bed *= (10.0 ** (-46.5 / 20.0)) / cur
-    return apply_raised_cosine_fades(bed, fade_in_s=0.045, fade_out_s=0.140)
+    """Return dead-clean silence: NEVER synthesize bandpassed white noise (sounds like a loud fan when LUFS-normalized)."""
+    del seed
+    return np.zeros((int(round(duration_s * SR)), 2), dtype=np.float64)
 
 
 def render_shot(shot: ShotSpec, work_dir: Path, is_last: bool) -> tuple[Path, float]:

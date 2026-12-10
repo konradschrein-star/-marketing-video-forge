@@ -119,3 +119,10 @@
 - **ZERO VOCAL-ON-VOCAL COLLISION:** NEVER play a singing vocal track underneath a speaking narrator! Always swap to a verified Demucs `no_vocals` instrumental stem during narration and reserve vocal tracks strictly for narrator-silent demo windows.
 - **CLEAN PHRASE-BOUNDARY AUDIO CUTS:** NEVER hardcode blind `t0..t1` audio slices across singing/music tracks that chop a singer mid-word (`"Turn—"`, `"We're b—"`, `"who—"`). Always inspect Faster-Whisper lyric timestamps & beat bars and cut strictly AFTER a complete word/phrase finishes with a smooth musical release fade!
 - **NATURAL VOICEOVER ONLY (ZERO ODD PITCH-SHIFTING):** Never apply unnatural downward pitch-shifts (`pitch < -0.5`) that make narrators sound robotic/spooky. Audition every generated music bed and voice line directly via `read_file` and regenerate immediately if the track sounds clunky, repetitive, or weird!
+
+## 21. COPY-LINK SHARE GATE END-CARD CTA RULE (`2026-12-10`)
+- **DEFAULT CTA FOR EVERY FREE REPO, TOOL, WORKFLOW, OR DROP AD:** Whenever a launch video or short advertises a free open-source drop, prompt pack, or starter kit (Schreiner Content Systems, TubeAPI, Avatarity), the closing `2.0-2.5s` end card MUST route viewers into the **Copy-Link Share Gate** (`/drops`) instead of a raw GitHub URL or `"Comment FREE"` bait.
+- **CLEAN MINIMAL END-CARD FORMAT (ZERO WALLS OF TEXT, ZERO BOXED CLUTTER):**
+  - Primary domain line: `SCHREINERCONTENTSYSTEMS.COM/DROPS` (or brand `/drops`)
+  - Single ultra-clean action cue underneath: `SHARE -> COPY LINK -> PASTE TO UNLOCK`
+- **WHY:** Every viewer who wants the drop taps native `Share -> Copy link` on X (`?s=20`), YouTube (`?si=`), TikTok, or Reels first, multiplying organic algorithm reach while converting followers automatically on Step 2. Full marketing prompt: `C:\Projekte\20261011 avatarity\docs\workflows\COPY_LINK_SHARE_GATE_MARKETING_PROMPT.md`.

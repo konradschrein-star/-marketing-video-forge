@@ -163,18 +163,9 @@ def render_endcard_video(work_dir: Path) -> tuple[Path, float]:
 
 
 def build_gallery_room_air(duration_s: float, seed: int) -> np.ndarray:
-    """Ultra-clean sunlit travertine gallery air tone (-47.5 dBFS) so Arthur's shots feel physically grounded."""
-    rng = np.random.default_rng(seed)
-    n = int(round(duration_s * SR))
-    white = rng.standard_normal((n, 2))
-    sos = butter(2, [90.0, 2200.0], btype="bandpass", fs=SR, output="sos")
-    bed = sosfiltfilt(sos, white, axis=0)
-    mid = 0.5 * (bed[:, 0] + bed[:, 1])
-    bed[:, 0] = 0.70 * mid + 0.30 * bed[:, 0]
-    bed[:, 1] = 0.70 * mid + 0.30 * bed[:, 1]
-    cur = float(np.sqrt(np.mean(bed**2))) or 1.0
-    bed *= (10.0 ** (-47.5 / 20.0)) / cur
-    return apply_raised_cosine_fades(bed, fade_in_s=0.045, fade_out_s=0.140)
+    """Return dead-clean silence: NEVER synthesize bandpassed white noise (sounds like a loud fan when LUFS-normalized)."""
+    del seed
+    return np.zeros((int(round(duration_s * SR)), 2), dtype=np.float64)
 
 
 def slice_voice_phrase(wav_path: Path, t0: float, t1: float, target_dbfs: float = -16.2) -> np.ndarray:

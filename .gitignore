@@ -11,6 +11,8 @@ music_vault/sfx/
 *.webm
 *.wav
 *.mp3
+*.m4a
+*.f32
 *.zip
 *.jpg
 *.jpeg
@@ -19,6 +21,10 @@ music_vault/sfx/
 !components/everestchris/shared/logos/*.svg
 campaigns/**/out*/
 campaigns/**/qa*/
+campaigns/**/live_qc*/
+campaigns/**/master_work*/
+campaigns/**/nb3_assets*/
+campaigns/**/audio*/
 campaigns/**/assets/
 campaigns/**/builds*/
 campaigns/**/clips*/

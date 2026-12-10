@@ -156,12 +156,12 @@ def build_batch_cutaway_foley(duration_s: float) -> np.ndarray:
     out = np.zeros((n, 2), dtype=np.float64)
     rng = np.random.default_rng(314)
 
-    # Subtle rapid mechanical scan ticks (0.15 -> 2.35s)
+    # Subtle rapid mechanical scan ticks (0.15 -> 2.35s, pure tonal transients, zero noise)
     for t_tk in np.linspace(0.18, 2.25, 16):
         i0 = int(round(float(t_tk) * SR))
-        tn = int(0.014 * SR)
+        tn = int(0.012 * SR)
         tt = np.arange(tn) / SR
-        tk = (np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 420) * 0.45 + rng.standard_normal(tn) * np.exp(-tt * 650) * 0.14) * 0.085
+        tk = np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 460) * 0.042
         if i0 + tn < n:
             out[i0 : i0 + tn, 0] += tk
             out[i0 : i0 + tn, 1] += tk

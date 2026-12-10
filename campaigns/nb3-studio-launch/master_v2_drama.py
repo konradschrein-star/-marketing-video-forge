@@ -302,68 +302,38 @@ def render_endcard_16x9(out_png: Path, subline: str) -> Path:
 
 
 def build_quiet_edit_suite_room_tone(duration_s: float) -> np.ndarray:
-    """Synthesize a clean, subtle late-night studio air bed (-46.5 dBFS) so cuts never drop to digital zero."""
-    rng = np.random.default_rng(20261209)
-    n = int(round(duration_s * SR))
-    white = rng.standard_normal((n, 2))
-    # Warm low-passed studio air (65Hz - 1400Hz) with tiny stereo width
-    sos = butter(2, [65.0, 1400.0], btype="bandpass", fs=SR, output="sos")
-    bed = sosfiltfilt(sos, white, axis=0)
-    # Correlate L/R gently (70% mono room, 30% stereo width)
-    mid = 0.5 * (bed[:, 0] + bed[:, 1])
-    bed[:, 0] = 0.72 * mid + 0.28 * bed[:, 0]
-    bed[:, 1] = 0.72 * mid + 0.28 * bed[:, 1]
-    cur_rms = float(np.sqrt(np.mean(bed**2)))
-    target_rms = 10.0 ** (-46.5 / 20.0)
-    if cur_rms > 1e-9:
-        bed *= target_rms / cur_rms
-    return apply_raised_cosine_fades(bed, fade_in_s=0.045, fade_out_s=0.140)
+    """Return dead-clean silence: NEVER synthesize bandpassed white noise (sounds like a loud fan when LUFS-normalized)."""
+    return np.zeros((int(round(duration_s * SR)), 2), dtype=np.float64)
 
 
 def build_cutaway_foley(duration_s: float) -> np.ndarray:
-    """Crisp tactile UI mouse click at 0.32s + velvet low-frequency 3D depth separation air swell."""
+    """Crisp tactile UI mouse click at 0.32s + clean tonal sub-harmonic glass glide (ZERO white-noise hiss)."""
     n = int(round(duration_s * SR))
     out = np.zeros((n, 2), dtype=np.float64)
 
-    # 1. Tactile desktop mouse click at t=0.32s (18ms damped resonant transient)
+    # 1. Tactile desktop mouse click at t=0.32s (14ms clean damped transient)
     c0 = int(0.32 * SR)
-    cn = int(0.022 * SR)
+    cn = int(0.016 * SR)
     tc = np.arange(cn) / SR
-    rng = np.random.default_rng(77)
     click = (
-        np.sin(2.0 * np.pi * 2450.0 * tc) * np.exp(-tc * 340.0) * 0.55
-        + np.sin(2.0 * np.pi * 1120.0 * tc) * np.exp(-tc * 240.0) * 0.45
-        + rng.standard_normal(cn) * np.exp(-tc * 520.0) * 0.28
+        np.sin(2.0 * np.pi * 2450.0 * tc) * np.exp(-tc * 380.0) * 0.55
+        + np.sin(2.0 * np.pi * 1120.0 * tc) * np.exp(-tc * 280.0) * 0.45
     )
-    click *= 0.20 / max(float(np.max(np.abs(click))), 1e-6)
+    click *= 0.18 / max(float(np.max(np.abs(click))), 1e-6)
     out[c0 : c0 + cn, 0] += click
     out[c0 : c0 + cn, 1] += click
 
-    # 2. Velvet glass-plane air whoosh as the 4 layers split (t=0.45s -> 2.10s)
-    w0 = int(0.45 * SR)
-    wn = int(1.65 * SR)
+    # 2. Pure clean tonal sub-harmonic glide as the 4 glass planes separate (t=0.48s -> 1.85s, ZERO noise)
+    w0 = int(0.48 * SR)
+    wn = int(1.35 * SR)
     tw = np.arange(wn) / SR
-    noise = rng.standard_normal((wn, 2))
-    sos_air = butter(2, [110.0, 780.0], btype="bandpass", fs=SR, output="sos")
-    air = sosfiltfilt(sos_air, noise, axis=0)
-    env = np.sin(np.pi * np.clip(tw / 1.65, 0.0, 1.0)) ** 1.6
-    # Subtle warm sub-thump under the split peak
-    sub = np.sin(2.0 * np.pi * (82.0 - 26.0 * (tw / 1.65)) * tw) * (np.sin(np.pi * np.clip(tw / 1.65, 0.0, 1.0)) ** 2.2)
-    air_rms = float(np.sqrt(np.mean(air**2))) or 1.0
-    whoosh = (air / air_rms) * (10.0 ** (-22.0 / 20.0)) * env[:, None]
-    whoosh[:, 0] += sub * 0.065
-    whoosh[:, 1] += sub * 0.065
-    out[w0 : w0 + wn] += whoosh
-
-    # 3. Subtle second gentle lock-in breeze as camera snaps into 2.5D parallax (t=2.45s -> 3.45s)
-    s0 = int(2.45 * SR)
-    sn = int(1.00 * SR)
-    ts = np.arange(sn) / SR
-    n2 = rng.standard_normal((sn, 2))
-    a2 = sosfiltfilt(sos_air, n2, axis=0)
-    e2 = np.sin(np.pi * np.clip(ts / 1.00, 0.0, 1.0)) ** 1.8
-    a2_rms = float(np.sqrt(np.mean(a2**2))) or 1.0
-    out[s0 : s0 + sn] += (a2 / a2_rms) * (10.0 ** (-25.5 / 20.0)) * e2[:, None]
+    env = np.sin(np.pi * np.clip(tw / 1.35, 0.0, 1.0)) ** 2.0
+    sub = (
+        np.sin(2.0 * np.pi * (96.0 - 32.0 * (tw / 1.35)) * tw) * 0.72
+        + np.sin(2.0 * np.pi * (192.0 - 64.0 * (tw / 1.35)) * tw) * 0.28
+    ) * env * 0.075
+    out[w0 : w0 + wn, 0] += sub
+    out[w0 : w0 + wn, 1] += sub
 
     return apply_raised_cosine_fades(out, fade_in_s=0.025, fade_out_s=0.045)
 
