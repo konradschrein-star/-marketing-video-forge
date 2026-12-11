@@ -27,6 +27,7 @@ from viral_master_lib import (  # noqa: E402
     FPS,
     SR,
     apply_raised_cosine_fades,
+    build_real_ambience_loop,
     duck_and_carve_music_under_voice,
     find_bold_font,
     find_mono_font,
@@ -36,6 +37,7 @@ from viral_master_lib import (  # noqa: E402
     probe_duration,
     read_stereo_f64,
     render_styled_subtitle_png,
+    stitch_dialogue_clips_crossfaded,
 )
 
 BASE = Path(r"C:\Projekte\marketing-video-forge\campaigns\tubeapi-seedance-launch")
@@ -105,11 +107,12 @@ def render_obsidian_endcard(out_png: Path) -> Path:
     d.rectangle([160, 124, W - 160, 126], fill=(30, 35, 43))
     d.rectangle([160, H - 126, W - 160, H - 124], fill=(30, 35, 43))
 
-    f_kick = ImageFont.truetype(str(find_mono_font()), 21)
+    f_kick = ImageFont.truetype(str(find_mono_font()), 28)
+    f_teaser = ImageFont.truetype(str(find_mono_font()), 28)
     f_hero = ImageFont.truetype(str(find_bold_font()), 124)
     f_sub = ImageFont.truetype(str(find_regular_font()), 33)
     f_cta = ImageFont.truetype(str(find_bold_font()), 42)
-    f_foot = ImageFont.truetype(str(find_mono_font()), 20)
+    f_foot = ImageFont.truetype(str(find_mono_font()), 22)
 
     cx = W // 2
 
@@ -117,20 +120,20 @@ def render_obsidian_endcard(out_png: Path) -> Path:
         bb = d.textbbox((0, 0), txt, font=font)
         d.text((cx - (bb[2] - bb[0]) // 2, y), txt, font=font, fill=col)
 
-    center(242, "SEEDANCE 2.0 & 2.5  ·  25% OFF OFFICIAL LIVE NOW", f_kick, (122, 148, 176))
-    center(308, "TUBEAPI", f_hero, (255, 255, 255))
-    center(470, "High-stability enterprise access live today", f_sub, (207, 214, 223))
+    center(234, "SEEDANCE 2.0 & 2.5  ·  25% OFF OFFICIAL LIVE NOW", f_kick, (122, 148, 176))
+    center(298, "TUBEAPI", f_hero, (255, 255, 255))
+    center(460, "High-stability enterprise access live today", f_sub, (207, 214, 223))
 
     cta = "Apply at tubeapi.io"
     bb = d.textbbox((0, 0), cta, font=f_cta)
     pw = (bb[2] - bb[0]) + 150
     ph = 92
-    y_cta = 574
+    y_cta = 562
     d.rounded_rectangle([cx - pw // 2, y_cta, cx + pw // 2, y_cta + ph], radius=14, fill=(255, 255, 255))
     d.text((cx - (bb[2] - bb[0]) // 2, y_cta + (ph - (bb[3] - bb[1])) // 2 - 4), cta, font=f_cta, fill=(8, 9, 10))
 
-    center(716, "EVEN CHEAPER SEPARATE ENDPOINT DROPPING SOON", f_kick, (186, 204, 224))
-    center(754, "Sign up now so you are already first in line", f_foot, (156, 163, 175))
+    center(706, "EVEN CHEAPER SEPARATE ENDPOINT DROPPING SOON", f_teaser, (214, 226, 238))
+    center(754, "Sign up now so you are already first in line", f_foot, (164, 172, 184))
     img.save(out_png)
     return out_png
 
@@ -262,18 +265,31 @@ def main() -> None:
 
         total_dur = probe_duration(vid_silent)
         n_tot = int(round(total_dur * SR))
-        voice_bus = np.zeros((n_tot, 2), dtype=np.float64)
 
-        cutaway_win = (0.0, 0.0)
-        for ev in timeline:
-            i0 = int(round(ev["t0"] * SR))
-            if ev["kind"] == "clip":
-                aud = extract_raw_audio(ev["src"], ev["t_in"], ev["dur"], work, ev["tag"])
-                n = min(len(aud), n_tot - i0)
-                if n > 0:
-                    voice_bus[i0 : i0 + n] += aud[:n]
-            else:
-                cutaway_win = (ev["t0"], ev["t0"] + ev["dur"])
+        # Continuous REAL recorded rainy pawn-shop room ambience extracted from pawn_01's clean rain tail (6.55..7.95s)
+        # so the rain NEVER stops, drops out, or switches texture abruptly across cuts (ZERO synthetic noise, §11 & §26!).
+        rain_bed = build_real_ambience_loop(
+            CLIPS_DIR / "pawn_01_marco_complete.mp4",
+            t_start=6.55,
+            t_end=7.95,
+            target_dur_s=ec_t0 + 0.90,
+            target_dbfs=-38.0,
+            xfade_s=0.35,
+            fade_in_s=0.20,
+            fade_out_s=0.85,
+        )
+
+        # True equal-power 180ms J/L audio crossfades across every single cut boundary (zero dead-silence dropouts!)
+        clip_evs = [ev for ev in timeline if ev["kind"] == "clip"]
+        voice_bus, xfade_stats = stitch_dialogue_clips_crossfaded(
+            clip_evs,
+            n_tot,
+            xfade_s=0.18,
+            target_voice_dbfs=-15.5,
+            ambience_bed=rain_bed,
+            ambience_end_s=ec_t0 + 0.90,
+            check_dropouts=True,
+        )
 
         # Permanent signature PS2 track: `still love you (Slowed)` (§14), steady non-pumping cinema underscore
         # (bridge_gap_s=2.8 holds bed 100% steady across EVERY sentence pause & shot cut; glides smoothly up +6.5 dB
@@ -320,7 +336,7 @@ def main() -> None:
     build_qc_sheet(OUT_MP4, qc_jpg)
     aud_mp3 = QA_DIR / "03_seedance_ps2_audition.mp3"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(OUT_MP4), "-vn", "-c:a", "libmp3lame", "-b:a", "192k", str(aud_mp3)], check=True)
-    print("DONE PS2 MIDNIGHT PAWN SHOP:", json.dumps({"stats": stats, "snr": snr_stats, "dur": round(total_dur, 2), "qc": str(qc_jpg)}, indent=2))
+    print("DONE PS2 MIDNIGHT PAWN SHOP:", json.dumps({"stats": stats, "snr": snr_stats, "xfade": xfade_stats, "dur": round(total_dur, 2), "qc": str(qc_jpg)}, indent=2))
 
 
 if __name__ == "__main__":

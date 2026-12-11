@@ -3,8 +3,8 @@
 This repository is a **self-improving marketing video engine**. Every feedback cycle makes the next campaign measurably sharper, cleaner, and permanently immune to previous failure modes.
 
 ## Mandatory Startup Checklist (Before Designing or Rendering Anything)
-1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–25).
-2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–8.
+1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–26).
+2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–9.
 3. **Check `assets/music/music_catalog.json`** before sourcing or generating music:
    - **ALL PlayStation 2 / Vice City / Crime-Comedy Dramas:** Use `assets/music/ps2_drama_still_love_you_slowed.wav` (steady non-pumping underscore `-19 to -20 dB` under dialogue, muted 100% during live music product demos).
    - **Sleek Tech / 3D Product Launches:** `assets/music/sleek_modern_apple_pulse_104bpm.wav` or `assets/music/seedance_sleek_minimal_108bpm.wav` (minimalist modern electronic underscore, zero clunky piano, wide open midrange for voiceover).
@@ -15,7 +15,7 @@ This repository is a **self-improving marketing video engine**. Every feedback c
 7. **Raw Native Character Acting (Rule 13):** Omit `voices` on talking-character Omni 1.2 Flash jobs so the video model generates expressive emotional acting + physical foley (bolt-cutter clanks, desk slams, shouts, gasps, laughs). Keep raw native audio (never strip foley with Demucs).
 8. **Copy-Link Share Gate CTA (Rule 21):** For free open-source drops, tools, or starter kits, end cards route to `/drops` with `SHARE -> COPY LINK -> PASTE TO UNLOCK`.
 9. **Zero Repeated B-Roll Clips (Rule 22):** 1 cut = 1 unique clip. Never recycle the same horse/car/wave/lens across multiple shots of an edit, montage, or launch film. Assert `len(used_clips) == len(set(used_clips))` in every build script and run `python tools/taste_gate.py --video <mp4> --no-repeat-broll`.
-10. **Natural Post-Sentence Breathing Tails (Rule 23):** Keep `0.30–0.50s` of natural trailing audio & physical reaction breath after every sentence ends. Keep 8s Omni spoken scripts to 11–16 words max; re-roll if clipped rather than hard-cutting 20ms after `last_word.end`.
+10. **Natural Acting Timing, Equal-Power Crossfades & Continuous Ambience (Rules 23 & 26):** Scan every dialogue clip with Faster-Whisper word timestamps + 100ms head/tail RMS. Preserve `0.30–0.50s` trailing decay/foley after sentences (11–16 words max per 8s Omni clip), trim blank `0.20–0.40s` leading dead air (`t_in`) so shots do not stack awkward `0.9s` robotic AI pauses, and ALWAYS stitch multi-shot dialogue through `stitch_dialogue_clips_crossfaded()` + `build_real_ambience_loop()` (`180ms` equal-power J/L audio overlap + real recorded continuous room/rain bed, zero dead-silence dropouts `[AUDIO_DROPOUT_FAIL]`).
 11. **Diegetic In-World Visuals for PS2 / Story Ads (Rule 24):** Never cut out of a narrative PS2 world into a jarring sterile flat HTML bar chart. Put pricing/stats physically inside the world (e.g., chalkboards, marquees, CRT screens, receipts).
 12. **Mandatory Live Gemini Multi-Iteration Video QC (Rule 25):** Run `python tools/gemini_video_qc.py <final.mp4> --type <hard_edit|launch_video|ps2_comedy> --brief-file <brief.txt>` (calls TubeAPI's live native `/v1/video-qc/chats` `qc-deep` analyzer) on EVERY final MP4, fix every genuine defect it flags (including any music pumping between lines!), and re-run until clean before showing Konrad.
 13. **Run `python tools/taste_gate.py`** on job manifests, scripts, 3D layer folders, and final MP4s BEFORE delivering.

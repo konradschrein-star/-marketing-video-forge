@@ -57,6 +57,12 @@ def check_script(path: Path) -> list[str]:
                         f"[AGGRESSIVE_DUCK_BAN] `{sm.group(0)}` in {path.name} exceeds 9.0 dB max cinema swing "
                         f"(KONRAD_TASTE_RULES §20)"
                     )
+        # Rule 26 (Gen 9): Multi-shot dialogue scripts must crossfade clip audio via stitch_dialogue_clips_crossfaded()
+        if ("extract_raw_audio" in txt and "voice_bus[" in txt) and ("stitch_dialogue_clips_crossfaded" not in txt):
+            errs.append(
+                f"[HARD_DIALOGUE_CUT_BAN] {path.name} places dialogue clips end-to-end onto voice_bus without "
+                f"stitch_dialogue_clips_crossfaded() — causes dead-silence rain/ambience dropouts between shots (KONRAD_TASTE_RULES §26)"
+            )
     return errs
 
 

@@ -50,13 +50,13 @@ FORMAT_RUBRICS: dict[str, str] = {
         "What makes a 9-10/10 iconic PS2 ad (bookmark-and-DM-a-friend viral — NOT repetitive cringe AI skit):\n"
         "- GENUINE ORIGINALITY & CHARACTER CHARISMA: Fresh unexpected setting, vivid distinct cast personalities, actual comedic timing and punchline twist (zero tired penthouse-desk mafia boss cliché or stiff corporate office actors).\n"
         "- 100% DIEGETIC WORLD IMMERSION: Any numbers/prices/proof live PHYSICALLY inside the world (e.g. a wall chalkboard pointed at by a character, CRT screen, receipt) — NEVER smash-cut into a sterile flat dark-mode HTML bar-chart slide mid-story.\n"
-        "- NATURAL SENTENCE ENDINGS & BREATHING PAUSES: Every single spoken word finishes completely WITH a natural 0.30-1.0s reaction pause/foley decay before cutting. Flag ANY cut within <0.25s of a spoken syllable or any truncated consonant/word as CRITICAL.\n"
+        "- NATURAL ACTING RHYTHM & SEAMLESS AMBIENCE CROSSFADES: Every spoken word finishes cleanly with a natural reaction/foley beat, WITHOUT stacking sluggish 0.8s+ blank AI gaps before the next actor responds. Background rain/room ambience MUST crossfade smoothly across cuts (ZERO silence audio dropouts where ambient sound suddenly stops and restarts between shots!). Flag ANY cut within <0.25s of a spoken syllable, ANY sluggish stalled acting gap, OR ANY inter-clip ambience dropout as CRITICAL.\n"
         "- RAW EXPRESSIVE ACTING & STEADY NON-PUMPING MUSIC BED: Authentic emotional voices + physical SFX (keys, taps, sighs, door knocks) matched cleanly across cuts, with the signature slowed PS2 track sitting flat and steady underneath dialogue (ZERO aggressive sidechain pumping/volume spikes in brief pauses between sentences!) and blooming emotionally ONLY on the closing end card.\n"
         "- CHALKBOARD / PROP LEGIBILITY & SUBTITLES: Zero typos, warped digits, garbled chalk text, or yellow/trailing-dot subtitles. Pure white thick-outlined crisp captions only."
     ),
 }
 
-BASE_DIRECTOR_PROMPT = """You are a brutally honest executive creative director (Wieden+Kennedy / Ramp / A24 standard) AND a jaded X/Twitter founder who scrolls past 99% of AI marketing videos in under 0.8 seconds.
+BASE_DIRECTOR_PROMPT = """You are a strict, objective executive creative director (Wieden+Kennedy / Ramp / A24 standard) AND a skeptical X/Twitter founder who scrolls past 99% of AI marketing videos in under 0.8 seconds.
 Audit BOTH the actual video stream AND the actual audio stream frame-by-frame across the ENTIRE timeline.
 
 {format_rubric}
@@ -77,10 +77,10 @@ Do NOT flatter effort. Actively hunt for:
 3. ANY clipped word, truncated final consonant, odd mispronunciation, awkward gasp, or cut happening too soon (<0.25s) with no natural breathing pause after a sentence ends (give exact MM:SS.s timestamps).
 4. ANY jarring world break (like an HTML slide cut into a story ad) or warped/misspelled text/digits on props or graphics.
 5. ANY pricing/claim contradiction between voiceover, captions, chalkboard/charts, and the campaign brief above.
-6. Music-vs-voice collisions, AGGRESSIVE SIDECHAIN PUMPING where background music noticeably spikes/surges louder during brief 0.3-1.5s pauses or breaths between spoken sentences (flag exact MM:SS.s timestamps as CRITICAL!), harsh transitions, music sounding annoying/too loud, or off-beat cuts.
+6. Music-vs-voice collisions, AGGRESSIVE SIDECHAIN PUMPING where background music noticeably spikes/surges louder during brief 0.3-1.5s pauses or breaths between spoken sentences, INTER-CLIP AUDIO/AMBIENCE DROPOUTS where background rain or room tone abruptly drops to silence between cuts or shifts loudness jarringly between shots (flag exact MM:SS.s timestamps as CRITICAL!), harsh transitions, sluggish awkward acting pauses, music sounding annoying/too loud, or off-beat cuts.
 7. Originality verdict: honestly answer "Does this feel iconic and one-of-one, or generic?" and if below 8.5, state the EXACT highest-leverage creative change to make it iconic.
 
-Keep your answer crisp, structured, and brutally specific with exact MM:SS.s timestamps, per-axis scores (1-10) for:
+Keep your answer crisp, structured, and highly specific with exact MM:SS.s timestamps, per-axis scores (1-10) for:
 - scroll_stop_hook
 - originality_and_iconic_factor
 - broll_uniqueness_and_relevance

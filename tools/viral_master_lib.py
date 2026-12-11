@@ -591,3 +591,172 @@ def duck_and_carve_music_under_voice(
             f"(> {max_allowed_pause_pump_db:.1f} dB max! Increase bridge_gap_s / release_ms or lower max_duck_swing_db). {stats}"
         )
     return out_m, stats
+
+
+def build_real_ambience_loop(
+    src_mp4: Path,
+    t_start: float,
+    t_end: float,
+    target_dur_s: float,
+    *,
+    target_dbfs: float = -39.0,
+    xfade_s: float = 0.35,
+    fade_in_s: float = 0.30,
+    fade_out_s: float = 0.85,
+) -> np.ndarray:
+    """Build a seamless continuous room-tone / rain ambience bed strictly from REAL recorded audio inside
+    an Omni clip (NEVER synthetic Gaussian white noise, §11), looped with equal-power cosine crossfades
+    so background ambience never stops, glitches, or drops to dead silence across scene cuts (§26).
+    """
+    from scipy.signal import butter, sosfiltfilt
+
+    seg_dur = max(0.6, t_end - t_start)
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
+        wp = Path(tf.name)
+    try:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-ss", f"{t_start:.4f}", "-t", f"{seg_dur:.4f}", "-i", str(src_mp4),
+                "-vn", "-ac", "2", "-ar", str(SR), "-c:a", "pcm_s16le", str(wp),
+            ],
+            check=True,
+        )
+        tile = read_stereo_f64(wp)
+    finally:
+        wp.unlink(missing_ok=True)
+
+    sos_hp = butter(2, 75.0, btype="highpass", fs=SR, output="sos")
+    tile = sosfiltfilt(sos_hp, tile, axis=0)
+    tile = level_rms(tile, target_dbfs=target_dbfs)
+
+    n_target = int(round(target_dur_s * SR))
+    if len(tile) >= n_target:
+        return apply_raised_cosine_fades(tile[:n_target], fade_in_s=fade_in_s, fade_out_s=fade_out_s)
+
+    xf = min(int(round(xfade_s * SR)), len(tile) // 3)
+    t_lin = np.linspace(0.0, 1.0, xf, dtype=np.float64)[:, None]
+    w_out = np.cos(0.5 * np.pi * t_lin)  # Equal-power fade out (cos^2 + sin^2 = 1)
+    w_in = np.sin(0.5 * np.pi * t_lin)   # Equal-power fade in
+
+    cur = tile.copy()
+    while len(cur) < n_target:
+        head = cur[:-xf]
+        mid = cur[-xf:] * w_out + tile[:xf] * w_in
+        tail = tile[xf:]
+        cur = np.concatenate([head, mid, tail], axis=0)
+    return apply_raised_cosine_fades(cur[:n_target], fade_in_s=fade_in_s, fade_out_s=fade_out_s)
+
+
+def stitch_dialogue_clips_crossfaded(
+    clip_events: list[dict[str, Any]],
+    total_samples: int,
+    *,
+    xfade_s: float = 0.16,
+    target_voice_dbfs: float = -15.5,
+    ambience_bed: np.ndarray | None = None,
+    ambience_end_s: float | None = None,
+    check_dropouts: bool = True,
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Stitch sequential dialogue clips with TRUE equal-power J/L audio crossfades across every cut boundary
+    so background room/rain ambience NEVER dips to dead silence (`0.000`) between shots (KONRAD_TASTE_RULES §26).
+
+    Each dict in `clip_events` has: `src: Path`, `t_in: float`, `t0: float`, `dur: float` (video timeline span).
+    Pulls real pre-roll (`t_in - xfade/2`) and post-roll (`t_in + dur + xfade/2`) directly from each source file
+    whenever available so adjacent clips smoothly overlap using equal-power sin/cos crossfade curves.
+    """
+    from scipy.signal import butter, sosfiltfilt
+
+    voice_bus = np.zeros((total_samples, 2), dtype=np.float64)
+    sos_hp = butter(2, 75.0, btype="highpass", fs=SR, output="sos")
+    half_xf = xfade_s * 0.5
+    cut_boundaries: list[float] = []
+
+    with tempfile.TemporaryDirectory() as td:
+        td_p = Path(td)
+        for idx, ev in enumerate(clip_events):
+            src = Path(ev["src"])
+            src_dur = probe_duration(src)
+            t_in = float(ev["t_in"])
+            t0 = float(ev["t0"])
+            dur = float(ev["dur"])
+
+            # Pull real pre-roll before cut (for clips > 0) and real post-roll after cut for interior cuts only
+            # (never pull extra post-roll past the last clip's chosen dur, avoiding trailing unwanted words!).
+            req_pre = half_xf if idx > 0 else 0.0
+            req_post = float(ev["max_post_s"]) if "max_post_s" in ev else (half_xf if idx < len(clip_events) - 1 else 0.0)
+            actual_pre = min(req_pre, t_in)
+            actual_post = min(req_post, max(0.0, src_dur - (t_in + dur)))
+
+            ext_start = max(0.0, t_in - actual_pre)
+            ext_dur = dur + actual_pre + actual_post
+            wav = td_p / f"clip_{idx:02d}.wav"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error",
+                    "-ss", f"{ext_start:.4f}", "-t", f"{ext_dur:.4f}", "-i", str(src),
+                    "-vn", "-ac", "2", "-ar", str(SR), "-c:a", "pcm_s16le", str(wav),
+                ],
+                check=True,
+            )
+            arr = read_stereo_f64(wav)
+            arr = sosfiltfilt(sos_hp, arr, axis=0)
+
+            # Level strictly by the active speech core (not the quiet pre/post tails)
+            core_a = int(round(actual_pre * SR))
+            core_b = min(len(arr), int(round((actual_pre + dur) * SR)))
+            core = arr[core_a:core_b] if core_b > core_a + 100 else arr
+            core_rms = float(np.sqrt(np.mean(core ** 2) + 1e-14))
+            gain = (10.0 ** (target_voice_dbfs / 20.0)) / max(core_rms, 1e-9)
+            arr = arr * gain
+
+            # Equal-power fade-in/fade-out over overlap windows so sin^2 + cos^2 = 1.0 across every cut!
+            fi_s = (xfade_s if actual_pre >= 0.03 else 0.05) if idx > 0 else 0.018
+            fo_s = (xfade_s if actual_post >= 0.03 else 0.06) if idx < len(clip_events) - 1 else 0.09
+            fi_n = min(int(round(fi_s * SR)), len(arr) // 3)
+            fo_n = min(int(round(fo_s * SR)), len(arr) // 3)
+            if fi_n > 1:
+                arr[:fi_n] *= np.sin(0.5 * np.pi * np.linspace(0.0, 1.0, fi_n, dtype=np.float64))[:, None]
+            if fo_n > 1:
+                arr[-fo_n:] *= np.cos(0.5 * np.pi * np.linspace(0.0, 1.0, fo_n, dtype=np.float64))[:, None]
+
+            dst_start = int(round((t0 - actual_pre) * SR))
+            src_off = 0
+            if dst_start < 0:
+                src_off = -dst_start
+                dst_start = 0
+            n_copy = min(len(arr) - src_off, total_samples - dst_start)
+            if n_copy > 0:
+                voice_bus[dst_start : dst_start + n_copy] += arr[src_off : src_off + n_copy]
+            if idx > 0:
+                cut_boundaries.append(t0)
+
+    if ambience_bed is not None:
+        n_amb = min(len(ambience_bed), total_samples)
+        if ambience_end_s is not None:
+            n_amb = min(n_amb, int(round(ambience_end_s * SR)))
+        amb_seg = apply_raised_cosine_fades(ambience_bed[:n_amb], fade_in_s=0.18, fade_out_s=0.75)
+        voice_bus[:n_amb] += amb_seg
+
+    # Mechanical boundary dropout audit: verify NO 30ms dead-silence hole (< -62 dBFS) across any cut!
+    boundary_min_dbfs: dict[str, float] = {}
+    win = int(0.030 * SR)
+    step = int(0.010 * SR)
+    for ct in cut_boundaries:
+        ca = max(0, int(round((ct - 0.14) * SR)))
+        cb = min(total_samples, int(round((ct + 0.14) * SR)))
+        seg = 0.5 * (voice_bus[ca:cb, 0] + voice_bus[ca:cb, 1])
+        if len(seg) > win:
+            mins = [
+                20.0 * math.log10(math.sqrt(float(np.mean(seg[i : i + win] ** 2)) + 1e-14))
+                for i in range(0, len(seg) - win, step)
+            ]
+            mn = round(min(mins), 2)
+            boundary_min_dbfs[f"{ct:.2f}s"] = mn
+            if check_dropouts and mn < -62.0:
+                raise RuntimeError(
+                    f"[AUDIO_DROPOUT_FAIL] Cut at t={ct:.2f}s dropped to dead silence ({mn:.2f} dBFS < -62 dBFS)! "
+                    f"Use equal-power J/L crossfades + continuous real room ambience (KONRAD_TASTE_RULES §26)."
+                )
+
+    return voice_bus, {"cut_boundary_min_dbfs": boundary_min_dbfs, "xfade_s": xfade_s}
