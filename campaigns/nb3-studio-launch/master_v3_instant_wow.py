@@ -145,9 +145,11 @@ def main() -> None:
             voice_bus,
             music_bus,
             music_under_vo_db=-20.0,
-            eq_carve_db=-6.5,
-            attack_ms=22.0,
-            release_ms=300.0,
+            eq_carve_db=-6.0,
+            attack_ms=45.0,
+            release_ms=950.0,
+            bridge_gap_s=2.2,
+            max_duck_swing_db=7.5,
             min_required_snr_db=18.0,
         )
 

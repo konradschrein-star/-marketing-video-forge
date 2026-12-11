@@ -305,10 +305,12 @@ def main() -> None:
         bgm_carved, snr_stats = duck_and_carve_music_under_voice(
             voice_bus,
             bgm_slice,
-            music_under_vo_db=-20.0,
-            eq_carve_db=-6.5,
-            attack_ms=22.0,
-            release_ms=260.0,
+            music_under_vo_db=-19.0,
+            eq_carve_db=-5.5,
+            attack_ms=50.0,
+            release_ms=1050.0,
+            bridge_gap_s=2.8,
+            max_duck_swing_db=6.5,
             min_required_snr_db=17.0,
         )
 

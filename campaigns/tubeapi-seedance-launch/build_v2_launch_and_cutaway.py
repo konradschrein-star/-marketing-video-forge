@@ -140,9 +140,11 @@ def build_audio() -> tuple[np.ndarray, dict[str, float]]:
         vo_bus,
         m_ext,
         music_under_vo_db=-20.0,
-        eq_carve_db=-6.5,
-        attack_ms=22.0,
-        release_ms=280.0,
+        eq_carve_db=-6.0,
+        attack_ms=45.0,
+        release_ms=950.0,
+        bridge_gap_s=2.2,
+        max_duck_swing_db=7.0,
         min_required_snr_db=18.0,
     )
     # Iteration 3 dynamic music swell on odometer reveal (15.4..16.2s) and closing parting vault door (47.8..50.0s)

@@ -42,7 +42,7 @@ FORMAT_RUBRICS: dict[str, str] = {
         "- ZERO repeated B-roll shots across hero, feature previews, and closer.\n"
         "- Restrained architectural taste (no traffic-light red/green charts, no purple neon gradients, strong typography & breathing room).\n"
         "- Natural, confident human voiceover with NO awkward robotic gasps, weird pitch-shifts, or clipped/rushed post-sentence cuts (<0.30s pause).\n"
-        "- Music stays smoothly tucked well underneath voice (~20 dB down) and blooms effortlessly only during pauses.\n"
+        "- Music stays smoothly and steadily tucked under voice (~19-20 dB down) across short inter-sentence pauses (ZERO aggressive sidechain pumping or loud volume surges between lines!) and swells smoothly ONLY during sustained non-dialogue windows or the closing end card.\n"
         "- Sharp, emotionally compelling ending teaser that makes viewers want to apply immediately before the next drop."
     ),
     "ps2_comedy": (
@@ -51,7 +51,7 @@ FORMAT_RUBRICS: dict[str, str] = {
         "- GENUINE ORIGINALITY & CHARACTER CHARISMA: Fresh unexpected setting, vivid distinct cast personalities, actual comedic timing and punchline twist (zero tired penthouse-desk mafia boss cliché or stiff corporate office actors).\n"
         "- 100% DIEGETIC WORLD IMMERSION: Any numbers/prices/proof live PHYSICALLY inside the world (e.g. a wall chalkboard pointed at by a character, CRT screen, receipt) — NEVER smash-cut into a sterile flat dark-mode HTML bar-chart slide mid-story.\n"
         "- NATURAL SENTENCE ENDINGS & BREATHING PAUSES: Every single spoken word finishes completely WITH a natural 0.30-1.0s reaction pause/foley decay before cutting. Flag ANY cut within <0.25s of a spoken syllable or any truncated consonant/word as CRITICAL.\n"
-        "- RAW EXPRESSIVE ACTING & FOLEY: Authentic emotional voices + physical SFX (keys, taps, sighs, door knocks) matched cleanly across cuts, with the signature slowed PS2 track sitting softly underneath dialogue and blooming emotionally on silent beats & end card.\n"
+        "- RAW EXPRESSIVE ACTING & STEADY NON-PUMPING MUSIC BED: Authentic emotional voices + physical SFX (keys, taps, sighs, door knocks) matched cleanly across cuts, with the signature slowed PS2 track sitting flat and steady underneath dialogue (ZERO aggressive sidechain pumping/volume spikes in brief pauses between sentences!) and blooming emotionally ONLY on the closing end card.\n"
         "- CHALKBOARD / PROP LEGIBILITY & SUBTITLES: Zero typos, warped digits, garbled chalk text, or yellow/trailing-dot subtitles. Pure white thick-outlined crisp captions only."
     ),
 }
@@ -65,7 +65,7 @@ CAMPAIGN BRIEF & GROUND-TRUTH FACTS (verify every spoken/written number against 
 {brief}
 
 ANTI-SYCOPHANCY SCORING SCALE (strictly NO grade inflation):
-- 1-4: Unshippable (broken audio, clipped words, glaring repeated B-roll, incoherent, fake/wrong numbers, cringe).
+- 1-4: Unshippable (broken audio, aggressive sidechain music pumping/spiking between sentences, clipped words, glaring repeated B-roll, incoherent, fake/wrong numbers, cringe).
 - 5-6: Generic competent AI marketing video — forgettable template vibes; would die with 12 likes on X.
 - 7: Solid and clean, but missing an iconic twist, sharper pacing, or has minor jarring edits.
 - 8: Very strong, polished, clear, genuinely worth posting, minor micro-tweaks at most.
@@ -77,7 +77,7 @@ Do NOT flatter effort. Actively hunt for:
 3. ANY clipped word, truncated final consonant, odd mispronunciation, awkward gasp, or cut happening too soon (<0.25s) with no natural breathing pause after a sentence ends (give exact MM:SS.s timestamps).
 4. ANY jarring world break (like an HTML slide cut into a story ad) or warped/misspelled text/digits on props or graphics.
 5. ANY pricing/claim contradiction between voiceover, captions, chalkboard/charts, and the campaign brief above.
-6. Music-vs-voice collisions, harsh transitions, music sounding annoying/too loud, or off-beat cuts.
+6. Music-vs-voice collisions, AGGRESSIVE SIDECHAIN PUMPING where background music noticeably spikes/surges louder during brief 0.3-1.5s pauses or breaths between spoken sentences (flag exact MM:SS.s timestamps as CRITICAL!), harsh transitions, music sounding annoying/too loud, or off-beat cuts.
 7. Originality verdict: honestly answer "Does this feel iconic and one-of-one, or generic?" and if below 8.5, state the EXACT highest-leverage creative change to make it iconic.
 
 Keep your answer crisp, structured, and brutally specific with exact MM:SS.s timestamps, per-axis scores (1-10) for:

@@ -25,6 +25,7 @@ from PIL import Image
 BANNED_COLORS_RE = re.compile(r"(#6366f1|#8b5cf6|#a855f7|#4f46e5|#818cf8|indigo-|purple-|violet-|fuchsia-)", re.I)
 VENDOR_LEAK_RE = re.compile(r"\b(Lyria|Fish\s*Audio|Google\s*Vids|BELUGA|VeoFlow)\b", re.I)
 NOISE_ROOM_RE = re.compile(r"(room_tone|room_air|gallery_air|ambient_air)[\s\S]{0,400}(standard_normal|randn|normal\()", re.I)
+DUCK_CALL_RE = re.compile(r"duck_and_carve_music_under_voice\s*\(([\s\S]{0,500}?)\)", re.M)
 
 
 def check_script(path: Path) -> list[str]:
@@ -34,6 +35,28 @@ def check_script(path: Path) -> list[str]:
         errs.append(f"[COLOR_BAN] Found banned purple/indigo token `{m.group(0)}` in {path.name}")
     if m := NOISE_ROOM_RE.search(txt):
         errs.append(f"[FAN_NOISE_BAN] Synthetic Gaussian/white noise inside room-air function in {path.name} (KONRAD_TASTE_RULES §11)")
+    # Rule 20 (Gen 8): Hard ban on aggressive pumping ducking parameters in any campaign script
+    if path.name != "viral_master_lib.py":
+        for dm in DUCK_CALL_RE.finditer(txt):
+            body = dm.group(1)
+            if rm := re.search(r"release_ms\s*=\s*([0-9]+(?:\.[0-9]+)?)", body):
+                if float(rm.group(1)) < 700.0:
+                    errs.append(
+                        f"[AGGRESSIVE_DUCK_BAN] `{rm.group(0)}` in {path.name} is < 700ms and causes music pumping "
+                        f"between sentences (use release_ms>=900.0 & bridge_gap_s>=2.0, KONRAD_TASTE_RULES §20)"
+                    )
+            if gm := re.search(r"bridge_gap_s\s*=\s*([0-9]+(?:\.[0-9]+)?)", body):
+                if float(gm.group(1)) < 1.5:
+                    errs.append(
+                        f"[AGGRESSIVE_DUCK_BAN] `{gm.group(0)}` in {path.name} is < 1.5s and causes music spikes "
+                        f"between sentences (KONRAD_TASTE_RULES §20)"
+                    )
+            if sm := re.search(r"max_duck_swing_db\s*=\s*([0-9]+(?:\.[0-9]+)?)", body):
+                if float(sm.group(1)) > 9.0:
+                    errs.append(
+                        f"[AGGRESSIVE_DUCK_BAN] `{sm.group(0)}` in {path.name} exceeds 9.0 dB max cinema swing "
+                        f"(KONRAD_TASTE_RULES §20)"
+                    )
     return errs
 
 

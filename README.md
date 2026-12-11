@@ -1,4 +1,4 @@
-# Marketing Video Forge v6.0
+# Marketing Video Forge v8.0
 
 An **ever-improving, agent-driven marketing & launch video engine** built to ship high-retention, broadcast-clean product films, 3D WebGL showcases, 60fps beat-locked hard edits, and iconic PS2/Vice-City character commercials without corporate AI slop.
 
@@ -23,29 +23,32 @@ Most AI marketing video pipelines fail in predictable ways:
 
 ### 1. Ever-Improving Agent Loop (`AGENTS.md` + `KONRAD_TASTE_RULES.md` + `EVOLUTION_LOG.md`)
 - **`AGENTS.md`** — Mandatory boot protocol for any coding/video agent working in this repo.
-- **`KONRAD_TASTE_RULES.md`** — 21 hard design, copy, audio, and originality invariants codified from real shipped campaigns (Generations 1–6).
+- **`KONRAD_TASTE_RULES.md`** — 25 hard design, copy, audio, and originality invariants codified from real shipped campaigns (Generations 1–8).
 - **`EVOLUTION_LOG.md`** — Chronological ledger mapping every past failure to its root cause and permanent mechanical upgrade.
+- **`tools/gemini_video_qc.py`** — Multi-iteration native multimodal Gemini `qc-deep` director review runner (`/v1/video-qc/chats`, `high` ingest, `auto_detect_cuts=True`) with format-specific anti-sycophancy rubrics (`hard_edit`, `launch_video`, `ps2_comedy`).
 - **`tools/taste_gate.py`** — Automated CLI validator checking scripts, job manifests, 3D RGBA layer folders, and final rendered MP4s before delivery:
   ```bash
   python tools/taste_gate.py \
-    --video campaigns/<slug>/out/final.mp4 \
+    --video campaigns/<slug>/out/final.mp4 --no-repeat-broll \
     --script campaigns/<slug>/master.py \
     --jobs campaigns/<slug>/omni_jobs.json \
     --layers campaigns/<slug>/layers_dir
   ```
   Automatically catches:
+  - Repeated / recycled B-roll shots across cuts (`--no-repeat-broll`, perceptual dHash + border-masked HSV histogram)
+  - Aggressive music sidechain ducking parameters (`[AGGRESSIVE_DUCK_BAN]`: `release_ms < 700`, `bridge_gap_s < 1.5`, `max_duck_swing_db > 9.0`)
   - Synthetic Gaussian white-noise / room-air generators (`rng.standard_normal` fan-noise bug)
   - Flat TTS `voices` locks on talking-character Omni jobs
   - Purple/indigo AI boilerplate, yellow subtitles, em/en dashes, trailing heading dots, FFmpeg `zoompan`
   - Un-inpainted 3D parallax occlusion holes in transparent PNG layers
   - Broadcast L0 audio spec violations (`LUFS`, true-peak clipping, non-zero t=0 frame clicks)
 
-### 2. Broadcast Audio & Vocal-Carve DSP (`tools/viral_master_lib.py`)
-- **`duck_and_carve_music_under_voice()`** — Broadcast voice-over-music engine:
-  - Measures true active speech RMS and builds a 90ms-lookahead asymmetric envelope gate (`22ms` attack / `280ms` release).
-  - Dynamically ducks music to **`-20.0 dB`** below active speech.
-  - Applies a zero-phase **`-6.5 dB` vocal-pocket EQ carve (`350–3400 Hz`)** strictly during active speech so synths/guitars/piano never fight speech intelligibility.
-  - Raises `RuntimeError` if effective measured Speech-to-Music SNR drops below `16.0 dB`.
+### 2. Broadcast Zero-Pumping Audio & Vocal-Carve DSP (`tools/viral_master_lib.py`)
+- **`duck_and_carve_music_under_voice()`** — Zero-pumping broadcast voice-over-music engine:
+  - Bridges natural inter-sentence pauses (`bridge_gap_s >= 1.8s`, default `2.0s`, `2.8s` for PS2 dialogue) so background music NEVER spikes loudly between sentences or breaths.
+  - Interpolates gain in **logarithmic dB space** with slow cinema release (`release_ms >= 700ms`, default `950ms`) and caps total dynamic swing via pre-trim (`max_duck_swing_db <= 8.5 dB`, default `7.5 dB`).
+  - Applies a zero-phase **`-5.5 to -6.5 dB` vocal-pocket EQ carve (`350–3400 Hz`)** during active dialogue so synths/guitars/piano never fight speech intelligibility.
+  - Hard-fails the build (`RuntimeError`) if effective Speech-to-Music SNR drops below `16.0 dB` (`[AUDIO_SNR_FAIL]`) OR if music pumps more than `2.0 dB` inside inter-sentence pauses (`[AUDIO_PUMP_FAIL]`).
 - **`normalize_lufs_and_mux()`** — Two-pass linear EBU R128 loudness normalization to **`-14.0 LUFS`**, oversampled true-peak ceiling (`<= -1.5 dBTP`), `0.0` opening transient click check, AAC 192k + `+faststart`.
 - **Exact Phrase-Boundary & Zero-Vocal Stem Policy:** Uses Faster-Whisper word timestamps + librosa downbeat grids so vocal demos never slice a singer mid-syllable, and sums Demucs `drums + bass + other` stems whenever an instrumental bed sits under narration.
 
@@ -101,11 +104,12 @@ python tools/taste_gate.py \
 ```text
 marketing-video-forge/
 ├── AGENTS.md                        # Self-improving agent startup & feedback-loop protocol
-├── KONRAD_TASTE_RULES.md            # 21 non-negotiable audio, visual, copy & originality rules
-├── EVOLUTION_LOG.md                 # Gen 1 -> Gen 6 failure-to-upgrade engineering log
+├── KONRAD_TASTE_RULES.md            # 25 non-negotiable audio, visual, copy & originality rules
+├── EVOLUTION_LOG.md                 # Gen 1 -> Gen 8 failure-to-upgrade engineering log
 ├── tools/
-│   ├── viral_master_lib.py          # Broadcast LUFS muxer, -20dB vocal-carve DSP, styled white subs
-│   ├── taste_gate.py                # Automated anti-slop, fan-noise, parallax-hole & audio validator
+│   ├── viral_master_lib.py          # Broadcast LUFS muxer, zero-pumping vocal-carve DSP, styled white subs
+│   ├── taste_gate.py                # Automated zero-repeat B-roll, anti-pumping, fan-noise & parallax gate
+│   ├── gemini_video_qc.py           # Live multi-iteration native Gemini qc-deep director review CLI
 │   ├── creative_engine.py           # Combinatorial originality pitcher, copy linter & ledger auditor
 │   ├── music_vault.py               # Drum-stem beat-grid extractor & music catalog manager
 │   └── vps_omni_gen_v3.py           # Concurrent Omni 1.2 Flash clip runner with portrait refs

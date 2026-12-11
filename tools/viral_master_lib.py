@@ -443,19 +443,29 @@ def duck_and_carve_music_under_voice(
     max_duck_swing_db: float = 7.5,
     voice_thresh_dbfs: float = -34.0,
     min_required_snr_db: float = 16.0,
+    max_allowed_pause_pump_db: float = 2.0,
+    allow_aggressive_duck: bool = False,
 ) -> tuple[np.ndarray, dict[str, float]]:
     """Broadcast-grade, ZERO-PUMPING voice-over-music mixer (KONRAD_TASTE_RULES.md §20):
-      1. Detects active speech and bridges all natural inter-sentence/breath pauses shorter than `bridge_gap_s`
+      1. Enforces non-pumping safe floors unless `allow_aggressive_duck=True` (`release_ms >= 700ms`,
+         `bridge_gap_s >= 1.8s`, `max_duck_swing_db <= 8.5 dB`) so future scripts cannot accidentally pump.
+      2. Detects active speech and bridges all natural inter-sentence/breath pauses shorter than `bridge_gap_s`
          (default 2.0s) so the music bed NEVER spikes up between sentences or reaction beats.
-      2. Caps total dynamic ducking swing to `max_duck_swing_db` (default 7.5 dB) by pre-trimming excess music
+      3. Caps total dynamic ducking swing to `max_duck_swing_db` (default 7.5 dB) by pre-trimming excess music
          headroom before sidechaining, avoiding harsh 15+ dB pumping swings.
-      3. Interpolates gain in logarithmic dB space (constant-dB/sec cinema fader glide, NOT linear amplitude)
+      4. Interpolates gain in logarithmic dB space (constant-dB/sec cinema fader glide, NOT linear amplitude)
          with a slow silky release (`release_ms=950ms`) so music only blooms smoothly during sustained non-dialogue
          sections (e.g., closing end cards).
-      4. Applies a zero-phase vocal-pocket EQ carve (350-3400 Hz) while dialogue is active and verifies SNR.
+      5. Applies a zero-phase vocal-pocket EQ carve (350-3400 Hz) while dialogue is active and hard-asserts
+         both `snr_db >= min_required_snr_db` AND `pause_pump_db <= max_allowed_pause_pump_db`.
     Returns `(processed_music_bus, telemetry_dict)`.
     """
     from scipy.signal import butter, sosfiltfilt
+
+    if not allow_aggressive_duck:
+        release_ms = max(float(release_ms), 700.0)
+        bridge_gap_s = max(float(bridge_gap_s), 1.8)
+        max_duck_swing_db = min(float(max_duck_swing_db), 8.5)
 
     n = min(len(voice_bus), len(music_bus))
     if n < 256:
@@ -574,5 +584,10 @@ def duck_and_carve_music_under_voice(
     if snr_db < min_required_snr_db:
         raise RuntimeError(
             f"[AUDIO_SNR_FAIL] Speech-to-music SNR={snr_db:.2f} dB < {min_required_snr_db:.1f} dB minimum! {stats}"
+        )
+    if (not allow_aggressive_duck) and pause_pump_db > max_allowed_pause_pump_db:
+        raise RuntimeError(
+            f"[AUDIO_PUMP_FAIL] Music pumped +{pause_pump_db:.2f} dB inside inter-sentence pauses "
+            f"(> {max_allowed_pause_pump_db:.1f} dB max! Increase bridge_gap_s / release_ms or lower max_duck_swing_db). {stats}"
         )
     return out_m, stats
