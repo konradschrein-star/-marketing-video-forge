@@ -1,0 +1,296 @@
+"""Live Native Gemini Creative-Director QC Critic (`tools/gemini_video_qc.py`) via TubeAPI `POST /v1/video-qc/chats`.
+
+Uses Konrad's live `qc-deep` multimodal Gemini reviewer with `ingest_quality="high"` and `auto_detect_cuts=True`,
+sending ruthless, anti-sycophancy, iconic-taste-calibrated prompts tailored by format (`hard_edit`, `launch_video`,
+`ps2_comedy`) so every ad is judged not as "passes a generic checklist" but as whether it actually stops a jaded
+founder mid-scroll on X/TikTok, feels 1-of-1 creative and iconic, has zero repeated B-roll, zero clipped/rushed word
+endings, seamless diegetic storytelling, verified pricing consistency, and real viral shareability.
+
+Usage:
+  python tools/gemini_video_qc.py path/to/video.mp4 --type hard_edit --brief "Seedance launch..."
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+VPS_HOST = os.environ.get("TUBEAPI_QC_SSH_HOST", "").strip()
+
+FORMAT_RUBRICS: dict[str, str] = {
+    "hard_edit": (
+        "FORMAT: High-impact 60fps beat-locked launch hard edit for X/Twitter.\n"
+        "What makes a 9-10/10 iconic hard edit (NOT generic montage slop):\n"
+        "- Instant tension in the first 0.5s with bold readable borderless typography.\n"
+        "- 1 CUT = 1 UNIQUE SHOT: Zero repeated B-roll clips, animals, cars, lenses, or angles anywhere in the video.\n"
+        "- Escalating visual contrast across radically distinct scenes that visually prove the product capability.\n"
+        "- Razor-tight synchronization: cuts, impact flashes, and slams land dead-on real drum attacks and drop silences.\n"
+        "- No cluttered paragraphs, no vibe-coded translucent red-bordered label boxes, no trailing heading dots, no purple/indigo boilerplate.\n"
+        "- A memorable final drop-to-silence twist/teaser that creates genuine curiosity and urgency rather than fading flatly."
+    ),
+    "launch_video": (
+        "FORMAT: Clean, persuasive flagship product launch film for X/Twitter & landing page.\n"
+        "What makes a 9-10/10 iconic launch film (Stripe / Linear / Apple caliber — NOT forgettable SaaS template slop):\n"
+        "- Frame 0 opens with immediate visual awe (no blank grid or sluggish intro).\n"
+        "- Dead-simple, non-nerdy storytelling: a smart non-engineer grasps the exact offer, price gap, and why it matters in 3 seconds.\n"
+        "- ZERO repeated B-roll shots across hero, feature previews, and closer.\n"
+        "- Restrained architectural taste (no traffic-light red/green charts, no purple neon gradients, strong typography & breathing room).\n"
+        "- Natural, confident human voiceover with NO awkward robotic gasps, weird pitch-shifts, or clipped/rushed post-sentence cuts (<0.30s pause).\n"
+        "- Music stays smoothly tucked well underneath voice (~20 dB down) and blooms effortlessly only during pauses.\n"
+        "- Sharp, emotionally compelling ending teaser that makes viewers want to apply immediately before the next drop."
+    ),
+    "ps2_comedy": (
+        "FORMAT: Stylized early-2000s PlayStation 2 / retro console cutscene narrative comedy commercial.\n"
+        "What makes a 9-10/10 iconic PS2 ad (bookmark-and-DM-a-friend viral — NOT repetitive cringe AI skit):\n"
+        "- GENUINE ORIGINALITY & CHARACTER CHARISMA: Fresh unexpected setting, vivid distinct cast personalities, actual comedic timing and punchline twist (zero tired penthouse-desk mafia boss cliché or stiff corporate office actors).\n"
+        "- 100% DIEGETIC WORLD IMMERSION: Any numbers/prices/proof live PHYSICALLY inside the world (e.g. a wall chalkboard pointed at by a character, CRT screen, receipt) — NEVER smash-cut into a sterile flat dark-mode HTML bar-chart slide mid-story.\n"
+        "- NATURAL SENTENCE ENDINGS & BREATHING PAUSES: Every single spoken word finishes completely WITH a natural 0.30-1.0s reaction pause/foley decay before cutting. Flag ANY cut within <0.25s of a spoken syllable or any truncated consonant/word as CRITICAL.\n"
+        "- RAW EXPRESSIVE ACTING & FOLEY: Authentic emotional voices + physical SFX (keys, taps, sighs, door knocks) matched cleanly across cuts, with the signature slowed PS2 track sitting softly underneath dialogue and blooming emotionally on silent beats & end card.\n"
+        "- CHALKBOARD / PROP LEGIBILITY & SUBTITLES: Zero typos, warped digits, garbled chalk text, or yellow/trailing-dot subtitles. Pure white thick-outlined crisp captions only."
+    ),
+}
+
+BASE_DIRECTOR_PROMPT = """You are a brutally honest executive creative director (Wieden+Kennedy / Ramp / A24 standard) AND a jaded X/Twitter founder who scrolls past 99% of AI marketing videos in under 0.8 seconds.
+Audit BOTH the actual video stream AND the actual audio stream frame-by-frame across the ENTIRE timeline.
+
+{format_rubric}
+
+CAMPAIGN BRIEF & GROUND-TRUTH FACTS (verify every spoken/written number against this!):
+{brief}
+
+ANTI-SYCOPHANCY SCORING SCALE (strictly NO grade inflation):
+- 1-4: Unshippable (broken audio, clipped words, glaring repeated B-roll, incoherent, fake/wrong numbers, cringe).
+- 5-6: Generic competent AI marketing video — forgettable template vibes; would die with 12 likes on X.
+- 7: Solid and clean, but missing an iconic twist, sharper pacing, or has minor jarring edits.
+- 8: Very strong, polished, clear, genuinely worth posting, minor micro-tweaks at most.
+- 9-10: Truly original, creative, iconic, replayable — people watch twice, bookmark, and DM it to a friend.
+
+Do NOT flatter effort. Actively hunt for:
+1. Exact second a viewer would get bored, cringe, feel "this is generic AI marketing", or scroll away.
+2. ANY repeated/recycled B-roll clip or nearly identical shot (give exact MM:SS.s timestamps).
+3. ANY clipped word, truncated final consonant, odd mispronunciation, awkward gasp, or cut happening too soon (<0.25s) with no natural breathing pause after a sentence ends (give exact MM:SS.s timestamps).
+4. ANY jarring world break (like an HTML slide cut into a story ad) or warped/misspelled text/digits on props or graphics.
+5. ANY pricing/claim contradiction between voiceover, captions, chalkboard/charts, and the campaign brief above.
+6. Music-vs-voice collisions, harsh transitions, music sounding annoying/too loud, or off-beat cuts.
+7. Originality verdict: honestly answer "Does this feel iconic and one-of-one, or generic?" and if below 8.5, state the EXACT highest-leverage creative change to make it iconic.
+
+Keep your answer crisp, structured, and brutally specific with exact MM:SS.s timestamps, per-axis scores (1-10) for:
+- scroll_stop_hook
+- originality_and_iconic_factor
+- broll_uniqueness_and_relevance
+- editorial_rhythm_and_pauses
+- world_immersion
+- voice_acting_and_audio_mix
+- copy_clarity_and_zero_slop
+- visual_polish_and_legibility
+- pricing_accuracy
+- ending_teaser_and_shareability
+Then output OVERALL: X.X/10 and VERDICT: PASS or REVISE, followed by numbered CRITICAL_FIXES (if any) and OPTIONAL_POLISH."""
+
+REMOTE_CHAT_PY = r"""
+import base64, glob, json, sys, time, urllib.error, urllib.request
+
+def get_tok():
+    for pat in ["/etc/veoforge/*.env", "/opt/veoforge-gateway/.env"]:
+        for p in sorted(glob.glob(pat)):
+            if "b2b" in p:
+                continue
+            for ln in open(p, encoding="utf-8", errors="ignore"):
+                for k in ("VEOFLOW_API_TOKEN=", "MASTER_BEARER_TOKEN="):
+                    if k in ln and not ln.strip().startswith("#"):
+                        v = ln.split(k, 1)[1].strip().strip('"').strip("'")
+                        if v:
+                            return v
+    return ""
+
+def get_gw():
+    for port in (5954, 5952):
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/ready", timeout=2) as r:
+                if r.status == 200:
+                    return f"http://127.0.0.1:{port}"
+        except Exception:
+            pass
+    return "http://127.0.0.1:5954"
+
+req_in = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+video_bytes = base64.b64decode(req_in["video_b64"])
+fname = req_in.get("filename", "qc_target.mp4")
+tok, gw = get_tok(), get_gw()
+hdrs = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json", "User-Agent": "TubeAPI-Forge-DirectorQC/3.0"}
+
+# 1. Presigned upload
+pr = urllib.request.Request(
+    f"{gw}/v1/storage/presigned-put",
+    data=json.dumps({"filename": fname, "mime_type": "video/mp4", "content_type": "video/mp4", "size_bytes": len(video_bytes)}).encode(),
+    headers=hdrs,
+    method="POST",
+)
+try:
+    with urllib.request.urlopen(pr, timeout=30) as resp:
+        up = json.loads(resp.read().decode())
+except urllib.error.HTTPError as e:
+    raise RuntimeError(f"PRESIGN HTTP {e.code} on {gw}: {e.read().decode('utf-8','replace')[:400]}")
+
+upload_id = up.get("upload_id") or up.get("id")
+put_url = up.get("upload_url") or up.get("url")
+if put_url.startswith("/"):
+    put_url = gw + put_url
+put_hdrs = {"Content-Type": "video/mp4"}
+if "/v1/storage/upload/" in put_url:
+    put_hdrs["Authorization"] = f"Bearer {tok}"
+with urllib.request.urlopen(urllib.request.Request(put_url, data=video_bytes, headers=put_hdrs, method="PUT"), timeout=90) as presp:
+    presp.read()
+
+# 2. Submit ruthless native Gemini review via POST /v1/video-qc/chats
+body = {
+    "prompt": req_in["prompt"][:3980],
+    "attachments": [{"upload_id": upload_id, "label": fname}],
+    "model": req_in.get("model", "qc-deep"),
+    "ingest_quality": req_in.get("ingest_quality", "high"),
+    "auto_detect_cuts": True,
+    "language": "en",
+    "wait_seconds": 75,
+}
+res = None
+for _attempt in range(6):
+    qr = urllib.request.Request(f"{gw}/v1/video-qc/chats", data=json.dumps(body).encode(), headers=hdrs, method="POST")
+    try:
+        with urllib.request.urlopen(qr, timeout=110) as qresp:
+            res = json.loads(qresp.read().decode())
+        break
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", "replace")
+        if e.code in (429, 502, 503, 504) and _attempt < 5:
+            wait_s = min(35, 10 + _attempt * 6)
+            sys.stderr.write(f"[DIRECTOR_QC] HTTP {e.code} busy (attempt {_attempt + 1}/6); retrying in {wait_s}s...\n")
+            sys.stderr.flush()
+            time.sleep(wait_s)
+            continue
+        raise RuntimeError(f"HTTP {e.code} from /v1/video-qc/chats: {err_body[:600]}")
+if res is None:
+    raise RuntimeError("Exhausted retries posting to /v1/video-qc/chats")
+
+poll_url = res.get("poll_url")
+chat_id = res.get("chat_id") or res.get("id")
+turn_id = res.get("turn_id") or ((res.get("turn") or {}).get("id"))
+st = str(res.get("status") or res.get("state") or ((res.get("turn") or {}).get("status")) or "").lower()
+
+if st in ("queued", "running", "processing", "pending", "accepted") or (poll_url and not res.get("answer") and not res.get("reply") and not res.get("text")):
+    url = poll_url or (f"/v1/video-qc/chats/{chat_id}/turns/{turn_id}" if (chat_id and turn_id) else f"/v1/video-qc/chats/{chat_id}")
+    if url.startswith("/"):
+        url = gw + url
+    for _ in range(50):
+        time.sleep(3)
+        with urllib.request.urlopen(urllib.request.Request(url, headers=hdrs), timeout=30) as gr:
+            res = json.loads(gr.read().decode())
+        st = str(res.get("status") or res.get("state") or ((res.get("turn") or {}).get("status")) or "").lower()
+        if st in ("completed", "succeeded", "done", "failed", "error"):
+            break
+
+print(json.dumps(res))
+"""
+
+
+def build_proxy_mp4(src: Path, dst: Path) -> None:
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error", "-i", str(src),
+            "-vf", "scale=1280:720:flags=lanczos,fps=30",
+            "-c:v", "libx264", "-crf", "23", "-preset", "fast", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-ar", "48000",
+            "-movflags", "+faststart", str(dst),
+        ],
+        check=True,
+    )
+
+
+def extract_review_text(data: dict[str, Any]) -> str:
+    for k in ("answer", "reply", "text", "content", "output_text", "message"):
+        v = data.get(k)
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+    turn = data.get("turn")
+    if isinstance(turn, dict):
+        for k in ("answer", "reply", "text", "content", "assistant_text", "response_text"):
+            v = turn.get(k)
+            if isinstance(v, str) and v.strip():
+                return v.strip()
+        am = turn.get("assistant_message")
+        if isinstance(am, dict) and isinstance(am.get("content"), str):
+            return am["content"].strip()
+    msg_lists = []
+    if isinstance(data.get("messages"), list):
+        msg_lists.append(data["messages"])
+    chat_obj = data.get("chat")
+    if isinstance(chat_obj, dict) and isinstance(chat_obj.get("messages"), list):
+        msg_lists.append(chat_obj["messages"])
+    for msgs in msg_lists:
+        for m in reversed(msgs):
+            if isinstance(m, dict) and m.get("role") == "assistant":
+                txt = m.get("text") or m.get("content")
+                if isinstance(txt, str) and txt.strip():
+                    return txt.strip()
+    return json.dumps(data, indent=2)[:5000]
+
+
+def run_director_qc(video_path: Path, video_type: str, brief: str, model: str = "qc-deep", ingest: str = "high") -> dict[str, Any]:
+    if not VPS_HOST:
+        raise RuntimeError("Set TUBEAPI_QC_SSH_HOST env var (SSH alias or host running TubeAPI /v1/video-qc/chats).")
+    rubric = FORMAT_RUBRICS.get(video_type, FORMAT_RUBRICS["launch_video"])
+    prompt = BASE_DIRECTOR_PROMPT.format(format_rubric=rubric, brief=brief or "High-converting developer & creator launch ad.")
+    with tempfile.TemporaryDirectory() as td:
+        proxy = Path(td) / f"{video_path.stem}_720p.mp4"
+        build_proxy_mp4(video_path, proxy)
+        raw_bytes = proxy.read_bytes()
+    print(f"[DIRECTOR_QC] Uploading {video_path.name} ({len(raw_bytes)/1e6:.2f} MB proxy) -> /v1/video-qc/chats ({model}, {ingest})...", flush=True)
+    payload = json.dumps({
+        "filename": video_path.name,
+        "video_b64": base64.b64encode(raw_bytes).decode("ascii"),
+        "prompt": prompt,
+        "model": model,
+        "ingest_quality": ingest,
+    }).encode("utf-8")
+    b64_py = base64.b64encode(REMOTE_CHAT_PY.encode("utf-8")).decode("ascii")
+    res = subprocess.run(
+        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", VPS_HOST,
+         f"python3 -c \"import base64; exec(base64.b64decode('{b64_py}').decode('utf-8'))\""],
+        input=payload,
+        capture_output=True,
+        timeout=420,
+    )
+    if res.returncode != 0:
+        raise RuntimeError(f"Director QC failed (rc={res.returncode}): {res.stderr.decode('utf-8','replace')[-900:]}")
+    data = json.loads(res.stdout.decode("utf-8", "replace"))
+    qa_dir = video_path.parent.parent / "qa"
+    qa_dir.mkdir(parents=True, exist_ok=True)
+    out_json = qa_dir / f"{video_path.stem}_director_qc.json"
+    out_md = qa_dir / f"{video_path.stem}_director_qc.md"
+    out_json.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    review_txt = extract_review_text(data)
+    out_md.write_text(review_txt + "\n", encoding="utf-8")
+    print(f"\n================ GEMINI DIRECTOR QC: {video_path.name} ================\n{review_txt}\n========================================================================\n", flush=True)
+    return data
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Ruthless viral-director native Gemini video QC via TubeAPI /v1/video-qc/chats")
+    ap.add_argument("video", type=Path)
+    ap.add_argument("--type", choices=("hard_edit", "launch_video", "ps2_comedy"), default="launch_video")
+    ap.add_argument("--brief", default="")
+    ap.add_argument("--brief-file", type=Path, default=None, help="Read campaign brief UTF-8 text from file (avoids shell quote splitting)")
+    ap.add_argument("--model", choices=("qc-fast", "qc-standard", "qc-deep", "qc-max"), default="qc-deep")
+    ap.add_argument("--ingest", choices=("auto", "low", "medium", "high", "original"), default="high")
+    args = ap.parse_args()
+    brief_text = args.brief_file.read_text(encoding="utf-8").strip() if args.brief_file else args.brief
+    run_director_qc(args.video, args.type, brief_text, args.model, args.ingest)
+
+
+if __name__ == "__main__":
+    main()

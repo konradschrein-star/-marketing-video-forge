@@ -111,8 +111,8 @@ def main() -> None:
     # Plain-English, human, non-nerdy lines — natural zero-pitch-shift vx_st_kero!
     lines = [
         ("vo_01_intro", "Seedance two point zero and two point five are now live on TubeAPI."),
-        ("vo_02_price", "On fal and Higgsfield, 720p Seedance runs around thirty cents a second. On our high-stability enterprise tier, it is eleven cents, twenty-five percent off official rates. Same video model, less than half the bill."),
-        ("vo_03_hd", "In 1080p, it drops from around sixty to sixty-eight cents down to twenty-eight cents a second. Built for heavy daily volume, with up to 4K quality and thirty-second clips."),
+        ("vo_02_price", "On fal, 720p Seedance runs thirty cents a second. On the Higgsfield API, it is seventeen cents. On TubeAPI Enterprise, it is eleven cents, twenty-five percent off official rates."),
+        ("vo_03_hd", "In 1080p, it is sixty-eight cents on fal, forty-three cents on Higgsfield, and twenty-eight cents a second on TubeAPI. High stability, built for heavy daily volume, up to 4K and thirty-second clips."),
         ("vo_04_teaser", "And we are just getting started. An even cheaper separate Seedance endpoint is dropping next. Apply for enterprise access now at tubeapi.io so you are already in line when it unlocks."),
     ]
     for lid, text in lines:

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "pawn_01_marco_complete",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marco",
+    "line": "Mama Rita, trade for my car keys! Fal at thirty cents ate my whole budget!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-seedance-launch\\portraits\\marco_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic 2003 console-era angular faceted low-poly 3D mesh inside a cozy rainy evening vintage secondhand shop lined with old boxy TVs, cassette radios, and acoustic guitars. Wide-eyed comedic 28-year-old indie filmmaker Marco in his maroon puffer jacket leans over the wooden counter beside his silver award trophy, sets his jingling car keys gently onto the wood, and speaks briskly right at frame zero in one complete lighthearted comedic breath finishing comfortably around 4.8 seconds, leaving a full 2-second amused weary exhale sigh at the end: \"Mama Rita, trade for my car keys! Fal at thirty cents ate my whole budget!\" Audio design: punchy expressive comedic English male voice acting, clear metallic key jingle onto the wooden counter, quiet exhale sigh, faint gentle rain outside ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "pawn_04_boots_iconic",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Boots",
+    "line": "Shhh. Keep your keys, kid. Soon we open the back room. Even cheaper.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-seedance-launch\\portraits\\boots_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic 2003 console-era angular faceted low-poly 3D mesh inside the quiet cozy back hallway of a rainy evening vintage secondhand shop, standing beside a tall slate-blue-lit vintage metal storeroom door. Calm deadpan bulky delivery courier Boots wearing a bright mustard-yellow rain jacket gently lifts one gloved finger in a playful secret shush gesture with a subtle knowing smile, speaking warmly and dryly right at frame zero in a low relaxed voice finishing around 5.4 seconds, then tapping twice calmly on the metal storeroom door with quiet rain lingering to 8.0 seconds: \"Shhh. Keep your keys, kid. Soon we open the back room. Even cheaper.\" Audio design: dry comedic deep English male voice acting, light playful shush sound, two crisp hollow taps on a metal door after he stops speaking, faint gentle rain outside ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

@@ -107,12 +107,92 @@ def check_video(mp4: Path) -> list[str]:
     return errs
 
 
+def _dhash(gray: np.ndarray, size: int = 8) -> np.ndarray:
+    """Compute perceptual 64-bit horizontal difference hash on a grayscale frame."""
+    import cv2
+
+    small = cv2.resize(gray, (size + 1, size), interpolation=cv2.INTER_AREA)
+    return (small[:, 1:] > small[:, :-1]).flatten()
+
+
+def check_no_repeated_shots(mp4: Path, max_hamming: int = 12, max_corr: float = 0.90) -> list[str]:
+    """Rule 22: Detect non-black scene cuts and FAIL if any non-adjacent B-roll shot reappears inside the same edit."""
+    import cv2
+
+    cap = cv2.VideoCapture(str(mp4))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    step = max(1, int(round(fps / 15.0)))  # Sample at ~15 Hz for fast accurate cut detection
+    prev = None
+    cut_times = [0.0]
+    f_idx = 0
+    while True:
+        ok, bgr = cap.read()
+        if not ok:
+            break
+        if f_idx % step == 0:
+            sm = cv2.resize(bgr, (96, 54)).astype(np.float32)
+            if prev is not None:
+                diff = float(np.mean(np.abs(sm - prev)))
+                t = f_idx / fps
+                if diff > 28.0 and (t - cut_times[-1]) >= 0.30:
+                    cut_times.append(t)
+            prev = sm
+        f_idx += 1
+    total_t = f_idx / fps
+    cut_times.append(total_t)
+
+    sigs: list[tuple[float, np.ndarray, np.ndarray]] = []
+    for i in range(len(cut_times) - 1):
+        mid_t = 0.5 * (cut_times[i] + cut_times[i + 1])
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(round(mid_t * fps)))
+        ok, bgr = cap.read()
+        if not ok:
+            continue
+        gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+        # Skip solid dark obsidian text-only title cards (low spatial luminance variance)
+        if float(np.mean(gray)) < 16.0 or float(np.std(gray)) < 18.0:
+            continue
+        # Mask out center title band slightly so identical footage with different overlay text is STILL caught!
+        h_g, w_g = gray.shape
+        border_mask = np.zeros((h_g, w_g), dtype=np.uint8)
+        border_mask[: int(h_g * 0.34), :] = 255
+        border_mask[int(h_g * 0.66) :, :] = 255
+        hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+        hist = cv2.calcHist([hsv], [0, 1, 2], border_mask, [12, 8, 8], [0, 180, 0, 256, 0, 256]).flatten()
+        top1_bin = float(hist.max() / max(float(hist.sum()), 1.0))
+        cv2.normalize(hist, hist)
+        sigs.append((mid_t, _dhash(gray), hist, top1_bin))
+    cap.release()
+
+    errs: list[str] = []
+    seen_pairs: set[tuple[int, int]] = set()
+    for i in range(len(sigs)):
+        ti, hi, ci, t1i = sigs[i]
+        for j in range(i + 1, len(sigs)):
+            tj, hj, cj, t1j = sigs[j]
+            ham = int(np.sum(hi != hj))
+            corr = float(cv2.compareHist(ci.astype(np.float32), cj.astype(np.float32), cv2.HISTCMP_CORREL))
+            # Two distinct flat brand-system UI/pricing slides place >=62% of border pixels in one solid HSV bin (corr~1.0);
+            # require near-identical full-frame dHash there while keeping strict border matching for real video B-roll.
+            both_flat_ui = t1i >= 0.62 and t1j >= 0.62
+            is_dup = (ham <= 8) if both_flat_ui else ((ham <= max_hamming and corr >= 0.45) or (corr >= 0.94 and ham <= 18))
+            if is_dup:
+                if (i, j) not in seen_pairs:
+                    seen_pairs.add((i, j))
+                    errs.append(
+                        f"[RULE_22_DUPLICATE_BROLL] {mp4.name}: shot at t={ti:.2f}s repeats at t={tj:.2f}s "
+                        f"(dHash_dist={ham}, border_hist_corr={corr:.2f})"
+                    )
+    return errs
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Run automated Taste & Craft Gate checks")
     ap.add_argument("--script", type=Path, nargs="*")
     ap.add_argument("--jobs", type=Path, nargs="*")
     ap.add_argument("--layers", type=Path, nargs="*")
     ap.add_argument("--video", type=Path, nargs="*")
+    ap.add_argument("--no-repeat-broll", action="store_true", help="Fail if any non-black B-roll shot repeats (Rule 22)")
     args = ap.parse_args()
 
     all_errs: list[str] = []
@@ -124,6 +204,8 @@ def main() -> None:
         all_errs.extend(check_layers(p))
     for p in args.video or []:
         all_errs.extend(check_video(p))
+        if args.no_repeat_broll:
+            all_errs.extend(check_no_repeated_shots(p))
 
     if all_errs:
         print(f"TASTE_GATE FAILED ({len(all_errs)} issues):")

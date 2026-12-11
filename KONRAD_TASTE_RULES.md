@@ -126,3 +126,21 @@
   - Primary domain line: `SCHREINERCONTENTSYSTEMS.COM/DROPS` (or brand `/drops`)
   - Single ultra-clean action cue underneath: `SHARE -> COPY LINK -> PASTE TO UNLOCK`
 - **WHY:** Every viewer who wants the drop taps native `Share -> Copy link` on X (`?s=20`), YouTube (`?si=`), TikTok, or Reels first, multiplying organic algorithm reach while converting followers automatically on Step 2. Full marketing prompt: `C:\Projekte\20261011 avatarity\docs\workflows\COPY_LINK_SHARE_GATE_MARKETING_PROMPT.md`.
+
+## 22. ZERO REPEATED B-ROLL CLIPS — 1 CUT = 1 UNIQUE SHOT (`2026-12-11`)
+- **HARD UNIVERSAL EDITING RULE (ZERO EXCEPTIONS):** NEVER reuse or repeat the same B-roll video clip across multiple cuts in any edit, montage, triptych, or product launch film! Every single visual cut MUST display a **100% distinct, never-before-seen video clip** (if a hard edit has 18 footage cuts, generate/source 18 unique clips — never stretch 4 clips across 20 slots so the same horse/car/wave pops up repeatedly!).
+- **COHESIVE STORYTELLING VARIETY:** Every unique shot must immediately belong to the video's subject and build escalating visual awe rather than feeling like random repeating stock wallpaper.
+- **MECHANICAL ENFORCEMENT:** `build` scripts MUST enforce `assert len(used_clip_ids) == len(set(used_clip_ids))` across all footage slots, AND `tools/taste_gate.py --video <mp4> --no-repeat-broll` compares perceptual dHashes of every detected scene cut and hard-fails if any non-black B-roll shot reappears!
+
+## 23. NATURAL POST-SENTENCE BREATHING TAIL — NEVER RAZOR-CUT ON `last_word.end` (`2026-12-11`)
+- **HARD RULE:** NEVER hard-cut `0.02–0.10s` after Whisper's `last_word.end` timestamp! That clips trailing consonants/room reverb and feels jarring and robotic.
+- **REQUIRED PAD:** Always preserve **`0.30–0.50s` of natural trailing vocal decay and physical acting breath** after a character finishes a sentence before cutting to the next shot.
+- **SHORT-SCRIPT DISCIPLINE FOR 8s OMNI CLIPS:** Keep spoken lines inside an 8-second Omni 1.2 Flash clip strictly to **11–16 words max** so the actor finishes comfortably around **`5.5–6.8s`**, leaving a generous `1.0–2.0s` natural reaction & pause. If an actor starts speaking a new clipped word inside the last `0.4s` of the file, **RE-ROLL the clip shorter** instead of slicing 20ms after the prior word!
+
+## 24. DIEGETIC IN-WORLD VISUALS IN PS2 & NARRATIVE ADS — NO JARRING SAAS SLIDES (`2026-12-11`)
+- **NEVER** smash-cut straight out of a stylized PS2/narrative story world into a sterile flat dark-mode HTML bar-chart slide just to show stats or prices. It snaps viewers straight out of the comedy.
+- **INTEGRATE STATS DIEGETICALLY INTO THE SCENE:** Put pricing/stats physically inside the world (e.g., Mama Rita pointing a wooden stick at a dusty hand-lettered pawn-shop chalkboard bolted to the wall, a neon price marquee, a clipboard, a receipt, or a glowing CRT monitor inside the character's hands) so the story never breaks immersion! (Clean HTML/motion-graphics UI cards belong inside normal launch videos and hard edits.)
+
+## 25. MANDATORY MULTI-ITERATION LIVE GEMINI VIDEO QC LOOP (`2026-12-11`)
+- **NEVER DELIVER A FIRST-PASS RENDER WITHOUT RUNNING FULL-VIDEO AI QC:** Before handing ANY finished marketing video to Konrad, run **`python tools/gemini_video_qc.py <final.mp4> --type <hard_edit|launch_video|ps2_comedy> --brief "..."`** (which calls TubeAPI's live native multimodal Gemini video analyzer `/v1/video-qc` on both decoded frames and full audio!).
+- Read every flagged timestamp across repeated B-roll, clipped word endings, rushed pauses, visual coherence, spelling/pricing accuracy, music-vs-voice balance, and beat sync — **fix every genuine defect and re-run QC (multi-iteration loop) until clean before showing Konrad.**

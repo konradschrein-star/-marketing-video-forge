@@ -1,0 +1,26 @@
+[
+  {
+    "name": "pawn_02_rita_board",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Mama Rita",
+    "line": "Keep your junkbox, kid. Read the board. Tube API is eleven cents a second, twenty-five percent off official.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-seedance-launch\\portraits\\mama_rita_board_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken locked-off tripod early-2000s retro 3D low-poly video game cutscene, NO scene cuts, camera stays completely steady so every word and price written on the wall chalkboard remains razor-sharp, unchanged, undistorted, and 100% legible for the entire 8 seconds (keep exact chalk text: SEEDANCE 2.0 720P, FAL.AI $0.30/s, HIGGSFIELD $0.17/s, TUBEAPI $0.11/s, 25% OFF OFFICIAL). RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES OR OVERLAYS. Shrewd 72-year-old low-poly grandmother Mama Rita with silver beehive hair and #2 pencil stands on the left side beside the wall chalkboard in the rainy midnight vintage shop, smirking sharply toward camera. She starts speaking IMMEDIATELY at frame zero at a brisk, snappy, dry raspy New York grandmother pace, finishing her entire line cleanly around the 6-second mark so there is a full 1.5-second smug silent pause at the end where she taps her short wooden pointer stick twice cleanly next to the boxed TUBEAPI $0.11/s line: \"Keep your junkbox, kid. Read the board. Tube API is eleven cents a second, twenty-five percent off official.\" Audio design: crisp expressive raspy elderly female English voice acting clearly pronouncing Tube-A-P-I, two subtle wooden stick taps on a slate chalkboard, soft rain outside ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "pawn_01_marco_exact",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marco",
+    "line": "Mama Rita, what will you trade for my car keys? Paying thirty cents a second on fal burned my whole budget!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-seedance-launch\\portraits\\marco_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic 2003 console-era angular faceted low-poly 3D mesh inside a cozy rainy evening vintage secondhand shop lined with old boxy TVs, cassette radios, and acoustic guitars. Expressive 28-year-old indie filmmaker Marco in his maroon puffer jacket holds up a set of car keys across the wooden shop counter beside his shiny silver film award trophy with wide comical exasperated eyes, shrugging dramatically and setting the keys gently on the wooden counter. He speaks immediately at frame zero in one brisk lighthearted comedic burst, finishing comfortably around 6 seconds with a quiet weary sigh and natural pause at the end: \"Mama Rita, what will you trade for my car keys? Paying thirty cents a second on fal burned my whole budget!\" Audio design: expressive lighthearted comedic English male voice acting, light metallic key jingle resting on wood counter, gentle exhale sigh, soft rain outside ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

@@ -117,26 +117,33 @@ def render_obsidian_endcard(out_png: Path) -> Path:
         bb = d.textbbox((0, 0), txt, font=font)
         d.text((cx - (bb[2] - bb[0]) // 2, y), txt, font=font, fill=col)
 
-    center(250, "SEEDANCE 2.0 & 2.5  ·  25% OFF OFFICIAL LIVE NOW", f_kick, (122, 148, 176))
-    center(316, "TUBEAPI", f_hero, (255, 255, 255))
-    center(478, "Apply for high-stability enterprise access today", f_sub, (207, 214, 223))
+    center(242, "SEEDANCE 2.0 & 2.5  ·  25% OFF OFFICIAL LIVE NOW", f_kick, (122, 148, 176))
+    center(308, "TUBEAPI", f_hero, (255, 255, 255))
+    center(470, "High-stability enterprise access live today", f_sub, (207, 214, 223))
 
     cta = "Apply at tubeapi.io"
     bb = d.textbbox((0, 0), cta, font=f_cta)
     pw = (bb[2] - bb[0]) + 150
     ph = 92
-    y_cta = 588
+    y_cta = 574
     d.rounded_rectangle([cx - pw // 2, y_cta, cx + pw // 2, y_cta + ph], radius=14, fill=(255, 255, 255))
     d.text((cx - (bb[2] - bb[0]) // 2, y_cta + (ph - (bb[3] - bb[1])) // 2 - 4), cta, font=f_cta, fill=(8, 9, 10))
 
-    center(726, "Sign up now so you are first in line for the cheaper endpoint", f_foot, (156, 163, 175))
+    center(716, "EVEN CHEAPER SEPARATE ENDPOINT DROPPING SOON", f_kick, (186, 204, 224))
+    center(754, "Sign up now so you are already first in line", f_foot, (156, 163, 175))
     img.save(out_png)
     return out_png
 
 
-def render_clip_with_subs(src_mp4: Path, t_in: float, dur: float, subs: list[tuple[float, float, str]], out_mp4: Path, work: Path, tag: str) -> None:
+def render_clip_with_subs(src_mp4: Path, t_in: float, dur: float, subs: list[tuple[float, float, str]], out_mp4: Path, work: Path, tag: str, zoom: float = 1.0) -> None:
     inputs = ["-ss", f"{t_in:.4f}", "-t", f"{dur:.4f}", "-i", str(src_mp4)]
-    filter_parts = [f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1,fps={FPS},format=rgba[v0]"]
+    if zoom > 1.005:
+        zw = int(round(W * zoom))
+        zh = int(round(H * zoom))
+        base_vf = f"[0:v]scale={zw}:{zh}:flags=lanczos,crop={W}:{H}:(iw-{W})/2:(ih-{H})/2.6,setsar=1,fps={FPS},format=rgba[v0]"
+    else:
+        base_vf = f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1,fps={FPS},format=rgba[v0]"
+    filter_parts = [base_vf]
     prev = "[v0]"
     for idx, (s0, s1, txt) in enumerate(subs, 1):
         png = work / f"{tag}_sub_{idx}.png"
@@ -226,7 +233,8 @@ def main() -> None:
             else:
                 src = CLIPS_DIR / item["clip"]
                 subs = [(float(a), float(b), str(c)) for a, b, c in item["subs"]]
-                render_clip_with_subs(src, float(item["t_in"]), float(item["dur"]), subs, seg_mp4, work, f"c{idx}")
+                zoom = float(item.get("zoom", 1.0))
+                render_clip_with_subs(src, float(item["t_in"]), float(item["dur"]), subs, seg_mp4, work, f"c{idx}", zoom=zoom)
                 actual_dur = probe_duration(seg_mp4)
                 timeline.append({"kind": "clip", "src": src, "t_in": float(item["t_in"]), "t0": cursor, "dur": actual_dur, "tag": f"c{idx}"})
             seg_files.append(seg_mp4)

@@ -39,13 +39,13 @@ BASE = Path(r"C:\Projekte\marketing-video-forge\campaigns\tubeapi-seedance-launc
 BROLL_DIR = BASE / "broll"
 AUDIO_DIR = BASE / "audio"
 WORK_DIR = BASE / "work"
-FRAMES_DIR = WORK_DIR / "frames"
+FRAMES_DIR = WORK_DIR / "frames2"
 OUT_DIR = BASE / "out"
 QA_DIR = BASE / "qa"
 VENDOR_ROOT = Path(r"C:\Projekte\marketing-graphics-forge\vendor")
 
 W, H = 1920, 1080
-LAUNCH_DUR = 44.50
+LAUNCH_DUR = 50.00
 CUTAWAY_DUR = 3.60
 
 
@@ -62,14 +62,18 @@ class DualRootHandler(http.server.SimpleHTTPRequestHandler):
 
 def extract_broll_frames() -> None:
     FRAMES_DIR.mkdir(parents=True, exist_ok=True)
+    u = BASE / "broll_unique"
     mapping = {
-        "drift": "sd_broll_01_drift.mp4",
-        "wave": "sd_broll_02_wave.mp4",
-        "lens": "sd_broll_03_lens.mp4",
-        "horse": "sd_broll_04_saltflat.mp4",
+        "server": u / "u01_server_dark.mp4",
+        "crane": u / "u13_crane_stage.mp4",
+        "tokyo": u / "u04_tokyo_rain.mp4",
+        "astro": u / "u05_astronaut_visor.mp4",
+        "glass": u / "u11_glass_shatter.mp4",
+        "cymbal": u / "u12_drummer_cymbal.mp4",
+        "vault": u / "u15_vault_door.mp4",
     }
     counts: dict[str, int] = {}
-    for key, fname in mapping.items():
+    for key, src_p in mapping.items():
         d = FRAMES_DIR / key
         existing = sorted(d.glob("*.jpg")) if d.exists() else []
         if len(existing) >= 100:
@@ -77,7 +81,7 @@ def extract_broll_frames() -> None:
             continue
         d.mkdir(parents=True, exist_ok=True)
         subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", "-i", str(BROLL_DIR / fname),
+            ["ffmpeg", "-y", "-v", "error", "-i", str(src_p),
              "-vf", "fps=24,scale=1920:1080:flags=lanczos", "-q:v", "3", str(d / "%04d.jpg")],
             check=True,
         )
@@ -112,10 +116,10 @@ def build_audio() -> tuple[np.ndarray, dict[str, float]]:
     sos_hp = butter(2, 80.0, btype="highpass", fs=SR, output="sos")
 
     placements = [
-        (0.35, AUDIO_DIR / "vo_01_intro.wav"),    # 0.35 -> 4.42 (Hero)
-        (5.25, AUDIO_DIR / "vo_02_price.wav"),    # 5.25 -> 18.71 (720p + 100 clips)
-        (19.45, AUDIO_DIR / "vo_03_hd.wav"),      # 19.45 -> 30.36 (1080p + pillars)
-        (31.10, AUDIO_DIR / "vo_04_teaser.wav"),  # 31.10 -> 43.51 (Obsidian teaser -> CTA)
+        (0.35, AUDIO_DIR / "vo_01_intro.wav"),    # 0.35 -> 4.42 (Hero, 0.93s clean breath!)
+        (5.35, AUDIO_DIR / "vo_02_price.wav"),    # 5.35 -> 18.97 (720p API + 100 clips, 1.03s clean breath!)
+        (20.00, AUDIO_DIR / "vo_03_hd.wav"),      # 20.00 -> 35.04 (1080p API + S2.5 + pillars, 0.96s clean breath!)
+        (36.00, AUDIO_DIR / "vo_04_teaser.wav"),  # 36.00 -> 48.41 (Obsidian teaser -> CTA, 1.59s lush swell tail!)
     ]
     for t0, wpath in placements:
         seg = read_stereo_f64(wpath)
@@ -141,6 +145,15 @@ def build_audio() -> tuple[np.ndarray, dict[str, float]]:
         release_ms=280.0,
         min_required_snr_db=18.0,
     )
+    # Iteration 3 dynamic music swell on odometer reveal (15.4..16.2s) and closing parting vault door (47.8..50.0s)
+    swell = np.ones(n_tot, dtype=np.float64)
+    for t_s, t_e, gain in ((15.40, 16.05, 1.25), (48.00, LAUNCH_DUR, 1.88)):
+        ia, ib = int(round(t_s * SR)), min(n_tot, int(round(t_e * SR)))
+        if ib > ia:
+            ramp = 1.0 + (gain - 1.0) * 0.5 * (1.0 - np.cos(np.pi * np.linspace(0.0, 1.0, ib - ia)))
+            swell[ia:ib] = np.maximum(swell[ia:ib], ramp)
+    m_carved *= swell[:, None]
+    m_carved = apply_raised_cosine_fades(m_carved, fade_in_s=0.02, fade_out_s=0.85)
     return vo_bus + m_carved, snr_stats
 
 
@@ -228,7 +241,6 @@ def main() -> None:
     port = httpd.server_address[1]
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     try:
-        render_html(port, "pawn_price_cutaway.html", CUTAWAY_DUR, WORK_DIR / "pawn_price_cutaway.mp4", None)
         out_mp4 = OUT_DIR / "02_tubeapi_seedance_launch_16x9.mp4"
         render_html(port, "seedance_launch.html", LAUNCH_DUR, out_mp4, mix)
         build_qc_sheet(out_mp4, QA_DIR / "02_seedance_launch_qc.jpg")

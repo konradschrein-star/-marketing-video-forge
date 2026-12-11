@@ -1,0 +1,107 @@
+[
+  {
+    "name": "u01_server_dark",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic anamorphic IMAX raw footage, ZERO text, ZERO logos, ZERO watermarks. Fast smooth symmetrical gimbal push racing straight down a monumental dark brutalist aisle of matte obsidian supercomputer racks with tiny cold white and pale slate-blue pinpoint indicator lights reflecting across polished mirror-black floor tiles, shallow depth of field, atmospheric faint cool haze, no purple or neon. Audio: faint low electrical room hum only, NO music."
+  },
+  {
+    "name": "u02_clapper",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic macro Hollywood film production shot, ZERO readable text or logos, ZERO watermarks. Close-up of a blank matte-black minimalist acrylic cinema clapperboard snapping cleanly shut inside a cavernous dark film soundstage illuminated by crisp overhead cold white backlight beams drifting through light studio fog, razor-sharp focus, natural 24fps cinema blur. Audio: crisp single clapperboard snap only, NO music."
+  },
+  {
+    "name": "u03_eye_iris",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic extreme macro close-up photography on 100mm cinema lens, ZERO text, ZERO watermarks. Hyper-detailed pale storm-grey human iris filling the entire frame under crisp cold architectural studio lighting as the deep black pupil rapidly dilates wider reflecting clean bright horizontal window light, intricate organic iris fibers, deep dramatic contrast, no sci-fi HUD or glowing purple. Audio: dead silence only, NO music."
+  },
+  {
+    "name": "u04_tokyo_rain",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic anamorphic IMAX 65mm raw film footage, ZERO readable text, ZERO watermarks. Sweeping low FPV drone flight gliding swiftly over a rain-drenched glass skyscraper intersection in East Asia at stormy blue-hour dusk, mirror-like black wet asphalt streaked with cool white, silver, and muted slate-blue architectural reflections and drifting mist spray from passing traffic umbrellas, no purple pink or neon rainbow. Audio: gentle steady rain only, NO music."
+  },
+  {
+    "name": "u05_astronaut_visor",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic IMAX 65mm orbital space film shot, ZERO text, ZERO logos, ZERO watermarks. Slow smooth camera arc passing a solitary white-and-charcoal spacesuit helmet floating effortlessly in pitch-black orbit above the brilliantly sunlit curved edge of Earth, crisp clouds and thin pale slate-blue atmospheric horizon reflected sharply across the dark mirrored gold-silver glass visor, realistic hard unfiltered solar rim light. Audio: silence only, NO music."
+  },
+  {
+    "name": "u06_boxer_sweat",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic Phantom Flex 1000fps ultra-slow-motion sports commercial shot, ZERO text, ZERO logos, ZERO watermarks. Dark moody monochrome-slate boxing gym lit by a single overhead hard white spotlight ring; an athletic fighter's matte-black leather gloved hook strikes a heavy hanging dark canvas punching bag sending an explosive crystalline halo of fine white chalk dust and backlit water droplets billowing outward into dark void. Audio: muffled deep leather thump only, NO music."
+  },
+  {
+    "name": "u07_volcano_ridge",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic IMAX aerial helicopter skim shot, ZERO text, ZERO watermarks. Dramatic low drone push skimming over jagged razor-sharp wet black basalt mountain cliffs under moody dark slate storm clouds as a surging white-silver glacial waterfall plunges vertically into churning cold mist canyon below, monumental epic scale, realistic water spray physics, cool desaturated film grade. Audio: distant roaring waterfall only, NO music."
+  },
+  {
+    "name": "u08_diver_whale",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic underwater IMAX 65mm nature cinema footage, ZERO text, ZERO watermarks. Wide majestic tracking shot drifting deep beneath shimmering sunlit ocean waves where razor-sharp volumetric shafts of pale silver daylight pierce dark slate-blue water across the immense textured flank and sweeping pectoral fin of a giant humpback whale gliding silently past tiny rising air bubbles. Audio: quiet muffled underwater swell only, NO music."
+  },
+  {
+    "name": "u09_moto_tunnel",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic low tracking motorsport film shot, ZERO text, ZERO logos, ZERO watermarks. Blistering fast dolly shot skimming inches above smooth wet concrete inside a stark minimalist brutalist mountain tunnel behind a solitary matte-carbon motorcycle speeding forward through rhythmic crisp bright white overhead architectural light strips blurring symmetrically past at high velocity, neutral obsidian and steel palette. Audio: muffled rushing wind only, NO music."
+  },
+  {
+    "name": "u10_desert_rover",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic anamorphic IMAX 65mm film shot, ZERO text, ZERO logos, ZERO watermarks. Sweeping wide helicopter tracking shot chasing a sleek dark matte-charcoal off-road desert vehicle tearing across the sharp sunlit crest of an immense pale bone-grey windswept sand dune at misty overcast twilight, blasting dramatic billowing trails of sunlit dust into cool slate-blue sky, Denis Villeneuve aesthetic. Audio: quiet desert wind only, NO music."
+  },
+  {
+    "name": "u11_glass_shatter",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic Phantom Flex 1000fps studio macro shot against a pure pitch-obsidian #08090A void background, ZERO text, ZERO watermarks. A pristine geometric clear architectural optical glass prism fracturing and drifting smoothly outward mid-air into hundreds of razor-sharp glistening transparent crystal shards catching crisp white and cool pale slate-blue rim reflections, zero rainbow purple flare. Audio: quiet crisp delicate chime of glass only, NO music."
+  },
+  {
+    "name": "u12_drummer_cymbal",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic Phantom Flex 1000fps studio backlit close-up against a pitch-dark matte charcoal studio backdrop, ZERO text, ZERO logos, ZERO watermarks. Polished brushed-silver crash cymbal dusted with fine droplets of clear water violently ripples in frozen fluid vibration right as a single clean wooden drumstick strikes its edge, launching a symmetrical glowing ring of micro water beads straight upward into hard white key light. Audio: muted resonant wash only, NO music."
+  },
+  {
+    "name": "u13_crane_stage",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic sweeping wide architectural tracking shot, ZERO text, ZERO logos, ZERO watermarks. Inside an enormous minimalist cinema production soundstage with a mirror-flat flooded black concrete floor, a colossal matte-black robotic techno-crane smoothly arcs a professional cinema camera forward through soft silver volumetric mist beneath towering geometric arrays of crisp pure-white overhead studio softboxes, cool slate reflection. Audio: silence only, NO music."
+  },
+  {
+    "name": "u14_racecar_sparks",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic ultra-low rear-quarter motorsport tracking shot, ZERO text, ZERO logos, ZERO watermarks. A sleek unbranded matte-obsidian open-wheel prototype race car charging at extreme speed down a dark rain-dampened night racetrack straightaway, throwing a dramatic razor-sharp cascading plume of silver-white spray and crisp white-gold friction sparks trailing off the underside against dark moody stadium floodlights. Audio: muffled aerodynamic rush only, NO music."
+  },
+  {
+    "name": "u15_vault_door",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic minimalist architectural suspense film shot, ZERO text, ZERO logos, ZERO watermarks. Slow hypnotic centered symmetrical dolly pushing quietly toward a towering monolithic matte-obsidian steel doorway emerging from dark brutalist concrete walls as the giant seam slowly glides open a few inches, unleashing a single crisp vertical blade of pale cool slate-blue luminous light slicing across low swirling dark floor fog. Audio: deep silent tension hum only, NO music."
+  }
+]
