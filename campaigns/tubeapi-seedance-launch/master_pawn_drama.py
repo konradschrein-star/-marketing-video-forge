@@ -275,8 +275,9 @@ def main() -> None:
             else:
                 cutaway_win = (ev["t0"], ev["t0"] + ev["dur"])
 
-        # Permanent signature PS2 track: `still love you (Slowed)` (§14), ducked -20 dB + -6.5 dB vocal carve under raw acting,
-        # blooming smoothly during the silent obsidian price cutaway & final CTA end card!
+        # Permanent signature PS2 track: `still love you (Slowed)` (§14), steady non-pumping cinema underscore
+        # (bridge_gap_s=2.8 holds bed 100% steady across EVERY sentence pause & shot cut; glides smoothly up +6.5 dB
+        # ONLY once the dialogue scene ends on the closing obsidian end card!).
         bgm_raw = read_stereo_f64(PS2_BGM_WAV)
         bgm_start = int(0.8 * SR)
         bgm = bgm_raw[bgm_start : bgm_start + n_tot].copy()
@@ -285,31 +286,28 @@ def main() -> None:
             pad[: len(bgm)] = bgm
             bgm = pad
         bgm = level_rms(bgm, target_dbfs=-22.0)
-        bgm = apply_raised_cosine_fades(bgm, fade_in_s=0.25, fade_out_s=1.25)
+        bgm = apply_raised_cosine_fades(bgm, fade_in_s=0.35, fade_out_s=1.25)
 
         bgm_carved, snr_stats = duck_and_carve_music_under_voice(
             voice_bus,
             bgm,
-            music_under_vo_db=-20.0,
-            eq_carve_db=-6.5,
-            attack_ms=22.0,
-            release_ms=260.0,
+            music_under_vo_db=-19.0,
+            eq_carve_db=-5.5,
+            attack_ms=50.0,
+            release_ms=1050.0,
+            bridge_gap_s=2.8,
+            max_duck_swing_db=6.5,
             min_required_snr_db=17.0,
         )
 
-        # Nostalgic bloom on price cutaway (no voice) & Stark Obsidian End Card (after Boots' double door knock!)
-        bloom = np.ones(n_tot, dtype=np.float64)
-        c0, c1 = cutaway_win
-        if c1 > c0:
-            ca, cb = int(round(c0 * SR)), min(n_tot, int(round(c1 * SR)))
-            bloom[ca:cb] = 1.38
+        # Gentle nostalgic swell ONLY on the final obsidian end card (after Boots' double door knock!)
         ea = int(round(ec_t0 * SR))
         if ea < n_tot:
-            bloom[ea:] = 1.55
-        k = int(0.16 * SR)
-        kern = np.ones(k, dtype=np.float64) / float(k)
-        bloom = np.convolve(bloom, kern, mode="same")
-        bgm_carved *= bloom[:, None]
+            ramp_n = min(int(0.85 * SR), n_tot - ea)
+            bloom = np.ones(n_tot, dtype=np.float64)
+            bloom[ea : ea + ramp_n] = 1.0 + 0.35 * 0.5 * (1.0 - np.cos(np.pi * np.linspace(0.0, 1.0, ramp_n)))
+            bloom[ea + ramp_n :] = 1.35
+            bgm_carved *= bloom[:, None]
 
         mix = voice_bus + bgm_carved
         stats = normalize_lufs_and_mux(video_silent=vid_silent, mix_stereo=mix, out_mp4=OUT_MP4, target_lufs=-14.0)

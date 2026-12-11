@@ -436,18 +436,23 @@ def duck_and_carve_music_under_voice(
     music_bus: np.ndarray,
     *,
     music_under_vo_db: float = -20.0,
-    eq_carve_db: float = -6.5,
-    attack_ms: float = 22.0,
-    release_ms: float = 280.0,
+    eq_carve_db: float = -6.0,
+    attack_ms: float = 45.0,
+    release_ms: float = 950.0,
+    bridge_gap_s: float = 2.0,
+    max_duck_swing_db: float = 7.5,
     voice_thresh_dbfs: float = -34.0,
     min_required_snr_db: float = 16.0,
 ) -> tuple[np.ndarray, dict[str, float]]:
-    """Broadcast-grade voice-over-music mixer (KONRAD_TASTE_RULES.md §20):
-      1. Computes true sample-accurate active speech envelope from `voice_bus` (22ms fast attack, 280ms silky release).
-      2. Dynamically ducks `music_bus` under active speech so music sits `music_under_vo_db` (default -20 dB) below active voice RMS.
-      3. Applies a zero-phase dynamic vocal-pocket EQ carve (-6.5 dB across 350–3400 Hz) strictly while voice is active
-         so synths/piano/guitars NEVER mask human speech intelligibility.
-      4. Measures and verifies effective Speech-to-Music SNR (`>= min_required_snr_db`).
+    """Broadcast-grade, ZERO-PUMPING voice-over-music mixer (KONRAD_TASTE_RULES.md §20):
+      1. Detects active speech and bridges all natural inter-sentence/breath pauses shorter than `bridge_gap_s`
+         (default 2.0s) so the music bed NEVER spikes up between sentences or reaction beats.
+      2. Caps total dynamic ducking swing to `max_duck_swing_db` (default 7.5 dB) by pre-trimming excess music
+         headroom before sidechaining, avoiding harsh 15+ dB pumping swings.
+      3. Interpolates gain in logarithmic dB space (constant-dB/sec cinema fader glide, NOT linear amplitude)
+         with a slow silky release (`release_ms=950ms`) so music only blooms smoothly during sustained non-dialogue
+         sections (e.g., closing end cards).
+      4. Applies a zero-phase vocal-pocket EQ carve (350-3400 Hz) while dialogue is active and verifies SNR.
     Returns `(processed_music_bus, telemetry_dict)`.
     """
     from scipy.signal import butter, sosfiltfilt
@@ -475,20 +480,30 @@ def duck_and_carve_music_under_voice(
     speech_rms_lin = float(np.sqrt(np.mean(v_rms_frames[active_mask] ** 2) + 1e-14))
     speech_rms_dbfs = 20.0 * math.log10(max(speech_rms_lin, 1e-9))
 
-    # 2. Build asymmetric smooth speech activity gate [0.0 .. 1.0] (fast attack, smooth natural release + 90ms lookahead)
+    # 2. Build dialogue-bridged speech activity gate [0.0 .. 1.0]:
+    #    - 120ms lookahead (8 frames) + 250ms minimum tail hold (17 frames)
+    #    - Morphological closing across any pause <= bridge_gap_s so sentence pauses NEVER pump music!
     raw_gate = active_mask.astype(np.float64)
-    # Dilate slightly (6 frames = 90ms lookahead, 10 frames = 150ms hold) so music dips smoothly BEFORE the first syllable!
-    look_f = 6
-    hold_f = 10
+    look_f = 8
+    hold_f = 17
     dil = raw_gate.copy()
     for i in range(n_f):
         if raw_gate[i] > 0.5:
             dil[max(0, i - look_f) : min(n_f, i + hold_f + 1)] = 1.0
 
-    atk_alpha = 1.0 - math.exp(-0.015 / max(attack_ms * 0.001, 0.005))
-    rel_alpha = 1.0 - math.exp(-0.015 / max(release_ms * 0.001, 0.020))
+    max_gap_f = max(0, int(round(bridge_gap_s / 0.015)))
+    if max_gap_f > 0:
+        on_idx = np.flatnonzero(dil > 0.5)
+        if len(on_idx) >= 2:
+            for k in range(len(on_idx) - 1):
+                a, b = int(on_idx[k]), int(on_idx[k + 1])
+                if b - a <= max_gap_f:
+                    dil[a : b + 1] = 1.0
+
+    atk_alpha = 1.0 - math.exp(-0.015 / max(attack_ms * 0.001, 0.010))
+    rel_alpha = 1.0 - math.exp(-0.015 / max(release_ms * 0.001, 0.080))
     env_f = np.zeros(n_f, dtype=np.float64)
-    cur = 0.0
+    cur = dil[0]  # Start already settled if speech begins at frame 0 (no t=0 sudden dip!)
     for i in range(n_f):
         tgt = dil[i]
         cur += (tgt - cur) * (atk_alpha if tgt > cur else rel_alpha)
@@ -498,7 +513,7 @@ def duck_and_carve_music_under_voice(
     xp = np.arange(n_f, dtype=np.float64) * hop + hop * 0.5
     gate = np.interp(np.arange(n, dtype=np.float64), xp, env_f)
 
-    # 3. Compute exact needed duck gain so music under speech hits target `speech_rms_dbfs + music_under_vo_db`
+    # 3. Pre-trim music so dynamic ducking swing NEVER exceeds `max_duck_swing_db`, preventing harsh pumping!
     m_mono = 0.5 * (mb[:, 0] + mb[:, 1])
     m_rms_frames = np.array(
         [math.sqrt(float(np.mean(m_mono[i * hop : (i + 1) * hop] ** 2)) + 1e-14) for i in range(n_f)],
@@ -508,21 +523,27 @@ def duck_and_carve_music_under_voice(
     m_active_rms = float(np.sqrt(np.mean(m_under_active ** 2) + 1e-14))
     m_active_dbfs = 20.0 * math.log10(max(m_active_rms, 1e-9))
 
-    target_m_under_dbfs = speech_rms_dbfs + music_under_vo_db  # e.g. -15.5 + (-20.0) = -35.5 dBFS!
-    needed_duck_db = min(0.0, target_m_under_dbfs - m_active_dbfs)
-    duck_lin = 10.0 ** (needed_duck_db / 20.0)
+    target_m_under_dbfs = speech_rms_dbfs + music_under_vo_db  # e.g. -17.6 + (-19.0) = -36.6 dBFS
+    total_needed_db = min(0.0, target_m_under_dbfs - m_active_dbfs)
+    if max_duck_swing_db >= 0.0 and total_needed_db < -max_duck_swing_db:
+        pre_trim_db = total_needed_db + max_duck_swing_db  # negative dB constant trim across whole bed
+        mb *= 10.0 ** (pre_trim_db / 20.0)
+        needed_duck_db = -max_duck_swing_db
+    else:
+        pre_trim_db = 0.0
+        needed_duck_db = total_needed_db
 
-    # 4. Dynamic midrange vocal-pocket EQ carve (350–3400 Hz attenuated by eq_carve_db during active speech)
+    # 4. Dynamic midrange vocal-pocket EQ carve (350-3400 Hz attenuated by eq_carve_db during active dialogue)
     sos_mid = butter(2, [350.0, 3400.0], btype="bandpass", fs=SR, output="sos")
     m_mid = sosfiltfilt(sos_mid, mb, axis=0)
-    carve_scale = 1.0 - 10.0 ** (eq_carve_db / 20.0)  # e.g. -6.5 dB removes ~53% of competing vocal-band energy
+    carve_scale = 1.0 - 10.0 ** (eq_carve_db / 20.0)
     mb_carved = mb - (m_mid * carve_scale) * gate[:, None]
 
-    # 5. Apply smooth broadband duck gain
-    gain_curve = 1.0 - gate * (1.0 - duck_lin)
+    # 5. Logarithmic dB-space ducking curve (smooth cinema fader, zero linear-amplitude spike on release!)
+    gain_curve = 10.0 ** ((needed_duck_db * gate) / 20.0)
     out_m = mb_carved * gain_curve[:, None]
 
-    # 6. Verify final measured SNR during active speech!
+    # 6. Verify final measured SNR during active speech + pause-pump stability!
     om_mono = 0.5 * (out_m[:, 0] + out_m[:, 1])
     om_frames = np.array(
         [math.sqrt(float(np.mean(om_mono[i * hop : (i + 1) * hop] ** 2)) + 1e-14) for i in range(n_f)],
@@ -531,12 +552,24 @@ def duck_and_carve_music_under_voice(
     final_m_dbfs = 20.0 * math.log10(max(float(np.sqrt(np.mean(om_frames[active_mask] ** 2) + 1e-14)), 1e-9))
     snr_db = speech_rms_dbfs - final_m_dbfs
 
+    # Measure internal pause stability (between first and last speech frame)
+    on_all = np.flatnonzero(active_mask)
+    pause_mask = np.zeros(n_f, dtype=bool)
+    if len(on_all) >= 2:
+        pause_mask[int(on_all[0]) : int(on_all[-1]) + 1] = ~active_mask[int(on_all[0]) : int(on_all[-1]) + 1]
+    pause_pump_db = 0.0
+    if np.any(pause_mask):
+        pause_m_dbfs = 20.0 * math.log10(max(float(np.sqrt(np.mean(om_frames[pause_mask] ** 2) + 1e-14)), 1e-9))
+        pause_pump_db = round(pause_m_dbfs - final_m_dbfs, 2)
+
     stats = {
         "speech_rms_dbfs": round(speech_rms_dbfs, 2),
         "music_before_dbfs": round(m_active_dbfs, 2),
         "music_under_speech_dbfs": round(final_m_dbfs, 2),
         "snr_db": round(snr_db, 2),
+        "pre_trim_db": round(pre_trim_db, 2),
         "applied_duck_db": round(needed_duck_db, 2),
+        "pause_pump_db": pause_pump_db,
     }
     if snr_db < min_required_snr_db:
         raise RuntimeError(
