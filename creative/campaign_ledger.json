@@ -287,6 +287,64 @@
         "tubeapi_music_qc_launch_bed_v2_mus_c5ab702b",
         "dry_dialogue_nordic_office_roomtone_only"
       ]
+    },
+    {
+      "campaign": "tubeapi-seedance-launch",
+      "date": "2026-12-11",
+      "status": "shipped_3pack_qc_deep_verified",
+      "product": "TubeAPI Seedance 2.0 & 2.5 Enterprise (25% off official rates, cheaper separate endpoint teaser)",
+      "formats": [
+        "60fps-beat-locked-hard-edit",
+        "gallery-white-monochrome-launch-film",
+        "ps2-diegetic-comedy-commercial"
+      ],
+      "worlds": [
+        "rainy_2am_ps2_pawn_shop",
+        "monochrome_studio_vault_launch"
+      ],
+      "characters": [
+        "marco_broke_filmmaker",
+        "mama_rita_chalkboard",
+        "boots_backroom_courier"
+      ],
+      "twists": [
+        "diegetic_pawn_shop_chalkboard_and_backroom_steel_door_knocks"
+      ],
+      "tracks": [
+        "eczodia_ov3rdrive_techno",
+        "seedance_sleek_minimal_108bpm",
+        "ps2_drama_still_love_you_slowed"
+      ]
+    },
+    {
+      "campaign": "tubeapi-all-models-edits",
+      "date": "2026-12-11",
+      "status": "shipped_3pack_qc_deep_7_8_and_8_6_and_8_5",
+      "product": "TubeAPI All-In-One Media AI Provider (Veo 3.1, Seedance 2.0 & 2.5, Nano Banana 3 + 4-Layer Split, TTS, Song Gen + 4 Stems, LongCat Avatars, Footage Analysis)",
+      "formats": [
+        "60fps-lyric-elemental-matchcut-edit",
+        "60fps-syncopated-splitscreen-hard-edit",
+        "ps2-courtroom-diegetic-crt-comedy"
+      ],
+      "worlds": [
+        "ps2_sunlit_oak_courtroom_crt_cart",
+        "elemental_hot_cold_foundry_glacier_aperture",
+        "dark_editorial_syncopated_splitscreen_chess"
+      ],
+      "characters": [
+        "vinny_slick_mob_lawyer",
+        "prosecutor_irene_crt_cart",
+        "gino_lasagna_chef_defendant",
+        "judge_hammerstein_double_gavel"
+      ],
+      "twists": [
+        "stolen_bank_atm_claimed_as_italian_espresso_machine_and_judge_asks_for_tubeapi_link"
+      ],
+      "tracks": [
+        "tiktok_viral_77058323",
+        "alfie_castley_killer_baby",
+        "ps2_drama_still_love_you_slowed"
+      ]
     }
   ]
 }

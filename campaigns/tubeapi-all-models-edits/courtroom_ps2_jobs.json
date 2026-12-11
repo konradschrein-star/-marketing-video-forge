@@ -1,0 +1,50 @@
+[
+  {
+    "name": "court_01_vinny",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Vinny Slick",
+    "line": "Your Honor, this tape proves Gino was baking lasagna at nine! Case dismissed!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits\\vinny_slick_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS. Authentic 2003 console-era angular low-poly 3D animated courtroom comedy inside a sunlit warm oak-paneled courtroom with dusty window shafts and a green bankers lamp. Overconfident smooth-talking defense lawyer Vinny Slick in his shiny teal double-breasted suit and gold tie leans forward with a big smug grin, slams his brown leather briefcase firmly down onto the oak table for comedic emphasis, and speaks briskly right at frame zero in one punchy boastful breath finishing around 5.0 seconds, then flashes a cocky raised-eyebrow smirk holding still in quiet courtroom room tone to 8.0 seconds: \"Your Honor, this tape proves Gino was baking lasagna at nine! Case dismissed!\" Audio design: charismatic comedic fast-talking New York lawyer male English voice acting, crisp heavy leather briefcase thud on oak wood table, quiet dusty courtroom air ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "court_02_irene_crt",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Prosecutor Irene",
+    "line": "Tube API scanned every frame, Vinny! Clock says three AM, and that is a bank ATM!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits\\prosecutor_irene_crt_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken locked-off tripod early-2000s retro 3D low-poly video game cutscene, NO scene cuts, camera stays completely steady so every single word and timestamp on the wheeled CRT television screen stays razor-sharp, unchanged, undistorted, and 100% legible for all 8 seconds (preserve exact CRT screen text: TUBEAPI FOOTAGE ANALYSIS, 00:02 BEARD FALLS OFF, 00:04 CLOCK: 3:14 AM, 00:07 STOLEN BANK ATM). RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES OR OVERLAYS. Sharp deadpan prosecutor Irene with silver-streaked bob and glasses stands on the left side beside the glowing CRT TV cart in the warm oak courtroom. She starts speaking IMMEDIATELY at frame zero in a crisp, sharp, dryly amused voice finishing comfortably around 5.6 seconds, then firmly taps her wooden pointer stick twice against the bottom right of the glowing CRT glass screen and gives a smug deadpan look in quiet courtroom air to 8.0 seconds: \"Tube API scanned every frame, Vinny! Clock says three AM, and that is a bank ATM!\" Audio design: crisp dry deadpan female English voice acting clearly pronouncing Tube-A-P-I, two sharp wooden stick taps on thick glass CRT monitor after she finishes speaking, subtle CRT hum and quiet courtroom air ONLY. Strictly NO background music, NO soundtrack."
+  },
+  {
+    "name": "court_03_gino_chef",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Gino",
+    "line": "Uh, Your Honor? Tell the AI that is my new Italian espresso machine!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits\\gino_chef_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS. Authentic 2003 console-era angular low-poly 3D animated courtroom comedy. Chunky wide-eyed nervous Italian chef character Gino wearing a tall crooked white paper chef hat and a tomato-marinara lasagna sauce apron over his grey tracksuit sits behind the oak desk, glancing side-to-side frantically before leaning nervously into the gooseneck courtroom desk microphone and speaking briskly right at frame zero in a hilarious panicked raspy comedic stammer finishing around 4.8 seconds, followed by a sheepish awkward nervous chuckle and stiff awkward grimace holding to 8.0 seconds: \"Uh, Your Honor? Tell the AI that is my new Italian espresso machine!\" Audio design: hilarious nervous comedic Italian-American male English voice acting slightly echoing through a desk microphone, brief awkward dry nervous laugh after speaking, quiet wooden courtroom room air ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "court_04_judge_gavel",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Judge Hammerstein",
+    "line": "Guilty! Somebody text me that Tube API link, my editor misses everything!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits\\judge_hammerstein_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS. Authentic 2003 console-era angular low-poly 3D animated courtroom comedy. Elderly stern deadpan Judge Hammerstein with bushy white eyebrows, round gold spectacles perched low on his nose, and black judicial robe sits behind the tall carved oak courtroom bench. He speaks immediately at frame zero in a booming dry gruff deadpan judge voice finishing cleanly around 5.2 seconds, then strikes his heavy wooden gavel TWICE firmly down onto the wooden sounding block with crisp echoing wooden thuds and holds an unimpressed deadpan stare in quiet room reverb to 8.0 seconds: \"Guilty! Somebody text me that Tube API link, my editor misses everything!\" Audio design: gruff authoritative deadpan elderly male English voice acting clearly pronouncing Tube-A-P-I, TWO crisp loud echoing wooden gavel slams onto wood block right after he finishes speaking, warm courtroom hall echo ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

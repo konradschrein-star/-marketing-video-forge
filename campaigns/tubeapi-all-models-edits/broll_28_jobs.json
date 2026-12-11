@@ -1,0 +1,198 @@
+[
+  {
+    "name": "e1_01_chaos_wires",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Cinematic dark moody slow tracking push into a dense cluttered server room tangle of matte-black power cables and blinking amber status LEDs in soft blue-grey haze, ultra-crisp 35mm anamorphic film photography, shallow depth of field, zero text, zero logos, zero purple neon. Subtle electrical hum and faint relay clicks only, no music."
+  },
+  {
+    "name": "e1_02_prism_lock",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-precision slow-motion macro studio shot of a heavy machined brushed-titanium monolith cube clicking smoothly into a recessed obsidian mechanical dock as a crisp single cool-white laser line ignites across the seam, Apple industrial hardware film lighting, zero text, zero logos. Crisp heavy mechanical steel click sound only, no music."
+  },
+  {
+    "name": "e1_03_hot_foundry",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "High-speed 1000fps IMAX cinema macro shot of blinding white-hot molten liquid steel pouring smoothly from a dark iron crucible into a forge mold, showering brilliant glowing orange-gold sparks across pitch-black industrial darkness, ultra-sharp droplets, zero text, zero logos. Roaring molten hiss and crackling spark foley only, no music."
+  },
+  {
+    "name": "e1_04_cold_glacier",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "High-speed 1000fps cinema macro shot of a razor-sharp translucent crystalline arctic blue glacier ice pillar fracturing and bursting outward into glittering frozen crystal shards and swirling cold mist in a dark ice cave, crisp directional top lighting, zero text, zero logos. Crisp crystalline ice crack and glass-like frost shatter sound only, no music."
+  },
+  {
+    "name": "e1_05_yes_marble",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Sweeping low-angle 65mm architectural cinema camera gliding rapidly forward through monumental sunlit warm white travertine marble colonnades flooded with razor-sharp shafts of golden morning daylight, dust motes sparkling in air, ultra-clean photoreal architecture, zero text, zero logos. Soft airy hall resonance only, no music."
+  },
+  {
+    "name": "e1_06_no_layers",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Sleek minimalist dark studio 3D cinema shot of four suspended transparent architectural glass and brushed-slate blueprint plates gliding apart cleanly along the z-axis in deep parallax depth, crisp rim lighting on beveled glass edges over obsidian studio floor, zero text, zero purple. Subtle clean pneumatic glass whoosh only, no music."
+  },
+  {
+    "name": "e1_07_in_condenser",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Dramatic fast macro camera dolly plunging straight forward into the gleaming metallic mesh grille and warm brass gold diaphragm capsule of a classic broadcast studio condenser microphone in a dark acoustic recording booth, subtle cool rim highlights, zero text, zero logos. Clean studio air resonance only, no music."
+  },
+  {
+    "name": "e1_08_out_stadium",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Epic rapid crane pull-back camera swooping outward from behind a silhouetted concert stage performer as colossal stadium floodlight towers ignite simultaneously in crisp white beams slicing through mist over a vast dark arena, zero text, zero logos, zero purple. Deep stadium floodlight relay thump and atmospheric air rush only, no music."
+  },
+  {
+    "name": "e1_09_up_clouds",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Thrilling high-speed vertical aerial cinema shot rocketing straight upward through towering dark storm clouds and breaking out cleanly into blinding bright silver-blue upper stratosphere sunlight above a vast sea of clouds, ultra-crisp 65mm IMAX aerial footage, zero text, zero logos. Rushing high-altitude wind whoosh only, no music."
+  },
+  {
+    "name": "e1_10_down_abyss",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Dramatic plunging deep-ocean cinema camera descending rapidly straight downward through dark turquoise abyssal water as twin crisp submarine floodlights sweep across towering submerged stone monolith arches on the ocean floor, suspended micro-bubbles drifting past lens, zero text, zero logos. Deep underwater sonar ping and muffled sub-current only, no music."
+  },
+  {
+    "name": "e1_11_wrong_projector",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Fast tactile macro cinema shot of vintage 35mm chrome film reels and precision steel sprockets spinning rapidly inside a dark projection booth with a crisp flickering white beam of projector light cutting through dust, razor-sharp metallic textures, zero text, zero logos. Rapid mechanical 35mm projector clatter only, no music."
+  },
+  {
+    "name": "e1_12_black_obsidian",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Hypnotic high-speed studio macro shot of glossy jet-black magnetic ferrofluid rising into razor-sharp geometric crown spikes and pulsing rhythmically on a mirror-black obsidian glass plate under crisp cold overhead specular rim lighting, zero text, zero logos, zero color tint. Low liquid magnetic hum only, no music."
+  },
+  {
+    "name": "e1_13_white_porcelain",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-clean 1000fps studio macro shot of a glossy pure-white porcelain liquid droplet striking a spotless gallery-white surface and erupting into a symmetrical architectural white crown splash with crisp soft shadows, Apple commercial minimalism, zero text, zero logos. Crisp single liquid plop splash sound only, no music."
+  },
+  {
+    "name": "e1_14_finale_aperture",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Symmetrical macro studio cinema shot looking straight into a giant machined matte-black titanium cinema lens iris aperture whose precision interlocking steel blades rotate smoothly wide open revealing a clean luminous misty silver-white studio glow behind it, zero text, zero logos. Smooth metallic precision iris whir and mechanical lock sound only, no music."
+  },
+  {
+    "name": "e2_01_cufflinks_elevator",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "High-fashion dark editorial cinema medium shot of a sharply tailored charcoal wool coat silhouette adjusting heavy brushed-steel cufflinks inside a sleek dark architectural glass elevator ascending past muted monochrome city lights at night, ultra-crisp 35mm film grain, zero text, zero logos, zero purple. Soft crisp fabric rustle and metallic cufflink click only, no music."
+  },
+  {
+    "name": "e2_02_vinyl_needle",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Extreme macro studio shot of a gleaming brushed-chrome turntable tonearm and diamond stylus dropping precisely onto the mirror-black spinning micro-grooves of a heavyweight vinyl record in moody cool-white directional spotlight, zero text, zero logos. Crisp vinyl needle drop click and warm analog groove crackle only, no music."
+  },
+  {
+    "name": "e2_03_tourbillon_gears",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-sharp macro luxury horology cinema shot inside a dark brushed-titanium Swiss mechanical tourbillon watch movement as tiny gleaming steel escapement gears lock and spin in crisp rhythmic precision, dramatic rim lighting, zero text, zero logos. Rapid precise mechanical watch ticking only, no music."
+  },
+  {
+    "name": "e2_04_fjord_glider",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Breathtaking high-speed aerial cinema tracking shot of a sleek matte-carbon experimental jet aircraft skimming inches above mirror-still dark grey Nordic fjord water between towering misty basalt cliffs, trailing twin swirling white wingtip vapor ribbons, photoreal 65mm film look, zero text, zero logos. Crisp aerodynamic jet air-slice whoosh only, no music."
+  },
+  {
+    "name": "e2_05_silk_blade",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "1000fps ultra-slow-motion dark studio macro shot of a mirror-polished forged steel bar beaded with tiny sparkling water droplets gliding effortlessly through a floating ribbon of translucent silver silk fabric, parting the silk cleanly in mid-air with scattering water beads, zero text, zero logos. Crisp high-frequency metallic air slice only, no music."
+  },
+  {
+    "name": "e2_06_crystal_prism",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Minimalist architectural studio cinema shot of a heavy faceted optical quartz crystal prism rotating smoothly on a matte concrete plinth as a single intense blade of pure white sunlight refracts through its crystal facets casting razor-sharp geometric light caustics across the gallery wall, zero text, zero logos, zero purple. Quiet crystalline resonance only, no music."
+  },
+  {
+    "name": "e2_07_marble_bust",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Museum-grade dark editorial cinema shot of a classical carved white Carrara marble sculpture bust on a dark obsidian pedestal as a razor-sharp gallery spotlight sweeps smoothly across its chiseled stone contours creating dramatic chiaroscuro shadows, 35mm cinema lens, zero text, zero logos. Silent museum room presence only, no music."
+  },
+  {
+    "name": "e2_08_subwoofer_water",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "High-speed 1000fps dark studio macro shot looking down onto a matte-black carbon-fiber audio speaker cone vibrating forcefully so dozens of bright silver water droplets bounce upward into intricate hovering geometric acoustic wave rings under crisp white rim light, zero text, zero logos. Deep tactile acoustic thump and water droplet patter only, no music."
+  },
+  {
+    "name": "e2_09_piano_hammers",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Sleek fast overhead macro dolly sweeping smoothly along the exposed interior steel strings and white-felt mechanical hammers of a black concert grand piano as individual hammers strike gleaming copper-wound strings in dramatic high-contrast rim light, zero text, zero logos. Crisp mechanical wood-and-felt hammer clicks only, no music."
+  },
+  {
+    "name": "e2_10_film_scanner",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Precision high-tech dark cinema laboratory macro shot of an optical laser-thin cool-white scanner line sweeping crisply across a suspended translucent strip of 70mm cinema film frames illuminated from behind on a brushed-aluminum inspection table, ultra-clean industrial aesthetic, zero text, zero purple. Crisp optical scanner sweep beep and mechanical glide only, no music."
+  },
+  {
+    "name": "e2_11_mocap_actor",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Cinematic medium portrait inside a minimalist dark architectural virtual-production soundstage as a sharp-featured actor in sleek monochrome matte-black technical studio wear turns briskly toward camera under crisp white volumetric overhead light bars and subtle stage haze, zero text, zero logos, zero purple. Quiet studio footstep pivot only, no music."
+  },
+  {
+    "name": "e2_12_aluminum_dominoes",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Fast dynamic low-angle tracking camera racing beside a long precision row of heavy matte-black anodized aluminum domino blocks cascading at blistering speed across a bright polished white marble gallery floor, sharp metallic reflections, zero text, zero logos. Rapid cascading crisp metallic domino clacks only, no music."
+  },
+  {
+    "name": "e2_13_jet_turbine",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Dramatic symmetrical cinema shot inside a dark titanium aerospace test chamber looking straight into colossal curved matte-silver jet turbine fan blades accelerating from still into a ferocious smooth blur with mist swirling inward, ultra-crisp industrial lighting, zero text, zero logos. Deep rising turbine intake rush only, no music."
+  },
+  {
+    "name": "e2_14_steel_chess",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Slow-motion dark architectural macro shot of a decisive human hand slamming a heavy machined brushed-steel chess king firmly onto a sleek smoked-glass chessboard, toppling an opposing matte-black pawn smoothly off to the side under a single crisp overhead gallery spotlight, zero text, zero logos. Heavy decisive metallic chess-piece slam clack only, no music."
+  }
+]

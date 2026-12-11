@@ -1,0 +1,26 @@
+[
+  {
+    "name": "court_03_gino_v2",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Gino",
+    "line": "Uh, Your Honor? Tell the AI that is my new Italian espresso machine!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits\\gino_chef_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS. Authentic 2003 console-era angular low-poly 3D animated courtroom comedy. Chunky wide-eyed nervous Italian chef character Gino wearing a tall crooked white paper chef hat and tomato-marinara lasagna sauce apron sits behind the oak desk, leaning quickly toward the gooseneck desk microphone and blurting out his ENTIRE line cleanly ONCE in one single crisp panicked breath with ZERO stuttering, ZERO word repeats, and NO fake laugh, finishing cleanly around 4.2 seconds, then freezing in an awkward silent guilty side-eye blink holding still in quiet courtroom air to 8.0 seconds: \"Uh, Your Honor? Tell the AI that is my new Italian espresso machine!\" Audio design: hilarious earnest panicked Italian-American male English voice acting slightly echoing through a desk microphone, ZERO laughter, quiet wooden courtroom room air ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "court_04_judge_v2",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Judge Hammerstein",
+    "line": "Guilty! Somebody text me that Tube API link, my editor misses everything!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits\\judge_hammerstein_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS. Authentic 2003 console-era angular low-poly 3D animated courtroom comedy. Elderly stern deadpan Judge Hammerstein in round gold spectacles and black judicial robe sits behind the oak bench. Right at frame zero he shouts \"Guilty!\" while slamming his heavy wooden gavel firmly down onto the wood block ONCE, then leans forward resting his gavel hand briefly as he speaks gruffly toward the bailiff: \"Somebody text me that Tube API link, my editor misses everything!\", finishing cleanly around 5.0 seconds, then immediately raises and slams his heavy wooden gavel firmly down onto the wood block a SECOND crisp echoing time at 5.3 seconds, glaring deadpan in quiet hall reverb to 8.0 seconds. Audio design: booming dry authoritative elderly male English voice acting clearly pronouncing Tube-A-P-I, ONE crisp wooden gavel slam on Guilty and a SECOND loud echoing wooden gavel slam right after everything, warm courtroom hall echo ONLY. Strictly NO background music, NO soundtrack."
+  }
+]
