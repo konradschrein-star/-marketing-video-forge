@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Seedance Price Cutaway</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden; background: #08090A;
+      font-family: "Inter", sans-serif; font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+    }
+    #stage {
+      width: 1920px; height: 1080px; background: #08090A; color: #FAFAFA;
+      padding: 86px 128px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .kick { font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 800; letter-spacing: 0.09em; color: #A3B6CB; }
+    .pill {
+      font-family: "Geist Mono", monospace; font-size: 18px; font-weight: 800;
+      padding: 12px 24px; border-radius: 10px; background: #1A2634; border: 1.5px solid #4F6782; color: #FFFFFF;
+    }
+    .title { font-size: 74px; font-weight: 900; letter-spacing: -0.04em; color: #FFFFFF; margin-top: 8px; }
+    .rows { display: flex; flex-direction: column; gap: 28px; }
+    .row {
+      background: #10141A; border: 1.5px solid #222B37; border-radius: 18px;
+      padding: 32px 42px; display: grid; grid-template-columns: 380px 1fr 240px; align-items: center; gap: 30px;
+    }
+    .row.ours { background: #16212E; border-color: #7A94B0; }
+    .rn { font-size: 36px; font-weight: 800; color: #9CA3AF; }
+    .row.ours .rn { color: #FFFFFF; font-size: 40px; }
+    .tr { height: 52px; background: #19202A; border-radius: 10px; overflow: hidden; }
+    .fl { height: 100%; width: 0%; border-radius: 10px; background: #4B5563; }
+    .row.ours .fl { background: #FFFFFF; }
+    .rv { text-align: right; font-size: 52px; font-weight: 900; color: #9CA3AF; }
+    .row.ours .rv { color: #FFFFFF; font-size: 62px; }
+    .foot { display: flex; justify-content: space-between; font-family: "Geist Mono", monospace; font-size: 18px; font-weight: 700; color: #7A94B0; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div>
+      <div class="top">
+        <span class="kick">SEEDANCE 2.0  ·  720P PER SECOND</span>
+        <span class="pill">25% OFF OFFICIAL RATES</span>
+      </div>
+      <div class="title">Same model. Less than half the bill</div>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div class="rn">fal.ai</div>
+        <div class="tr"><div class="fl" id="f1"></div></div>
+        <div class="rv">$0.30/s</div>
+      </div>
+      <div class="row">
+        <div class="rn">Higgsfield Plus</div>
+        <div class="tr"><div class="fl" id="f2"></div></div>
+        <div class="rv">~$0.30/s</div>
+      </div>
+      <div class="row ours">
+        <div class="rn">TubeAPI Enterprise</div>
+        <div class="tr"><div class="fl" id="f3"></div></div>
+        <div class="rv">$0.11/s</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>1080P: $0.28/S  VS  $0.59 - $0.68/S</span>
+      <span>HIGH STABILITY  ·  TUBEAPI.IO</span>
+    </div>
+  </div>
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+    const f1 = document.getElementById("f1");
+    const f2 = document.getElementById("f2");
+    const f3 = document.getElementById("f3");
+    document.fonts.ready.then(() => { window.__setTime(0); window.__READY = true; });
+    window.__setTime = (t) => {
+      f1.style.width = `${(easeOut(t / 0.55) * 100).toFixed(2)}%`;
+      f2.style.width = `${(easeOut((t - 0.15) / 0.55) * 97).toFixed(2)}%`;
+      f3.style.width = `${(easeOut((t - 0.45) / 0.65) * 37).toFixed(2)}%`;
+    };
+  </script>
+</body>
+</html>

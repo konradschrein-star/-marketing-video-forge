@@ -1,0 +1,50 @@
+[
+  {
+    "name": "pawn_01_marco_broke",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marco",
+    "line": "Mama Rita, what will you trade for my car keys? Seedance on fal and Higgsfield is thirty cents a second, it burned my whole budget!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-seedance-launch\\portraits\\marco_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic 2003 console-era angular faceted low-poly 3D mesh inside a cozy rainy evening vintage secondhand shop lined with old boxy TVs, cassette radios, and acoustic guitars. Expressive 28-year-old indie filmmaker Marco in his maroon puffer jacket holds up a set of car keys across the wooden shop counter beside his shiny silver film award trophy with wide comical exasperated eyes, shrugging dramatically and setting the keys on the wooden counter. He speaks immediately at frame zero in one brisk lighthearted comedic burst with ZERO pauses (finishing comfortably before the end): \"Mama Rita, what will you trade for my car keys? Seedance on fal and Higgsfield is thirty cents a second, it burned my whole budget!\" Audio design: expressive lighthearted comedic English male voice acting, light metallic key jingle resting on wood counter, gentle rain outside ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "pawn_02_rita_roasts",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Mama Rita",
+    "line": "Keep your junkbox, kid. Nobody pays retail. TubeAPI has Seedance Enterprise at eleven cents a second, twenty-five percent off official, rock solid.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-seedance-launch\\portraits\\mama_rita_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s PlayStation 2 / GTA San Andreas stylized 3D CGI video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI GAMEPLAY CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic 2003 PS2 angular faceted low-poly 3D mesh behind widely spaced steel counter bars inside the same gritty rainy midnight pawn shop beside the vintage cash register. Shrewd 72-year-old pawn shop grandmother Mama Rita with towering silver beehive hair pinned with a wooden pencil, amber square eyeglasses, brass jeweler's magnifying loupe tilted over one eyebrow, leopard-trim cardigan, and chunky gold chains waves a dismissive weathered hand back across the counter with a sharp raspy amused smirk, shaking her head at the foolish kid. She speaks immediately at frame zero in a snappy, dry, gravelly New York grandmother voice with ZERO long pauses: \"Keep your junkbox, kid. Nobody pays retail. TubeAPI has Seedance Enterprise at eleven cents a second, twenty-five percent off official, rock solid.\" Audio design: expressive raspy sarcastic elderly female English voice acting, crisp slide of metal keys pushed back across wood counter, faint rain outside ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "pawn_03_marco_shocked",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Marco",
+    "line": "Wait, the exact same Seedance 2.0 and 2.5? High stability? I almost sold my car!",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-seedance-launch\\portraits\\marco_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s retro 3D low-poly video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic 2003 console-era angular faceted low-poly 3D mesh inside the same gritty rainy midnight pawn shop across the scratched wood counter beside his low-poly silver trophy. Frazzled Marco lets out a quick stunned gasp, snatches his car keys straight back off the counter hugging his silver trophy to his chest in wild bug-eyed comic disbelief, slapping his forehead with his free hand. He blurts out immediately at frame zero in one brisk shocked burst with ZERO long pauses (finishing comfortably before the end with a stunned laugh): \"Wait, the exact same Seedance 2.0 and 2.5? High stability? I almost sold my car!\" Audio design: expressive stunned comedic male English voice acting, quick gasp, quick clink of grabbing keys, faint rain outside ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  },
+  {
+    "name": "pawn_04_boots_teaser",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "model": "omni-1.2-flash",
+    "speaker": "Boots",
+    "line": "Shhh, hang on kid. TubeAPI is dropping an even cheaper separate Seedance endpoint soon. Apply now so you are already inside when this door opens.",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-seedance-launch\\portraits\\boots_ps2.jpg"
+    ],
+    "prompt": "Continuous unbroken early-2000s PlayStation 2 / GTA San Andreas stylized 3D CGI video game cutscene, no scene cuts. RAW UNCAPTIONED 3D CGI GAMEPLAY CUTSCENE FOOTAGE, ABSOLUTELY NO SUBTITLES, NO CAPTIONS, NO HUD, NO TEXT OVERLAYS ANYWHERE ON SCREEN. Authentic 2003 PS2 angular faceted low-poly 3D mesh in the shadowy corner of the same gritty rainy midnight pawn shop. Mysterious deadpan 42-year-old courier Boots in his glossy rain-drenched mustard-yellow rubber slicker, bold mutton-chop sideburns, mustache, and dark aviator sunglasses holds back the rattling wooden beaded curtain, leans in coolly pushing slightly on the heavy matte-black locked steel back-room door emitting eerie cool slate-blue light from the crack, and flashes a slow knowing half-smirk, tapping the cold metal door twice at the end. He speaks immediately at frame zero in a low, silky, gravelly deadpan noir voice with ZERO pauses: \"Shhh, hang on kid. TubeAPI is dropping an even cheaper separate Seedance endpoint soon. Apply now so you are already inside when this door opens.\" Audio design: expressive low gravelly mysterious male English voice acting, gentle wooden bead curtain rattle, two hollow metallic knocks on heavy steel door, faint distant rain ONLY. Strictly NO background music, NO musical score, NO soundtrack."
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "sd_broll_01_drift",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic anamorphic IMAX 65mm raw film footage, ZERO text, ZERO subtitles, ZERO logos, ZERO watermarks. Continuous low helicopter tracking shot chasing a sleek matte obsidian sports coupe drifting smoothly across a rain-drenched mountain switchback road at twilight dusk, dramatic sheets of silver water spray glowing cleanly in cool slate-blue sky reflections and soft white headlight beams, crisp realistic wet asphalt reflections, 24fps natural cinema motion blur, high-contrast neutral slate & obsidian color grade, no neon purple or pink. Audio: subtle distant rain and muffled low engine hum only, NO background music."
+  },
+  {
+    "name": "sd_broll_02_wave",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic anamorphic IMAX 65mm raw film footage, ZERO text, ZERO subtitles, ZERO logos, ZERO watermarks. Slow-motion sweeping drone camera pushing dramatically toward a lone silhouetted cinematographer in a matte charcoal waterproof coat standing on volcanic black sand in Iceland as a towering ocean wave curls and breaks smoothly into crisp silver mist spray under moody slate-blue storm clouds, photorealistic water physics, crisp dynamic range, Christopher Nolan architectural color palette, no purple or neon. Audio: faint natural ocean surf only, NO background music."
+  },
+  {
+    "name": "sd_broll_03_lens",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic macro studio commercial film shot, ZERO text, ZERO subtitles, ZERO logos, ZERO watermarks. Ultra-slow precision dolly push straight into the front curved glass element of a matte black anamorphic cinema camera lens as precision brushed-titanium aperture blades glide open smoothly, catching razor-sharp cool slate-blue and crisp white architectural studio rim reflections, fine dust specks floating calmly in volumetric light, tack-sharp optical realism, deep obsidian #08090A void background, no purple or magenta flares. Audio: silence and soft mechanical iris glide only, NO background music."
+  },
+  {
+    "name": "sd_broll_04_saltflat",
+    "aspect_ratio": "16:9",
+    "duration": 6,
+    "model": "omni-1.2-flash",
+    "prompt": "Ultra-cinematic anamorphic IMAX 65mm raw film footage, ZERO text, ZERO subtitles, ZERO logos, ZERO watermarks. Low fast Russian-arm tracking shot running parallel to a solitary gleaming jet-black stallion galloping at full speed in ultra-crisp slow motion across a vast mirror-flat flooded white Bolivian salt flat at pale dawn, endless symmetrical horizon reflection of soft slate-blue clouds, crystalline water droplets erupting off every hoofbeat in razor focus, zero rider, photorealistic muscle & water physics, calm architectural grading, no purple or neon. Audio: crisp rhythmic shallow-water splashes only, NO background music."
+  }
+]

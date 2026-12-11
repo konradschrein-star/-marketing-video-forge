@@ -53,6 +53,19 @@
       },
       "default_use": "Sleek Apple-keynote / Linear-grade modern electronic underscore for 3D product showcases and tech launches (zero clunky piano, wide open midrange for narration).",
       "mix_recipe": "Level base to -22.0 dBFS; run through duck_and_carve_music_under_voice(music_under_vo_db=-20.0, eq_carve_db=-6.5) for >= 18 dB voice SNR."
+    },
+    {
+      "id": "seedance_sleek_minimal_108bpm",
+      "file_wav": "assets/music/seedance_sleek_minimal_108bpm.wav",
+      "source_name": "TubeAPI Music /v1/music/generate (tech-product-launch 108 BPM minimal)",
+      "duration_s": 30.72,
+      "bpm": 108.0,
+      "structure": {
+        "warm_bass_pluck_intro_s": [0.0, 10.0],
+        "sleek_minimal_pulse_groove_s": [10.0, 30.72]
+      },
+      "default_use": "Stripe/Linear-grade minimal electronic launch underscore for pricing comparisons and B2B product showcases (zero solo piano, zero harsh leads, huge open midrange).",
+      "mix_recipe": "Seamlessly loop 10.0..29.9s with 1.6s raised-cosine crossfade for films > 30s; run through duck_and_carve_music_under_voice(music_under_vo_db=-20.0, eq_carve_db=-6.5) for >= 18 dB SNR."
     }
   ]
 }

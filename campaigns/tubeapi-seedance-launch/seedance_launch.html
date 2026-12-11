@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI — Seedance 2.0 & 2.5 Enterprise</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --white: #FCFCFC;
+      --surface: #FFFFFF;
+      --subtle: #F4F5F7;
+      --ink: #0A0A0B;
+      --muted: #5F6672;
+      --line: #E2E5EC;
+      --grey-bar: #D1D5DB;
+      --slate-deep: #22303F;
+      --slate-mid: #4F6782;
+      --slate-soft: #7A94B0;
+      --slate-pale: #C3D0DE;
+      --slate-tint: #EEF2F6;
+      --obs: #08090A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden; background: var(--obs);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .scene { position: absolute; inset: 0; width: 1920px; height: 1080px; opacity: 0; pointer-events: none; }
+
+    /* Brand Header */
+    .topbar {
+      position: absolute; top: 44px; left: 88px; right: 88px; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .bmark {
+      width: 38px; height: 38px; border-radius: 9px; background: var(--slate-deep);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bmark.light { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); }
+    .bname { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; }
+    .tag {
+      font-family: "Geist Mono", monospace; font-size: 13.5px; font-weight: 700;
+      letter-spacing: 0.06em; padding: 8px 16px; border-radius: 8px;
+      background: var(--slate-tint); border: 1.5px solid var(--slate-pale); color: var(--slate-deep);
+    }
+    .tag.dark {
+      background: rgba(16,20,26,0.72); border-color: rgba(163,182,203,0.34); color: #E5ECF3;
+    }
+
+    /* ACT 1: FULL-BLEED CINEMA HERO */
+    #sc-hero { background: var(--obs); color: #FAFAFA; }
+    .hero-img {
+      position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover;
+      will-change: transform; transform-origin: center center;
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8,9,10,0.42) 0%, rgba(8,9,10,0.14) 40%, rgba(8,9,10,0.82) 100%);
+    }
+    .hero-copy {
+      position: absolute; left: 88px; right: 88px; bottom: 92px; z-index: 4;
+    }
+    .hero-kick {
+      font-family: "Geist Mono", monospace; font-size: 18px; font-weight: 700;
+      letter-spacing: 0.09em; color: var(--slate-pale); margin-bottom: 18px;
+    }
+    .hero-title {
+      font-size: 112px; font-weight: 900; letter-spacing: -0.045em; line-height: 0.98; color: #FFFFFF;
+    }
+    .hero-sub {
+      margin-top: 20px; font-size: 32px; font-weight: 500; color: #D8E0EA;
+    }
+
+    /* ACT 2: GALLERY WHITE 720P PRICE COMPARISON */
+    #sc-price {
+      background: var(--white); color: var(--ink);
+      padding: 126px 88px 56px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .p-head { display: flex; justify-content: space-between; align-items: flex-end; }
+    .p-kick {
+      font-family: "Geist Mono", monospace; font-size: 15px; font-weight: 800;
+      letter-spacing: 0.08em; color: var(--slate-mid); margin-bottom: 10px;
+    }
+    .p-h2 { font-size: 62px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.04; color: var(--ink); }
+    .p-badge {
+      font-family: "Geist Mono", monospace; font-size: 18px; font-weight: 800;
+      padding: 14px 26px; border-radius: 10px; background: var(--slate-deep); color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+
+    .chart-card {
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px;
+      padding: 40px 46px; display: flex; flex-direction: column; gap: 30px;
+      box-shadow: 0 20px 52px rgba(10,10,11,0.04);
+    }
+    .bar-row { display: grid; grid-template-columns: 390px 1fr 220px; align-items: center; gap: 28px; }
+    .br-name { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; color: #4B525E; }
+    .br-name.ours { color: var(--ink); font-size: 33px; }
+    .br-meta { font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 600; color: #7C8491; margin-top: 4px; }
+    .br-meta.ours { color: var(--slate-mid); font-weight: 700; }
+    .track { height: 64px; background: var(--subtle); border-radius: 12px; overflow: hidden; position: relative; }
+    .fill { height: 100%; width: 0%; border-radius: 12px; background: var(--grey-bar); }
+    .fill.ours { background: var(--slate-deep); }
+    .br-val {
+      text-align: right; font-size: 46px; font-weight: 900; letter-spacing: -0.03em; color: #525965;
+    }
+    .br-val span { font-size: 20px; font-weight: 600; color: #8A919E; }
+    .br-val.ours { color: var(--slate-deep); font-size: 54px; }
+
+    .bill-strip {
+      display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 20px; opacity: 0;
+    }
+    .bill-box {
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px;
+      padding: 24px 32px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .bill-box.ours {
+      background: var(--slate-deep); border-color: var(--slate-deep); color: #FFFFFF;
+    }
+    .bb-l { font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); }
+    .bill-box.ours .bb-l { color: var(--slate-pale); }
+    .bb-sub { font-size: 19px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+    .bill-box.ours .bb-sub { color: #FFFFFF; }
+    .bb-num { font-size: 48px; font-weight: 900; letter-spacing: -0.035em; color: #4B525E; }
+    .bill-box.ours .bb-num { color: #FFFFFF; }
+
+    .footnote {
+      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 600; color: #878E9A;
+      display: flex; justify-content: space-between;
+    }
+
+    /* ACT 3: 1080P + PLAIN-ENGLISH VALUE SPLIT */
+    #sc-hd {
+      background: var(--white); color: var(--ink);
+      padding: 126px 88px 56px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hd-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 32px; height: 830px; }
+    .hd-left {
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px;
+      padding: 40px 42px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hd-bar-group { display: flex; flex-direction: column; gap: 28px; margin: 18px 0; }
+    .hb-row { display: flex; flex-direction: column; gap: 10px; }
+    .hb-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .hb-lbl { font-size: 24px; font-weight: 800; color: #4B525E; }
+    .hb-lbl.ours { color: var(--ink); font-size: 27px; }
+    .hb-num { font-size: 38px; font-weight: 900; letter-spacing: -0.03em; color: #525965; }
+    .hb-num.ours { color: var(--slate-deep); font-size: 44px; }
+    .hb-track { height: 48px; background: var(--subtle); border-radius: 10px; overflow: hidden; }
+    .hb-fill { height: 100%; width: 0%; border-radius: 10px; background: var(--grey-bar); }
+    .hb-fill.ours { background: var(--slate-deep); }
+    .s25-strip {
+      padding: 20px 24px; border-radius: 12px; background: var(--slate-tint); border: 1.5px solid var(--slate-pale);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Geist Mono", monospace; font-size: 15.5px; font-weight: 700; color: var(--slate-deep);
+    }
+
+    .hd-right { display: flex; flex-direction: column; gap: 22px; }
+    .preview-frame {
+      height: 416px; border-radius: 20px; overflow: hidden; position: relative;
+      border: 1.5px solid var(--line); background: var(--obs);
+    }
+    .preview-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .pf-chip {
+      position: absolute; top: 20px; left: 20px;
+      font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+      padding: 8px 14px; border-radius: 8px; background: rgba(8,9,10,0.72); color: #FAFAFA;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .pillars { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .pillar {
+      flex: 1; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 0 28px; display: flex; align-items: center; gap: 22px;
+    }
+    .pil-n {
+      font-family: "Geist Mono", monospace; font-size: 16px; font-weight: 800;
+      color: var(--slate-mid); width: 34px;
+    }
+    .pil-t { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .pil-d { font-size: 16.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+
+    /* ACT 4: OBSIDIAN TEASER — EVEN LOWER PRICING NEXT */
+    #sc-teaser { background: var(--obs); color: #FAFAFA; }
+    .lens-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0.42; }
+    .teaser-scrim {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(8,9,10,0.28) 0%, rgba(8,9,10,0.90) 76%);
+    }
+    .teaser-center {
+      position: absolute; inset: 0; z-index: 4;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 0 180px;
+    }
+    .t-kick {
+      font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--slate-soft); margin-bottom: 24px;
+    }
+    .t-title { font-size: 118px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; color: #FFFFFF; }
+    .t-sub { margin-top: 28px; font-size: 32px; font-weight: 500; color: #CBD4DF; line-height: 1.42; max-width: 1040px; }
+    .t-pill {
+      margin-top: 44px; font-family: "Geist Mono", monospace; font-size: 17px; font-weight: 700;
+      letter-spacing: 0.08em; padding: 14px 28px; border-radius: 10px;
+      background: rgba(122,148,176,0.14); border: 1.5px solid rgba(163,182,203,0.42); color: #E6EDF5;
+    }
+
+    /* ACT 5: STARK OBSIDIAN END CARD */
+    #sc-end {
+      background: var(--obs); color: #FAFAFA;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .ec-rule { position: absolute; left: 160px; right: 160px; height: 2px; background: #1E232B; }
+    .ec-rule.top { top: 124px; }
+    .ec-rule.bot { bottom: 124px; }
+    .ec-kick { font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.10em; color: var(--slate-soft); margin-bottom: 22px; }
+    .ec-hero { font-size: 138px; font-weight: 900; letter-spacing: -0.045em; color: #FFFFFF; line-height: 1.0; }
+    .ec-sub { margin-top: 22px; font-size: 32px; font-weight: 500; color: #CFD6DF; }
+    .ec-cta {
+      margin-top: 52px; padding: 24px 82px; border-radius: 14px; background: #FFFFFF; color: var(--obs);
+      font-size: 42px; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .ec-foot { margin-top: 32px; font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 600; color: #9CA3AF; letter-spacing: 0.04em; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- ACT 1: FULL-BLEED CINEMA HERO -->
+    <div id="sc-hero" class="scene">
+      <img id="hero-img" class="hero-img" src="/work/frames/horse/0001.jpg" />
+      <div class="hero-scrim"></div>
+      <div class="topbar">
+        <div class="brand">
+          <div class="bmark light">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="bname" style="color:#FFFFFF;">TubeAPI</span>
+        </div>
+        <span class="tag dark">NOW LIVE  ·  ENTERPRISE ACCESS</span>
+      </div>
+      <div class="hero-copy" id="hero-copy">
+        <div class="hero-kick">HIGH-STABILITY VIDEO GENERATION  ·  25% OFF OFFICIAL RATES</div>
+        <div class="hero-title">Seedance 2.0 &amp; 2.5</div>
+        <div class="hero-sub">The exact same model, priced for real production volume</div>
+      </div>
+    </div>
+
+    <!-- ACT 2: GALLERY WHITE 720P PRICE COMPARISON -->
+    <div id="sc-price" class="scene">
+      <div class="topbar">
+        <div class="brand">
+          <div class="bmark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="bname">TubeAPI</span>
+        </div>
+        <span class="tag">SEEDANCE 2.0  ·  720P COMPARISON</span>
+      </div>
+
+      <div class="p-head">
+        <div>
+          <div class="p-kick">COST PER SECOND OF VIDEO</div>
+          <div class="p-h2">Stop paying retail markup</div>
+        </div>
+        <div class="p-badge">25% OFF OFFICIAL RATES</div>
+      </div>
+
+      <div class="chart-card">
+        <div class="bar-row">
+          <div>
+            <div class="br-name">fal.ai</div>
+            <div class="br-meta">Standard retail API</div>
+          </div>
+          <div class="track"><div class="fill" id="b720-fal"></div></div>
+          <div class="br-val">$0.30<span> /s</span></div>
+        </div>
+        <div class="bar-row">
+          <div>
+            <div class="br-name">Higgsfield</div>
+            <div class="br-meta">Plus plan effective credit rate</div>
+          </div>
+          <div class="track"><div class="fill" id="b720-hig"></div></div>
+          <div class="br-val">~$0.30<span> /s</span></div>
+        </div>
+        <div class="bar-row">
+          <div>
+            <div class="br-name ours">TubeAPI Enterprise</div>
+            <div class="br-meta ours">High stability  ·  25% off official</div>
+          </div>
+          <div class="track"><div class="fill ours" id="b720-ours"></div></div>
+          <div class="br-val ours">$0.11<span> /s</span></div>
+        </div>
+      </div>
+
+      <div class="bill-strip" id="bill-strip">
+        <div class="bill-box">
+          <div><div class="bb-l">100 CLIPS (10 SEC · 720P)</div><div class="bb-sub">fal.ai</div></div>
+          <div class="bb-num">$303</div>
+        </div>
+        <div class="bill-box">
+          <div><div class="bb-l">100 CLIPS (10 SEC · 720P)</div><div class="bb-sub">Higgsfield Plus</div></div>
+          <div class="bb-num">$295</div>
+        </div>
+        <div class="bill-box ours">
+          <div><div class="bb-l">100 CLIPS (10 SEC · 720P)</div><div class="bb-sub">TubeAPI Enterprise</div></div>
+          <div class="bb-num">$113</div>
+        </div>
+      </div>
+
+      <div class="footnote">
+        <span>Seedance 2.0 720p per-second rates  ·  TubeAPI Enterprise exact rate: $0.1125 / sec</span>
+        <span>Save over 60% vs retail platforms</span>
+      </div>
+    </div>
+
+    <!-- ACT 3: 1080P COMPARISON + 3 SIMPLE REASONS -->
+    <div id="sc-hd" class="scene">
+      <div class="topbar">
+        <div class="brand">
+          <div class="bmark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="4" stroke="#FCFCFC" stroke-width="2.2"/>
+              <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="#FCFCFC"/>
+            </svg>
+          </div>
+          <span class="bname">TubeAPI</span>
+        </div>
+        <span class="tag">1080P &amp; SEEDANCE 2.5</span>
+      </div>
+
+      <div class="hd-grid">
+        <div class="hd-left">
+          <div>
+            <div class="p-kick">FULL HD  ·  1080P PER SECOND</div>
+            <div class="p-h2" style="font-size:52px;">Same gap in 1080p</div>
+          </div>
+          <div class="hd-bar-group">
+            <div class="hb-row">
+              <div class="hb-top"><span class="hb-lbl">fal.ai</span><span class="hb-num">$0.68 /s</span></div>
+              <div class="hb-track"><div class="hb-fill" id="b1080-fal"></div></div>
+            </div>
+            <div class="hb-row">
+              <div class="hb-top"><span class="hb-lbl">Higgsfield (Plus)</span><span class="hb-num">~$0.59 /s</span></div>
+              <div class="hb-track"><div class="hb-fill" id="b1080-hig"></div></div>
+            </div>
+            <div class="hb-row">
+              <div class="hb-top"><span class="hb-lbl ours">TubeAPI Enterprise</span><span class="hb-num ours">$0.28 /s</span></div>
+              <div class="hb-track"><div class="hb-fill ours" id="b1080-ours"></div></div>
+            </div>
+          </div>
+          <div class="s25-strip">
+            <span>SEEDANCE 2.5 ENTERPRISE</span>
+            <span>$0.17 /s (720P)  ·  $0.38 /s (1080P)</span>
+          </div>
+        </div>
+
+        <div class="hd-right">
+          <div class="preview-frame">
+            <img id="hd-img" src="/work/frames/wave/0001.jpg" />
+            <span class="pf-chip">UP TO 4K  ·  30-SECOND CLIPS</span>
+          </div>
+          <div class="pillars">
+            <div class="pillar">
+              <div class="pil-n">01</div>
+              <div><div class="pil-t">High-stability uptime</div><div class="pil-d">Built for teams running heavy daily video volume</div></div>
+            </div>
+            <div class="pillar">
+              <div class="pil-n">02</div>
+              <div><div class="pil-t">Pay only per second</div><div class="pil-d">No locked monthly credit packs that expire</div></div>
+            </div>
+            <div class="pillar">
+              <div class="pil-n">03</div>
+              <div><div class="pil-t">Apply for access today</div><div class="pil-d">Direct enterprise onboarding with dedicated stability</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footnote">
+        <span>Seedance 2.0 1080p exact TubeAPI Enterprise rate: $0.2775 / sec  ·  Native audio supported</span>
+        <span>tubeapi.io</span>
+      </div>
+    </div>
+
+    <!-- ACT 4: OBSIDIAN TEASER -->
+    <div id="sc-teaser" class="scene">
+      <img id="lens-img" class="lens-bg" src="/work/frames/lens/0001.jpg" />
+      <div class="teaser-scrim"></div>
+      <div class="teaser-center" id="teaser-copy">
+        <div class="t-kick">DROPPING NEXT  ·  SEPARATE ENDPOINT</div>
+        <div class="t-title">Even Lower Pricing</div>
+        <div class="t-sub">A separate budget-focused Seedance endpoint is launching soon. Apply now so your account is already first in line when it opens</div>
+        <div class="t-pill">EARLY SIGNUPS GET FIRST ACCESS</div>
+      </div>
+    </div>
+
+    <!-- ACT 5: STARK OBSIDIAN END CARD -->
+    <div id="sc-end" class="scene">
+      <div class="ec-rule top"></div>
+      <div class="ec-kick">SEEDANCE 2.0 &amp; 2.5  ·  HIGH-STABILITY ENTERPRISE</div>
+      <div class="ec-hero">TUBEAPI</div>
+      <div class="ec-sub">25% off official rates, live for approved teams</div>
+      <div class="ec-cta">Apply at tubeapi.io</div>
+      <div class="ec-foot">Even cheaper separate endpoint dropping soon</div>
+      <div class="ec-rule bot"></div>
+    </div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+    const easeInOut = (x) => { const c = clamp(x); return c < 0.5 ? 4*c*c*c : 1 - Math.pow(-2*c+2, 3)/2; };
+    const pad4 = (n) => String(Math.max(1, n)).padStart(4, "0");
+
+    let COUNTS = { horse: 144, drift: 144, wave: 144, lens: 144 };
+    const frameSrc = (name, t, fps = 24) => {
+      const cnt = COUNTS[name] || 144;
+      const idx = (Math.floor(t * fps) % cnt) + 1;
+      return `/work/frames/${name}/${pad4(idx)}.jpg`;
+    };
+
+    const scHero = document.getElementById("sc-hero");
+    const scPrice = document.getElementById("sc-price");
+    const scHd = document.getElementById("sc-hd");
+    const scTeaser = document.getElementById("sc-teaser");
+    const scEnd = document.getElementById("sc-end");
+
+    const heroImg = document.getElementById("hero-img");
+    const heroCopy = document.getElementById("hero-copy");
+    const hdImg = document.getElementById("hd-img");
+    const lensImg = document.getElementById("lens-img");
+    const teaserCopy = document.getElementById("teaser-copy");
+    const billStrip = document.getElementById("bill-strip");
+
+    const b720Fal = document.getElementById("b720-fal");
+    const b720Hig = document.getElementById("b720-hig");
+    const b720Ours = document.getElementById("b720-ours");
+    const b1080Fal = document.getElementById("b1080-fal");
+    const b1080Hig = document.getElementById("b1080-hig");
+    const b1080Ours = document.getElementById("b1080-ours");
+
+    fetch("/work/frames/counts.json")
+      .then((r) => r.json())
+      .then((c) => { COUNTS = c; return document.fonts.ready; })
+      .then(() => { window.__setTime(0); window.__READY = true; });
+
+    window.__setTime = (t) => {
+      scHero.style.opacity = "0";
+      scPrice.style.opacity = "0";
+      scHd.style.opacity = "0";
+      scTeaser.style.opacity = "0";
+      scEnd.style.opacity = "0";
+
+      if (t < 5.05) {
+        const fOut = t > 4.65 ? 1 - easeInOut((t - 4.65) / 0.38) : 1;
+        scHero.style.opacity = String(fOut);
+        if (t < 2.60) {
+          heroImg.src = frameSrc("horse", t * 0.95);
+          heroImg.style.transform = `scale3d(${(1.0 + t * 0.024).toFixed(4)}, ${(1.0 + t * 0.024).toFixed(4)}, 1)`;
+        } else {
+          const dt = t - 2.60;
+          heroImg.src = frameSrc("drift", dt * 0.95);
+          heroImg.style.transform = `scale3d(${(1.0 + dt * 0.024).toFixed(4)}, ${(1.0 + dt * 0.024).toFixed(4)}, 1)`;
+        }
+        const cin = easeOut(t / 0.55);
+        heroCopy.style.opacity = String(cin);
+        heroCopy.style.transform = `translate3d(0, ${((1 - cin) * 26).toFixed(1)}px, 0)`;
+      } else if (t < 19.20) {
+        const lt = t - 5.05;
+        const fIn = easeOut(lt / 0.35);
+        const fOut = t > 18.82 ? 1 - easeInOut((t - 18.82) / 0.36) : 1;
+        scPrice.style.opacity = String(fIn * fOut);
+
+        b720Fal.style.width = `${(easeOut((lt - 0.55) / 0.85) * 100).toFixed(2)}%`;
+        b720Hig.style.width = `${(easeOut((lt - 1.10) / 0.85) * 97.5).toFixed(2)}%`;
+        b720Ours.style.width = `${(easeOut((lt - 4.85) / 0.90) * 37.1).toFixed(2)}%`;
+
+        const bp = easeOut((lt - 9.20) / 0.60);
+        billStrip.style.opacity = String(bp);
+        billStrip.style.transform = `translate3d(0, ${((1 - bp) * 20).toFixed(1)}px, 0)`;
+      } else if (t < 30.85) {
+        const lt = t - 19.20;
+        const fIn = easeOut(lt / 0.35);
+        const fOut = t > 30.45 ? 1 - easeInOut((t - 30.45) / 0.38) : 1;
+        scHd.style.opacity = String(fIn * fOut);
+
+        hdImg.src = frameSrc(lt < 5.8 ? "wave" : "drift", lt * 0.95);
+        b1080Fal.style.width = `${(easeOut((lt - 0.45) / 0.80) * 100).toFixed(2)}%`;
+        b1080Hig.style.width = `${(easeOut((lt - 0.95) / 0.80) * 86.5).toFixed(2)}%`;
+        b1080Ours.style.width = `${(easeOut((lt - 2.65) / 0.85) * 40.7).toFixed(2)}%`;
+      } else if (t < 38.60) {
+        const lt = t - 30.85;
+        const fIn = easeOut(lt / 0.42);
+        const fOut = t > 38.15 ? 1 - easeInOut((t - 38.15) / 0.42) : 1;
+        scTeaser.style.opacity = String(fIn * fOut);
+        lensImg.src = frameSrc("lens", lt * 0.72);
+        lensImg.style.transform = `scale3d(${(1.0 + lt * 0.015).toFixed(4)}, ${(1.0 + lt * 0.015).toFixed(4)}, 1)`;
+        const tp = easeOut((lt - 0.25) / 0.62);
+        teaserCopy.style.opacity = String(tp);
+        teaserCopy.style.transform = `translate3d(0, ${((1 - tp) * 22).toFixed(1)}px, 0)`;
+      } else {
+        const lt = t - 38.60;
+        scEnd.style.opacity = String(easeOut(lt / 0.40));
+      }
+    };
+  </script>
+</body>
+</html>
