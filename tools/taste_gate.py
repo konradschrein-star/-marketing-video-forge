@@ -63,6 +63,14 @@ def check_script(path: Path) -> list[str]:
                 f"[HARD_DIALOGUE_CUT_BAN] {path.name} places dialogue clips end-to-end onto voice_bus without "
                 f"stitch_dialogue_clips_crossfaded() — causes dead-silence rain/ambience dropouts between shots (KONRAD_TASTE_RULES §26)"
             )
+        # Rule 27 (Gen 10): Hard ban on hooking camera zoom/scale directly to raw per-frame audio RMS/sub_env (causes 30-60 Hz jitter!)
+        if re.search(r"(bass_zoom|rms_zoom|vol_zoom)\s*=[\s\S]{0,160}(sub_env|rms_env|audio_env)", txt) or re.search(
+            r"scale\s*[\+\=][\s\S]{0,120}(bass_zoom|sub_env\[)", txt
+        ):
+            errs.append(
+                f"[VOLUME_JITTER_BAN] {path.name} couples camera scale/zoom directly to raw per-frame audio volume/sub_env — "
+                f"causes shaky camera jitter on sustained bass! Use smooth deterministic beat-triggered one-sided decay only (KONRAD_TASTE_RULES §27)"
+            )
     return errs
 
 

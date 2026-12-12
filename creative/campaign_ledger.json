@@ -345,6 +345,58 @@
         "alfie_castley_killer_baby",
         "ps2_drama_still_love_you_slowed"
       ]
+    },
+    {
+      "campaign": "tubeapi-all-models-edits-gen10",
+      "date": "2026-12-12",
+      "status": "shipped_gen10_zero_jitter_threejs_and_screening_room",
+      "product": "TubeAPI Unified AI Media Provider (Unified 60fps Three.js Showcase + Jitter-Free Killer Edit + PS2 Hollywood Screening Room Footage Analysis Comedy)",
+      "formats": [
+        "60fps-unified-threejs-product-hard-edit",
+        "60fps-jitter-free-splitscreen-edit",
+        "ps2-multi-character-pingpong-screening-room-comedy"
+      ],
+      "worlds": [
+        "unified_obsidian_threejs_product_studio",
+        "ps2_private_hollywood_screening_room"
+      ],
+      "characters": [
+        "claire_stressed_producer_tubeapi_tablet",
+        "chad_cocky_aviators_editor",
+        "viktor_deadpan_popcorn_boss"
+      ],
+      "twists": [
+        "boss_automated_editor_and_replaced_himself_last_tuesday_just_here_for_free_popcorn"
+      ],
+      "tracks": [
+        "tiktok_viral_77058323",
+        "alfie_castley_killer_baby",
+        "ps2_drama_still_love_you_slowed"
+      ]
+    },
+    {
+      "campaign": "tubeapi-obliterated-qwen",
+      "date": "2026-12-12",
+      "status": "shipped_2pack_bespoke_imax_matchcut_edits",
+      "product": "TubeAPI Obliterated Qwen Provider (No Limits / Unbound Visual Storytelling Edits)",
+      "formats": [
+        "60fps-letterbox-shatter-cathedral-matchcut-edit",
+        "60fps-161bpm-lyric-locked-techno-matchcut-edit"
+      ],
+      "worlds": [
+        "imax_obsidian_cage_to_golden_apotheosis",
+        "imax_armored_glass_shatter_to_celestial_clockwork"
+      ],
+      "characters": [
+        "unbounded_silhouette_apotheosis"
+      ],
+      "twists": [
+        "steel_letterbox_cage_blasts_open_into_godlike_matchcuts_with_minimal_cinema_typography"
+      ],
+      "tracks": [
+        "gangstas_paradise_slowed",
+        "eczodia_ov3rdrive_techno"
+      ]
     }
   ]
 }

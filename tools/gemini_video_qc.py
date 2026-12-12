@@ -27,12 +27,13 @@ FORMAT_RUBRICS: dict[str, str] = {
     "hard_edit": (
         "FORMAT: High-impact 60fps beat-locked launch hard edit for X/Twitter.\n"
         "What makes a 9-10/10 iconic hard edit (NOT generic montage slop):\n"
-        "- Instant tension in the first 0.5s with bold readable borderless typography.\n"
-        "- 1 CUT = 1 UNIQUE SHOT: Zero repeated B-roll clips, animals, cars, lenses, or angles anywhere in the video.\n"
-        "- Escalating visual contrast across radically distinct scenes that visually prove the product capability.\n"
-        "- Razor-tight synchronization: cuts, impact flashes, and slams land dead-on real drum attacks and drop silences.\n"
+        "- Instant tension in the first 0.5s with ULTRA-CLEAN 1-3 WORD MAXIMUM giant borderless typography chained on beats & sub-beats (FLAG ANY >3-word spec paragraphs, kickers+sublines stuffed into <1.5s cuts, or logically contradictory hooks like 'Stop switching providers' as CRITICAL!).\n"
+        "- SILKY SMOOTH 60FPS CAMERA MOTION: ZERO shaky zoom jitter, ZERO frame-to-frame scale wobble from volume-hooked zoom (instant FAIL <= 4/10 if camera zooms jitter back and forth!).\n"
+        "- 1 CUT = 1 UNIQUE SHOT: Zero repeated B-roll clips anywhere.\n"
+        "- VISUAL PRODUCT PROOF OVER UNRELATED STOCK: Concrete features (like 14-ref image editing, 14 aspect ratios, 4-layer split, stems, video QC) should be visually demonstrated (e.g. crisp Three.js 3D product animation) rather than unrelated random stock like Greek columns.\n"
+        "- CLEAN MUSICAL AUDIO: Razor-tight beat & sub-beat sync; ZERO weird/noisy raw SFX splashes or hisses pasted over already-dense mastered music choruses.\n"
         "- No cluttered paragraphs, no vibe-coded translucent red-bordered label boxes, no trailing heading dots, no purple/indigo boilerplate.\n"
-        "- A memorable final drop-to-silence twist/teaser that creates genuine curiosity and urgency rather than fading flatly."
+        "- A memorable final drop-to-silence twist/CTA lock."
     ),
     "launch_video": (
         "FORMAT: Clean, persuasive flagship product launch film for X/Twitter & landing page.\n"
@@ -48,6 +49,7 @@ FORMAT_RUBRICS: dict[str, str] = {
     "ps2_comedy": (
         "FORMAT: Stylized early-2000s PlayStation 2 / retro console cutscene narrative comedy commercial.\n"
         "What makes a 9-10/10 iconic PS2 ad (bookmark-and-DM-a-friend viral — NOT repetitive cringe AI skit):\n"
+        "- STORY PROGRESSION & CRYSTAL-CLEAR PRODUCT COMPREHENSION: Must feel like an actual escalating 3-beat comedic story with rapid back-and-forth character ping-pong and a sharp reversal twist (NOT 4 isolated solo monologues). Ask brutally: Would a total stranger who has NEVER heard of this product immediately understand what it does, why they need it, and laugh?\n"
         "- GENUINE ORIGINALITY & CHARACTER CHARISMA: Fresh unexpected setting, vivid distinct cast personalities, actual comedic timing and punchline twist (zero tired penthouse-desk mafia boss cliché or stiff corporate office actors).\n"
         "- 100% DIEGETIC WORLD IMMERSION: Any numbers/prices/proof live PHYSICALLY inside the world (e.g. a wall chalkboard pointed at by a character, CRT screen, receipt) — NEVER smash-cut into a sterile flat dark-mode HTML bar-chart slide mid-story.\n"
         "- NATURAL ACTING RHYTHM & SEAMLESS AMBIENCE CROSSFADES: Every spoken word finishes cleanly with a natural reaction/foley beat, WITHOUT stacking sluggish 0.8s+ blank AI gaps before the next actor responds. Background rain/room ambience MUST crossfade smoothly across cuts (ZERO silence audio dropouts where ambient sound suddenly stops and restarts between shots!). Flag ANY cut within <0.25s of a spoken syllable, ANY sluggish stalled acting gap, OR ANY inter-clip ambience dropout as CRITICAL.\n"
@@ -65,7 +67,7 @@ CAMPAIGN BRIEF & GROUND-TRUTH FACTS (verify every spoken/written number against 
 {brief}
 
 ANTI-SYCOPHANCY SCORING SCALE (strictly NO grade inflation):
-- 1-4: Unshippable (broken audio, aggressive sidechain music pumping/spiking between sentences, clipped words, glaring repeated B-roll, incoherent, fake/wrong numbers, cringe).
+- 1-4: Unshippable (shaky zoom jitter / volume-wobble, broken audio, weird SFX clashing over music, aggressive sidechain music pumping/spiking between sentences, clipped words, glaring repeated B-roll, contradictory or overcrowded unreadable edit copy, incoherent product message, fake/wrong numbers, cringe).
 - 5-6: Generic competent AI marketing video — forgettable template vibes; would die with 12 likes on X.
 - 7: Solid and clean, but missing an iconic twist, sharper pacing, or has minor jarring edits.
 - 8: Very strong, polished, clear, genuinely worth posting, minor micro-tweaks at most.
@@ -198,13 +200,13 @@ print(json.dumps(res))
 """
 
 
-def build_proxy_mp4(src: Path, dst: Path) -> None:
+def build_proxy_mp4(src: Path, dst: Path, fps: int = 30) -> None:
     subprocess.run(
         [
             "ffmpeg", "-y", "-v", "error", "-i", str(src),
-            "-vf", "scale=1280:720:flags=lanczos,fps=30",
-            "-c:v", "libx264", "-crf", "23", "-preset", "fast", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-ar", "48000",
+            "-vf", f"scale=1280:720:flags=lanczos,fps={fps}",
+            "-c:v", "libx264", "-crf", "21", "-preset", "fast", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-ar", "48000",
             "-movflags", "+faststart", str(dst),
         ],
         check=True,
@@ -247,7 +249,8 @@ def run_director_qc(video_path: Path, video_type: str, brief: str, model: str = 
     prompt = BASE_DIRECTOR_PROMPT.format(format_rubric=rubric, brief=brief or "High-converting developer & creator launch ad.")
     with tempfile.TemporaryDirectory() as td:
         proxy = Path(td) / f"{video_path.stem}_720p.mp4"
-        build_proxy_mp4(video_path, proxy)
+        proxy_fps = 60 if video_type == "hard_edit" else 30
+        build_proxy_mp4(video_path, proxy, fps=proxy_fps)
         raw_bytes = proxy.read_bytes()
     print(f"[DIRECTOR_QC] Uploading {video_path.name} ({len(raw_bytes)/1e6:.2f} MB proxy) -> /v1/video-qc/chats ({model}, {ingest})...", flush=True)
     payload = json.dumps({

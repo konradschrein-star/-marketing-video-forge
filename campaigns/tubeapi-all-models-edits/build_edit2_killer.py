@@ -241,11 +241,9 @@ def build_audio_and_env() -> tuple[np.ndarray, np.ndarray]:
     fade_c = int(0.045 * SR)
     out[i_cut - fade_c : i_cut] *= 0.5 * (1.0 + np.cos(np.pi * np.linspace(0.0, 1.0, fade_c)))[:, None]
 
-    # Native Omni tactile foley hits on vinyl needle drop (1.38s), blade silk slice (7.45s), chess slam (21.73s)
+    # ONLY place clean steel chess slam inside the silence vacuum at 21.728s (ZERO noisy foley over vocals — Rule §28!)
     for dt0, cname, st, ddur, dbfs in (
-        (1.381, "e2_02_vinyl_needle", 0.50, 0.45, -13.0),
-        (7.451, "e2_05_silk_blade", 0.70, 0.55, -13.0),
-        (21.728, "e2_14_steel_chess", 1.10, 1.05, -9.5),
+        (21.728, "e2_14_steel_chess", 1.10, 1.05, -10.5),
     ):
         cp = BROLL_DIR / f"{cname}.mp4"
         if cp.is_file():
@@ -325,27 +323,27 @@ def main() -> None:
         raise FileNotFoundError(f"Missing Edit #2 clips: {missing}")
     print(f"EDIT #2 RULE 22 VERIFIED: {len(all_keys)} slots = {len(set(all_keys))} UNIQUE clips (0 overlap with Edit #1)!", flush=True)
 
-    # Full-screen title overlays
+    # Full-screen giant 1-3 word title overlays (Rule §28: zero micro-spec clutter!)
     txt = {
-        "intro":    make_text_layer(["STOP JUGGLING", "7 AI APIS"], 166, kicker="ONE KEY REPLACES ALL OF THEM", accent_last=True),
-        "meet":     make_text_layer(["TUBEAPI"], 224, kicker="EVERY MEDIA MODEL  ·  ONE PROVIDER"),
-        "veo":      make_text_layer(["VEO 3.1"], 214, kicker="CINEMATIC VIDEO GENERATION"),
-        "price":    make_text_layer(["25% OFF", "OFFICIAL"], 188, kicker="SEEDANCE 2.0 & 2.5 ENTERPRISE", sub="$0.11 / S 720P  ·  $0.28 / S 1080P", accent_last=True),
-        "audio4k":  make_text_layer(["UP TO 4K"], 204, kicker="SEEDANCE & VEO", sub="NATIVE AUDIO INCLUDED"),
-        "nb3":      make_text_layer(["NANO BANANA 3"], 168, kicker="NATIVE 4K  ·  14 RATIOS  ·  4-LAYER SPLIT"),
-        "slam":     make_text_layer(["ONE KEY", "EVERY MODEL"], 172, accent_last=True),
-        "chess1":   make_text_layer(["SWITCH", "ONCE"], 192, kicker="SHIP EVERY MEDIA MODEL FROM ONE API", accent_last=True),
-        "chess2":   make_text_layer(["TUBEAPI.IO"], 176, kicker="1 API KEY  ·  EVERY AI MEDIA MODEL", sub="VEO · SEEDANCE · NB 3 · VOICE · SONG GEN · VIDEO QC"),
+        "intro":    make_text_layer(["ONE API", "KEY"], 204, accent_last=True),
+        "meet":     make_text_layer(["TUBEAPI"], 234),
+        "veo":      make_text_layer(["VEO 3.1"], 224),
+        "price":    make_text_layer(["25% OFF", "SEEDANCE"], 192, accent_last=True),
+        "audio4k":  make_text_layer(["NATIVE", "4K"], 216, accent_last=True),
+        "nb3":      make_text_layer(["NANO", "BANANA 3"], 192, accent_last=True),
+        "slam":     make_text_layer(["EVERY", "MODEL"], 212, accent_last=True),
+        "chess1":   make_text_layer(["ALL IN", "ONE"], 212, accent_last=True),
+        "chess2":   make_text_layer(["TUBEAPI.IO"], 188, kicker="ONE KEY  ·  EVERY AI MODEL"),
     }
-    # Panel-sized split-screen crisp overlays
+    # Panel-sized split-screen crisp 1-2 word overlays
     ptxt = {
-        "p_left":  make_text_layer(["14-REF", "EDITING"], 112, kicker="NANO BANANA 3", box_w=W // 2, box_h=H, accent_last=True),
-        "p_right": make_text_layer(["UNLIMITED", "VOICES"], 112, kicker="TTS & CLONING", box_w=W // 2, box_h=H, accent_last=True),
-        "p_top":   make_text_layer(["SONG GEN  ·  4 STEMS"], 116, kicker="FULL VOCALS & INSTRUMENTALS", box_w=W, box_h=H // 2),
-        "p_bot":   make_text_layer(["FOOTAGE ANALYSIS"], 116, kicker="EXACT TIMESTAMPED VIDEO QC", box_w=W, box_h=H // 2),
-        "p_c1":    make_text_layer(["AVATARS"], 92, kicker="LONGCAT 1.6", box_w=W // 3, box_h=H),
-        "p_c2":    make_text_layer(["BATCH", "SCALE"], 92, kicker="HIGH VOLUME", box_w=W // 3, box_h=H, accent_last=True),
-        "p_c3":    make_text_layer(["99.7%", "UPTIME"], 92, kicker="ENTERPRISE", box_w=W // 3, box_h=H, accent_last=True),
+        "p_left":  make_text_layer(["14-REF", "EDIT"], 124, box_w=W // 2, box_h=H, accent_last=True),
+        "p_right": make_text_layer(["VOICES"], 136, box_w=W // 2, box_h=H),
+        "p_top":   make_text_layer(["SONGS & STEMS"], 134, box_w=W, box_h=H // 2),
+        "p_bot":   make_text_layer(["VIDEO QC"], 138, box_w=W, box_h=H // 2),
+        "p_c1":    make_text_layer(["AVATARS"], 96, box_w=W // 3, box_h=H),
+        "p_c2":    make_text_layer(["BATCH"], 108, box_w=W // 3, box_h=H),
+        "p_c3":    make_text_layer(["99.7%"], 124, box_w=W // 3, box_h=H),
     }
 
     mix, sub_env = build_audio_and_env()
@@ -395,8 +393,8 @@ def main() -> None:
     try:
         for f in range(n_frames):
             t = f / float(FPS)
-            bass = float(sub_env[min(f, len(sub_env) - 1)])
-            bz = 0.036 * max(0.0, bass - 0.32) if (1.35 <= t < 21.70) else 0.0
+            # Rule §27: ZERO raw audio-volume camera zoom jitter — pure monotonic smooth 60fps zoom!
+            bz = 0.0
 
             if t < 12.896:
                 seg = singles[-1]

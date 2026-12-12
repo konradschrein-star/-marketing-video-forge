@@ -152,3 +152,22 @@
   2. Extract a **continuous real recorded ambience bed** (e.g., quiet rain/room tail from our own Omni footage, ZERO synthetic Gaussian noise §11!) looped with equal-power crossfades across the whole dialogue scene and faded out smoothly (`0.75–0.90s`) onto the closing end card so rain/room ambience never stops abruptly.
   3. Hard mechanical check: `stitch_dialogue_clips_crossfaded()` raises `[AUDIO_DROPOUT_FAIL]` if any 30ms window around any cut boundary drops below `-62 dBFS`.
 - **TRIM LEADING PRE-SPEECH DEAD AIR FOR NATURAL ACTING TIMING:** Do NOT blindly start every generated clip at `t_in=0.00` when the model includes `0.20–0.40s` of blank silence before the first syllable — stacking `0.5s` trailing silence + `0.4s` leading silence creates robotic `0.9s` stalled AI gaps! Scan every clip with Faster-Whisper word timestamps + 100ms head/tail RMS, trim blank leading dead air (`t_in`), and keep crisp reactive comedic beats (`0.08–0.18s` lead after a reaction sigh/tap) while never clipping words or foley.
+
+## 27. ZERO RAW-VOLUME-HOOKED CAMERA JITTER (`2026-12-12`)
+- **HARD BAN:** NEVER bind camera `scale`, `zoom`, `tx`, or `ty` directly to raw per-frame audio RMS/sub-bass envelope (`scale = ... + 0.04 * sub_env[f]`). On sustained basslines/guitars, 16ms RMS oscillates up and down at 30–60 Hz, causing ugly shaky camera jitter!
+- **ONLY SMOOTH MONOTONIC OR ONE-SIDED BEAT IMPULSES:** Camera motion MUST use smooth deterministic easing curves (`ease_out_expo`, smooth cubic spline) or discrete beat-triggered **one-sided** exponential decay (`+0.03 * exp(-dt_since_cut * 14.0)`), NEVER oscillating up and down with raw volume. Enforced statically in `tools/taste_gate.py` (`[VOLUME_JITTER_BAN]`).
+
+## 28. HARD-EDIT WORD DISCIPLINE & CLEAN MASTERED AUDIO (`2026-12-12`)
+- **1–3 GIANT WORDS MAX PER CUT IN FAST EDITS:** Nobody reads 3 lines of micro-specs (`NATIVE 4K · 14 RATIOS · UP TO 14-REF IMAGE EDITING`) in a 0.7-second cut. Chain massive 1–2 word phrases sequentially across beats & sub-beats (`YOUR` -> `NEW` -> `AI` -> `PROVIDER` -> `TUBEAPI`, then clean single model names).
+- **ZERO LOGICAL COPY CONTRADICTIONS:** Never put `"STOP SWITCHING PROVIDERS"` on Frame 0 when asking viewers to switch to your provider!
+- **ZERO WEIRD/NOISY SFX OVER MASTERED MUSIC CHORUSES:** Do NOT duck a dense mastered rock/pop chorus to paste noisy raw Omni splashes/hisses over singing vocals. Let the mastered track punch cleanly; reserve crisp subtle SFX strictly for actual drop-out silence pockets.
+
+## 29. REAL THREE.JS PRODUCT VISUALIZATION OVER UNRELATED STOCK METAPHORS (`2026-12-12`)
+- **SHOW THE MECHANIC IN 3D, DON'T PASTE UNRELATED STOCK:** Never slap unrelated clips (e.g., Greek marble columns) behind concrete technical features like `"14 reference images"` or `"14 aspect ratios"` or `"4-layer split"`.
+- Build crisp **60fps Three.js WebGL visualizations** showing the actual capability physically happening on the beat (e.g., 14 real images traveling along a 3D production conveyor funneling into Nano Banana 3 and springing out across morphing aspect ratios; real 4-layer RGBA PNGs exploding into 3D parallax depth; a 3D timeline laser scanner; 4 separated 3D music stem tracks).
+
+## 30. STORY-DRIVEN PING-PONG SCRIPTING FOR PS2 DRAMAS (`2026-12-12`)
+- **NO 4-SHOT SOLO-MONOLOGUE ONE-LINERS:** Model PS2 comedy dramas on rapid **2–8 word multi-character deadpan ping-pong** (like Konrad's `"Seven Languages / Confident French / Lemonade Stand / I'm the Intern"` reference):
+  - Multi-character interaction inside the same world (Confident Bullshitter + Frustrated Fact-Checker + Deadpan Boss).
+  - **Escalating Rule-of-Three progression** where every beat teaches a total stranger a concrete capability of the product naturally inside the joke.
+  - **Surprising reversal twist payoff** at the climax so the viewer laughs, immediately understands the product, and shares it.

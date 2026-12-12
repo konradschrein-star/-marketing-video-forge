@@ -1,4 +1,4 @@
-# Marketing Video Forge v8.0
+# Marketing Video Forge v10.0
 
 An **ever-improving, agent-driven marketing & launch video engine** built to ship high-retention, broadcast-clean product films, 3D WebGL showcases, 60fps beat-locked hard edits, and iconic PS2/Vice-City character commercials without corporate AI slop.
 
@@ -23,9 +23,9 @@ Most AI marketing video pipelines fail in predictable ways:
 
 ### 1. Ever-Improving Agent Loop (`AGENTS.md` + `KONRAD_TASTE_RULES.md` + `EVOLUTION_LOG.md`)
 - **`AGENTS.md`** — Mandatory boot protocol for any coding/video agent working in this repo.
-- **`KONRAD_TASTE_RULES.md`** — 25 hard design, copy, audio, and originality invariants codified from real shipped campaigns (Generations 1–8).
-- **`EVOLUTION_LOG.md`** — Chronological ledger mapping every past failure to its root cause and permanent mechanical upgrade.
-- **`tools/gemini_video_qc.py`** — Multi-iteration native multimodal Gemini `qc-deep` director review runner (`/v1/video-qc/chats`, `high` ingest, `auto_detect_cuts=True`) with format-specific anti-sycophancy rubrics (`hard_edit`, `launch_video`, `ps2_comedy`).
+- **`KONRAD_TASTE_RULES.md`** — 30 hard design, copy, audio, motion, and originality invariants codified from real shipped campaigns (Generations 1–10).
+- **`EVOLUTION_LOG.md`** — Chronological ledger mapping every past failure to its root cause and permanent mechanical upgrade (Gen 1–10).
+- **`tools/gemini_video_qc.py`** — Multi-iteration native multimodal Gemini `qc-deep` director review runner (`/v1/video-qc/chats`, `high` ingest, 60fps `hard_edit` proxy so zoom jitter is caught automatically, `auto_detect_cuts=True`) with format-specific anti-sycophancy rubrics (`hard_edit`, `launch_video`, `ps2_comedy`).
 - **`tools/taste_gate.py`** — Automated CLI validator checking scripts, job manifests, 3D RGBA layer folders, and final rendered MP4s before delivery:
   ```bash
   python tools/taste_gate.py \
@@ -35,6 +35,8 @@ Most AI marketing video pipelines fail in predictable ways:
     --layers campaigns/<slug>/layers_dir
   ```
   Automatically catches:
+  - Raw audio-volume-hooked camera zoom jitter (`[VOLUME_JITTER_BAN]` — Rule §27)
+  - Hard zero-overlap dialogue concat cuts (`[HARD_DIALOGUE_CUT_BAN]` — Rule §26; requires `stitch_dialogue_clips_crossfaded()` + real room-tone bed)
   - Repeated / recycled B-roll shots across cuts (`--no-repeat-broll`, perceptual dHash + border-masked HSV histogram)
   - Aggressive music sidechain ducking parameters (`[AGGRESSIVE_DUCK_BAN]`: `release_ms < 700`, `bridge_gap_s < 1.5`, `max_duck_swing_db > 9.0`)
   - Synthetic Gaussian white-noise / room-air generators (`rng.standard_normal` fan-noise bug)

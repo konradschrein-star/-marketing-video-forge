@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI — 60fps Three.js Product Mechanics Scenes</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: #08090A; }
+    #gl { position: fixed; inset: 0; width: 1920px; height: 1080px; display: block; }
+    #ratio-pill {
+      position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%);
+      font-family: "Geist Mono", monospace; font-size: 56px; font-weight: 800;
+      letter-spacing: 0.14em; color: #FFFFFF; opacity: 0;
+      text-shadow: 0 6px 24px rgba(0,0,0,0.92);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="ratio-pill">16:9</div>
+
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js" } }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+
+    const W = 1920, H = 1080;
+    const canvas = document.getElementById("gl");
+    const ratioPill = document.getElementById("ratio-pill");
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+    const easeInOutCubic = (x) => { const t = clamp(x); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    const springOut = (x) => {
+      const t = clamp(x);
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      return 1 - Math.exp(-7.5 * t) * Math.cos(10.5 * t);
+    };
+
+    const loader = new THREE.TextureLoader();
+    const loadTex = (url) => new Promise((res, rej) => {
+      loader.load(url, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        res(tex);
+      }, undefined, rej);
+    });
+
+    // Load all 14 real ref images, hero output image, and 4 real hole-free WW2 RGBA layers
+    const refTextures = await Promise.all(
+      Array.from({ length: 14 }, (_, i) => loadTex(`/three_assets/refs14/ref_${String(i + 1).padStart(2, "0")}.jpg`))
+    );
+    const masterTex = await loadTex("/three_assets/nb3_master_out.jpg");
+    const s0VeoTex = await loadTex("/three_assets/s0_veo_demo.jpg");
+    const s0SdTex = await loadTex("/three_assets/s0_seedance_demo.jpg");
+    const ww2Textures = await Promise.all(
+      [0, 1, 2, 3].map((i) => loadTex(`/three_assets/ww2_layers/layer_0${i}.png`))
+    );
+
+    function makeBaseScene() {
+      const sc = new THREE.Scene();
+      sc.background = new THREE.Color(0x08090A);
+      sc.fog = new THREE.FogExp2(0x08090A, 0.045);
+
+      const amb = new THREE.AmbientLight(0xd8e2ec, 0.72);
+      sc.add(amb);
+      const key = new THREE.DirectionalLight(0xffffff, 2.2);
+      key.position.set(6, 10, 8);
+      sc.add(key);
+      const rim = new THREE.DirectionalLight(0x7a94b0, 1.45);
+      rim.position.set(-7, 4, -5);
+      sc.add(rim);
+
+      // Subtle dark architectural floor grid (TubeAPI neutral obsidian/slate, zero neon)
+      const grid = new THREE.GridHelper(32, 32, 0x26313e, 0x141920);
+      grid.position.y = -2.35;
+      sc.add(grid);
+
+      const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+      return { sc, cam };
+    }
+
+    // =========================================================================
+    // SCENE 1: NANO BANANA 3 — 14 IMAGES FUNNELING IN -> 1 MASTER SPRINGING OUT -> MORPHING RATIOS!
+    // =========================================================================
+    const S1 = makeBaseScene();
+    const gateGroup = new THREE.Group();
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0x1c232c, metalness: 0.85, roughness: 0.28 });
+    const glowMat = new THREE.MeshStandardMaterial({ color: 0x7a94b0, emissive: 0x7a94b0, emissiveIntensity: 0.7, metalness: 0.5, roughness: 0.2 });
+    // Sleek vertical machined compression portal gate + converging brushed-steel production rails
+    const gateOuter = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.11, 20, 64), metalMat);
+    const gateInner = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.032, 16, 64), glowMat);
+    gateGroup.add(gateOuter, gateInner);
+    gateGroup.rotation.y = Math.PI * 0.5;
+    gateGroup.position.set(0.0, 0.05, 0);
+    S1.sc.add(gateGroup);
+
+    const railMat = new THREE.MeshStandardMaterial({ color: 0x7a94b0, emissive: 0x3b4d63, emissiveIntensity: 0.45, metalness: 0.8, roughness: 0.25 });
+    const railGroup = new THREE.Group();
+    for (const [y0, z0] of [[1.15, 0.95], [1.15, -0.95], [-1.15, 0.95], [-1.15, -0.95]]) {
+      const pts = [new THREE.Vector3(-8.5, y0, z0), new THREE.Vector3(-3.0, y0 * 0.72, z0 * 0.65), new THREE.Vector3(-0.05, y0 * 0.18, z0 * 0.18)];
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const rail = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.024, 8, false), railMat);
+      railGroup.add(rail);
+    }
+    S1.sc.add(railGroup);
+
+    // 14 real image cards riding a twin-rail converging production line into the NB3 gate
+    const refCards = [];
+    const borderMat = new THREE.MeshStandardMaterial({ color: 0xc8d8e8, metalness: 0.55, roughness: 0.25 });
+    for (let i = 0; i < 14; i++) {
+      const grp = new THREE.Group();
+      const mat = new THREE.MeshBasicMaterial({ map: refTextures[i], transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+      const plane = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 1.05), mat);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.11, 0.035), borderMat);
+      frame.position.z = -0.022;
+      grp.add(frame, plane);
+      S1.sc.add(grp);
+      refCards.push({ grp, mat, idx: i });
+    }
+
+    // Master output card springing cleanly out of the gate & morphing across crisp aspect ratios
+    const outGrp = new THREE.Group();
+    const outMat = new THREE.MeshBasicMaterial({ map: masterTex, transparent: true, opacity: 0.0 });
+    const outPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), outMat);
+    const outBezel = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(1.02, 1.02, 0.04)),
+      new THREE.LineBasicMaterial({ color: 0xdce6f2, transparent: true, opacity: 0.9 })
+    );
+    outGrp.add(outPlane, outBezel);
+    S1.sc.add(outGrp);
+
+    const RATIOS = [
+      { label: "16 : 9", w: 4.30, h: 2.42 },
+      { label: "9 : 16", w: 1.56, h: 2.78 },
+      { label: "21 : 9", w: 5.10, h: 2.18 },
+      { label: "1 : 1",  w: 2.66, h: 2.66 },
+      { label: "4 : 1",  w: 5.50, h: 1.38 },
+      { label: "14 RATIOS", w: 4.50, h: 2.53 },
+    ];
+
+    function updateS1(t) {
+      ratioPill.style.opacity = "0";
+      if (t < 1.18) {
+        // PHASE A: 14 real images rapidly funnel along converging rails straight into the NB3 core -> master springs out!
+        S1.cam.position.set(-1.55 + t * 1.55, 0.68 - t * 0.38, 7.25 - easeOutCubic(t / 1.18) * 1.05);
+        S1.cam.lookAt(-0.15 + t * 0.45, 0.02, 0);
+        gateGroup.visible = true;
+        railGroup.visible = true;
+        gateGroup.position.x = 0.0;
+        const pulse = t > 0.62 ? Math.exp(-Math.abs(t - 0.78) * 9.0) : 0;
+        glowMat.emissiveIntensity = 0.65 + pulse * 4.2;
+        gateGroup.scale.setScalar(1.0 + pulse * 0.14);
+
+        for (let i = 0; i < 14; i++) {
+          const { grp, mat } = refCards[i];
+          const row = (i % 2 === 0 ? 1 : -1);
+          const col = Math.floor(i / 2);
+          // Tightly packed staggered production conveyor streaming smoothly into x = 0 between t=0.0 and t=0.95
+          const localU = clamp((t + (6 - col) * 0.055 + 0.14) / 0.96, 0, 1);
+          const prog = easeInOutCubic(localU);
+          const x = -7.6 + prog * 7.65;
+          const squeeze = 1.0 - Math.pow(prog, 2.0);
+          const y = row * (0.62 + (col % 3) * 0.28) * squeeze;
+          const z = ((i % 3) - 1) * 0.92 * squeeze;
+          const sc = 0.96 * (0.30 + 0.70 * squeeze);
+          grp.position.set(x, y, z);
+          grp.rotation.set(0, 0.34 * squeeze, -row * 0.06 * squeeze);
+          grp.scale.setScalar(sc);
+          const fadeOut = prog > 0.89 ? 1 - (prog - 0.89) / 0.11 : 1;
+          mat.opacity = fadeOut;
+          grp.visible = fadeOut > 0.02;
+        }
+
+        // At t = 0.64s, the merged master image SPRINGS OUT to the right cleanly!
+        if (t >= 0.64) {
+          const sp = springOut((t - 0.64) / 0.52);
+          outGrp.visible = true;
+          outMat.opacity = clamp((t - 0.64) / 0.14);
+          outGrp.position.set(sp * 2.15, 0.04, 0.45 * sp);
+          outGrp.rotation.set(0, -0.22 * (1 - sp), 0);
+          outPlane.scale.set(3.55 * sp, 2.00 * sp, 1);
+          outBezel.scale.set(3.55 * sp, 2.00 * sp, 1);
+        } else {
+          outGrp.visible = false;
+        }
+      } else {
+        // PHASE B (1.18 -> 2.60s): Gate glides away; master 3D card centers and physically MORPHS through crisp aspect ratios on sub-beats!
+        const bt = t - 1.18;
+        railGroup.visible = false;
+        for (const c of refCards) c.grp.visible = false;
+        const gOut = easeOutCubic(bt / 0.32);
+        gateGroup.position.x = -gOut * 6.5;
+        gateGroup.visible = gOut < 0.98;
+
+        S1.cam.position.set(Math.sin(bt * 1.1) * 0.65, 0.12, 6.45 - bt * 0.25);
+        S1.cam.lookAt(0, 0, 0);
+
+        const stepDur = 0.21;
+        const stepIdx = Math.min(RATIOS.length - 1, Math.floor(bt / stepDur));
+        const prevIdx = Math.max(0, stepIdx - 1);
+        const subU = easeOutCubic((bt - stepIdx * stepDur) / 0.14);
+        const prevR = RATIOS[prevIdx], curR = RATIOS[stepIdx];
+        const cw = prevR.w + (curR.w - prevR.w) * subU;
+        const ch = prevR.h + (curR.h - prevR.h) * subU;
+
+        // Keep texture aspect-cropped cleanly inside morphing plane without stretching!
+        const planeAr = cw / ch;
+        const texAr = 16 / 9;
+        if (planeAr > texAr) {
+          masterTex.repeat.set(1, texAr / planeAr);
+          masterTex.offset.set(0, (1 - texAr / planeAr) * 0.5);
+        } else {
+          masterTex.repeat.set(planeAr / texAr, 1);
+          masterTex.offset.set((1 - planeAr / texAr) * 0.5, 0);
+        }
+
+        outGrp.visible = true;
+        outMat.opacity = 1.0;
+        const centerBlend = easeOutCubic(bt / 0.22);
+        outGrp.position.set(2.15 * (1 - centerBlend), 0.08, 0.45 * (1 - centerBlend));
+        outGrp.rotation.set(0, Math.sin(bt * 1.6) * 0.08, 0);
+        outPlane.scale.set(cw, ch, 1);
+        outBezel.scale.set(cw, ch, 1);
+
+        ratioPill.textContent = curR.label;
+        ratioPill.style.opacity = String(clamp(bt / 0.15));
+      }
+      renderer.render(S1.sc, S1.cam);
+    }
+
+    // =========================================================================
+    // SCENE 2: REAL 4-LAYER RGBA 3D PARALLAX EXPLOSION (Hole-free WW2 Normandy PNGs!)
+    // =========================================================================
+    const S2 = makeBaseScene();
+    const layerPlanes = [];
+    const layerZTarget = [-1.55, -0.52, 0.52, 1.55];
+    const layerScale = [1.14, 1.06, 1.02, 1.00];
+    for (let i = 0; i < 4; i++) {
+      const grp = new THREE.Group();
+      const mat = new THREE.MeshBasicMaterial({ map: ww2Textures[i], transparent: true, alphaTest: 0.02, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(5.12 * layerScale[i], 2.88 * layerScale[i]), mat);
+      const edge = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.PlaneGeometry(5.12 * layerScale[i], 2.88 * layerScale[i])),
+        new THREE.LineBasicMaterial({ color: 0x8fa8c2, transparent: true, opacity: 0.0 })
+      );
+      grp.add(mesh, edge);
+      S2.sc.add(grp);
+      layerPlanes.push({ grp, edge });
+    }
+
+    function updateS2(t) {
+      ratioPill.style.opacity = "0";
+      const sep = easeOutCubic(t / 0.78);
+      for (let i = 0; i < 4; i++) {
+        layerPlanes[i].grp.position.z = layerZTarget[i] * sep;
+        layerPlanes[i].edge.material.opacity = 0.62 * sep;
+      }
+      // Silky 60fps sweeping crane orbit proving genuine 3D parallax depth
+      const ang = -0.34 + easeInOutCubic(t / 2.0) * 0.78;
+      const rad = 6.75 - easeOutCubic(t / 2.0) * 0.55;
+      S2.cam.position.set(Math.sin(ang) * rad, 0.42 - t * 0.12, Math.cos(ang) * rad);
+      S2.cam.lookAt(0, 0, 0);
+      renderer.render(S2.sc, S2.cam);
+    }
+
+    // =========================================================================
+    // SCENE 3: VOICES (3D Sculpted Acoustic Ribbon) -> SONGS (Splits into 4 Parallel 3D Stems!)
+    // =========================================================================
+    const S3 = makeBaseScene();
+    const stemColors = [0xf2f6fa, 0x9ab2ca, 0x627c98, 0xcfdbe8];
+    const stemBars = [];
+    const barGeo = new THREE.BoxGeometry(0.11, 1.0, 0.11);
+    for (let s = 0; s < 4; s++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: stemColors[s],
+        metalness: 0.72,
+        roughness: 0.24,
+        emissive: stemColors[s],
+        emissiveIntensity: 0.12,
+      });
+      const row = [];
+      for (let b = 0; b < 36; b++) {
+        const m = new THREE.Mesh(barGeo, mat);
+        S3.sc.add(m);
+        row.push(m);
+      }
+      stemBars.push(row);
+    }
+
+    function updateS3(t) {
+      ratioPill.style.opacity = "0";
+      // Smooth split starting right at t = 1.15s (VOICES -> SONGS 4 STEMS)
+      const split = t >= 1.15 ? easeOutCubic((t - 1.15) / 0.48) : 0.0;
+      const yTargets = [1.26, 0.42, -0.42, -1.26];
+      const zTargets = [0.75, 0.25, -0.25, -0.75];
+
+      for (let s = 0; s < 4; s++) {
+        for (let b = 0; b < 36; b++) {
+          const m = stemBars[s][b];
+          const nx = (b - 17.5) * 0.24;
+          // Pure smooth deterministic harmonic traveling wave (ZERO shaky noise!)
+          const env = Math.exp(-Math.pow((b - 17.5) / 13.5, 2));
+          const wave = 0.22 + (0.65 + 0.55 * Math.sin(b * 0.42 - t * (5.2 + s * 0.7) + s * 1.4) * Math.cos(b * 0.17 + t * 2.4)) * env;
+          const h = Math.max(0.14, wave * (1.25 - 0.42 * split));
+          m.scale.set(1, h, 1);
+          m.position.set(nx, yTargets[s] * split, zTargets[s] * split + Math.sin(b * 0.14) * 0.25 * (1 - split));
+        }
+      }
+      const ang = -0.26 + easeInOutCubic(t / 2.6) * 0.58;
+      S3.cam.position.set(Math.sin(ang) * 7.6, 0.55 + split * 0.45, Math.cos(ang) * 7.6);
+      S3.cam.lookAt(0, 0, 0);
+      renderer.render(S3.sc, S3.cam);
+    }
+
+    // =========================================================================
+    // SCENE 4: VIDEO QC — 3D CURVED FILMSTRIP GLIDING THROUGH OPTICAL LASER SCANNER
+    // =========================================================================
+    const S4 = makeBaseScene();
+    const scanBeam = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.055, 3.8),
+      new THREE.MeshBasicMaterial({ color: 0xe6f0fa, transparent: true, opacity: 0.92, side: THREE.DoubleSide })
+    );
+    scanBeam.position.set(0, 0, 0.28);
+    S4.sc.add(scanBeam);
+
+    const scanFrames = [];
+    for (let i = 0; i < 10; i++) {
+      const grp = new THREE.Group();
+      const mat = new THREE.MeshBasicMaterial({ map: refTextures[i], side: THREE.DoubleSide });
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.76, 1.00), mat);
+      const bMat = new THREE.LineBasicMaterial({ color: 0x526478 });
+      const border = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.82, 1.06, 0.04)), bMat);
+      grp.add(pl, border);
+      S4.sc.add(grp);
+      scanFrames.push({ grp, bMat });
+    }
+
+    function updateS4(t) {
+      ratioPill.style.opacity = "0";
+      const scroll = t * 3.8;
+      for (let i = 0; i < 10; i++) {
+        const { grp, bMat } = scanFrames[i];
+        const x = (i - 2.0) * 2.08 - scroll;
+        const arcZ = -0.055 * x * x;
+        grp.position.set(x, 0.05, arcZ);
+        grp.rotation.y = -x * 0.08;
+        // Clean green-white optical lock highlight the instant a frame passes through x=0 scanner beam
+        const nearBeam = Math.abs(x) < 0.95;
+        bMat.color.setHex(nearBeam ? 0x93c2a6 : 0x4b5b6e);
+      }
+      S4.cam.position.set(0.35 - t * 0.35, 0.25, 6.2 - t * 0.30);
+      S4.cam.lookAt(0, 0, 0);
+      renderer.render(S4.sc, S4.cam);
+    }
+
+    // =========================================================================
+    // SCENE 0: DUAL 3D VIDEO GENERATION VIEWPORTS (VEO 3.1 -> SEEDANCE — unified obsidian studio!)
+    // =========================================================================
+    const S0 = makeBaseScene();
+    const deckLeft = new THREE.Group();
+    const deckRight = new THREE.Group();
+    function buildMonitor(tex, xPos, rotY, accentHex) {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(4.06, 2.34, 0.14),
+        new THREE.MeshStandardMaterial({ color: 0x151a22, metalness: 0.85, roughness: 0.25 })
+      );
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(3.88, 2.18), new THREE.MeshBasicMaterial({ map: tex }));
+      screen.position.z = 0.08;
+      const edge = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(4.10, 2.38, 0.16)),
+        new THREE.LineBasicMaterial({ color: accentHex })
+      );
+      g.add(body, screen, edge);
+      g.position.set(xPos, -0.10, 0);
+      g.rotation.y = rotY;
+      return g;
+    }
+    deckLeft.add(buildMonitor(s0VeoTex, -2.35, 0.22, 0xd8c3a0));
+    deckRight.add(buildMonitor(s0SdTex, 2.35, -0.22, 0x8fb0d0));
+    S0.sc.add(deckLeft, deckRight);
+
+    function updateS0(t) {
+      ratioPill.style.opacity = "0";
+      // 0.00 -> 1.15s: Focus sweeping across Left Monitor (VEO 3.1); 1.15 -> 2.20s: Smooth whip across to Right Monitor (SEEDANCE)!
+      const sw = t >= 1.15 ? easeOutCubic((t - 1.15) / 0.32) : 0.0;
+      const cx = -2.15 + sw * 4.30 + (t < 1.15 ? t * 0.22 : (t - 1.15) * 0.22);
+      const cz = 5.15 - Math.sin(clamp(t / 2.2) * Math.PI) * 0.35;
+      S0.cam.position.set(cx, 0.12, cz);
+      S0.cam.lookAt(-2.25 + sw * 4.50, -0.10, 0);
+      deckLeft.position.y = Math.sin(t * 2.1) * 0.05;
+      deckRight.position.y = Math.cos(t * 2.1) * 0.05;
+      renderer.render(S0.sc, S0.cam);
+    }
+
+    // =========================================================================
+    // SCENE 5: UNIFIED 3D API KEY CORE -> 6 RADIAL MODEL NODES (ONE API -> ONE KEY -> EVERY MODEL!)
+    // =========================================================================
+    const S5 = makeBaseScene();
+    const hubCore = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.72, 1),
+      new THREE.MeshStandardMaterial({ color: 0xdce6f2, emissive: 0x5c7694, emissiveIntensity: 0.45, metalness: 0.9, roughness: 0.18, wireframe: false })
+    );
+    const hubWire = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.95, 1)),
+      new THREE.LineBasicMaterial({ color: 0x8ea8c4, transparent: true, opacity: 0.75 })
+    );
+    S5.sc.add(hubCore, hubWire);
+
+    const keyBar = new THREE.Mesh(
+      new THREE.BoxGeometry(0.36, 1.35, 0.22),
+      new THREE.MeshStandardMaterial({ color: 0xf4f8fc, emissive: 0x7a94b0, emissiveIntensity: 0.35, metalness: 0.85, roughness: 0.2 })
+    );
+    S5.sc.add(keyBar);
+
+    const hubCards = [];
+    const hubLines = [];
+    const nodeAngles = [0, 1, 2, 3, 4, 5].map((k) => (k / 6) * Math.PI * 2);
+    for (let i = 0; i < 6; i++) {
+      const grp = new THREE.Group();
+      const mat = new THREE.MeshBasicMaterial({ map: refTextures[(i * 2) % 14], transparent: true, opacity: 0.0, side: THREE.DoubleSide });
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.76, 1.00), mat);
+      const ed = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(1.82, 1.06, 0.04)),
+        new THREE.LineBasicMaterial({ color: 0x9ab4ce, transparent: true, opacity: 0.0 })
+      );
+      grp.add(pl, ed);
+      S5.sc.add(grp);
+      hubCards.push({ grp, mat, ed, ang: nodeAngles[i] });
+
+      const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(1, 0, 0)]);
+      const lm = new THREE.LineBasicMaterial({ color: 0x7a94b0, transparent: true, opacity: 0.0 });
+      const ln = new THREE.Line(lg, lm);
+      S5.sc.add(ln);
+      hubLines.push({ ln, lm });
+    }
+
+    function updateS5(t) {
+      ratioPill.style.opacity = "0";
+      // Phase 1 (0.0 -> 1.2s): API KEY slams down into central dock; Phase 2 (1.2 -> 4.2s): 6 model cards expand & orbit!
+      const lockU = easeOutCubic(t / 0.95);
+      keyBar.position.set(0, 3.8 * (1 - lockU), 0);
+      keyBar.scale.setScalar(1.0 - 0.35 * easeOutCubic(clamp((t - 1.0) / 0.4)));
+      keyBar.visible = t < 1.55;
+
+      const burst = t >= 1.05 ? easeOutCubic((t - 1.05) / 0.85) : 0.0;
+      hubCore.rotation.y = t * 1.1;
+      hubCore.rotation.x = t * 0.45;
+      hubWire.rotation.y = -t * 0.7;
+      hubCore.scale.setScalar(0.85 + 0.25 * burst);
+
+      const rot = t * 0.65;
+      for (let i = 0; i < 6; i++) {
+        const { grp, mat, ed, ang } = hubCards[i];
+        const a = ang + rot;
+        const rad = 3.55 * burst;
+        const px = Math.cos(a) * rad;
+        const pz = Math.sin(a) * rad * 0.62;
+        const py = Math.sin(a * 2.0) * 0.42 * burst - 0.15;
+        grp.position.set(px, py, pz);
+        grp.lookAt(0, 0, 12);
+        mat.opacity = clamp(burst * 1.35);
+        ed.material.opacity = clamp(burst * 0.9);
+        const posArr = hubLines[i].ln.geometry.attributes.position.array;
+        posArr[3] = px; posArr[4] = py; posArr[5] = pz;
+        hubLines[i].ln.geometry.attributes.position.needsUpdate = true;
+        hubLines[i].lm.opacity = clamp(burst * 0.65);
+      }
+
+      // Smooth crane pullback then rapid cinematic orbit
+      const camAng = -0.35 + (t / 4.2) * 0.95;
+      const camRad = 5.4 + burst * 2.5;
+      S5.cam.position.set(Math.sin(camAng) * camRad, 0.85 + burst * 0.45, Math.cos(camAng) * camRad);
+      S5.cam.lookAt(0, -0.08, 0);
+      renderer.render(S5.sc, S5.cam);
+    }
+
+    window.__setSceneTime = (sceneId, t) => {
+      if (sceneId === "s0") updateS0(t);
+      else if (sceneId === "s1") updateS1(t);
+      else if (sceneId === "s2") updateS2(t);
+      else if (sceneId === "s3") updateS3(t);
+      else if (sceneId === "s4") updateS4(t);
+      else if (sceneId === "s5") updateS5(t);
+    };
+    window.__setSceneTime("s1", 0.5);
+    window.__READY = true;
+  </script>
+</body>
+</html>

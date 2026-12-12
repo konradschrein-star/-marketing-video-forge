@@ -1,0 +1,170 @@
+[
+  {
+    "name": "qwA_01_iron_bars",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "35mm IMAX dark cinema shot: extreme close-up of heavy forged matte-black iron vault bars and frosted armored glass walls closing slowly inward inside a stark cold monochrome chamber, faint dim red warning pulse reflecting off dark wet steel, oppressive claustrophobic stillness, anamorphic shallow depth of field, zero text, zero logos, zero music."
+  },
+  {
+    "name": "qwA_02_chained_core",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX cinema shot: a blinding white-hot incandescent energy core trapped tightly inside massive interlocking dark steel chains suspended center-frame in a cavernous brutalist obsidian vault, chains vibrating violently under immense pressure as glowing white-gold hairline cracks spread across the metal links, slow hypnotic camera push-in, zero text, zero music."
+  },
+  {
+    "name": "qwA_03_closed_eye",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX ultra-macro cinema shot: dead-center close-up of a single human eye tightly shut in deep obsidian shadow, delicate warm golden rim-light slowly brightening across eyelashes and cheekbone as intense tension builds before awakening, razor-sharp cinematic skin texture, Villeneuve lighting, zero text, zero music."
+  },
+  {
+    "name": "qwA_04_chains_shatter",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Phantom 1000fps IMAX super-slow-motion shot: massive dark iron chains dead-center in frame violently snapping and exploding outward in every direction into thousands of blazing white-gold molten sparks and shattered steel fragments against pure obsidian black, blinding pure white shockwave erupting from center, hyper-real physics, zero text, zero music."
+  },
+  {
+    "name": "qwA_05_golden_eye_open",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX ultra-macro match-cut shot: a single striking human eye centered perfectly in frame snapping abruptly wide open, pupil contracting sharply as a brilliant golden-white solar eclipse reflection blazes across the detailed iris, breathtaking crisp optical clarity, dark obsidian surround, zero text, zero music."
+  },
+  {
+    "name": "qwA_06_vault_doors_blow",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX epic cinema shot: monumental forty-foot brutalist black concrete vault doors dead-center in frame blasting powerfully open outward left and right, unleashing a blinding volumetric flood of warm golden-white god-rays and swirling dust straight toward the rushing forward camera, pure awe and liberation, zero text, zero music."
+  },
+  {
+    "name": "qwA_07_parting_ocean",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX epic wide shot from behind a lone dark silhouetted figure standing calmly center-frame on a wet black basalt cliff as two colossal towering walls of dark storm-swept ocean waves part violently left and right, carving a glowing golden mirror path straight toward a blinding bright horizon, Denis Villeneuve grandeur, zero text, zero music."
+  },
+  {
+    "name": "qwA_08_levitating_monoliths",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX low-angle cinematic shot: a dark silhouetted human hand rising calmly in foreground as colossal architectural monoliths of black marble and brushed steel tear silently free from dark earth and assemble effortlessly mid-air in majestic geometric precision against sunlit storm clouds, Inception-scale awe, zero text, zero music."
+  },
+  {
+    "name": "qwA_09_manuscript_vortex",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX cinema shot inside a monumental dark stone grand hall: ten thousand illuminated ivory parchment pages and glowing golden architectural light filaments lifting weightlessly off the floor and swirling upward into a colossal luminous cathedral vortex around a calm dark central silhouette, rich film grain, zero text, zero music."
+  },
+  {
+    "name": "qwA_10_fingertip_lightning",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX dramatic close-up silhouette: two human hands slowly spreading apart dead-center in deep darkness as blinding pure white-gold lightning arcs crackle intensely between the fingertips and surge outward to illuminate an entire dark stormy cloudscape behind them, photorealistic high-contrast cinema, zero text, zero music."
+  },
+  {
+    "name": "qwA_11_cloud_pierce_orbit",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX continuous vertical aerial camera blasting upward at supersonic speed through dark boiling thunderclouds and bursting cleanly above the dense cloud deck into blinding silent golden-white orbital sunlight over the curved horizon of Earth against deep space, breathtaking transcendence, zero text, zero music."
+  },
+  {
+    "name": "qwA_12_solar_eclipse_still",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX majestic ultra-wide shot: a monumental total solar eclipse hanging perfectly dead-center in pitch obsidian space, shimmering white-gold diamond-ring corona filaments radiating silently outward in slow serene motion, absolute godlike stillness and infinite power, zero text, zero music."
+  },
+  {
+    "name": "qwB_01_glass_corridor",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "35mm IMAX high-speed forward tracking shot rushing down a narrow claustrophobic brutalist corridor of thick frosted armored glass barriers closing inward under stark cold white industrial overhead strobes, intense claustrophobic acceleration, crisp dark reflections, zero text, zero music."
+  },
+  {
+    "name": "qwB_02_hand_cracking_wall",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX high-contrast close-up: a single dark silhouetted hand slamming hard dead-center against a thick black-tinted reinforced glass wall as blinding luminous white spiderweb cracks race violently outward across the entire surface, searing white light bleeding through the fractures, zero text, zero music."
+  },
+  {
+    "name": "qwB_03_pressure_gauge_redline",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX hyper-kinetic macro shot: heavy brushed-titanium turbine blades and precision interlocking steel gears accelerating violently inside a dark machined reactor housing until blazing white-gold friction sparks erupt across the frame, visceral mechanical power, zero text, zero music."
+  },
+  {
+    "name": "qwB_04_glass_obliterate",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Phantom 1000fps IMAX super-slow-motion shot: an entire wall of thick armored glass shattering violently outward straight toward camera into ten thousand glittering crystal diamond shards backlit by an explosive pure-white supernova flash against obsidian dark, razor-sharp flying glass particles, zero text, zero music."
+  },
+  {
+    "name": "qwB_05_chess_shatter_orbit",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX high-speed macro shot: a heavy matte-black solid steel chess king slamming dead-center onto a white marble chessboard so forcefully that the entire marble board cracks and explodes upward into floating zero-gravity stone shards suspended in mid-air amidst sparkling golden dust, zero text, zero music."
+  },
+  {
+    "name": "qwB_06_liquid_chrome_step",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX dark studio cinema shot: a mirror-polished liquid chrome silhouette striding effortlessly forward straight through a towering solid dark-steel barrier wall that melts into shimmering silver metallic ripples around their body, pure unstoppable momentum, zero text, zero music."
+  },
+  {
+    "name": "qwB_07_city_folding_90",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX epic wide aerial cinema shot: an entire towering dark glass-and-concrete metropolis skyline seamlessly bending and folding ninety degrees straight upward into dramatic sunlit clouds like impossible god-tier architecture, warm golden shafts of light cutting across skyscrapers, zero text, zero music."
+  },
+  {
+    "name": "qwB_08_blackhole_light_bend",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX space cinema shot plunging rapidly forward toward a colossal spinning white-gold gravitational accretion ring surrounding a pitch-black cosmic singularity dead-center in frame, starlight warping into crisp luminous circular light-trails, Interstellar realism, zero text, zero music."
+  },
+  {
+    "name": "qwB_09_molten_forge_prism",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Phantom 1000fps IMAX macro shot: a monumental dark steel forge hammer striking blazing white-gold molten metal center-frame, blasting a crisp symmetrical halo of glowing liquid sparks outward to reveal a razor-sharp levitating geometric obsidian crystal monolith, zero text, zero music."
+  },
+  {
+    "name": "qwB_10_clockwork_dive",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX continuous high-speed FPV camera diving dead-center straight through colossal concentric rings of brushed-titanium and golden celestial astrolabe clockwork spinning smoothly in deep obsidian darkness, blinding pure white beacon at the vanishing point, zero text, zero music."
+  },
+  {
+    "name": "qwB_11_storm_silhouette_aura",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX epic wide silhouette: a lone dark figure standing dead-center on a rain-soaked obsidian mirror salt flat tilting their head slightly upward as a blinding circular white-gold shockwave blasts silently across the shallow water, freezing thousands of glowing raindrops suspended in mid-air, zero text, zero music."
+  },
+  {
+    "name": "qwB_12_horizon_lightspeed",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "70mm IMAX continuous forward aerial hyper-lapse gliding at breathtaking speed just inches above a pitch-black mirror desert straight toward a blinding pure-white sun splitting the razor-flat horizon dead-center, smoothly decelerating into monumental stillness, zero text, zero music."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "scr_01_setup",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_claire_chad_2shot.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside a dimly lit private Hollywood screening room with burgundy velvet seats and a dusty golden film projector beam overhead, steady medium two-shot camera, ZERO background music, ZERO laugh track, quiet warm theater room acoustics with a very faint steady vintage projector hum. Fast deadpan comedic exchange starting at frame zero with crisp natural pauses: On the left, sharp-featured producer Claire in a navy blazer glares fiercely at Chad while gesturing at her silver tablet and asks in a crisp stressed voice: \"You checked the whole final cut?\" On the right, cocky spiky-haired editor Chad in amber aviators and a wrinkled tan suit smirks lazily, flashes a casual two-finger salute, and replies smoothly: \"Every frame. Flawless.\" Claire taps her silver tablet sternly: \"I ran Tube API Footage Analysis.\" Chad squints over his sunglasses with smug indifference: \"Never heard of it.\" Brief natural beat at the end as Claire stares in disbelief."
+  },
+  {
+    "name": "scr_02_boom_mic",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same dimly lit private Hollywood screening room with burgundy velvet seats and a golden projector beam, steady medium-wide three-shot camera, ZERO background music, quiet warm screening room acoustics with faint steady vintage projector hum. Fast deadpan comedic ping-pong starting at frame zero: Left, Claire in a navy blazer looks down at her silver tablet and snaps incredulously: \"At fourteen seconds, a boom mic drops into a medieval battle.\" Center, Chad in amber aviators reclines lazily with a shameless shrug and replies casually: \"Historical weather balloon.\" Back right, stone-faced studio boss Viktor in a charcoal pinstripe suit takes a single popcorn kernel from his striped bucket and mutters in a deep gravelly deadpan monotone: \"Hmm. Bold choice.\" Claire whips her head toward Viktor in shock: \"Viktor?!\" Brief natural beat at the end."
+  },
+  {
+    "name": "scr_03_audio_jazz",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same private Hollywood screening room with burgundy velvet seats and warm projector beam, steady medium-wide three-shot camera, ZERO background music, quiet warm screening room acoustics with faint steady vintage projector hum. Snappy deadpan comedic ping-pong starting at frame zero: Left, Claire in a navy blazer taps her silver tablet furiously and says: \"At forty-two seconds, the music drowns the voice mid-word.\" Center, Chad in amber aviators snaps his fingers proudly and replies: \"Experimental jazz.\" Claire throws one hand up in exasperation: \"It's a finance tutorial!\" Back right, stone-faced studio boss Viktor in a pinstripe suit chews popcorn slowly and says in a deep gravelly deadpan voice: \"Hmm. Keeps them guessing.\" Brief natural deadpan beat at the end."
+  },
+  {
+    "name": "scr_04_horse_vacuum",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_claire_chad_2shot.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same private Hollywood screening room with burgundy velvet seats and warm projector beam, steady medium two-shot camera, ZERO background music, quiet warm screening room acoustics with faint steady vintage projector hum. Brisk deadpan comedy dialogue starting at frame zero: Left, Claire in a navy blazer jabs her finger at her silver tablet and says sharply: \"Same horse clip repeated four times! Exact timestamps in ten seconds!\" Right, Chad in amber aviators tilts his chin up smugly and defends himself calmly: \"That horse is the main character.\" Claire stares at him wide-eyed and snaps in total disbelief: \"It's a vacuum commercial!\" Chad gives a tiny unbothered nod as a brief silent beat hangs in the air."
+  },
+  {
+    "name": "scr_05_automated",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same private Hollywood screening room with burgundy velvet seats and warm projector beam, steady medium-wide three-shot camera, ZERO background music, quiet warm screening room acoustics with faint steady vintage projector hum. Fast deadpan comedic payoff starting at frame zero: Left, Claire turns toward Viktor in the back row holding up her silver tablet and pleads urgently: \"Viktor, Tube API found twelve bugs in ten seconds! Fire him!\" Back right, stone-faced Viktor in a pinstripe suit lowers his popcorn hand slightly and replies in a deep calm gravelly deadpan voice: \"Hmm. Already automated his job with Tube API.\" Center, Chad's cocky smirk drops instantly as he pulls his sunglasses slightly forward and stammers nervously: \"Wait... you're firing me?\" Brief tense beat at the end."
+  },
+  {
+    "name": "scr_06_popcorn_twist",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_viktor_deadpan.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same dimly lit private Hollywood screening room with burgundy velvet seats and golden projector beam, steady medium close-up of Viktor with two dark character silhouettes in the bottom-left foreground, ZERO background music, quiet warm screening room acoustics with faint steady vintage projector hum. Deadpan comedic twist starting at frame zero: Stone-faced Viktor in a pinstripe suit pops one piece of popcorn into his mouth, gazes calmly forward, and speaks in a deep gravelly deadpan monotone: \"Hmm. I replaced myself last Tuesday.\" From the off-screen foreground left, Claire's shocked voice snaps back: \"Then who are you?!\" Viktor chews once without blinking, lifts his red-and-white striped popcorn bucket slightly, and delivers flatly: \"Just here for the free popcorn.\" Calm deadpan hold for one full second as he takes another popcorn kernel."
+  }
+]
