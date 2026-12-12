@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI LinkedIn 1:1 — Direct Frame-0 Unified Production Media Stack</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg-dark: #08090A;
+      --surface: #10141B;
+      --ln-dark: rgba(255,255,255,0.13);
+      --ink: #F5F7FA;
+      --ink-muted: #A4B0BE;
+      --ac-dark: #8FAAC7;
+      --good-dark: #93C2A6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1080px; overflow: hidden;
+      background: var(--bg-dark); color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .layer { position: fixed; inset: 0; width: 1080px; height: 1080px; }
+
+    #act2 {
+      background: var(--bg-dark); padding: 40px 44px;
+      display: flex; flex-direction: column; gap: 20px; opacity: 1;
+    }
+    .a2-top { display: flex; align-items: center; justify-content: space-between; }
+    .a2-brand { font-size: 25px; font-weight: 800; letter-spacing: -0.03em; display: flex; align-items: center; gap: 12px; }
+    .dot-white { width: 13px; height: 13px; border-radius: 3px; background: #FFFFFF; }
+    .b-tag {
+      font-family: 'Geist Mono', monospace; font-size: 14px; font-weight: 800;
+      color: var(--good-dark); background: rgba(147,194,166,0.14); border: 1px solid rgba(147,194,166,0.36);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .a2-step-pills { display: flex; gap: 8px; }
+    .ep-pill {
+      font-family: 'Geist Mono', monospace; font-size: 14px; font-weight: 800;
+      padding: 8px 13px; border-radius: 999px; color: #8A96A5;
+      border: 1px solid rgba(255,255,255,0.12); background: #10141B;
+    }
+    .ep-pill.active { color: #FFFFFF; background: rgba(143,170,199,0.28); border-color: #8FAAC7; }
+
+    .preview-box {
+      flex: 1.25; background: #0E1218; border: 1.5px solid var(--ln-dark); border-radius: 20px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column; min-height: 0;
+    }
+    .prev-visual { flex: 1; position: relative; overflow: hidden; background: #090B0E; }
+    .prev-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+    .prev-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+
+    #layers3dStage {
+      position: absolute; inset: 0; background: #07090D;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1100px; opacity: 0; overflow: hidden;
+    }
+    .l3d-stack { position: relative; width: 490px; height: 276px; transform-style: preserve-3d; }
+    .l3d-plane {
+      position: absolute; inset: 0; border: 2px solid rgba(147,194,166,0.85);
+      border-radius: 10px; overflow: hidden; box-shadow: 0 18px 42px rgba(0,0,0,0.65);
+    }
+    .l3d-plane img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .l3d-lbl {
+      position: absolute; top: 8px; left: 8px;
+      font-family: 'Geist Mono', monospace; font-size: 14px; font-weight: 800;
+      background: rgba(8,9,10,0.88); color: #93C2A6; padding: 4px 10px; border-radius: 6px;
+    }
+
+    .prev-meta {
+      padding: 16px 24px; border-top: 1px solid rgba(255,255,255,0.10);
+      background: #10141B; display: flex; align-items: center; justify-content: space-between;
+    }
+    .pm-title { font-size: 25px; font-weight: 800; letter-spacing: -0.025em; color: #FFFFFF; }
+    .pm-sub { font-family: 'Geist Mono', monospace; font-size: 15px; color: #A6B2C0; margin-top: 3px; }
+    .pm-badge {
+      font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 800;
+      color: var(--good-dark); background: rgba(147,194,166,0.14);
+      border: 1.5px solid rgba(147,194,166,0.34); padding: 9px 16px; border-radius: 999px;
+    }
+
+    .sdk-box {
+      flex: 0.72; background: #0E1218; border: 1.5px solid var(--ln-dark); border-radius: 18px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .sdk-head {
+      padding: 12px 22px; border-bottom: 1px solid rgba(255,255,255,0.10);
+      display: flex; justify-content: space-between;
+      font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 700; color: #A4B0BE;
+    }
+    .sdk-code {
+      flex: 1; padding: 14px 18px; font-family: 'JetBrains Mono', monospace; font-size: 19px; line-height: 1.56; color: #A6B2C0;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+    }
+    .cl { padding: 5px 12px; border-radius: 8px; white-space: pre; }
+    .cl.on { background: rgba(143,170,199,0.22); border-left: 4px solid #8FAAC7; color: #FFFFFF; }
+    .cl .g { color: var(--good-dark); }
+
+    #act3 {
+      background: var(--bg-dark); padding: 64px 56px;
+      display: flex; flex-direction: column; justify-content: center; gap: 34px; opacity: 0;
+    }
+    .a3-k { font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 800; letter-spacing: 0.10em; color: var(--good-dark); text-align: center; }
+    .a3-h { font-size: 58px; font-weight: 800; letter-spacing: -0.04em; text-align: center; line-height: 1.08; }
+    .econ-stack { display: flex; flex-direction: column; gap: 18px; }
+    .econ-row {
+      background: #10141B; border: 1.5px solid rgba(255,255,255,0.14); border-radius: 18px;
+      padding: 26px 32px; display: flex; align-items: center; justify-content: space-between; gap: 28px; opacity: 0;
+    }
+    .econ-row.primary { background: #131B24; border-color: var(--good-dark); }
+    .er-val { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; min-width: 190px; }
+    .econ-row.primary .er-val { color: var(--good-dark); }
+    .er-l { font-family: 'Geist Mono', monospace; font-size: 16px; font-weight: 800; color: var(--ac-dark); letter-spacing: 0.06em; }
+    .er-d { font-size: 22px; color: #C2CCD8; margin-top: 6px; line-height: 1.38; }
+    .teaser-strip {
+      padding: 20px 26px; border-radius: 14px; background: #10141B; border: 1.5px solid rgba(143,170,199,0.34);
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'Geist Mono', monospace; font-size: 18px; font-weight: 700; color: #E8EEF6; opacity: 0;
+    }
+    .teaser-tag { background: var(--good-dark); color: #08090A; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: 800; }
+
+    #act4 {
+      background: var(--bg-dark); color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 64px; opacity: 0;
+    }
+    .a4-k { font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800; letter-spacing: 0.12em; color: var(--good-dark); margin-bottom: 20px; }
+    .a4-h1 { font-size: 84px; font-weight: 800; letter-spacing: -0.045em; text-align: center; line-height: 1.05; }
+    .a4-url { margin-top: 38px; font-family: 'Geist Mono', monospace; font-size: 36px; font-weight: 800; background: #FFFFFF; color: var(--bg-dark); padding: 18px 48px; border-radius: 14px; }
+    .a4-models { margin-top: 38px; font-family: 'Geist Mono', monospace; font-size: 17px; font-weight: 700; letter-spacing: 0.10em; color: #8FAAC7; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="layer" id="act2">
+    <div class="a2-top">
+      <div class="a2-brand"><div class="dot-white"></div>TubeAPI <span class="b-tag">5 APIS -> 1 KEY</span></div>
+      <div class="a2-step-pills">
+        <div class="ep-pill" id="ep0">VIDEO</div>
+        <div class="ep-pill" id="ep1">4K LAYERS</div>
+        <div class="ep-pill" id="ep2">VOICES</div>
+        <div class="ep-pill" id="ep3">4 STEMS</div>
+        <div class="ep-pill" id="ep4">QA</div>
+      </div>
+    </div>
+
+    <div class="preview-box">
+      <div class="prev-visual">
+        <img class="prev-img" id="img0" src="/assets6/preview_seedance_drift.jpg" />
+        <div id="layers3dStage">
+          <div class="l3d-stack" id="l3dStack">
+            <div class="l3d-plane" id="lp0"><img src="/assets6/ww2_layers/layer_00.png" /><div class="l3d-lbl">01 SKY.PNG</div></div>
+            <div class="l3d-plane" id="lp1"><img src="/assets6/ww2_layers/layer_01.png" /><div class="l3d-lbl">02 BEACH.PNG</div></div>
+            <div class="l3d-plane" id="lp2"><img src="/assets6/ww2_layers/layer_02.png" /><div class="l3d-lbl">03 PLANES.PNG</div></div>
+            <div class="l3d-plane" id="lp3"><img src="/assets6/ww2_layers/layer_03.png" /><div class="l3d-lbl">04 SOLDIER.PNG</div></div>
+          </div>
+        </div>
+        <canvas class="prev-canvas" id="canv2" width="992" height="500"></canvas>
+        <canvas class="prev-canvas" id="canv3" width="992" height="500"></canvas>
+        <canvas class="prev-canvas" id="canv4" width="992" height="500"></canvas>
+      </div>
+      <div class="prev-meta">
+        <div>
+          <div class="pm-title" id="pmTitle">Seedance 2.5 & Veo 3.1</div>
+          <div class="pm-sub" id="pmSub">POST /v1/video/generations</div>
+        </div>
+        <div class="pm-badge" id="pmBadge">-25% ENTERPRISE</div>
+      </div>
+    </div>
+
+    <div class="sdk-box">
+      <div class="sdk-head"><span>pipeline.py</span><span>Authorization: Bearer $TUBEAPI_KEY</span></div>
+      <div class="sdk-code">
+        <div class="cl" id="cl0">POST /v1/video/generations   {<span class="g">"model"</span>: <span class="g">"seedance-2.5"</span>}</div>
+        <div class="cl" id="cl1">POST /v1/images/layers       {<span class="g">"model"</span>: <span class="g">"image-3"</span>, <span class="g">"res"</span>: <span class="g">"4k"</span>}</div>
+        <div class="cl" id="cl2">POST /v1/tts/jobs            {<span class="g">"tags"</span>: [<span class="g">"[whisper]"</span>, <span class="g">"[laugh]"</span>]}</div>
+        <div class="cl" id="cl3">POST /v1/music/jobs/{id}/stems</div>
+        <div class="cl" id="cl4">POST /v1/video-qc/chats      {<span class="g">"model"</span>: <span class="g">"qc-deep"</span>}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer" id="act3">
+    <div class="a3-k">VERIFIED PRODUCTION ECONOMICS</div>
+    <div class="a3-h">Lower spend. Higher uptime.<br/>One enterprise endpoint.</div>
+    <div class="econ-stack">
+      <div class="econ-row primary" id="er0"><div class="er-val">-25%</div><div><div class="er-l">SEEDANCE ENTERPRISE</div><div class="er-d">Lower than Fal & Higgsfield API rates on our high-stability enterprise endpoint.</div></div></div>
+      <div class="econ-row" id="er1"><div class="er-val">$0.00</div><div><div class="er-l">FREE UNLIMITED STUDIO VOICES</div><div class="er-d">Inline acting tags + SRT timestamps with zero per-character billing right now.</div></div></div>
+      <div class="econ-row" id="er2"><div class="er-val">99.7%</div><div><div class="er-l">LIVE 24H MULTI-ACCOUNT FAILOVER</div><div class="er-d">Production routing across NB 3 4K, 14 aspect ratios, Veo 3.1, and Seedance.</div></div></div>
+    </div>
+    <div class="teaser-strip" id="tStrip">
+      <span>Dedicated lower-cost Seedance tier dropping next.</span>
+      <span class="teaser-tag">APPLY NOW</span>
+    </div>
+  </div>
+
+  <div class="layer" id="act4">
+    <div class="a4-k">UNIFIED AI MEDIA INFRASTRUCTURE</div>
+    <div class="a4-h1">One API key<br/>Every media model</div>
+    <div class="a4-url" id="urlBtn">tubeapi.io  -&gt;</div>
+    <div class="a4-models">SEEDANCE 2.5 · VEO 3.1 · NANO BANANA 3 · VOICES · 4-STEM SONGS · VIDEO QA</div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+    let DATA = null;
+    const act2 = document.getElementById("act2"), act3 = document.getElementById("act3"), act4 = document.getElementById("act4");
+    const ers = [0,1,2].map(i => document.getElementById("er"+i)), tStrip = document.getElementById("tStrip"), urlBtn = document.getElementById("urlBtn");
+    const eps = [0,1,2,3,4].map(i => document.getElementById("ep"+i)), cls = [0,1,2,3,4].map(i => document.getElementById("cl"+i));
+    const img0 = document.getElementById("img0"), l3dStage = document.getElementById("layers3dStage"), l3dStack = document.getElementById("l3dStack");
+    const lps = [0,1,2,3].map(i => document.getElementById("lp"+i));
+    const canv2 = document.getElementById("canv2"), canv3 = document.getElementById("canv3"), canv4 = document.getElementById("canv4");
+    const ctx2 = canv2.getContext("2d"), ctx3 = canv3.getContext("2d"), ctx4 = canv4.getContext("2d");
+    const pmTitle = document.getElementById("pmTitle"), pmSub = document.getElementById("pmSub"), pmBadge = document.getElementById("pmBadge");
+
+    const METAS = [
+      ["Seedance 2.5 & Veo 3.1", "POST /v1/video/generations · cinema video + native audio", "-25% ENTERPRISE"],
+      ["Nano Banana 3 · 4K + 4 RGBA Layers", "POST /v1/images/layers · 14 ratios · 14-ref editing", "4 RGBA PNGS"],
+      ["Studio Voices · Close-Mic Whisper", "POST /v1/tts/jobs · raw unedited API output", "$0.00 FREE NOW"],
+      ["Full Song + Isolated 4-Stem WAVs", "POST /v1/music/jobs/{id}/stems · live vocal & drum solos", "4 WAV STEMS"],
+      ["Automated Multimodal Video QA", "POST /v1/video-qc/chats · catches defects in 8.4s", "8.4s FULL AUDIT"],
+    ];
+
+    function drawVoice(ctx, fIdx) {
+      const w = 992, h = 500;
+      ctx.fillStyle = "#0B0D11"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(147,194,166,0.18)"; ctx.strokeStyle = "#93C2A6"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(56, 56, 210, 48, 24); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#93C2A6"; ctx.font = "800 23px 'Geist Mono'"; ctx.fillText("[whisper]", 94, 88);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "800 44px 'Inter'"; ctx.fillText('"Listen to how close this sounds."', 56, 174);
+      const env = DATA.voice_env;
+      for (let i = 0; i < 64; i++) {
+        const v = env[Math.floor(clamp(fIdx - (32 - i) * 2, 0, env.length - 1))] || 0.04;
+        const bh = v < 0.03 ? 8 : Math.max(12, v * 190);
+        ctx.fillStyle = Math.abs(i - 32) < 9 ? "#93C2A6" : (i < 32 ? "#FFFFFF" : "#343D4A");
+        ctx.fillRect(56 + i * 13.8, 326 - bh/2, 8, bh);
+      }
+      ctx.fillStyle = "#93C2A6"; ctx.font = "800 20px 'Geist Mono'";
+      ctx.fillText("LIVE AUDIO: RAW UNEDITED TUBEAPI VOICE  ·  $0.00 FREE", 56, 456);
+    }
+
+    function drawStems(ctx, subT, fIdx) {
+      const w = 992, h = 500;
+      ctx.fillStyle = "#0B0D11"; ctx.fillRect(0, 0, w, h);
+      const isDrums = subT >= 1.71;
+      const trs = [
+        ["01 · VOCALS.WAV", "#FFFFFF", !isDrums, "vocals"],
+        ["02 · DRUMS.WAV", "#93C2A6", isDrums, "drums"],
+        ["03 · BASS.WAV", "#8FAAC7", false, "bass"],
+        ["04 · SYNTHS.WAV", "#C7D2DE", false, "other"],
+      ];
+      trs.forEach(([name, col, act, k], idx) => {
+        const y = 32 + idx * 112;
+        ctx.globalAlpha = act ? 1.0 : 0.40;
+        ctx.fillStyle = act ? "#141C26" : "#101318"; ctx.strokeStyle = act ? "#93C2A6" : "rgba(255,255,255,0.14)";
+        ctx.lineWidth = act ? 2.5 : 1.5;
+        ctx.beginPath(); ctx.roundRect(44, y, 904, 94, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.font = "800 20px 'Geist Mono'"; ctx.fillText(name, 68, y + 42);
+        ctx.fillStyle = act ? "#93C2A6" : "#8D99A8"; ctx.font = "800 15px 'Geist Mono'";
+        ctx.fillText(act ? "SOLO · PLAYING LIVE" : "STEM READY", 68, y + 72);
+        const env = DATA.stem_env[k];
+        for (let b = 0; b < 44; b++) {
+          const v = env[Math.floor(clamp(fIdx - (22 - b) * 2, 0, env.length - 1))] || 0.22;
+          const bh = Math.max(10, v * (act ? 68 : 42));
+          ctx.fillStyle = col; ctx.fillRect(320 + b * 13.8, y + 47 - bh/2, 8, bh);
+        }
+        ctx.globalAlpha = 1.0;
+      });
+    }
+
+    function drawQc(ctx, subT) {
+      const w = 992, h = 500;
+      ctx.fillStyle = "#0B0D11"; ctx.fillRect(0, 0, w, h);
+      const prog = clamp(subT / 1.35);
+      ctx.fillStyle = "#93C2A6"; ctx.font = "800 20px 'Geist Mono'";
+      ctx.fillText(`POST /v1/video-qc/chats  ·  ${prog < 1 ? "SCANNING..." : "COMPLETED IN 8.4s"}`, 48, 52);
+      ctx.fillStyle = "#18202A"; ctx.fillRect(48, 66, 896, 7);
+      ctx.fillStyle = "#93C2A6"; ctx.fillRect(48, 66, 896 * prog, 7);
+      const rows = [
+        ["00:07.4", "DUPLICATE CLIP", "98.4% identical B-roll flagged", "#E06C6C"],
+        ["00:14.2", "AUDIO MASKING", "Music +5.4 dB over narration", "#E0A458"],
+        ["00:19.6", "FROZEN STALL", "Background frozen for 1.8s", "#E06C6C"],
+        ["9.2/10",  "READY TO SHIP", "0 repeat clips · -14.0 LUFS verified", "#93C2A6"],
+      ];
+      rows.forEach(([ts, tag, desc, col], idx) => {
+        const y = 96 + idx * 96;
+        const enter = easeOutCubic((subT - idx * 0.30) / 0.22);
+        const on = subT >= idx * 0.30;
+        ctx.globalAlpha = on ? (0.35 + 0.65 * enter) : 0.16;
+        const dx = on ? (1 - enter) * 24 : 24;
+        ctx.fillStyle = "#12161E"; ctx.strokeStyle = on ? col : "rgba(255,255,255,0.10)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(48 + dx, y, 896, 80, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.font = "800 23px 'Geist Mono'"; ctx.fillText(ts, 74 + dx, y + 48);
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "800 23px 'Inter'"; ctx.fillText(tag, 224 + dx, y + 36);
+        ctx.fillStyle = "#C2CCD8"; ctx.font = "600 18px 'Inter'"; ctx.fillText(desc, 224 + dx, y + 64);
+        ctx.globalAlpha = 1.0;
+      });
+    }
+
+    fetch("/work/l1_audio_env.json").then(r => r.json()).then(d => {
+      DATA = d;
+      const STEP_T = [0.00, 2.10, 4.30, 6.85, 10.45, 12.25];
+      window.__setTime = (t) => {
+        if (t < 12.25) {
+          act2.style.opacity = "1"; act3.style.opacity = "0"; act4.style.opacity = "0";
+          let step = 0;
+          for (let i = 0; i < 5; i++) if (t >= STEP_T[i] && t < STEP_T[i + 1]) { step = i; break; }
+          const subT = t - STEP_T[step];
+          eps.forEach((el, i) => el.classList.toggle("active", i === step));
+          cls.forEach((el, i) => el.classList.toggle("on", i === step));
+          img0.style.opacity = step === 0 ? "1" : "0";
+          l3dStage.style.opacity = step === 1 ? "1" : "0";
+          canv2.style.opacity = step === 2 ? "1" : "0";
+          canv3.style.opacity = step === 3 ? "1" : "0";
+          canv4.style.opacity = step === 4 ? "1" : "0";
+          if (step === 0) img0.style.transform = `scale(${1.02 + subT * 0.05})`;
+          else if (step === 1) {
+            const sep = easeOutCubic(subT / 0.68);
+            l3dStack.style.transform = `rotateY(${-38 * sep + Math.sin(subT * 1.6) * 5}deg) rotateX(${12 * sep}deg) scale(${0.92 - 0.14 * sep})`;
+            [-210, -70, 70, 210].forEach((zv, i) => { lps[i].style.transform = `translateZ(${zv * sep}px) translateX(${(i - 1.5) * 52 * sep}px)`; });
+          } else if (step === 2) drawVoice(ctx2, Math.floor(t * 60));
+          else if (step === 3) drawStems(ctx3, subT, Math.floor(t * 60));
+          else if (step === 4) drawQc(ctx4, subT);
+          const [ti, su, ba] = METAS[step];
+          pmTitle.textContent = ti; pmSub.textContent = su; pmBadge.textContent = ba;
+        } else if (t < 14.10) {
+          const lt = t - 12.25;
+          act2.style.opacity = "0"; act3.style.opacity = "1"; act4.style.opacity = "0";
+          ers.forEach((el, i) => {
+            const u = easeOutCubic((lt - i * 0.16) / 0.24);
+            el.style.opacity = String(u); el.style.transform = `translateY(${(1 - u) * 20}px)`;
+          });
+          const tu = easeOutCubic((lt - 0.48) / 0.24);
+          tStrip.style.opacity = String(tu);
+        } else {
+          const lt = t - 14.10;
+          act2.style.opacity = "0"; act3.style.opacity = "0"; act4.style.opacity = "1";
+          const u = easeOutCubic(lt / 0.18);
+          act4.style.transform = `scale(${0.98 + 0.02 * u})`;
+          urlBtn.style.transform = `scale(${1.0 + 0.025 * Math.sin(lt * 5.0)})`;
+        }
+      };
+      window.__setTime(0.0);
+      window.__READY = true;
+    });
+  </script>
+</body>
+</html>

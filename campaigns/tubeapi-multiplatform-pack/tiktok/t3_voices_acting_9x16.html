@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI TikTok 9:16 — Live Voice Acting API Proof ($0.00 Free)</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg: #FCFCFC;
+      --surface: #FFFFFF;
+      --dark: #0B0D10;
+      --ln: #DCE2EA;
+      --ink: #08090A;
+      --ink-2: #586370;
+      --ac: #4F6782;
+      --good: #2F6A4C;
+      --good-dark: #93C2A6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bg-dots {
+      position: fixed; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(8,9,10,0.055) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    /* TikTok Safe Zones: top >= 196px, bottom >= 330px */
+    .studio {
+      position: fixed; inset: 0; padding: 196px 48px 326px 48px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 29px; font-weight: 800; letter-spacing: -0.03em; }
+    .mark { width: 15px; height: 15px; border-radius: 3px; background: var(--ink); }
+    .clip-idx { font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 800; color: var(--ac); }
+
+    /* Giant Phone-Legible Price Contrast Strip */
+    .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cost-box {
+      padding: 18px 22px; border-radius: 16px;
+      font-family: 'Geist Mono', monospace; font-variant-numeric: tabular-nums;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .cb-comp { background: #F2F5F8; border: 1.5px solid var(--ln); color: #5B6674; }
+    .cb-free { background: rgba(47,106,76,0.13); border: 2px solid rgba(47,106,76,0.44); color: var(--good); }
+    .cb-k { font-size: 15px; font-weight: 800; letter-spacing: 0.06em; }
+    .cb-v { font-size: 32px; font-weight: 800; color: var(--ink); }
+    .cb-free .cb-v { color: var(--good); }
+
+    /* Giant Karaoke Acting Card */
+    .card {
+      flex: 1.25; background: var(--surface); border: 1.5px solid #D4DCE5; border-radius: 22px;
+      padding: 32px 34px; box-shadow: 0 20px 52px rgba(8,9,10,0.06);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 0;
+    }
+    .tags-list { display: flex; gap: 10px; }
+    .tag-pill {
+      font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800;
+      padding: 10px 18px; border-radius: 999px;
+      background: #F3F5F8; border: 1.5px solid #DFE5EC; color: #7C8897;
+    }
+    .tag-pill.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .script-line {
+      flex: 1; display: flex; flex-wrap: wrap; align-content: center;
+      gap: 10px 10px; font-size: 46px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.24;
+    }
+    .w-span { color: #C4CDD8; padding: 2px 6px; border-radius: 10px; }
+    .w-span.spoken { color: var(--ink); }
+    .w-span.cur {
+      background: rgba(47,106,76,0.18); color: #08090A;
+      box-shadow: inset 0 -3px 0 #2F6A4C;
+    }
+    .w-tag {
+      font-family: 'Geist Mono', monospace; font-size: 26px; font-weight: 800;
+      color: var(--good); background: rgba(47,106,76,0.14);
+      padding: 6px 16px; border-radius: 12px; align-self: center;
+    }
+    .wave-box {
+      height: 142px; background: #F8F9FB; border: 1.5px solid var(--ln); border-radius: 16px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: center;
+    }
+    #waveCanvas { width: 100%; height: 116px; display: block; }
+
+    /* Compact Live POST /v1/tts/jobs Payload Card */
+    .api-card {
+      flex: 0.72; background: var(--dark); border: 1.5px solid #222933; border-radius: 20px;
+      color: #DCE4EE; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .ac-head {
+      padding: 14px 22px; border-bottom: 1px solid rgba(255,255,255,0.10);
+      display: flex; justify-content: space-between;
+      font-family: 'Geist Mono', monospace; font-size: 17px; font-weight: 800; color: #A6B2C0;
+    }
+    .ac-body {
+      flex: 1; padding: 18px 22px; font-family: 'JetBrains Mono', monospace;
+      font-size: 20px; line-height: 1.52; white-space: pre-wrap; color: #E6EDF5; overflow: hidden;
+    }
+
+    #endLayer {
+      position: fixed; inset: 0; background: var(--bg);
+      padding: 220px 56px 340px 56px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; z-index: 10;
+    }
+    .el-k { font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800; letter-spacing: 0.10em; color: var(--good); margin-bottom: 18px; }
+    .el-h1 { font-size: 82px; font-weight: 800; letter-spacing: -0.045em; text-align: center; line-height: 1.04; color: var(--ink); }
+    .el-sub { font-size: 30px; font-weight: 600; color: var(--ink-2); margin-top: 22px; text-align: center; }
+    .el-url {
+      margin-top: 42px; font-family: 'Geist Mono', monospace; font-size: 36px; font-weight: 800;
+      background: var(--ink); color: #FFFFFF; padding: 20px 52px; border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-dots"></div>
+  <div class="studio">
+    <div class="topbar">
+      <div class="brand"><div class="mark"></div>TubeAPI · Voices</div>
+      <div class="clip-idx" id="clipIdx">RAW API AUDIO · 1 / 3</div>
+    </div>
+
+    <div class="cost-grid">
+      <div class="cost-box cb-comp">
+        <div class="cb-k">ELEVENLABS (100K CHARS)</div>
+        <div class="cb-v" id="elCost">$30.00</div>
+      </div>
+      <div class="cost-box cb-free">
+        <div class="cb-k">TUBEAPI VOICE</div>
+        <div class="cb-v">$0.00 FREE</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tags-list">
+        <div class="tag-pill" id="tp0">[laugh]</div>
+        <div class="tag-pill" id="tp1">[whisper]</div>
+        <div class="tag-pill" id="tp2">[storyteller]</div>
+      </div>
+      <div class="script-line" id="scriptLine"></div>
+      <div class="wave-box"><canvas id="waveCanvas" width="880" height="116"></canvas></div>
+    </div>
+
+    <div class="api-card">
+      <div class="ac-head"><span>POST /v1/tts/jobs</span><span style="color:#93C2A6;">200 OK · UNLIMITED</span></div>
+      <div class="ac-body" id="apiJson"></div>
+    </div>
+  </div>
+
+  <div id="endLayer">
+    <div class="el-k">FREE UNLIMITED ACCESS · LIVE NOW</div>
+    <div class="el-h1">Voices that<br/>actually act<br/>$0.00 now</div>
+    <div class="el-sub">Inline [laugh], [whisper], [storyteller] tags</div>
+    <div class="el-url">tubeapi.io</div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+    let DATA = null;
+    const tps = [0,1,2].map(i => document.getElementById("tp"+i));
+    const clipIdx = document.getElementById("clipIdx");
+    const scriptLine = document.getElementById("scriptLine");
+    const apiJson = document.getElementById("apiJson");
+    const elCost = document.getElementById("elCost");
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    const endLayer = document.getElementById("endLayer");
+    let lastClipRendered = -1;
+
+    function drawTrueLiveSpectrum(fIdx) {
+      const W = 880, H = 116;
+      ctx.fillStyle = "#F8F9FB"; ctx.fillRect(0, 0, W, H);
+      const N = 48;
+      const bw = W / N;
+      const env = DATA.env;
+      for (let i = 0; i < N; i++) {
+        const sf = fIdx - (N - 1 - i);
+        const v = (sf >= 0 && sf < env.length) ? env[sf] : 0.0;
+        const bh = v < 0.04 ? 4 : Math.max(8, v * H * 0.94);
+        ctx.fillStyle = i >= N - 7 ? "#2F6A4C" : "#08090A";
+        ctx.beginPath();
+        ctx.roundRect(i * bw + 3, (H - bh) / 2, bw - 6, bh, 4);
+        ctx.fill();
+      }
+    }
+
+    fetch("/work/t3_voice_data.json").then(r => r.json()).then(d => {
+      DATA = d;
+      const END_T = d.endcard_t;
+      window.__setTime = (t) => {
+        if (t >= END_T) {
+          const u = easeOutCubic((t - END_T) / 0.20);
+          endLayer.style.opacity = "1";
+          endLayer.style.transform = `scale(${0.985 + 0.015 * u})`;
+          return;
+        }
+        endLayer.style.opacity = "0";
+        elCost.textContent = `$${(22.0 + clamp(t / (END_T - 0.30)) * 8.0).toFixed(2)}`;
+
+        let cIdx = 0;
+        for (let i = 0; i < d.clips.length; i++) if (t >= d.clips[i].t0) cIdx = i;
+        const clip = d.clips[cIdx];
+        tps.forEach((p, i) => p.classList.toggle("active", i === cIdx));
+        clipIdx.textContent = `RAW API AUDIO · ${cIdx + 1} / ${d.clips.length}`;
+
+        if (lastClipRendered !== cIdx) {
+          lastClipRendered = cIdx;
+          scriptLine.innerHTML = `<span class="w-tag">${clip.tag}</span>` +
+            clip.words.map((w, wi) => `<span class="w-span" id="ws_${wi}">${w.w}</span>`).join("");
+          apiJson.textContent = JSON.stringify({
+            endpoint: "https://tubeapi.io/v1/tts/jobs",
+            tag: clip.tag,
+            text: clip.full_text,
+            cost_usd: 0.00,
+            limit: "unlimited"
+          }, null, 2);
+        }
+        const lt = t - clip.t0;
+        for (let wi = 0; wi < clip.words.length; wi++) {
+          const el = document.getElementById("ws_" + wi);
+          if (!el) continue;
+          const w = clip.words[wi];
+          el.classList.toggle("spoken", lt >= w.t0);
+          el.classList.toggle("cur", lt >= w.t0 && lt <= w.t1 + 0.12);
+        }
+        drawTrueLiveSpectrum(Math.min(d.env.length - 1, Math.floor(t * 60)));
+      };
+      window.__setTime(0.0);
+      window.__READY = true;
+    });
+  </script>
+</body>
+</html>

@@ -250,3 +250,29 @@
 ## 46. Foley-Free Room Tone Beds (`[ROOM_TONE_FOLEY_LEAK_BAN]`) & Logically Airtight Comedy Payoffs (Gen 13)
 - **NEVER** loop an Omni clip's tail as `build_real_ambience_loop()` room tone if any actor is eating, chewing, rustling, or making foley in that slice — looping a 0.6s popcorn crunch creates bizarre phantom chewing across the entire 50-second film! `build_real_ambience_loop()` must reject high-crest transient slices (`crest > 13 dB`) and verify room-tone cleanliness before looping.
 - **ZERO CONFUSING SURREALIST PUNCHLINES:** Every comedy script's twist must be 100% logically airtight to a first-time viewer (never have a boss say "I replaced myself last Tuesday" and have someone who just called him by name ask "Then who are you?!"). Keep the payoff razor-clear, dry, and immediately funny.
+
+---
+
+## 47. Single-Scenario Conversational Coherence & Earned Product-Tied Punchlines (Gen 14)
+- **NEVER CRAM UNRELATED FORMATS INTO ONE CONVERSATION:** Never write a scene where characters are supposedly watching ONE movie/cut and randomly complain about a medieval battle, a finance tutorial, AND a vacuum commercial inside the same conversation! Real people do not talk like a product bullet-list.
+- **ONE SINGLE STORY, ONE SINGLE ARTIFACT:** Every comedy ad must revolve around **ONE concrete, believable, high-stakes real-world situation and ONE single video/object** (e.g., a suspect's 6-hour kitchen livestream alibi torn apart frame-by-frame in an interrogation room) where EVERY single beat escalates naturally inside that ONE conversation while organically revealing what the product does.
+- **EARNED PRODUCT-TIED PUNCHLINE:** Never bolt on an unrelated throwaway gag at the end (like "someone had to pay for the popcorn"). The final twist must explode directly out of the premise AND tie straight back to the product's power (e.g., the final timestamp incriminates the lawyer himself, who instantly flips on his client and asks how much the API costs).
+
+---
+
+## 48. High-Prestige X-Native Concrete Product Proof Over Hype-Bro Edits (Gen 14)
+- **ACTUAL BRAND CONVERSION OVER CAPCUT HYPE SLOP:** For technical developer/creator tools (TubeAPI, SDKs, APIs), NEVER default to hype-bro explosion montages, glowing AI brains, spinning turbines, exploding padlocks, or forced cringe comedy skits that hurt brand prestige and fail to convert on X/Twitter.
+- **LINEAR / STRIPE / KREA / GROQ PRODUCT-PROOF STANDARD:** Open directly on **Frame-0 live product proof** legible on muted autoplay within `0.5s`: real dark `#08090A` or gallery-white `#FCFCFC` interface, real endpoints (`POST /v1/...`), real outputs (live split-screen Qwen vs refused model streaming, 3D exploded RGBA PNG layers + compositor dolly, 4-stem DAW solo toggles on 100% unbroken real music, raw unedited `[laugh]`/`[whisper]`/`[excited]` acting voices, real audible `-20 dB` auto-duck bug rescue).
+- **100% VALID CODE, MATH & TELEMETRY:** Developers spot fake payloads instantly. NEVER put `#` comments inside JSON blocks; align model IDs & endpoint routes identically across every screen (`"model": "nano-banana-3"`, `POST /v1/music/jobs/{id}/stems`); verify unit-cost contrast math mathematically (`ElevenLabs (1,000 runs): $49.50` vs `TubeAPI Voice: $0.00`); keep mock audit timestamps realistic (`< video duration`); use crisp Unicode arrows (`→`) and `JetBrains Mono` for dense technical filenames (`normandy_4layers.zip`).
+- **CONTINUOUS KINETIC MOTION & STUDIO AUDIO POLISH:** Never hold a static card or completed wipe for `> 1.5s` without cursor inspection, camera dolly, waveform motion, or line-highlight sweep. Balance dynamic jumps cleanly (e.g., calm breath tail + `-3.5 dB` vocal stem entry after intimate whisper), trim pre-speech lip-smack blips via RMS check (`v01_whisper.wav` from `2.38s`), and cap soft-limiter crest (`np.tanh(mix / 0.34..0.38)`) so broadcast true peak stays `<= -1.5 dBTP` after `-14.2 LUFS` normalization.
+- **RUTHLESS ANTI-SYCOPHANCY CONVERSION RUBRIC (`--type x_native_proof`):** Always audit developer product videos with `--type x_native_proof` in `tools/gemini_video_qc.py` — which explicitly evaluates muted scroll-stop power, skeptical X founder bookmark/signup intent, code/claim honesty, and hard-caps hype-bro AI slop at `<= 4.5 / 10`.
+
+---
+
+## 49. Aspect-Preserving Multi-Platform QC & Platform-Native Layouts (Gen 14)
+- **NEVER SQUASH VERTICAL OR SQUARE PROXIES TO 16:9:** `build_proxy_mp4()` in `tools/gemini_video_qc.py` MUST inspect source dimensions via `ffprobe` and preserve exact aspect ratio (`16:9 -> 1280x720`, `9:16 -> 720x1280`, `1:1 -> 720x720`, `setsar=1`) before uploading to `/v1/video-qc/chats`. Hardcoding `scale=1280:720` stretches vertical TikTok/Reels videos horizontally and corrupts multimodal QC scores.
+- **PURPOSE-BUILT PLATFORM-NATIVE COMPOSITIONS (NEVER NAIVE CENTER-CROP):**
+  - **X / Twitter (`16:9` 1920×1080, 60fps):** High-craft split-screen IDE/DAW/3D proof audited with `--type x_native_proof`.
+  - **TikTok / Reels / Shorts (`9:16` 1080×1920, 60fps):** Vertical-native stacked choreography respecting platform UI safe zones (top `>= 180px`, bottom `>= 360px`, right `>= 120px` clear of like/comment/share buttons) audited with `--type vertical_proof`.
+  - **LinkedIn (`1:1` 1080×1080, 60fps + 5-Slide Editorial Carousel PDF `1080×1350`):** B2B CTO/agency unit-economics and reliability framing audited with `--type linkedin_proof`, plus visual `read_file` inspection of every carousel slide before PDF compilation so zero headlines orphan or code lines clip at the right edge.
+  - **Paired Authentic Operator Copy:** Every video, carousel, and 4K static infographic ships with ready-to-publish copy strictly in Konrad's direct operator voice (zero AI hype clichés, zero emojis, zero em/en dashes).

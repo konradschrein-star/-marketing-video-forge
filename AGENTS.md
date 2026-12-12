@@ -3,8 +3,8 @@
 This repository is a **self-improving marketing video engine**. Every feedback cycle makes the next campaign measurably sharper, cleaner, and permanently immune to previous failure modes.
 
 ## Mandatory Startup Checklist (Before Designing or Rendering Anything)
-1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–46).
-2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–13.
+1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–49).
+2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–14.
 3. **Check `assets/music/music_catalog.json`** before sourcing or generating music:
    - **ALL PlayStation 2 / Vice City / Crime-Comedy Dramas:** Use `assets/music/ps2_drama_still_love_you_slowed.wav` (steady non-pumping underscore `-19 to -20 dB` under dialogue, muted 100% during live music product demos).
    - **Sleek Tech / 3D Product Launches:** `assets/music/sleek_modern_apple_pulse_104bpm.wav` or `assets/music/seedance_sleek_minimal_108bpm.wav` (minimalist modern electronic underscore, zero clunky piano, wide open midrange for voiceover).
@@ -34,7 +34,11 @@ This repository is a **self-improving marketing video engine**. Every feedback c
     - **Zero Clamped/Frozen Animations & Pure Demucs Drum Stems (Rule §44):** Always ensure `slot_dur * speed < clip_duration` with hard `assert raw_idx < len(fl)` (NEVER silently clamp `min(len(fl)-1, ...)` — `[SILENT_CLAMP_FREEZE_BAN]` & `[FROZEN_VIDEO_STALL_BAN]`). On dense rock/pop/guitar mixes, ALWAYS run **`tools/beat_grid.py --demucs`** (`htdemucs --two-stems=drums`) and verify the click-track MP3 BY EAR before rendering!
     - **Human-Editor Content-Aware Splicing Only (Rule §45):** NEVER blindly spam `on_beat_step_cut()` on every beat of every clip, NEVER wrap frames with `% len(fl)` (`[MODULO_WRAP_GLITCH_BAN]` — glitches endings back to frame 0!), and NEVER snap zoom backwards with `(steps % 3) * zoom`. Inspect 12-frame action sheets of key clips and use **`splice_clip_time()`** strictly onto real physical actions, leaving hero closers smooth and uninterrupted.
     - **Foley-Free Room Tone Beds & Airtight Comedy Endings (Rule §46):** `build_real_ambience_loop()` enforces `[ROOM_TONE_FOLEY_LEAK_BAN]` (rejecting transient spikes `> 9.5 dB` + `1400 Hz` low-pass) so background chewing/rustling can NEVER get boosted and looped over a 50s dialogue film. Every comedy payoff must be 100% logically coherent on first watch.
-16. **Run `python tools/taste_gate.py`** on job manifests, scripts, 3D layer folders, and final MP4s (`--no-repeat-broll`) BEFORE delivering.
+16. **Gen 14 High-Prestige Product-Proof & Multi-Platform Standard (Rules 47–49, Gen 14):**
+    - **Product Proof Over Hype-Bro Slop:** For developer/API/creator SaaS products, ship Linear/Stripe/Krea-caliber Frame-0 concrete product proofs (real UI, live endpoints, real audio/3D/code proof, mathematically valid cost math, strict valid JSON, Unicode `→`, `JetBrains Mono` for dense filenames) audited under ruthless `--type x_native_proof` (`16:9`), `--type vertical_proof` (`9:16`), or `--type linkedin_proof` (`1:1`).
+    - **Aspect-Preserving QC Proxies & Sequential VPS1 Calls:** `tools/gemini_video_qc.py` preserves exact source aspect ratio (`1280x720`, `720x1280`, `720x720`, `setsar=1`). Always run live `qc-deep` audits sequentially (1–2 streams max) to avoid transient VPS1 503s.
+    - **Multi-Platform Native Packs:** Purpose-build `16:9` (X), `9:16` (TikTok/Reels/Shorts with platform UI safe zones), `1:1` (LinkedIn B2B + 5-slide `1080×1350` editorial carousel PDF), 4K static infographics, and paired authentic Konrad-voice copy — visually inspecting every static slide and MP4 sheet via `read_file`.
+17. **Run `python tools/taste_gate.py`** on job manifests, scripts, 3D layer folders, and final MP4s (`--no-repeat-broll`) BEFORE delivering.
 17. **Mandatory Human-Sensory Verification:**
     - Visually inspect full-res key frames + 16/20-frame QC contact sheets via `read_file` (especially maximum 3D parallax pan angles and splice frames).
     - Directly audition final muxed MP3 audio via `read_file` — listen specifically for zero music pumping, zero phantom looped foley, and clean musical endings; NEVER trust LUFS numbers alone.

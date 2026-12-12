@@ -1,4 +1,4 @@
-# Marketing Video Forge v13.0
+# Marketing Video Forge v14.0
 
 An **ever-improving, agent-driven marketing & launch video engine** built to ship high-retention, broadcast-clean product films, 3D WebGL showcases, 60fps beat-locked hard edits, and iconic PS2/Vice-City character commercials without corporate AI slop.
 
@@ -23,11 +23,11 @@ Most AI marketing video pipelines fail in predictable ways:
 
 ### 1. Ever-Improving Agent Loop (`AGENTS.md` + `KONRAD_TASTE_RULES.md` + `EVOLUTION_LOG.md`)
 - **`AGENTS.md`** — Mandatory boot protocol for any coding/video agent working in this repo.
-- **`KONRAD_TASTE_RULES.md`** — 46 hard design, copy, audio, Demucs beat-lock, content-aware splicing, multi-angle cinematography, foley-free room tone, and multi-iteration `qc-deep >= 8.0/10` convergence invariants codified from real shipped campaigns (Generations 1–13).
-- **`EVOLUTION_LOG.md`** — Chronological ledger mapping every past failure to its root cause and permanent mechanical upgrade (Gen 1–13).
+- **`KONRAD_TASTE_RULES.md`** — 49 hard design, copy, audio, Demucs beat-lock, content-aware splicing, multi-angle cinematography, foley-free room tone, high-prestige X-native product-proof, multi-platform safe-zone, and multi-iteration `qc-deep` convergence invariants codified from real shipped campaigns (Generations 1–14).
+- **`EVOLUTION_LOG.md`** — Chronological ledger mapping every past failure to its root cause and permanent mechanical upgrade (Gen 1–14).
 - **`tools/beat_grid.py`** — Pure Demucs drum-stem (`--demucs`, `htdemucs --two-stems=drums`) + dual-band audible transient detector (`35-115 Hz` kick + `185-3800 Hz` snare positive flux + audibility gate), mandatory **Click-Track Audition MP3** synthesizer, frame-inspected **`splice_clip_time()`** editorial splicer, `on_beat_step_cut()`, and surgical `tasteful_bridge_ramp()`.
 - **`tools/nb3_multi_angle.py`** — Multi-Angle Reference-Locked Cinematography generator calling TubeAPI NB 3 (`image-3`, up to 14 refs) to turn 1 Master Room Plate into 4-5 100%-consistent cinematic camera angles obeying the 180-degree rule.
-- **`tools/gemini_video_qc.py`** — Multi-iteration native multimodal Gemini `qc-deep` director review runner (`/v1/video-qc/chats`, `high` ingest, 60fps `hard_edit` proxy, `--goal`/`--goal-file` emotional goal auditing, `auto_detect_cuts=True`) with format-specific anti-sycophancy rubrics (`hard_edit`, `launch_video`, `ps2_comedy`).
+- **`tools/gemini_video_qc.py`** — Multi-iteration native multimodal Gemini `qc-deep` director review runner (`/v1/video-qc/chats`, `high` ingest, aspect-preserving `16:9`/`9:16`/`1:1` proxy encoding, `--goal`/`--goal-file` emotional & conversion auditing, `auto_detect_cuts=True`) with six format-specific anti-sycophancy rubrics (`x_native_proof`, `vertical_proof`, `linkedin_proof`, `hard_edit`, `launch_video`, `ps2_comedy`).
 - **`tools/taste_gate.py`** — Automated CLI validator checking scripts, job manifests, 3D RGBA layer folders, and final rendered MP4s before delivery:
   ```bash
   python tools/taste_gate.py \
@@ -61,10 +61,11 @@ Most AI marketing video pipelines fail in predictable ways:
 - **`normalize_lufs_and_mux()`** — Two-pass linear EBU R128 loudness normalization to **`-14.0 LUFS`**, oversampled true-peak ceiling (`<= -1.5 dBTP`), `0.0` opening transient click check, AAC 192k + `+faststart`.
 - **Exact Phrase-Boundary & Zero-Vocal Stem Policy:** Uses Faster-Whisper word timestamps + librosa downbeat grids so vocal demos never slice a singer mid-syllable, and sums Demucs `drums + bass + other` stems whenever an instrumental bed sits under narration.
 
-### 3. Five Battle-Tested Video Engines
+### 3. Six Battle-Tested Video & Multi-Platform Engines
 
 | Style / Engine | Reference Campaign(s) | Key Techniques |
 | :--- | :--- | :--- |
+| **X-Native & Multi-Platform Product-Proof Suite (`16:9`, `9:16`, `1:1` + Carousel PDF + 4K Static)** | `campaigns/tubeapi-x-native-6pack/`, `campaigns/tubeapi-multiplatform-pack/` | Linear/Stripe/Krea Frame-0 live UI proofs (split-screen LLM streaming, 3D RGBA compositor dolly, 100% unbroken 4-stem DAW, raw `[laugh]`/`[whisper]`/`[excited]` karaoke voice contrast, live audible `-20 dB` auto-duck QA), strict vertical safe zones, B2B LinkedIn carousel PDF + paired operator copy |
 | **Three.js 4-Layer 2.5D Launch Film** | `campaigns/nb3-studio-launch/` | Native 4-layer RGBA PNG separation, Navier-Stokes occlusion hole-filling (`fill_parallax_holes.py`), headless Chromium WebGL deterministic frame capture, frame-locked natural VO + `-20 dB` carved modern electronic score |
 | **Interactive Product UI + Live Stem Studio** | `campaigns/tubeapi-song-gen/`, `campaigns/tubeapi-footage-analysis/` | Sample-accurate per-frame RMS waveform envelopes (`sg_v1_envelopes.json`), exact Whisper phrase drops, 4-stem solo DAW breakdown (`Vocals -> Drums -> Bass -> Full Mix`), zero-vocal Demucs closer bed |
 | **Original PS2 / Vice City Comedy Commercials** | `campaigns/ps2-yacht-dmca-heist/`, `campaigns/ps2-billionaire-dramas/` | Early-2000s GTA Vice City / PS2 3D CGI character worlds, **raw native Omni 1.2 Flash emotional voice acting + diegetic foley** (zero flat TTS lock, zero Demucs stripping), anti-repetition world/cast rotation (§19), crisp white Montserrat ExtraBold thick-outlined subtitles |
@@ -113,8 +114,8 @@ python tools/taste_gate.py \
 ```text
 marketing-video-forge/
 ├── AGENTS.md                        # Self-improving agent startup & feedback-loop protocol
-├── KONRAD_TASTE_RULES.md            # 46 non-negotiable audio, visual, beat-lock, copy & originality rules
-├── EVOLUTION_LOG.md                 # Gen 1 -> Gen 13 failure-to-upgrade engineering log
+├── KONRAD_TASTE_RULES.md            # 49 non-negotiable audio, visual, product-proof, multi-platform & copy rules
+├── EVOLUTION_LOG.md                 # Gen 1 -> Gen 14 failure-to-upgrade engineering log
 ├── tools/
 │   ├── viral_master_lib.py          # Broadcast LUFS muxer, zero-pumping vocal-carve DSP, foley-free room tone
 │   ├── beat_grid.py                 # Demucs drum-stem beat extraction, click-track audition & splice_clip_time()
@@ -132,6 +133,8 @@ marketing-video-forge/
 │   └── music_catalog.json           # Indexed reusable soundtracks + exact mix recipes
 ├── subformats/                      # Reusable HyperFrames / Drama / Aura-Meme templates
 └── campaigns/
+    ├── tubeapi-x-native-6pack/      # Gen 14 6 flagship 16:9 X-native product-proof films (7.5-8.2/10 qc-deep)
+    ├── tubeapi-multiplatform-pack/  # Gen 14 TikTok 9:16 (4x), LinkedIn 1:1 (2x) + Carousel PDF + 4K Graphics + Copy
     ├── nb3-studio-launch/           # Three.js 4-layer 2.5D launch + hole-filler + 3-worlds film
     ├── tubeapi-song-gen/            # Interactive Song Studio + 4-stem solo breakdown + cutaway
     ├── ps2-yacht-dmca-heist/        # Original Vice City superyacht PS2 comedy ("The Yacht DMCA Raid")

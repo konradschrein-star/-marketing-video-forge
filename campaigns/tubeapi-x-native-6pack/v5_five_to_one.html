@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI — 5 APIs to 1 Key Flagship (v7 Dimmed-Inactive Code + Balanced Audio + Mobile-Legible Economics + 2.4s Interactive CTA)</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg-dark: #08090A;
+      --surface: #10141B;
+      --ln-dark: rgba(255,255,255,0.12);
+      --ink: #F5F7FA;
+      --ink-muted: #A4B0BE;
+      --ac-dark: #8FAAC7;
+      --good-dark: #93C2A6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      background: var(--bg-dark); color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .layer { position: fixed; inset: 0; width: 1920px; height: 1080px; }
+
+    #act2 {
+      background: var(--bg-dark); color: #F4F6F8; padding: 48px 68px;
+      display: flex; flex-direction: column; opacity: 1;
+    }
+    .a2-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .a2-brand { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; display: flex; align-items: center; gap: 14px; }
+    .dot-white { width: 13px; height: 13px; border-radius: 3px; background: #FFFFFF; }
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700;
+      color: var(--good-dark); background: rgba(147,194,166,0.14); border: 1px solid rgba(147,194,166,0.36);
+      padding: 6px 14px; border-radius: 999px;
+    }
+    .a2-step-pills { display: flex; gap: 10px; }
+    .ep-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700;
+      padding: 10px 18px; border-radius: 999px; color: #8A96A5;
+      border: 1px solid rgba(255,255,255,0.12); background: #10141B;
+    }
+    .ep-pill.active { color: #FFFFFF; background: rgba(143,170,199,0.28); border-color: #8FAAC7; }
+    .a2-grid { flex: 1; display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 30px; min-height: 0; }
+    .sdk-box {
+      background: #0E1218; border: 1.5px solid rgba(255,255,255,0.12); border-radius: 20px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .sdk-head {
+      padding: 18px 26px; border-bottom: 1px solid rgba(255,255,255,0.10);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #A4B0BE;
+    }
+    .sdk-status {
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700;
+      color: var(--good-dark); background: rgba(147,194,166,0.14);
+      border: 1px solid rgba(147,194,166,0.36); padding: 4px 12px; border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sdk-code { flex: 1; padding: 24px 22px; font-family: 'JetBrains Mono', monospace; font-size: 20px; line-height: 1.66; color: #A6B2C0; }
+    .cl { padding: 8px 14px; border-radius: 8px; white-space: pre; opacity: 0.42; transition: opacity 0.12s; }
+    .cl.base-line { opacity: 0.85; }
+    .cl.on { opacity: 1.0; background: rgba(143,170,199,0.22); border-left: 4px solid var(--good-dark); color: #FFFFFF; }
+    .cl .g { color: var(--good-dark); }
+    .cl .b { color: var(--ac-dark); }
+    .sdk-foot {
+      padding: 15px 26px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #C2CCD8;
+      background: #0B0E14; font-variant-numeric: tabular-nums;
+    }
+    .exec-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--good-dark); margin-right: 10px; vertical-align: middle;
+    }
+
+    .preview-box {
+      background: #0E1218; border: 1.5px solid rgba(255,255,255,0.12); border-radius: 20px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+    }
+    .prev-visual { flex: 1; position: relative; overflow: hidden; background: #090B0E; }
+    .prev-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+    .prev-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+    .vid-live-pill {
+      position: absolute; top: 22px; left: 24px;
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700;
+      color: #FFFFFF; background: rgba(8,9,10,0.88);
+      border: 1.5px solid rgba(147,194,166,0.5); padding: 8px 16px; border-radius: 999px;
+      z-index: 4; opacity: 0; font-variant-numeric: tabular-nums;
+    }
+
+    #layers3dStage {
+      position: absolute; inset: 0; background: #07090D;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1200px; opacity: 0; overflow: hidden;
+    }
+    .l3d-stack { position: relative; width: 540px; height: 304px; transform-style: preserve-3d; }
+    .l3d-plane {
+      position: absolute; inset: 0; border: 2px solid rgba(147,194,166,0.85);
+      border-radius: 10px; overflow: hidden; box-shadow: 0 22px 48px rgba(0,0,0,0.65);
+    }
+    .l3d-plane img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .l3d-lbl {
+      position: absolute; top: 10px; left: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700;
+      background: rgba(8,9,10,0.88); color: #93C2A6; padding: 5px 11px; border-radius: 6px;
+      border: 1px solid rgba(147,194,166,0.45);
+    }
+    .l3d-tag {
+      position: absolute; bottom: 24px; left: 28px;
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;
+      color: var(--good-dark); background: rgba(8,9,10,0.92);
+      border: 1.5px solid rgba(147,194,166,0.44); padding: 10px 18px; border-radius: 10px;
+    }
+    .prev-meta {
+      padding: 20px 28px; border-top: 1px solid rgba(255,255,255,0.10);
+      background: #10141B; display: flex; align-items: center; justify-content: space-between;
+    }
+    .pm-title { font-size: 28px; font-weight: 800; letter-spacing: -0.025em; color: #FFFFFF; }
+    .pm-sub { font-family: 'JetBrains Mono', monospace; font-size: 17px; color: #A6B2C0; margin-top: 5px; }
+    .pm-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700;
+      color: var(--good-dark); background: rgba(147,194,166,0.14);
+      border: 1.5px solid rgba(147,194,166,0.34); padding: 10px 18px; border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile-Legible Punchy Dark Economics (12.40 -> 14.80s = 2.40s) */
+    #act3 {
+      background: var(--bg-dark); color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 64px 100px; opacity: 0;
+    }
+    .a3-kicker { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.12em; color: var(--good-dark); margin-bottom: 16px; }
+    .a3-h2 { font-size: 70px; font-weight: 800; letter-spacing: -0.04em; text-align: center; margin-bottom: 48px; }
+    .econ-grid { width: 1460px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; }
+    .econ-card {
+      background: #10141B; border: 1.5px solid rgba(255,255,255,0.14); border-radius: 20px;
+      padding: 42px 36px; opacity: 0;
+    }
+    .econ-card.primary { background: #131B24; border-color: var(--good-dark); }
+    .ec-label { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--ac-dark); letter-spacing: 0.08em; }
+    .econ-card.primary .ec-label { color: var(--good-dark); }
+    .ec-val { font-size: 84px; font-weight: 800; letter-spacing: -0.045em; margin: 18px 0 14px; font-variant-numeric: tabular-nums; color: #FFFFFF; }
+    .ec-desc { font-size: 27px; font-weight: 600; line-height: 1.34; color: #DCE4EE; }
+
+    /* Interactive 2.40s CTA End Card (14.80 -> 17.20s) */
+    #act4 {
+      background: var(--bg-dark); color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0;
+    }
+    .a4-h1 { font-size: 98px; font-weight: 800; letter-spacing: -0.045em; text-align: center; }
+    .a4-url {
+      margin-top: 38px; font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700;
+      letter-spacing: 0.03em; background: #FFFFFF; color: var(--bg-dark); padding: 18px 48px; border-radius: 14px;
+    }
+    .a4-url.clicked { background: var(--good-dark); color: #08090A; }
+    .a4-models { margin-top: 42px; font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.14em; color: #8FAAC7; }
+    #cursorSvg {
+      position: fixed; width: 34px; height: 34px; left: 0; top: 0;
+      pointer-events: none; z-index: 15; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.65)); opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="layer" id="act2">
+    <div class="a2-top">
+      <div class="a2-brand"><div class="dot-white"></div>TubeAPI · One Key Live Pipeline <span class="brand-tag" id="brandTag">5 APIS → 1 KEY</span></div>
+      <div class="a2-step-pills">
+        <div class="ep-pill" id="ep0">01 4K LAYERS</div>
+        <div class="ep-pill" id="ep1">02 VIDEO</div>
+        <div class="ep-pill" id="ep2">03 VOICES</div>
+        <div class="ep-pill" id="ep3">04 4 STEMS</div>
+        <div class="ep-pill" id="ep4">05 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="a2-grid">
+      <div class="sdk-box">
+        <div class="sdk-head">
+          <span>pipeline.py · Bearer $TUBEAPI_KEY</span>
+          <span class="sdk-status" id="sdkStatus">200 OK · 1.4s</span>
+        </div>
+        <div class="sdk-code">
+          <div class="cl base-line"><span class="b">BASE</span> = <span class="g">"https://tubeapi.io/v1"</span></div>
+          <div class="cl base-line"> </div>
+          <div class="cl" id="cl0"><span class="b"># 1. Nano Banana 3 → 4 RGBA PNGs</span>
+POST /images/layers  {<span class="g">"model"</span>: <span class="g">"nano-banana-3"</span>}</div>
+          <div class="cl" id="cl1"><span class="b"># 2. Seedance 2.5 / Veo 3.1 video</span>
+POST /video/generations  {<span class="g">"model"</span>: <span class="g">"seedance-2.5"</span>}</div>
+          <div class="cl" id="cl2"><span class="b"># 3. Free unlimited acting voices</span>
+POST /tts/jobs       {<span class="g">"tags"</span>: [<span class="g">"[whisper]"</span>, <span class="g">"[laugh]"</span>]}</div>
+          <div class="cl" id="cl3"><span class="b"># 4. Full song + 4 isolated WAV stems</span>
+POST /music/jobs/{id}/stems</div>
+          <div class="cl" id="cl4"><span class="b"># 5. Frame-by-frame Video Analysis</span>
+POST /video-qc/chats {<span class="g">"model"</span>: <span class="g">"qc-deep"</span>}</div>
+        </div>
+        <div class="sdk-foot">
+          <span><span class="exec-dot" id="execDot"></span><span id="sdkExecMsg">POST /v1/images/layers → 4 RGBA PNGs</span></span>
+          <span id="sdkLatency" style="color:#93C2A6;">200 OK · 1.4s</span>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <div class="prev-visual">
+          <div id="layers3dStage">
+            <div class="l3d-stack" id="l3dStack">
+              <div class="l3d-plane" id="lp0"><img src="/assets/ww2_layers/layer_00.png" /><div class="l3d-lbl">01 · SKY.PNG</div></div>
+              <div class="l3d-plane" id="lp1"><img src="/assets/ww2_layers/layer_01.png" /><div class="l3d-lbl">02 · BEACH.PNG</div></div>
+              <div class="l3d-plane" id="lp2"><img src="/assets/ww2_layers/layer_02.png" /><div class="l3d-lbl">03 · PLANES.PNG</div></div>
+              <div class="l3d-plane" id="lp3"><img src="/assets/ww2_layers/layer_03.png" /><div class="l3d-lbl">04 · SOLDIER.PNG</div></div>
+            </div>
+            <div class="l3d-tag" id="l3dTag">LIVE 4-LAYER RGBA PNG SEPARATION · 5376×3024</div>
+          </div>
+          <img class="prev-img" id="img1" src="/assets/preview_astro.jpg" />
+          <div class="vid-live-pill" id="vidLivePill">GENERATING SEEDANCE 2.5...</div>
+          <canvas class="prev-canvas" id="canv2" width="960" height="720"></canvas>
+          <canvas class="prev-canvas" id="canv3" width="960" height="720"></canvas>
+          <canvas class="prev-canvas" id="canv4" width="960" height="720"></canvas>
+        </div>
+        <div class="prev-meta">
+          <div>
+            <div class="pm-title" id="pmTitle">Nano Banana 3 · 4K + 4 RGBA Layers</div>
+            <div class="pm-sub" id="pmSub">POST /v1/images/layers · 14 aspect ratios · 14-ref edit</div>
+          </div>
+          <div class="pm-badge" id="pmBadge">4 TRANSPARENT PNGS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer" id="act3">
+    <div class="a3-kicker">VERIFIED PRODUCTION ECONOMICS</div>
+    <div class="a3-h2">Better pricing · Higher stability · One endpoint</div>
+    <div class="econ-grid">
+      <div class="econ-card primary" id="ec0">
+        <div class="ec-label">SEEDANCE ENTERPRISE</div>
+        <div class="ec-val">-25%</div>
+        <div class="ec-desc">Below Fal &amp; Higgsfield enterprise rates</div>
+      </div>
+      <div class="econ-card" id="ec1">
+        <div class="ec-label">FREE UNLIMITED VOICES</div>
+        <div class="ec-val">$0.00</div>
+        <div class="ec-desc">Unlimited acting-tag voices on free tier</div>
+      </div>
+      <div class="econ-card" id="ec2">
+        <div class="ec-label">LIVE 24H RELIABILITY</div>
+        <div class="ec-val">99.7%</div>
+        <div class="ec-desc">Multi-account failover across 5 models</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer" id="act4">
+    <div class="a4-h1">One API key<br/>Every media model</div>
+    <div class="a4-url" id="urlBtn">tubeapi.io  →</div>
+    <div class="a4-models">NANO BANANA 3  ·  SEEDANCE 2.5  ·  VEO 3.1  ·  VOICES  ·  4-STEM SONGS  ·  VIDEO ANALYSIS</div>
+  </div>
+
+  <svg id="cursorSvg" viewBox="0 0 28 28" fill="none">
+    <path d="M5 3L22 14.5L13.6 16.2L10.2 24.5L5 3Z" fill="#FFFFFF" stroke="#08090A" stroke-width="2.2" stroke-linejoin="round"/>
+  </svg>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+    let V5DATA = null;
+    const act2 = document.getElementById("act2"), act3 = document.getElementById("act3"), act4 = document.getElementById("act4");
+    const brandTag = document.getElementById("brandTag");
+    const sdkStatus = document.getElementById("sdkStatus"), sdkExecMsg = document.getElementById("sdkExecMsg"), sdkLatency = document.getElementById("sdkLatency"), execDot = document.getElementById("execDot");
+    const eps = [0,1,2,3,4].map(i => document.getElementById("ep"+i));
+    const cls = [0,1,2,3,4].map(i => document.getElementById("cl"+i));
+    const ecs = [0,1,2].map(i => document.getElementById("ec"+i));
+    const urlBtn = document.getElementById("urlBtn"), cursorSvg = document.getElementById("cursorSvg");
+    const img1 = document.getElementById("img1"), vidLivePill = document.getElementById("vidLivePill");
+    const l3dStage = document.getElementById("layers3dStage"), l3dStack = document.getElementById("l3dStack");
+    const lps = [0,1,2,3].map(i => document.getElementById("lp"+i));
+    const canv2 = document.getElementById("canv2"), canv3 = document.getElementById("canv3"), canv4 = document.getElementById("canv4");
+    const ctx2 = canv2.getContext("2d"), ctx3 = canv3.getContext("2d"), ctx4 = canv4.getContext("2d");
+    const pmTitle = document.getElementById("pmTitle"), pmSub = document.getElementById("pmSub"), pmBadge = document.getElementById("pmBadge");
+
+    const METAS = [
+      ["Nano Banana 3 · 4K + 4 RGBA Layers", "POST /v1/images/layers · 14 aspect ratios · 14-ref edit", "4 TRANSPARENT PNGS", "POST /v1/images/layers → 4 RGBA PNGs", "200 OK · 1.4s"],
+      ["Seedance 2.5 & Veo 3.1", "POST /v1/video/generations · cinema video + native audio", "25% LOWER ENTERPRISE", "POST /v1/video/generations → 1080p MP4", "200 OK · 1.8s"],
+      ["Studio Voices · Close-Mic Whisper", "POST /v1/tts/jobs · raw unedited endpoint output playing now", "$0.00 FREE UNLIMITED", "POST /v1/tts/jobs → 48kHz WAV + SRT", "200 OK · 0.6s"],
+      ["Full Song + Real Isolated WAV Stems", "POST /v1/music/jobs/{id}/stems · live vocal & drum solos", "4 ISOLATED STEMS", "POST /v1/music/jobs/stems → 4 WAVs", "200 OK · 2.1s"],
+      ["Multimodal Video Analysis", "POST /v1/video-qc/chats · catches bugs in 8.4 seconds", "8.4s FULL AUDIT", "POST /v1/video-qc/chats → JSON Audit", "200 OK · 8.4s"],
+    ];
+
+    function drawVoiceCanvas(ctx, fIdx) {
+      const w = 960, h = 720;
+      ctx.fillStyle = "#0B0D11"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(147,194,166,0.18)"; ctx.strokeStyle = "#93C2A6"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(64, 118, 224, 54, 27); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#93C2A6"; ctx.font = "700 25px 'JetBrains Mono'"; ctx.fillText("[whisper]", 94, 154);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "800 46px 'Inter'"; ctx.fillText('"Listen to how close this sounds."', 64, 256);
+      const env = V5DATA.voice_env;
+      for (let i = 0; i < 64; i++) {
+        const v = env[Math.floor(clamp(fIdx - (32 - i) * 2, 0, env.length - 1))] || 0.04;
+        const bh = v < 0.03 ? 8 : Math.max(12, v * 240);
+        ctx.fillStyle = Math.abs(i - 32) < 9 ? "#93C2A6" : (i < 32 ? "#FFFFFF" : "#343D4A");
+        ctx.fillRect(64 + i * 13.0, 450 - bh/2, 8, bh);
+      }
+      ctx.fillStyle = "#93C2A6"; ctx.font = "700 21px 'JetBrains Mono'";
+      ctx.fillText("LIVE AUDIO: RAW UNEDITED TUBEAPI VOICE  ·  $0.00 FREE", 64, 628);
+    }
+
+    function drawStemsCanvas(ctx, subT, fIdx) {
+      const w = 960, h = 720;
+      ctx.fillStyle = "#0B0D11"; ctx.fillRect(0, 0, w, h);
+      const isDrums = subT >= 1.72;
+      const tracks = [
+        ["01 · VOCALS.WAV", "#FFFFFF", !isDrums, "vocals"],
+        ["02 · DRUMS.WAV", "#93C2A6", isDrums, "drums"],
+        ["03 · BASS.WAV", "#8FAAC7", false, "bass"],
+        ["04 · SYNTHS.WAV", "#C7D2DE", false, "other"],
+      ];
+      tracks.forEach(([name, col, active, key], idx) => {
+        const y = 66 + idx * 150;
+        ctx.globalAlpha = active ? 1.0 : 0.42;
+        ctx.fillStyle = active ? "#141C26" : "#101318";
+        ctx.strokeStyle = active ? "#93C2A6" : "rgba(255,255,255,0.14)";
+        ctx.lineWidth = active ? 2.5 : 1.5;
+        ctx.beginPath(); ctx.roundRect(54, y, 852, 122, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.font = "700 21px 'JetBrains Mono'"; ctx.fillText(name, 80, y + 54);
+        ctx.fillStyle = active ? "#93C2A6" : "#8D99A8"; ctx.font = "700 16px 'JetBrains Mono'";
+        ctx.fillText(active ? "SOLO · PLAYING LIVE" : "STEM READY (MUTED)", 80, y + 86);
+        const env = V5DATA.stem_env[key];
+        for (let b = 0; b < 42; b++) {
+          const v = env[Math.floor(clamp(fIdx - (21 - b) * 2, 0, env.length - 1))] || 0.22;
+          const bh = Math.max(12, v * (active ? 88 : 56));
+          ctx.fillStyle = col; ctx.fillRect(320 + b * 13.0, y + 61 - bh/2, 7, bh);
+        }
+        ctx.globalAlpha = 1.0;
+      });
+    }
+
+    function drawQcCanvas(ctx, subT) {
+      const w = 960, h = 720;
+      ctx.fillStyle = "#0B0D11"; ctx.fillRect(0, 0, w, h);
+      const prog = clamp(subT / 1.30);
+      ctx.fillStyle = "#93C2A6"; ctx.font = "700 21px 'JetBrains Mono'";
+      ctx.fillText(`POST /v1/video-qc/chats  ·  ${prog < 1 ? "SCANNING..." : "COMPLETED IN 8.4s"}`, 60, 74);
+      ctx.fillStyle = "#18202A"; ctx.fillRect(60, 92, 840, 8);
+      ctx.fillStyle = "#93C2A6"; ctx.fillRect(60, 92, 840 * prog, 8);
+      const rows = [
+        ["00:02.1", "DUPLICATE CLIP", "Matches 00:00.6 (98.4% identical B-roll)", "#E06C6C"],
+        ["00:06.4", "AUDIO MASKING", "Music spikes +4.8 dB over vocal syllable", "#E0A458"],
+        ["00:11.8", "FROZEN STALL", "Background animation clamped for 1.8s", "#E06C6C"],
+        ["9.2/10",  "READY TO SHIP", "0 repeat clips · -14.0 LUFS verified", "#93C2A6"],
+      ];
+      rows.forEach(([ts, tag, desc, col], idx) => {
+        const y = 128 + idx * 136;
+        const enter = easeOutCubic((subT - idx * 0.28) / 0.22);
+        const on = subT >= idx * 0.28;
+        ctx.globalAlpha = on ? (0.35 + 0.65 * enter) : 0.16;
+        const dx = on ? (1 - enter) * 28 : 28;
+        ctx.fillStyle = "#12161E"; ctx.strokeStyle = on ? col : "rgba(255,255,255,0.10)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(60 + dx, y, 840, 110, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.font = "700 24px 'JetBrains Mono'"; ctx.fillText(ts, 88 + dx, y + 64);
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "800 26px 'Inter'"; ctx.fillText(tag, 240 + dx, y + 50);
+        ctx.fillStyle = "#C2CCD8"; ctx.font = "600 20px 'Inter'"; ctx.fillText(desc, 240 + dx, y + 86);
+        ctx.globalAlpha = 1.0;
+      });
+    }
+
+    fetch("/work/v5_audio_env.json").then(r => r.json()).then(d => {
+      V5DATA = d;
+      const STEP_T = [0.00, 2.15, 4.25, 7.05, 10.60, 12.40];
+
+      window.__setTime = (t) => {
+        cursorSvg.style.opacity = "0";
+        urlBtn.classList.remove("clicked");
+        if (t < 12.40) {
+          act2.style.opacity = "1"; act3.style.opacity = "0"; act4.style.opacity = "0";
+          brandTag.textContent = t < 0.90 ? "REPLACES 5 SEPARATE APIS" : "5 APIS → 1 KEY";
+          let step = 0;
+          for (let i = 0; i < 5; i++) if (t >= STEP_T[i] && t < STEP_T[i + 1]) { step = i; break; }
+          const subT = t - STEP_T[step];
+          eps.forEach((el, i) => el.classList.toggle("active", i === step));
+          cls.forEach((el, i) => el.classList.toggle("on", i === step));
+          l3dStage.style.opacity = step === 0 ? "1" : "0";
+          img1.style.opacity = step === 1 ? "1" : "0";
+          vidLivePill.style.opacity = step === 1 ? "1" : "0";
+          canv2.style.opacity = step === 2 ? "1" : "0";
+          canv3.style.opacity = step === 3 ? "1" : "0";
+          canv4.style.opacity = step === 4 ? "1" : "0";
+
+          execDot.style.opacity = String(0.55 + 0.45 * Math.sin(t * 14.0));
+          const [ti, su, ba, msg, lat] = METAS[step];
+          sdkExecMsg.textContent = msg;
+          sdkStatus.textContent = subT < 0.28 ? "RUNNING..." : lat;
+          sdkLatency.textContent = subT < 0.28 ? `EXEC · ${(subT * 1000).toFixed(0)}ms` : lat;
+
+          if (step === 0) {
+            const sep = 0.28 + 0.72 * easeOutCubic(subT / 0.65);
+            l3dStack.style.transform = `rotateY(${-38 * sep + Math.sin(subT * 2.0) * 6}deg) rotateX(${12 * sep}deg) scale(${0.94 - 0.14 * sep})`;
+            [-235, -78, 78, 235].forEach((zv, i) => {
+              lps[i].style.transform = `translateZ(${zv * sep}px) translateX(${[-86, -28, 28, 86][i] * sep}px)`;
+            });
+          } else if (step === 1) {
+            img1.style.transform = `scale(${1.03 + subT * 0.065}) translateX(${-subT * 14}px)`;
+            vidLivePill.textContent = subT < 0.40 ? "GENERATING SEEDANCE 2.5..." : "SEEDANCE 2.5 · 200 OK · 1080p LIVE";
+          } else if (step === 2) drawVoiceCanvas(ctx2, Math.floor(t * 60));
+          else if (step === 3) drawStemsCanvas(ctx3, subT, Math.floor(t * 60));
+          else if (step === 4) drawQcCanvas(ctx4, subT);
+          pmTitle.textContent = ti; pmSub.textContent = su; pmBadge.textContent = ba;
+        } else if (t < 14.80) {
+          // Generous 2.40s mobile-readable Economics hold
+          const lt = t - 12.40;
+          act2.style.opacity = "0"; act3.style.opacity = "1"; act4.style.opacity = "0";
+          ecs.forEach((el, i) => {
+            const u = easeOutCubic((lt - i * 0.14) / 0.22);
+            el.style.opacity = String(u);
+            el.style.transform = `translateY(${(1 - u) * 22}px)`;
+          });
+        } else {
+          // Generous 2.40s CTA End Card + cursor click micro-interaction at 15.85s!
+          const lt = t - 14.80;
+          act2.style.opacity = "0"; act3.style.opacity = "0"; act4.style.opacity = "1";
+          const u = easeOutCubic(lt / 0.18);
+          act4.style.transform = `scale(${0.985 + 0.015 * u})`;
+          const moveU = easeOutCubic((lt - 0.30) / 0.65);
+          const cx = 1320 - moveU * 270, cy = 830 - moveU * 155;
+          const clicking = Math.abs(lt - 1.05) < 0.09;
+          const clicked = lt >= 1.05;
+          cursorSvg.style.opacity = lt >= 0.25 ? "1" : "0";
+          cursorSvg.style.transform = `translate(${cx}px, ${cy}px) scale(${clicking ? 0.84 : 1.0})`;
+          urlBtn.classList.toggle("clicked", clicked);
+          urlBtn.style.transform = `scale(${clicking ? 0.95 : 1.0})`;
+        }
+      };
+      window.__setTime(0.0);
+      window.__READY = true;
+    });
+  </script>
+</body>
+</html>

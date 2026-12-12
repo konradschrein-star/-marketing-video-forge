@@ -429,6 +429,51 @@
         "gangstas_paradise_slowed",
         "eczodia_ov3rdrive_techno"
       ]
+    },
+    {
+      "campaign": "tubeapi-gen14-multiplatform-suite",
+      "date": "2026-12-12",
+      "status": "shipped_gen14_12videos_7graphics_copy_pack",
+      "product": "TubeAPI Unified Media & AI Provider — Multi-Platform Product-Proof Suite (6 X-Native 16:9 Flagships 7.5-8.2/10 + 4 TikTok/Reels/Shorts 9:16 6.2-6.5/10 + 2 LinkedIn 1:1 B2B Films 6.8-8.2/10 + 5-Slide Carousel PDF + 2 4K Static Infographics + Operator Copy Pack)",
+      "formats": [
+        "x-native-16x9-live-product-proof",
+        "vertical-9x16-safezone-product-proof",
+        "linkedin-1x1-b2b-cto-proof",
+        "linkedin-5slide-editorial-carousel-pdf",
+        "retina-4k-static-architecture-infographic"
+      ],
+      "worlds": [
+        "tubeapi_obsidian_08090a_live_developer_workbench",
+        "tubeapi_gallery_white_fcfcfc_live_voice_proof",
+        "threejs_normandy_4layer_rgba_compositor_flythrough",
+        "tubeapi_4stem_48khz_live_daw_studio",
+        "tubeapi_multimodal_video_analysis_bug_catcher"
+      ],
+      "characters": [
+        "none_pure_linear_stripe_krea_product_proof"
+      ],
+      "twists": [
+        "frame0_concrete_product_proof_with_live_qwen_unfiltered_split_real_3d_compositor_dolly_unbroken_4stem_solo_raw_3way_acting_voices_and_audible_minus20db_autoduck"
+      ],
+      "tracks": [
+        "seedance_sleek_minimal_108bpm",
+        "tubeapi_song01_skyline_glow_4stems_unbroken",
+        "tubeapi_raw_voice_v02_laugh_v01_whisper_v04_hook_v03_doc"
+      ],
+      "qc_deep_scores": {
+        "x_01_obliterated_qwen_16x9": 8.2,
+        "x_02_nb3_layers_compositor_16x9": 7.5,
+        "x_03_song_4stems_daw_16x9": 7.8,
+        "x_04_voices_live_acting_16x9": 8.2,
+        "x_05_five_apis_to_one_16x9": 7.8,
+        "x_06_video_analysis_bug_catch_16x9": 8.2,
+        "tiktok_01_qwen_split_9x16": 6.5,
+        "tiktok_02_nb3_4layers_9x16": 6.2,
+        "tiktok_03_voices_acting_9x16": 6.5,
+        "tiktok_04_song_4stems_9x16": 6.5,
+        "linkedin_01_5apis_cto_1x1": "7.8 prestige / 8.2 proof / 7.2 x",
+        "linkedin_02_video_analysis_qa_1x1": 6.8
+      }
     }
   ]
 }

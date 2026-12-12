@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI — Nano Banana 3: One Prompt to 4 Real 3D RGBA Layers (v7 Compositor Proof)</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg-dark: #08090A;
+      --ink: #F5F7FA;
+      --ac-dark: #8FAAC7;
+      --good-dark: #93C2A6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      background: var(--bg-dark); font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #gl { position: fixed; inset: 0; width: 1920px; height: 1080px; display: block; }
+
+    .hud-top {
+      position: fixed; top: 42px; left: 56px; right: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      pointer-events: none; z-index: 4;
+    }
+    .pill-dark {
+      font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700;
+      letter-spacing: 0.02em; color: #F5F7FA;
+      background: rgba(8,9,10,0.86); border: 1.5px solid rgba(255,255,255,0.20);
+      padding: 13px 26px; border-radius: 999px;
+    }
+    .pill-good { color: var(--good-dark); border-color: rgba(147,194,166,0.44); }
+
+    #layerCallouts {
+      position: fixed; right: 64px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 16px; opacity: 0; z-index: 5; pointer-events: none;
+    }
+    .l-chip {
+      width: 490px; padding: 22px 28px; border-radius: 16px;
+      background: rgba(14,17,22,0.90); border: 1.5px solid rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .l-chip.hi { border-color: var(--good-dark); background: rgba(147,194,166,0.20); transform: translateX(-14px); }
+    .l-name { font-family: 'JetBrains Mono', monospace; font-size: 25px; font-weight: 700; color: #FFFFFF; }
+    .l-role { font-size: 19px; color: #C2CCD8; margin-top: 4px; }
+    .l-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700;
+      color: var(--good-dark); background: rgba(147,194,166,0.18); padding: 8px 16px; border-radius: 999px;
+    }
+
+    #hudBottom {
+      position: fixed; bottom: 48px; left: 56px; right: 56px;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      pointer-events: none; z-index: 4;
+    }
+    .hb-title { font-size: 50px; font-weight: 800; letter-spacing: -0.035em; color: #FFFFFF; text-shadow: 0 6px 28px rgba(0,0,0,0.72); }
+    .hb-sub { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 600; color: #D2DCE8; margin-top: 8px; }
+
+    /* Live 3D Compositor Timeline HUD (9.40 -> 13.00s) */
+    #compHud {
+      position: fixed; inset: 0; pointer-events: none; z-index: 7; opacity: 0;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 40px 56px;
+    }
+    .comp-top { display: flex; justify-content: space-between; align-items: center; }
+    .comp-tl {
+      background: rgba(10,13,18,0.92); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 16px; padding: 18px 26px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .comp-tl-head {
+      display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace;
+      font-size: 17px; font-weight: 700; color: #B4C2D2; font-variant-numeric: tabular-nums;
+    }
+    .comp-tracks { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 6px 0; }
+    .ct-row { display: grid; grid-template-columns: 270px 1fr; align-items: center; gap: 16px; }
+    .ct-lbl { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #E8F0F8; }
+    .ct-bar-bg { height: 22px; background: #141922; border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); position: relative; }
+    .ct-bar-fill { height: 100%; background: rgba(147,194,166,0.34); border-right: 2px solid #93C2A6; }
+    #compPlayhead { position: absolute; top: 0; bottom: 0; left: 286px; width: 3px; background: #FFFFFF; box-shadow: 0 0 12px rgba(255,255,255,0.8); }
+
+    /* Animated 4-Panel Alpha-Wipe RGBA PNG Inspector */
+    #inspectorLayer {
+      position: fixed; inset: 0; background: var(--bg-dark); color: #F5F7FA;
+      display: flex; flex-direction: column; padding: 46px 68px; gap: 22px;
+      opacity: 0; pointer-events: none; z-index: 6;
+    }
+    .st-head { display: flex; align-items: center; justify-content: space-between; }
+    .st-brand { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF; display: flex; align-items: center; gap: 14px; }
+    .st-mark { width: 14px; height: 14px; border-radius: 3px; background: #FFFFFF; }
+    .st-ep {
+      font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
+      color: var(--good-dark); background: rgba(147,194,166,0.14); border: 1.5px solid rgba(147,194,166,0.36);
+      padding: 11px 22px; border-radius: 999px;
+    }
+    .alpha-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 22px; min-height: 0; }
+    .alpha-card {
+      border-radius: 18px; border: 1.5px solid rgba(255,255,255,0.14); overflow: hidden;
+      display: flex; flex-direction: column; background: #0E1218; opacity: 0;
+    }
+    .alpha-card.hi { border-color: var(--good-dark); box-shadow: 0 0 0 3px rgba(147,194,166,0.38); }
+    .alpha-view {
+      flex: 1; position: relative; overflow: hidden;
+      background-color: #141820;
+      background-image:
+        linear-gradient(45deg, #212834 25%, transparent 25%),
+        linear-gradient(-45deg, #212834 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #212834 75%),
+        linear-gradient(-45deg, transparent 75%, #212834 75%);
+      background-size: 28px 28px;
+      background-position: 0 0, 0 14px, 14px -14px, -14px 0px;
+    }
+    .alpha-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .wipe-line {
+      position: absolute; top: 0; bottom: 0; width: 3px; background: #93C2A6;
+      box-shadow: 0 0 16px rgba(147,194,166,0.9); left: 0%; z-index: 3;
+    }
+    .alpha-bar {
+      padding: 14px 22px; border-top: 1px solid rgba(255,255,255,0.10);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #E8F0F8;
+    }
+    .ab-tag { color: var(--good-dark); font-size: 16px; }
+    .st-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .st-spec {
+      background: #10141B; border: 1.5px solid rgba(255,255,255,0.12); border-radius: 14px;
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 5px; opacity: 0;
+    }
+    .ss-k { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: var(--ac-dark); letter-spacing: 0.06em; }
+    .ss-v { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; color: #FFFFFF; }
+
+    /* Strict Valid application/json Response Streaming Card (Razor-sharp JetBrains Mono!) */
+    #apiLayer {
+      position: fixed; inset: 0; background: var(--bg-dark); color: #F5F7FA;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 60px 120px; opacity: 0; pointer-events: none; z-index: 8;
+    }
+    .api-k { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.10em; color: var(--good-dark); margin-bottom: 14px; }
+    .api-h { font-size: 62px; font-weight: 800; letter-spacing: -0.04em; color: #FFFFFF; margin-bottom: 34px; text-align: center; }
+    .api-term {
+      width: 1400px; background: #0E1218; border: 1.5px solid rgba(255,255,255,0.14); border-radius: 20px;
+      overflow: hidden; box-shadow: 0 32px 90px rgba(0,0,0,0.65);
+    }
+    .at-head {
+      padding: 20px 30px; border-bottom: 1px solid rgba(255,255,255,0.10);
+      display: flex; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #B0BCCB;
+    }
+    .at-ok { color: var(--good-dark); font-weight: 700; }
+    .at-code { padding: 30px 38px; font-family: 'JetBrains Mono', monospace; font-size: 25px; line-height: 1.66; color: #DCE5F0; white-space: pre; }
+    .at-code .k { color: var(--ac-dark); }
+    .at-code .s { color: var(--good-dark); }
+    .at-row { opacity: 0; display: block; }
+    .at-row.on { opacity: 1; }
+    .at-row.hl { background: rgba(147,194,166,0.16); padding: 4px 10px; border-radius: 8px; }
+    #zipToast {
+      margin-top: 26px; background: #131D24; border: 2px solid var(--good-dark); border-radius: 14px;
+      padding: 16px 34px; font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600;
+      letter-spacing: 0.025em; color: #E8F7EE; opacity: 0;
+    }
+
+    #endLayer {
+      position: fixed; inset: 0; background: var(--bg-dark); color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; z-index: 9;
+    }
+    .el-k { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.12em; color: var(--good-dark); margin-bottom: 18px; }
+    .el-h1 { font-size: 96px; font-weight: 800; letter-spacing: -0.045em; color: #FFFFFF; text-align: center; line-height: 1.05; }
+    .el-sub { font-size: 33px; font-weight: 500; color: #A6B2C0; margin-top: 22px; }
+    .el-url {
+      margin-top: 42px; font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 700;
+      background: #FFFFFF; color: #08090A; padding: 18px 46px; border-radius: 14px;
+    }
+    #cursorSvg {
+      position: fixed; width: 34px; height: 34px; left: 0; top: 0;
+      pointer-events: none; z-index: 15; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.65)); opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl" width="1920" height="1080"></canvas>
+
+  <div class="hud-top" id="hudTop">
+    <div class="pill-dark" id="topLeftPill">nano-banana-3 · 1 prompt → 4 RGBA PNGs</div>
+    <div class="pill-dark pill-good">POST /v1/images/layers</div>
+  </div>
+
+  <div id="layerCallouts">
+    <div class="l-chip" id="lc3"><div><div class="l-name">layer_03_soldier.png</div><div class="l-role">Foreground cliff + subject</div></div><div class="l-tag">SOLO RGBA</div></div>
+    <div class="l-chip" id="lc2"><div><div class="l-name">layer_02_planes.png</div><div class="l-role">Midground Spitfires</div></div><div class="l-tag">SOLO RGBA</div></div>
+    <div class="l-chip" id="lc1"><div><div class="l-name">layer_01_beach.png</div><div class="l-role">Coastline + landing craft</div></div><div class="l-tag">SOLO RGBA</div></div>
+    <div class="l-chip" id="lc0"><div><div class="l-name">layer_00_sky.png</div><div class="l-role">Horizon + golden sunbeams</div></div><div class="l-tag">SOLO RGBA</div></div>
+  </div>
+
+  <div id="hudBottom">
+    <div>
+      <div class="hb-title" id="hbTitle">One prompt · Splits into 4 RGBA layers</div>
+      <div class="hb-sub" id="hbSub">Clean alpha layers · Ready for After Effects, Blender, or Three.js</div>
+    </div>
+  </div>
+
+  <div id="inspectorLayer">
+    <div class="st-head">
+      <div class="st-brand"><div class="st-mark"></div>TubeAPI · 4 Extracted Transparent RGBA PNGs</div>
+      <div class="st-ep">POST /v1/images/layers · 5376 × 3024 px · Native 4K</div>
+    </div>
+    <div class="alpha-grid">
+      <div class="alpha-card" id="ac3"><div class="alpha-view"><img id="ai3" src="/assets/ww2_layers/layer_03.png" /><div class="wipe-line" id="wl3"></div></div><div class="alpha-bar"><span>layer_03_soldier.png</span><span class="ab-tag" id="at3">ALPHA · FOREGROUND</span></div></div>
+      <div class="alpha-card" id="ac2"><div class="alpha-view"><img id="ai2" src="/assets/ww2_layers/layer_02.png" /><div class="wipe-line" id="wl2"></div></div><div class="alpha-bar"><span>layer_02_planes.png</span><span class="ab-tag" id="at2">ALPHA · MIDGROUND</span></div></div>
+      <div class="alpha-card" id="ac1"><div class="alpha-view"><img id="ai1" src="/assets/ww2_layers/layer_01.png" /><div class="wipe-line" id="wl1"></div></div><div class="alpha-bar"><span>layer_01_beach.png</span><span class="ab-tag" id="at1">ALPHA · COASTLINE</span></div></div>
+      <div class="alpha-card" id="ac0"><div class="alpha-view"><img id="ai0" src="/assets/ww2_layers/layer_00.png" /><div class="wipe-line" id="wl0"></div></div><div class="alpha-bar"><span>layer_00_sky.png</span><span class="ab-tag" id="at0">ALPHA · HORIZON SKY</span></div></div>
+    </div>
+    <div class="st-specs">
+      <div class="st-spec" id="sp0"><div class="ss-k">RESOLUTION</div><div class="ss-v">Native 2K &amp; 4K</div></div>
+      <div class="st-spec" id="sp1"><div class="ss-k">FRAMING</div><div class="ss-v">All 14 Aspect Ratios</div></div>
+      <div class="st-spec" id="sp2"><div class="ss-k">EDITING</div><div class="ss-v">Up to 14 Ref Images</div></div>
+      <div class="st-spec" id="sp3"><div class="ss-k">EXPORT</div><div class="ss-v">4 RGBA PNGs + ZIP</div></div>
+    </div>
+  </div>
+
+  <div id="apiLayer">
+    <div class="api-k">SINGLE API RESPONSE · VALID APPLICATION/JSON</div>
+    <div class="api-h">Drop straight into your compositor</div>
+    <div class="api-term">
+      <div class="at-head"><span>POST https://tubeapi.io/v1/images/layers</span><span class="at-ok">200 OK · 1.4s</span></div>
+      <div class="at-code">{
+  <span class="k">"model"</span>: <span class="s">"nano-banana-3"</span>,
+  <span class="k">"resolution"</span>: <span class="s">"5376x3024"</span>,
+  <span class="k">"layers"</span>: [
+<span class="at-row" id="ar0">    <span class="s">"https://cdn.tubeapi.io/layers/normandy_00_sky.png"</span>,</span>
+<span class="at-row" id="ar1">    <span class="s">"https://cdn.tubeapi.io/layers/normandy_01_beach.png"</span>,</span>
+<span class="at-row" id="ar2">    <span class="s">"https://cdn.tubeapi.io/layers/normandy_02_planes.png"</span>,</span>
+<span class="at-row" id="ar3">    <span class="s">"https://cdn.tubeapi.io/layers/normandy_03_soldier.png"</span></span>
+  ],
+<span class="at-row" id="ar4">  <span class="k">"zip_url"</span>: <span class="s">"https://cdn.tubeapi.io/layers/normandy_4layers.zip"</span></span>
+}</div>
+    </div>
+    <div id="zipToast">Downloaded normandy_4layers.zip (18.4 MB)  ·  READY FOR COMPOSITING</div>
+  </div>
+
+  <!-- Live 3D Compositor Parallax Fly-Through HUD (9.40 -> 13.00s) -->
+  <div id="compHud">
+    <div class="comp-top">
+      <div class="pill-dark pill-good">LIVE 3D COMPOSITOR · 4 RGBA LAYERS ANIMATED</div>
+      <div class="pill-dark" id="compCamReadout">3D CAMERA DOLLY · Z: +4.60 → +2.10</div>
+    </div>
+    <div class="comp-tl">
+      <div class="comp-tl-head">
+        <span>AFTER EFFECTS / THREE.JS COMPOSITOR TIMELINE · 60 FPS</span>
+        <span id="compTc" style="color:#93C2A6;">KEYFRAME PARALLAX · 00:00.00</span>
+      </div>
+      <div class="comp-tracks">
+        <div class="ct-row"><div class="ct-lbl">04 · layer_03_soldier.png</div><div class="ct-bar-bg"><div class="ct-bar-fill" id="cb3" style="width:10%;"></div></div></div>
+        <div class="ct-row"><div class="ct-lbl">03 · layer_02_planes.png</div><div class="ct-bar-bg"><div class="ct-bar-fill" id="cb2" style="width:10%;"></div></div></div>
+        <div class="ct-row"><div class="ct-lbl">02 · layer_01_beach.png</div><div class="ct-bar-bg"><div class="ct-bar-fill" id="cb1" style="width:10%;"></div></div></div>
+        <div class="ct-row"><div class="ct-lbl">01 · layer_00_sky.png</div><div class="ct-bar-bg"><div class="ct-bar-fill" id="cb0" style="width:10%;"></div></div></div>
+        <div id="compPlayhead"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="endLayer">
+    <div class="el-k">NANO BANANA 3 · LIVE IN PRODUCTION</div>
+    <div class="el-h1">One prompt<br/>4K + 4 RGBA layers</div>
+    <div class="el-sub">14 aspect ratios · 14-ref editing · 99.7% uptime</div>
+    <div class="el-url" id="urlBtn">tubeapi.io  →</div>
+  </div>
+
+  <svg id="cursorSvg" viewBox="0 0 28 28" fill="none">
+    <path d="M5 3L22 14.5L13.6 16.2L10.2 24.5L5 3Z" fill="#FFFFFF" stroke="#08090A" stroke-width="2.2" stroke-linejoin="round"/>
+  </svg>
+
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js" } }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+
+    const W = 1920, H = 1080;
+    const canvas = document.getElementById("gl");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false); renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+    const loader = new THREE.TextureLoader();
+    const loadTex = (url) => new Promise((res, rej) => {
+      loader.load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t); }, undefined, rej);
+    });
+    const layers = await Promise.all([0,1,2,3].map(i => loadTex(`/assets/ww2_layers/layer_0${i}.png`)));
+
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(0x08090A);
+    const grid = new THREE.GridHelper(36, 36, 0x222933, 0x13171d); grid.position.y = -2.3; scene.add(grid);
+
+    const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 100);
+    const planes = [];
+    const baseZ = [-0.18, -0.06, 0.06, 0.18], explodeZ = [-1.95, -0.65, 0.65, 1.95], scales = [1.14, 1.07, 1.03, 1.00];
+
+    for (let i = 0; i < 4; i++) {
+      const grp = new THREE.Group();
+      const mat = new THREE.MeshBasicMaterial({ map: layers[i], transparent: true, alphaTest: 0.02, opacity: 1.0, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(5.60 * scales[i], 3.15 * scales[i]), mat);
+      const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(5.60 * scales[i], 3.15 * scales[i])), new THREE.LineBasicMaterial({ color: 0x9ab2ca, transparent: true, opacity: 0.0 }));
+      grp.add(mesh, edge); scene.add(grp); planes.push({ grp, mat, edge });
+    }
+
+    const hudTop = document.getElementById("hudTop"), topLeftPill = document.getElementById("topLeftPill");
+    const layerCallouts = document.getElementById("layerCallouts"), hudBottom = document.getElementById("hudBottom");
+    const inspectorLayer = document.getElementById("inspectorLayer");
+    const acs = [0,1,2,3].map(i => document.getElementById("ac"+i));
+    const ais = [0,1,2,3].map(i => document.getElementById("ai"+i));
+    const wls = [0,1,2,3].map(i => document.getElementById("wl"+i));
+    const ats = [0,1,2,3].map(i => document.getElementById("at"+i));
+    const sps = [0,1,2,3].map(i => document.getElementById("sp"+i));
+    const apiLayer = document.getElementById("apiLayer"), ars = [0,1,2,3,4].map(i => document.getElementById("ar"+i));
+    const zipToast = document.getElementById("zipToast"), endLayer = document.getElementById("endLayer"), urlBtn = document.getElementById("urlBtn");
+    const compHud = document.getElementById("compHud"), compCamReadout = document.getElementById("compCamReadout"), compTc = document.getElementById("compTc"), compPlayhead = document.getElementById("compPlayhead");
+    const cbs = [0,1,2,3].map(i => document.getElementById("cb"+i));
+    const lcs = [0,1,2,3].map(i => document.getElementById("lc"+i));
+    const cursorSvg = document.getElementById("cursorSvg");
+
+    window.__setTime = (t) => {
+      inspectorLayer.style.opacity = "0"; apiLayer.style.opacity = "0"; compHud.style.opacity = "0"; endLayer.style.opacity = "0";
+      cursorSvg.style.opacity = "0";
+
+      if (t < 3.40) {
+        // ZERO static stall: continuous 3D Z-push + orbital sweep ALL THE WAY from 0.00 -> 3.40s!
+        hudTop.style.opacity = "1"; hudBottom.style.opacity = "1";
+        if (t < 0.45) {
+          const u = t / 0.45; grid.visible = false; layerCallouts.style.opacity = "0";
+          topLeftPill.textContent = "nano-banana-3 · 1 prompt → 4 RGBA PNGs";
+          for (let i = 0; i < 4; i++) { planes[i].grp.position.set(0, 0, baseZ[i] * 2.2); planes[i].mat.opacity = 1.0; planes[i].edge.material.opacity = 0; }
+          const ang = -0.05 + u * 0.14;
+          cam.position.set(Math.sin(ang) * (4.65 - u * 0.25), 0.04, Math.cos(ang) * (4.65 - u * 0.25)); cam.lookAt(0, 0, 0);
+        } else {
+          const lt = t - 0.45, sep = easeOutCubic(lt / 0.55); grid.visible = true;
+          topLeftPill.textContent = "nano-banana-3 · splitting into 4 RGBA PNGs";
+          let activeIdx = lt >= 0.55 ? (3 - Math.min(3, Math.floor((lt - 0.55) / 0.55))) : -1;
+          for (let i = 0; i < 4; i++) {
+            const isHi = (i === activeIdx);
+            lcs[i].classList.toggle("hi", isHi);
+            planes[i].mat.opacity = (activeIdx === -1 || isHi) ? 1.0 : 0.16;
+            planes[i].grp.position.set(-1.10 * sep, 0.06 + (isHi ? 0.30 : 0.0), baseZ[i] * 2.2 + (explodeZ[i] - baseZ[i] * 2.2) * sep);
+            planes[i].edge.material.color.setHex(isHi ? 0x93c2a6 : 0x8ea8c2);
+            planes[i].edge.material.opacity = (isHi ? 1.0 : 0.35) * sep;
+          }
+          // Non-stop continuous orbital rotation + forward Z-drift right up to 3.40s!
+          const orb = 0.09 + easeOutCubic(lt / 0.75) * 0.52 + lt * 0.28;
+          const dist = 4.40 + easeOutCubic(lt / 0.65) * 3.85 - lt * 0.55;
+          cam.position.set(Math.sin(orb) * dist - 0.55 * sep, 0.44 * sep + Math.sin(lt * 2.1) * 0.18, Math.cos(orb) * dist);
+          cam.lookAt(-0.48 * sep, 0.04, 0);
+          const cU = easeOutCubic((lt - 0.12) / 0.24);
+          layerCallouts.style.opacity = String(cU);
+          layerCallouts.style.transform = `translateY(-50%) translateX(${(1 - cU) * 26}px)`;
+        }
+        renderer.render(scene, cam);
+      } else if (t < 6.80) {
+        // 3.40 -> 6.80s: Animated Alpha-Wipe + Continuous Zoom + Interactive Cursor Inspect (ZERO static stall!)
+        const lt = t - 3.40;
+        inspectorLayer.style.opacity = "1"; hudTop.style.opacity = "0"; hudBottom.style.opacity = "0"; layerCallouts.style.opacity = "0";
+        const hoverIdx = lt < 1.65 ? (3 - Math.min(3, Math.floor(lt / 0.42))) : (3 - Math.min(3, Math.floor((lt - 1.65) / 0.58)));
+        for (let i = 0; i < 4; i++) {
+          const order = 3 - i;
+          const enter = easeOutCubic((lt - order * 0.08) / 0.20);
+          acs[i].style.opacity = String(enter);
+          acs[i].style.transform = `translateY(${(1 - enter) * 18}px)`;
+          acs[i].classList.toggle("hi", i === hoverIdx);
+          // Smooth sliding alpha wipe curtain (0 -> 100% over 1.35s) + continuous slow micro-zoom!
+          const wipe = easeOutCubic((lt - 0.12 - order * 0.14) / 0.95);
+          ais[i].style.clipPath = `inset(0 ${Math.max(0, (1 - wipe) * 100).toFixed(1)}% 0 0)`;
+          ais[i].style.transform = `scale(${1.00 + lt * 0.022 + (i === hoverIdx ? 0.025 : 0.0)})`;
+          wls[i].style.left = `${(wipe * 100).toFixed(1)}%`;
+          wls[i].style.opacity = (wipe > 0.02 && wipe < 0.98) ? "1" : "0";
+          ats[i].textContent = i === hoverIdx ? "ALPHA VERIFIED · INSPECTING" : ["ALPHA · HORIZON SKY", "ALPHA · COASTLINE", "ALPHA · MIDGROUND", "ALPHA · FOREGROUND"][i];
+          const su = easeOutCubic((lt - 0.35 - i * 0.09) / 0.20);
+          sps[i].style.opacity = String(su);
+          sps[i].style.transform = `translateY(${(1 - su) * 14}px)`;
+        }
+        // Floating cursor inspecting all 4 cards once alpha wipes complete!
+        if (lt >= 1.50) {
+          cursorSvg.style.opacity = "1";
+          const cpts = [[1.50, 520, 320], [1.75, 520, 320], [2.30, 1400, 320], [2.85, 520, 680], [3.40, 1400, 680]];
+          let cx = 520, cy = 320;
+          for (let k = 0; k < cpts.length - 1; k++) {
+            const [t0, x0, y0] = cpts[k], [t1, x1, y1] = cpts[k + 1];
+            if (lt >= t0 && lt <= t1) {
+              const u = easeOutCubic((lt - t0) / Math.max(0.01, t1 - t0));
+              cx = x0 + (x1 - x0) * u; cy = y0 + (y1 - y0) * u; break;
+            }
+          }
+          cursorSvg.style.transform = `translate(${cx}px, ${cy}px)`;
+        }
+      } else if (t < 9.40) {
+        // 6.80 -> 9.40s: Tight 2.60s JSON Stream + Razor-Sharp normandy_4layers.zip Toast (ZERO 2s dead hold!)
+        const lt = t - 6.80;
+        apiLayer.style.opacity = "1"; hudTop.style.opacity = "0"; hudBottom.style.opacity = "0"; layerCallouts.style.opacity = "0";
+        const rowTimes = [0.15, 0.40, 0.65, 0.90, 1.20];
+        ars.forEach((r, i) => {
+          r.classList.toggle("on", lt >= rowTimes[i]);
+          r.classList.toggle("hl", (i === 4 && lt >= 1.20) || (lt >= rowTimes[i] && lt < (rowTimes[i+1] || 99)));
+        });
+        const zU = easeOutCubic((lt - 1.65) / 0.22);
+        zipToast.style.opacity = String(zU);
+        zipToast.style.transform = `translateY(${(1 - zU) * 14}px)`;
+      } else if (t < 13.00) {
+        // 9.40 -> 13.00s: LIVE 3.6s 3D COMPOSITOR PARALLAX FLY-THROUGH (Fulfills "Drop straight into your compositor"!)
+        const lt = t - 9.40, u = clamp(lt / 3.60);
+        hudTop.style.opacity = "0"; hudBottom.style.opacity = "0"; layerCallouts.style.opacity = "0";
+        compHud.style.opacity = "1"; grid.visible = false;
+        // Real 2.5D Normandy parallax spacing (depth-stacked full-screen scene with sweeping camera push + truck!)
+        const compZ = [-2.20, -0.85, 0.45, 1.45];
+        const compScale = [1.46, 1.24, 1.08, 0.96];
+        for (let i = 0; i < 4; i++) {
+          planes[i].mat.opacity = 1.0;
+          planes[i].edge.material.opacity = 0.0;
+          // Subtle independent parallax motion (Spitfires gliding left-to-right across sky!)
+          const planeDrift = i === 2 ? (-0.28 + u * 0.56) : 0.0;
+          planes[i].grp.position.set(planeDrift, 0.14, compZ[i]);
+          planes[i].grp.scale.set(compScale[i], compScale[i], 1.0);
+        }
+        const camZ = 4.60 - u * 1.45;
+        const camX = -0.38 + u * 0.78;
+        const camY = 0.22 - u * 0.08;
+        cam.position.set(camX, camY, camZ);
+        cam.lookAt(0.05 * u, 0.10, -0.8);
+        compCamReadout.textContent = `3D CAMERA DOLLY · Z: +${camZ.toFixed(2)} · X: ${(camX >= 0 ? "+" : "")}${camX.toFixed(2)}`;
+        compTc.textContent = `KEYFRAME PARALLAX · 00:0${lt.toFixed(2)}`;
+        compPlayhead.style.left = `${286 + u * 1470}px`;
+        cbs.forEach((b, i) => { b.style.width = `${Math.round(14 + u * 86)}%`; });
+        renderer.render(scene, cam);
+        // Reset scale cleanly if ever scrubbed backward
+        for (let i = 0; i < 4; i++) planes[i].grp.scale.set(1, 1, 1);
+      } else {
+        // 13.00 -> 15.60s: 2.60s Generous Crisp End Card CTA
+        const lt = t - 13.00;
+        hudTop.style.opacity = "0"; hudBottom.style.opacity = "0"; layerCallouts.style.opacity = "0";
+        endLayer.style.opacity = "1";
+        const u = easeOutCubic(lt / 0.20);
+        endLayer.style.transform = `scale(${0.985 + 0.015 * u})`;
+        urlBtn.style.transform = `scale(${1.0 + 0.022 * Math.sin(lt * 4.8)})`;
+      }
+    };
+
+    window.__setTime(0.0);
+    window.__READY = true;
+  </script>
+</body>
+</html>

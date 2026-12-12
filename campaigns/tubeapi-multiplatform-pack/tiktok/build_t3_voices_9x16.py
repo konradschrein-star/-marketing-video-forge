@@ -1,0 +1,151 @@
+"""Build T3: TikTok/Reels/Shorts 9:16 (1080x1920) — Pure Acting Voice Proof ([laugh], sliced [whisper], [storyteller], $0.00 Free, 60fps)."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from faster_whisper import WhisperModel
+from scipy.signal import butter, sosfiltfilt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from render_multiplatform import (  # noqa: E402
+    FPS,
+    MP_BASE,
+    SR,
+    apply_raised_cosine_fades,
+    level_rms,
+    read_stereo_f64,
+    render_mp_video,
+    synth_ui_tick,
+)
+
+VOICE_DIR = Path(r"C:\Projekte\marketing-video-forge\campaigns\tubeapi-voice-free\voices")
+
+
+def trim_silence(arr: np.ndarray, pad_head_s: float = 0.03, pad_tail_s: float = 0.06) -> tuple[np.ndarray, float]:
+    mono = np.mean(np.abs(arr), axis=1)
+    win = int(0.02 * SR)
+    rms = np.sqrt(np.convolve(mono * mono, np.ones(win) / win, mode="same"))
+    pk = float(np.max(rms)) or 1.0
+    idx = np.where(rms > pk * 0.018)[0]
+    if len(idx) == 0:
+        return arr, 0.0
+    i0 = max(0, int(idx[0]) - int(pad_head_s * SR))
+    i1 = min(len(arr), int(idx[-1]) + int(pad_tail_s * SR))
+    return arr[i0:i1].copy(), i0 / float(SR)
+
+
+def synth_resolve_chord(dur_s: float = 1.45, gain: float = 0.085) -> np.ndarray:
+    n = int(round(dur_s * SR))
+    t = np.arange(n, dtype=np.float64) / float(SR)
+    env = (1.0 - np.exp(-t / 0.018)) * np.exp(-t / 0.62)
+    sig = (
+        np.sin(2.0 * np.pi * 220.0 * t) * 0.45
+        + np.sin(2.0 * np.pi * 329.63 * t) * 0.30
+        + np.sin(2.0 * np.pi * 440.0 * t) * 0.25
+    ) * env * gain
+    return np.stack([sig, sig], axis=-1)
+
+
+def clean_words(fn: str, words: list[dict]) -> list[dict]:
+    out: list[dict] = []
+    i = 0
+    while i < len(words):
+        w = dict(words[i])
+        if fn == "v02_laugh.wav" and w["w"].lower() == "in" and i + 1 < len(words) and words[i + 1]["w"].lower().startswith("voice"):
+            out.append({"w": "invoice.", "t0": w["t0"], "t1": words[i + 1]["t1"]})
+            i += 2
+            continue
+        out.append(w)
+        i += 1
+    if out and out[0]["w"]:
+        out[0]["w"] = out[0]["w"][0].upper() + out[0]["w"][1:]
+    return out
+
+
+def main() -> None:
+    specs = [
+        ("v02_laugh.wav",       "[laugh]",       "Yeah, that's AI. No studio booth, no voice actor invoice.", 0.0, None),
+        ("v01_whisper.wav",     "[whisper]",     "Listen to how close this sounds.",                           2.18, 4.35),
+        ("v03_documentary.wav", "[storyteller]", "In the winter of 1998, 40 channels vanished overnight.",     0.0, 3.98),
+    ]
+    model = WhisperModel("base", device="cpu", compute_type="int8")
+    sos_hp = butter(2, 75.0, btype="highpass", fs=SR, output="sos")
+
+    clips_meta = []
+    segs: list[tuple[float, np.ndarray]] = []
+    cur_t = 0.06
+
+    for fn, tag, full_txt, sl0, sl1 in specs:
+        p = VOICE_DIR / fn
+        raw_full = read_stereo_f64(p)
+        raw_full = sosfiltfilt(sos_hp, raw_full, axis=0)
+        sliced = raw_full[int(round(sl0 * SR)) : (len(raw_full) if sl1 is None else min(len(raw_full), int(round(sl1 * SR))))].copy()
+        trimmed, off_rel = trim_silence(sliced, pad_head_s=0.03, pad_tail_s=0.06)
+        total_off_s = sl0 + off_rel
+        trimmed = level_rms(trimmed, target_dbfs=-14.4)
+        trimmed = apply_raised_cosine_fades(trimmed, fade_in_s=0.015, fade_out_s=0.030)
+        dur = len(trimmed) / float(SR)
+
+        wsegs, _ = model.transcribe(str(p), word_timestamps=True)
+        raw_words = []
+        for s in wsegs:
+            for w in s.words:
+                if w.end <= total_off_s + 0.02:
+                    continue
+                if sl1 is not None and w.start >= sl1 - 0.05:
+                    continue
+                wt0 = max(0.0, round(w.start - total_off_s, 3))
+                wt1 = max(wt0 + 0.05, round(w.end - total_off_s, 3))
+                if wt0 < dur:
+                    raw_words.append({"w": w.word.strip(), "t0": wt0, "t1": wt1})
+        words = clean_words(fn, raw_words)
+        clips_meta.append({"file": fn, "tag": tag, "full_text": full_txt, "t0": round(cur_t, 3), "dur": round(dur, 3), "words": words})
+        segs.append((cur_t, trimmed))
+        cur_t += dur + 0.36
+
+    endcard_t = round(cur_t + 0.06, 2)
+    total_dur = round(endcard_t + 1.65, 2)
+    n_tot = int(round(total_dur * SR))
+    mix = np.zeros((n_tot, 2), dtype=np.float64)
+
+    for idx, (t0, arr) in enumerate(segs):
+        i0 = int(round(t0 * SR))
+        mix[i0 : i0 + min(len(arr), n_tot - i0)] += arr[: min(len(arr), n_tot - i0)]
+        if idx > 0:
+            tk = synth_ui_tick(freq_hz=1380.0, dur_s=0.020, gain=0.045)
+            ti = max(0, i0 - int(0.09 * SR))
+            mix[ti : ti + len(tk)] += tk
+
+    ec_i0 = int(round(endcard_t * SR))
+    tk_end = synth_ui_tick(freq_hz=1240.0, dur_s=0.024, gain=0.065)
+    mix[ec_i0 : ec_i0 + len(tk_end)] += tk_end
+    ch = synth_resolve_chord(dur_s=min(1.55, total_dur - endcard_t - 0.04), gain=0.085)
+    mix[ec_i0 : ec_i0 + len(ch)] += ch
+    mix = np.tanh(mix / 0.48) * 0.48
+
+    n_frames = int(round(total_dur * FPS))
+    hop = SR / float(FPS)
+    pk = float(np.percentile(np.abs(mix), 99.4)) or 1.0
+    env = [round(min(1.0, float(np.sqrt(np.mean(mix[int(round(f * hop)) : min(n_tot, int(round((f + 1) * hop)))] ** 2))) / (pk * 0.42)), 4) for f in range(n_frames)]
+
+    work = MP_BASE / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "t3_voice_data.json").write_text(json.dumps({"total_dur": total_dur, "endcard_t": endcard_t, "clips": clips_meta, "env": env}), encoding="utf-8")
+
+    render_mp_video(
+        html_rel="tiktok/t3_voices_acting_9x16.html",
+        platform_subdir="tiktok",
+        out_name="03_tiktok_voices_acting_free_9x16.mp4",
+        width=1080,
+        height=1920,
+        dur_s=total_dur,
+        mix_stereo=mix,
+        target_lufs=-14.2,
+    )
+
+
+if __name__ == "__main__":
+    main()

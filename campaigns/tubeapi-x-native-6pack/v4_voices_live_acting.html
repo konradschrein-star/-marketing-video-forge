@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI — Live Voice Acting API Proof ($0.00 Free Unlimited)</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg: #FCFCFC;
+      --surface: #FFFFFF;
+      --dark: #0B0D10;
+      --ln: #E3E7EC;
+      --ink: #08090A;
+      --ink-2: #5C6570;
+      --ac: #4F6782;
+      --good: #2F6A4C;
+      --good-dark: #93C2A6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bg-dots {
+      position: fixed; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(8,9,10,0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .studio {
+      position: fixed; inset: 0; padding: 44px 64px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; z-index: 2; }
+    .brand { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+    .mark { width: 15px; height: 15px; border-radius: 3px; background: var(--ink); }
+    .cost-strip {
+      display: flex; align-items: center; gap: 16px;
+      font-family: 'Geist Mono', monospace; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums;
+    }
+    .cost-comp { padding: 13px 26px; border-radius: 999px; background: #F1F4F8; border: 1.5px solid #D3DBE4; color: #5B6674; }
+    .cost-free { padding: 13px 28px; border-radius: 999px; background: rgba(47,106,76,0.14); border: 2px solid rgba(47,106,76,0.44); color: var(--good); }
+
+    .split { flex: 1; display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 28px; min-height: 0; z-index: 2; }
+    .api-card {
+      background: var(--dark); border: 1.5px solid #222933; border-radius: 22px;
+      color: #DCE4EE; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 22px 54px rgba(8,9,10,0.14);
+    }
+    .ac-head {
+      padding: 20px 26px; border-bottom: 1px solid rgba(255,255,255,0.10);
+      display: flex; justify-content: space-between;
+      font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 700; color: #A6B2C0;
+    }
+    .ac-status { color: var(--good-dark); font-weight: 800; }
+    .ac-body {
+      flex: 1; padding: 28px 28px; font-family: 'JetBrains Mono', monospace;
+      font-size: 22px; line-height: 1.60; white-space: pre-wrap; color: #E6EDF5;
+    }
+    .ac-foot {
+      padding: 18px 26px; border-top: 1px solid rgba(255,255,255,0.10);
+      display: flex; justify-content: space-between;
+      font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 800; color: var(--good-dark);
+    }
+
+    .card {
+      background: var(--surface); border: 1.5px solid #DCE2EA; border-radius: 22px;
+      padding: 42px 48px; box-shadow: 0 22px 56px rgba(8,9,10,0.06);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tag-row { display: flex; align-items: center; justify-content: space-between; }
+    .tags-list { display: flex; gap: 12px; }
+    .tag-pill {
+      font-family: 'Geist Mono', monospace; font-size: 22px; font-weight: 800;
+      padding: 11px 24px; border-radius: 999px;
+      background: #F3F5F8; border: 1.5px solid #DFE5EC; color: #7C8897;
+    }
+    .tag-pill.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .clip-idx { font-family: 'Geist Mono', monospace; font-size: 18px; font-weight: 800; color: var(--ac); }
+
+    .script-line {
+      min-height: 260px; display: flex; flex-wrap: wrap; align-content: center;
+      gap: 10px 12px; font-size: 48px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.28;
+    }
+    .w-span { color: #C4CDD8; padding: 2px 6px; border-radius: 10px; }
+    .w-span.spoken { color: var(--ink); }
+    .w-span.cur {
+      background: rgba(47,106,76,0.16); color: #08090A;
+      box-shadow: inset 0 -3px 0 #2F6A4C;
+    }
+    .w-tag {
+      font-family: 'Geist Mono', monospace; font-size: 30px; font-weight: 800;
+      color: var(--good); background: rgba(47,106,76,0.13);
+      padding: 6px 18px; border-radius: 12px; align-self: center; margin-right: 6px;
+    }
+
+    .wave-box {
+      height: 164px; background: #F8F9FB; border: 1.5px solid var(--ln); border-radius: 16px;
+      padding: 16px 22px; display: flex; align-items: center; justify-content: center;
+    }
+    #waveCanvas { width: 100%; height: 130px; display: block; }
+
+    #endLayer {
+      position: fixed; inset: 0; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; z-index: 10;
+    }
+    .el-k { font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 800; letter-spacing: 0.12em; color: var(--good); margin-bottom: 18px; }
+    .el-h1 { font-size: 94px; font-weight: 800; letter-spacing: -0.045em; text-align: center; line-height: 1.05; color: var(--ink); }
+    .el-sub { font-size: 32px; font-weight: 500; color: var(--ink-2); margin-top: 20px; }
+    .el-url {
+      margin-top: 40px; font-family: 'Geist Mono', monospace; font-size: 34px; font-weight: 800;
+      background: var(--ink); color: #FFFFFF; padding: 18px 46px; border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-dots"></div>
+  <div class="studio">
+    <div class="topbar">
+      <div class="brand"><div class="mark"></div>TubeAPI · Live Voice Acting Proof</div>
+      <div class="cost-strip">
+        <div class="cost-comp" id="elCost">ElevenLabs (1,000 runs): $0.00</div>
+        <div class="cost-free">TubeAPI Voice: $0.00 · FREE UNLIMITED</div>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="api-card">
+        <div class="ac-head"><span>POST /v1/tts/jobs</span><span class="ac-status">200 OK · LIVE</span></div>
+        <div class="ac-body" id="apiJson"></div>
+        <div class="ac-foot"><span>cost_usd: 0.00</span><span>unlimited: true</span></div>
+      </div>
+
+      <div class="card">
+        <div class="tag-row">
+          <div class="tags-list">
+            <div class="tag-pill" id="tp0">[laugh]</div>
+            <div class="tag-pill" id="tp1">[whisper]</div>
+            <div class="tag-pill" id="tp2">[excited]</div>
+          </div>
+          <div class="clip-idx" id="clipIdx">RAW API AUDIO · 1 / 3</div>
+        </div>
+
+        <div class="script-line" id="scriptLine"></div>
+
+        <div class="wave-box">
+          <canvas id="waveCanvas" width="940" height="130"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="endLayer">
+    <div class="el-k">FREE UNLIMITED ACCESS · API & STUDIO LIVE NOW</div>
+    <div class="el-h1">Voices that actually act<br/>$0.00 right now</div>
+    <div class="el-sub">Inline [laugh], [whisper], and [excited] tags · No credit card</div>
+    <div class="el-url" id="urlBtn">tubeapi.io  →</div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+    let DATA = null;
+    const tps = [0,1,2].map(i => document.getElementById("tp"+i));
+    const clipIdx = document.getElementById("clipIdx");
+    const scriptLine = document.getElementById("scriptLine");
+    const apiJson = document.getElementById("apiJson");
+    const elCost = document.getElementById("elCost");
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    const endLayer = document.getElementById("endLayer");
+
+    let lastClipRendered = -1;
+
+    function drawTrueLiveSpectrum(fIdx) {
+      const W = 940, H = 130;
+      ctx.fillStyle = "#F8F9FB"; ctx.fillRect(0, 0, W, H);
+      const N = 54;
+      const bw = W / N;
+      const env = DATA.env;
+      for (let i = 0; i < N; i++) {
+        const sampleF = fIdx - (N - 1 - i);
+        const v = (sampleF >= 0 && sampleF < env.length) ? env[sampleF] : 0.0;
+        const bh = v < 0.04 ? 4 : Math.max(8, v * H * 0.94);
+        const x = i * bw + 3;
+        ctx.fillStyle = i >= N - 8 ? "#2F6A4C" : "#08090A";
+        ctx.beginPath();
+        ctx.roundRect(x, (H - bh) / 2, bw - 6, bh, 4);
+        ctx.fill();
+      }
+    }
+
+    fetch("/work/v4_voice_data.json").then(r => r.json()).then(d => {
+      DATA = d;
+      const END_T = d.endcard_t;
+
+      window.__setTime = (t) => {
+        if (t >= END_T) {
+          const u = easeOutCubic((t - END_T) / 0.20);
+          endLayer.style.opacity = "1";
+          endLayer.style.transform = `scale(${0.985 + 0.015 * u})`;
+          return;
+        }
+        endLayer.style.opacity = "0";
+
+        // Exact verified ElevenLabs API math (~$0.30/1k chars * 165 chars * 1,000 batch runs = $49.50 vs $0.00!)
+        const estCost = 4.50 + clamp(t / (END_T - 0.35)) * 45.00;
+        elCost.textContent = `ElevenLabs (1,000 runs): $${estCost.toFixed(2)}`;
+
+        let cIdx = 0;
+        for (let i = 0; i < d.clips.length; i++) {
+          if (t >= d.clips[i].t0) cIdx = i;
+        }
+        const clip = d.clips[cIdx];
+        tps.forEach((p, i) => p.classList.toggle("active", i === cIdx));
+        clipIdx.textContent = `RAW UNEDITED API AUDIO  ·  ${cIdx + 1} / ${d.clips.length}`;
+
+        if (lastClipRendered !== cIdx) {
+          lastClipRendered = cIdx;
+          scriptLine.innerHTML = `<span class="w-tag">${clip.tag}</span>` +
+            clip.words.map((w, wi) => `<span class="w-span" id="ws_${wi}">${w.w}</span>`).join("");
+          apiJson.textContent = JSON.stringify({
+            endpoint: "https://tubeapi.io/v1/tts/jobs",
+            voice: "studio_natural",
+            tag: clip.tag,
+            text: clip.full_text,
+            subtitles: "srt",
+            cost_usd: 0.00,
+            limit: "unlimited"
+          }, null, 2);
+        }
+        const lt = t - clip.t0 + 0.11; // Pull active karaoke highlight +110ms forward onto exact spoken transient!
+        for (let wi = 0; wi < clip.words.length; wi++) {
+          const el = document.getElementById("ws_" + wi);
+          if (!el) continue;
+          const w = clip.words[wi];
+          el.classList.toggle("spoken", lt >= w.t0);
+          el.classList.toggle("cur", lt >= w.t0 && lt <= w.t1 + 0.12);
+        }
+        drawTrueLiveSpectrum(Math.min(d.env.length - 1, Math.floor(t * 60)));
+      };
+      window.__setTime(0.0);
+      window.__READY = true;
+    });
+  </script>
+</body>
+</html>

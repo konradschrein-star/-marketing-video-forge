@@ -15,6 +15,7 @@ music_vault/demucs_cache/
 *.m4a
 *.f32
 *.zip
+*.pdf
 *.jpg
 *.jpeg
 *.png
@@ -37,6 +38,7 @@ campaigns/**/films/*/lib/gsap.min.js
 *.hf-transaction-*
 *.woff2
 campaigns/**/_work_*/
+campaigns/**/work/
 campaigns/**/_asset_cache*/
 campaigns/**/_dense_cache*/
 campaigns/**/_audio_cache*/

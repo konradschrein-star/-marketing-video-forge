@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI TikTok 9:16 — Live 4-Stem Song DAW</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg: #08090A;
+      --surface: #10141B;
+      --ln: rgba(255,255,255,0.14);
+      --ink: #F5F7FA;
+      --ink-2: #B0BCCB;
+      --ac: #8FAAC7;
+      --good: #93C2A6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .daw {
+      position: fixed; inset: 0; padding: 196px 46px 326px 46px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+    .mark { width: 14px; height: 14px; border-radius: 3px; background: #FFFFFF; }
+    .mode-badge {
+      font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800;
+      padding: 10px 20px; border-radius: 999px;
+      background: rgba(147,194,166,0.16); color: var(--good);
+      border: 1.5px solid rgba(147,194,166,0.44);
+    }
+    .prompt-card {
+      background: var(--surface); border: 1.5px solid var(--ln); border-radius: 16px;
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .pb-top { display: flex; align-items: center; justify-content: space-between; }
+    .pb-ep {
+      font-family: 'Geist Mono', monospace; font-size: 17px; font-weight: 800;
+      color: #D2E2F2; background: rgba(143,170,199,0.22); padding: 7px 14px; border-radius: 8px;
+    }
+    .pb-dl {
+      font-family: 'Geist Mono', monospace; font-size: 16px; font-weight: 800;
+      padding: 8px 16px; border-radius: 8px;
+      background: #1A2029; border: 1px solid rgba(255,255,255,0.18); color: #DDE5EE;
+    }
+    .pb-dl.lit { background: var(--good); color: #08090A; border-color: var(--good); }
+    .pb-txt { font-size: 23px; font-weight: 600; color: #F0F4F8; }
+
+    .tracks { flex: 1; display: flex; flex-direction: column; gap: 14px; position: relative; min-height: 0; }
+    .track {
+      flex: 1; background: var(--surface); border: 1.5px solid var(--ln); border-radius: 16px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .track.dim { opacity: 0.22; }
+    .track.soloed { border-color: var(--good); background: #131B24; }
+    .t-head {
+      padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .t-name { font-family: 'Geist Mono', monospace; font-size: 22px; font-weight: 800; }
+    .t-role { font-size: 16px; color: var(--ink-2); margin-left: 12px; }
+    .solo-btn {
+      font-family: 'Geist Mono', monospace; font-size: 18px; font-weight: 800;
+      width: 56px; height: 38px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      background: #1B212B; border: 1.5px solid rgba(255,255,255,0.20); color: #B0BCCB;
+    }
+    .track.soloed .solo-btn { background: var(--good); color: #08090A; border-color: var(--good); }
+    .t-wave { flex: 1; position: relative; background: #0B0D12; }
+    .t-wave canvas { width: 100%; height: 100%; display: block; }
+
+    #playhead {
+      position: absolute; top: 0; bottom: 0; left: 0px; width: 3px;
+      background: #FFFFFF; box-shadow: 0 0 14px rgba(255,255,255,0.75);
+      pointer-events: none; z-index: 5;
+    }
+    .footer-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'Geist Mono', monospace; font-size: 18px; font-weight: 800; color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+    #touchRing {
+      position: fixed; width: 58px; height: 58px; border-radius: 999px; left: 0; top: 0;
+      border: 3px solid #93C2A6; background: rgba(147,194,166,0.28);
+      transform: translate(-50%, -50%); pointer-events: none; z-index: 15; opacity: 0;
+    }
+    #dlToast {
+      position: fixed; left: 46px; right: 46px; top: 378px; z-index: 12; text-align: center;
+      background: #141C26; border: 2px solid #93C2A6; border-radius: 14px;
+      padding: 16px 24px; font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800;
+      color: #E8F7EE; box-shadow: 0 20px 50px rgba(0,0,0,0.65); opacity: 0;
+    }
+    #endLayer {
+      position: fixed; inset: 0; background: var(--bg);
+      padding: 220px 56px 340px 56px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; z-index: 10;
+    }
+    .el-k { font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800; letter-spacing: 0.10em; color: var(--good); margin-bottom: 18px; }
+    .el-h1 { font-size: 82px; font-weight: 800; letter-spacing: -0.045em; text-align: center; line-height: 1.05; color: #FFFFFF; }
+    .el-sub { font-size: 30px; font-weight: 500; color: #A6B2C0; margin-top: 22px; text-align: center; }
+    .el-url {
+      margin-top: 42px; font-family: 'Geist Mono', monospace; font-size: 36px; font-weight: 800;
+      background: #FFFFFF; color: #08090A; padding: 20px 52px; border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="daw">
+    <div class="topbar">
+      <div class="brand"><div class="mark"></div>TubeAPI · Stems</div>
+      <div class="mode-badge" id="modeBadge">FULL MIX · 4 STEMS</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="pb-top">
+        <div class="pb-ep">POST /v1/music/generate -> /stems</div>
+        <div class="pb-dl" id="dlBtn">4 WAV Stems</div>
+      </div>
+      <div class="pb-txt">"Studio pop-rock chorus, 128 BPM, soaring male lead vocal"</div>
+    </div>
+
+    <div class="tracks">
+      <div class="track" id="tr0"><div class="t-head"><div><span class="t-name" style="color:#FFFFFF;">01 · VOCALS.WAV</span><span class="t-role">Isolated lead</span></div><div class="solo-btn">S</div></div><div class="t-wave"><canvas id="cv0" width="988" height="170"></canvas></div></div>
+      <div class="track" id="tr1"><div class="t-head"><div><span class="t-name" style="color:#93C2A6;">02 · DRUMS.WAV</span><span class="t-role">Studio kit</span></div><div class="solo-btn">S</div></div><div class="t-wave"><canvas id="cv1" width="988" height="170"></canvas></div></div>
+      <div class="track" id="tr2"><div class="t-head"><div><span class="t-name" style="color:#8FAAC7;">03 · BASS.WAV</span><span class="t-role">Sub groove</span></div><div class="solo-btn">S</div></div><div class="t-wave"><canvas id="cv2" width="988" height="170"></canvas></div></div>
+      <div class="track" id="tr3"><div class="t-head"><div><span class="t-name" style="color:#CFD8E2;">04 · SYNTHS.WAV</span><span class="t-role">Harmonic bed</span></div><div class="solo-btn">S</div></div><div class="t-wave"><canvas id="cv3" width="988" height="170"></canvas></div></div>
+      <div id="playhead"></div>
+    </div>
+
+    <div class="footer-bar">
+      <span id="statusLive">ALL 4 STEMS · FULL MIX</span>
+      <span id="tcOut" style="color:#B0BCCB;">00:00.00 / 00:14.50</span>
+    </div>
+  </div>
+
+  <div id="dlToast">stems_bundle_128bpm.zip (48.2 MB)  ·  READY</div>
+  <div id="touchRing"></div>
+
+  <div id="endLayer">
+    <div class="el-k">TUBEAPI · SONG GENERATION API</div>
+    <div class="el-h1">Full songs<br/>4 WAV stems</div>
+    <div class="el-sub">Vocals, drums, bass & synths in one API call</div>
+    <div class="el-url">tubeapi.io</div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+    let DATA = null;
+    const trs = [0,1,2,3].map(i => document.getElementById("tr"+i));
+    const ctxs = [0,1,2,3].map(i => document.getElementById("cv"+i).getContext("2d"));
+    const cols = ["#FFFFFF", "#93C2A6", "#8FAAC7", "#CFD8E2"];
+    const keys = ["vocals", "drums", "bass", "other"];
+    const modeBadge = document.getElementById("modeBadge");
+    const dlBtn = document.getElementById("dlBtn");
+    const playhead = document.getElementById("playhead");
+    const statusLive = document.getElementById("statusLive");
+    const tcOut = document.getElementById("tcOut");
+    const endLayer = document.getElementById("endLayer");
+    const touchRing = document.getElementById("touchRing");
+    const dlToast = document.getElementById("dlToast");
+
+    function drawStaticWaves(progFrac, activeMask, genReveal = 1.0) {
+      if (!DATA) return;
+      const W = 988, H = 170, N = DATA.bars.vocals.length;
+      const bw = W / N;
+      const px = progFrac * W;
+      const visN = Math.floor(N * clamp(genReveal));
+      for (let s = 0; s < 4; s++) {
+        const ctx = ctxs[s];
+        ctx.fillStyle = "#0B0D12"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fillRect(0, H / 2, W, 1);
+        const arr = DATA.bars[keys[s]];
+        const isAct = activeMask[s];
+        for (let i = 0; i < visN; i++) {
+          const x = i * bw + 1.2;
+          const bh = Math.max(6, arr[i] * (H * 0.80));
+          const played = x <= px;
+          ctx.fillStyle = (played && isAct) ? cols[s] : (isAct ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.08)");
+          ctx.fillRect(x, (H - bh) / 2, Math.max(2, bw - 2.4), bh);
+        }
+      }
+    }
+
+    fetch("/work/t4_stems_data.json").then(r => r.json()).then(d => {
+      DATA = d;
+      window.__setTime = (t) => {
+        const songDur = 13.30;
+        if (t >= songDur) {
+          touchRing.style.opacity = "0"; dlToast.style.opacity = "0";
+          const u = easeOutCubic((t - songDur) / 0.20);
+          endLayer.style.opacity = "1";
+          endLayer.style.transform = `scale(${0.985 + 0.015 * u})`;
+          return;
+        }
+        endLayer.style.opacity = "0";
+
+        // Immediate 0.85s first solo tap right inside the vertical scroll window!
+        const taps = [
+          [0.85, 982, 434],  // Track 0 S
+          [2.55, 982, 992],  // Track 2 S
+          [6.50, 982, 714],  // Track 1 S
+          [9.00, 982, 714],  // Unmute All
+          [10.90, 932, 304], // Download 4 WAV Stems!
+        ];
+        let tapVis = false;
+        for (const [tt, tx, ty] of taps) {
+          const dt = t - tt;
+          if (dt >= -0.05 && dt <= 0.30) {
+            tapVis = true;
+            const u = clamp((dt + 0.05) / 0.35);
+            touchRing.style.opacity = String(1 - u);
+            touchRing.style.left = `${tx}px`; touchRing.style.top = `${ty}px`;
+            touchRing.style.transform = `translate(-50%, -50%) scale(${0.7 + 0.8 * u})`;
+            break;
+          }
+        }
+        if (!tapVis) touchRing.style.opacity = "0";
+        dlToast.style.opacity = t >= 10.92 && t < 13.30 ? String(easeOutCubic((t - 10.92) / 0.18)) : "0";
+
+        let mask = [true, true, true, true], soloMask = [false, false, false, false];
+        let label = "FULL MIX · 4 STEMS", st = "ALL 4 STEMS · FULL MIX";
+        if (t < 0.85) {
+          mask = [true, true, true, true];
+        } else if (t < 2.55) {
+          mask = [true, false, false, false]; soloMask = [true, false, false, false];
+          label = "SOLO · VOCALS.WAV"; st = "SOLO · 01 VOCALS.WAV";
+        } else if (t < 6.50) {
+          mask = [false, false, true, true]; soloMask = [false, false, true, true];
+          label = "SOLO · BASS + SYNTHS"; st = "SOLO · BASS + SYNTHS.WAV";
+        } else if (t < 9.00) {
+          mask = [false, true, false, false]; soloMask = [false, true, false, false];
+          label = "SOLO · DRUMS.WAV"; st = "SOLO · 02 DRUMS.WAV";
+        } else {
+          mask = [true, true, true, true];
+          label = "ALL 4 STEMS · DROP"; st = t >= 10.92 ? "ZIP READY (48.2 MB)" : "ALL 4 STEMS UNMUTED";
+        }
+        modeBadge.textContent = label;
+        statusLive.textContent = st;
+        dlBtn.classList.toggle("lit", t >= 9.00);
+        dlBtn.textContent = t >= 10.92 ? "ZIP Ready" : (t >= 9.00 ? "Download ZIP" : "4 WAV Stems");
+
+        const frac = clamp(t / songDur);
+        playhead.style.left = `${frac * 988}px`;
+        tcOut.textContent = `00:${t.toFixed(2).padStart(5, "0")} / 00:13.30`;
+        for (let s = 0; s < 4; s++) {
+          trs[s].classList.toggle("dim", !mask[s]);
+          trs[s].classList.toggle("soloed", soloMask[s]);
+        }
+        drawStaticWaves(frac, mask, easeOutCubic(t / 0.35));
+      };
+      window.__setTime(0.0);
+      window.__READY = true;
+    });
+  </script>
+</body>
+</html>

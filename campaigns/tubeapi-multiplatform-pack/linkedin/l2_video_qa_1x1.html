@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubeAPI LinkedIn 1:1 — Automated Video QA (Empty-Until-Found + True Audible Duck)</title>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg-dark: #08090A;
+      --panel: #10141B;
+      --ln: rgba(255,255,255,0.13);
+      --ink: #F5F7FA;
+      --ink-2: #A6B2C0;
+      --ac: #8FAAC7;
+      --good: #93C2A6;
+      --bad: #E06C6C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1080px; overflow: hidden;
+      background: var(--bg-dark); color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app {
+      position: fixed; inset: 0; padding: 36px 40px;
+      display: flex; flex-direction: column; gap: 18px;
+      transform-origin: center center;
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; }
+    .mark { width: 13px; height: 13px; border-radius: 3px; background: #FFFFFF; }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .mono-pill {
+      font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 800;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--panel); border: 1.5px solid var(--ln); color: #DDE5EE; font-variant-numeric: tabular-nums;
+    }
+    .mono-pill.live { color: var(--good); border-color: rgba(147,194,166,0.42); background: rgba(147,194,166,0.12); }
+
+    .viewport {
+      height: 510px; background: #0C0F14; border: 1.5px solid var(--ln); border-radius: 18px;
+      overflow: hidden; position: relative;
+    }
+    .vp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+    .vp-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 20px; z-index: 4;
+    }
+    .vp-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .tc-box {
+      font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800;
+      background: rgba(8,9,10,0.86); border: 1.5px solid rgba(255,255,255,0.22);
+      padding: 8px 16px; border-radius: 10px; font-variant-numeric: tabular-nums;
+    }
+    .alert-pill { font-family: 'Geist Mono', monospace; font-size: 17px; font-weight: 800; padding: 9px 18px; border-radius: 10px; opacity: 0; }
+    .alert-bad { background: rgba(184,48,48,0.95); color: #FFFFFF; }
+    .alert-good { background: rgba(47,106,76,0.96); color: #FFFFFF; }
+
+    #proofCard {
+      align-self: flex-start; background: rgba(10,12,16,0.94); border: 1.5px solid rgba(255,255,255,0.20);
+      border-radius: 14px; padding: 14px 18px; max-width: 620px; opacity: 0;
+    }
+    .pc-k { font-family: 'Geist Mono', monospace; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .pc-txt { font-size: 19px; font-weight: 700; color: #F5F7FA; }
+    .pc-sub { font-family: 'Geist Mono', monospace; font-size: 14px; color: #A6B2C0; margin-top: 4px; }
+    #audioProofCanvas { display: none; border-radius: 8px; }
+
+    #dupSplitOverlay {
+      position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #08090A; padding: 6px; opacity: 0; pointer-events: none; z-index: 2;
+    }
+    .dup-side { position: relative; overflow: hidden; border: 2.5px solid #E06C6C; border-radius: 10px; }
+    .dup-side img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.12) brightness(1.06); }
+    .dup-scan { position: absolute; left: 0; right: 0; height: 4px; background: #E06C6C; box-shadow: 0 0 18px rgba(224,108,108,0.9); top: 0%; }
+    .dup-lbl {
+      position: absolute; bottom: 14px; left: 14px; font-family: 'Geist Mono', monospace; font-size: 17px; font-weight: 800;
+      background: rgba(184,48,48,0.94); color: #FFFFFF; padding: 6px 14px; border-radius: 8px;
+    }
+    .dup-match-pill {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font-family: 'Geist Mono', monospace; font-size: 22px; font-weight: 800;
+      background: rgba(8,9,10,0.94); color: #FFFFFF; border: 2px solid #E06C6C;
+      padding: 12px 22px; border-radius: 12px; z-index: 3; font-variant-numeric: tabular-nums;
+    }
+
+    .ins-wrap {
+      flex: 1; background: var(--panel); border: 1.5px solid var(--ln); border-radius: 18px;
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; min-height: 0; position: relative;
+    }
+    .ins-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--ln); }
+    .ins-title { font-size: 23px; font-weight: 800; }
+    .ins-score {
+      font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800;
+      padding: 7px 16px; border-radius: 10px; font-variant-numeric: tabular-nums;
+      background: rgba(224,108,108,0.16); color: var(--bad);
+    }
+    .ins-score.scan { background: rgba(143,170,199,0.16); color: var(--ac); }
+    .ins-score.pass { background: rgba(147,194,166,0.18); color: var(--good); }
+    #emptyHint {
+      position: absolute; left: 22px; right: 22px; top: 96px; bottom: 48px;
+      border: 1.5px dashed rgba(255,255,255,0.16); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Geist Mono', monospace; font-size: 18px; font-weight: 700; color: var(--ac);
+    }
+    .bug-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .bug-card {
+      background: #0B0E13; border: 1.5px solid rgba(255,255,255,0.10); border-radius: 14px;
+      padding: 18px 18px; opacity: 0; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .bug-card.active { border-color: var(--bad); background: rgba(224,108,108,0.08); }
+    .bug-card.done { border-color: rgba(224,108,108,0.38); }
+    .bug-card.fixed { border-color: rgba(147,194,166,0.55); background: rgba(147,194,166,0.09); }
+    .bc-ts { font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800; color: var(--bad); }
+    .bug-card.fixed .bc-ts { color: var(--good); }
+    .bc-h { font-size: 22px; font-weight: 800; color: #FFFFFF; margin: 10px 0 6px; line-height: 1.18; }
+    .bc-p { font-size: 16px; line-height: 1.38; color: #C2CCD8; }
+
+    .tl-bar { height: 10px; background: #090B0F; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+    #tlFill { height: 100%; width: 0%; background: #FFFFFF; border-radius: 999px; }
+
+    /* Unified Obsidian Dark Endcard */
+    #endLayer {
+      position: fixed; inset: 0; background: var(--bg-dark); color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 64px; opacity: 0; pointer-events: none; z-index: 10;
+    }
+    .el-k { font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 800; letter-spacing: 0.10em; color: var(--good); margin-bottom: 18px; }
+    .el-h1 { font-size: 82px; font-weight: 800; letter-spacing: -0.045em; text-align: center; line-height: 1.05; }
+    .el-sub { font-size: 29px; font-weight: 500; color: #A6B2C0; margin-top: 22px; text-align: center; }
+    .el-url {
+      margin-top: 40px; font-family: 'Geist Mono', monospace; font-size: 34px; font-weight: 800;
+      background: #FFFFFF; color: #08090A; padding: 18px 46px; border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="topbar">
+      <div class="brand"><div class="mark"></div>TubeAPI · Automated Video QA</div>
+      <div class="top-right">
+        <div class="mono-pill">POST /v1/video-qc/chats</div>
+        <div class="mono-pill live" id="scanTimer">ANALYZING · 0.0s</div>
+      </div>
+    </div>
+
+    <div class="viewport">
+      <img class="vp-img" id="vp0" src="/assets6/preview_veo_tokyo.jpg" />
+      <img class="vp-img" id="vp1" src="/assets6/preview_whale.jpg" />
+      <img class="vp-img" id="vp2" src="/assets6/preview_volcano.jpg" />
+      <img class="vp-img" id="vp3" src="/assets6/preview_rover.jpg" />
+      <img class="vp-img" id="vp4" src="/assets6/preview_astro.jpg" />
+      <div id="dupSplitOverlay">
+        <div class="dup-side"><img id="dupL" src="/assets6/preview_whale.jpg" /><div class="dup-scan" id="scanL"></div><div class="dup-lbl">00:02.1</div></div>
+        <div class="dup-side"><img id="dupR" src="/assets6/preview_whale.jpg" /><div class="dup-scan" id="scanR"></div><div class="dup-lbl">00:07.4</div></div>
+        <div class="dup-match-pill" id="dupMatchPill">MATCH: 98.4% IDENTICAL</div>
+      </div>
+      <div class="vp-overlay">
+        <div class="vp-top">
+          <div class="tc-box" id="tcBox">00:00.0</div>
+          <div class="alert-pill alert-bad" id="alertPill">DUPLICATE CLIP</div>
+        </div>
+        <div id="proofCard">
+          <div class="pc-k" id="pcK" style="color:#E06C6C;">EXACT TIMESTAMP PROOF</div>
+          <canvas id="audioProofCanvas" width="560" height="106"></canvas>
+          <div id="pcStallRow" style="display:none;">
+            <div class="pc-txt" id="stallTxt">Frame delta = 0.00 · STALLED 0.0s</div>
+            <div class="pc-sub">Background frozen silently from 00:19.6 to 00:21.4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ins-wrap">
+      <div class="ins-head">
+        <div class="ins-title">Pre-Publish Audit Report</div>
+        <div class="ins-score scan" id="insScore">SCANNING</div>
+      </div>
+      <div id="emptyHint">SCANNING VIDEO FRAMES &amp; AUDIO SPECTRUM...</div>
+      <div class="bug-grid">
+        <div class="bug-card" id="b1"><div class="bc-ts" id="b1ts">00:07.4</div><div><div class="bc-h">Repeated B-roll clip</div><div class="bc-p">98.4% match to 00:02.1. Swap shot.</div></div></div>
+        <div class="bug-card" id="b2"><div class="bc-ts" id="b2ts">00:14.2</div><div><div class="bc-h">Music masks dialogue</div><div class="bc-p">Music +5.4 dB over narration. Duck -20 dB.</div></div></div>
+        <div class="bug-card" id="b3"><div class="bc-ts" id="b3ts">00:19.6</div><div><div class="bc-h">Frozen background</div><div class="bc-p">Frame delta 0.00 for 1.8s stall.</div></div></div>
+      </div>
+      <div class="tl-bar"><div id="tlFill"></div></div>
+    </div>
+  </div>
+
+  <div id="endLayer">
+    <div class="el-k">TUBEAPI · AUTOMATED VIDEO QA</div>
+    <div class="el-h1">Catch broken edits<br/>in 8.4 seconds</div>
+    <div class="el-sub">Stop shipping duplicate shots, audio masking, and frozen frames</div>
+    <div class="el-url" id="urlBtn">tubeapi.io  -&gt;</div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+    const app = document.getElementById("app"), vps = [0,1,2,3,4].map(i => document.getElementById("vp"+i));
+    const tcBox = document.getElementById("tcBox"), alertPill = document.getElementById("alertPill");
+    const scanTimer = document.getElementById("scanTimer"), proofCard = document.getElementById("proofCard");
+    const pcK = document.getElementById("pcK"), audioCanvas = document.getElementById("audioProofCanvas");
+    const actx = audioCanvas.getContext("2d"), pcStallRow = document.getElementById("pcStallRow");
+    const bugs = [1,2,3].map(i => document.getElementById("b"+i)), bts = [1,2,3].map(i => document.getElementById("b"+i+"ts"));
+    const emptyHint = document.getElementById("emptyHint"), insScore = document.getElementById("insScore"), tlFill = document.getElementById("tlFill");
+    const endLayer = document.getElementById("endLayer"), urlBtn = document.getElementById("urlBtn"), dupSplit = document.getElementById("dupSplitOverlay");
+    const dupMatchPill = document.getElementById("dupMatchPill"), dupL = document.getElementById("dupL"), dupR = document.getElementById("dupR");
+    const scanL = document.getElementById("scanL"), scanR = document.getElementById("scanR"), stallTxt = document.getElementById("stallTxt");
+
+    function drawAudio(t, fixed) {
+      const w = 560, h = 106;
+      actx.fillStyle = "#080A0E"; actx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 56; i++) {
+        const x = 8 + i * 9.8;
+        const sp = 18 + 28 * Math.abs(Math.sin(i * 0.42 + t * 5.5));
+        const mk = fixed ? (8 + 5 * Math.abs(Math.cos(i * 0.5 - t * 4.0))) : ((i >= 16 && i <= 40) ? 58 + 22 * Math.abs(Math.cos(i * 0.5 - t * 8.0)) : 20);
+        actx.fillStyle = fixed ? "#93C2A6" : "#8FAAC7"; actx.fillRect(x, h - 14 - sp, 4, sp);
+        actx.fillStyle = fixed ? "#38414E" : ((i >= 16 && i <= 40) ? "#E06C6C" : "#38414E"); actx.fillRect(x + 4, h - 14 - mk, 4, mk);
+      }
+      actx.fillStyle = fixed ? "#93C2A6" : "#E06C6C"; actx.font = "800 14px 'Geist Mono'";
+      actx.fillText(fixed ? "FIXED: MUSIC AUTO-DUCKED -20 dB · DIALOGUE CLEAR" : "MASKING: MUSIC +5.4 dB OVER NARRATION AT 00:14.2", 12, 20);
+    }
+    function showVp(idx, sc, tx = 0) {
+      vps.forEach((im, i) => { im.style.opacity = i === idx ? "1" : "0"; if (i === idx) im.style.transform = `scale(${sc}) translateX(${tx}px)`; });
+    }
+    function revealBug(el, t, appearT, clsName) {
+      el.className = `bug-card ${clsName}`;
+      if (t < appearT) { el.style.opacity = "0"; el.style.transform = "translateY(18px)"; return; }
+      const u = easeOutCubic((t - appearT) / 0.24);
+      el.style.opacity = String(u); el.style.transform = `translateY(${(1 - u) * 18}px)`;
+    }
+
+    window.__setTime = (t) => {
+      if (t >= 12.35) {
+        const u = easeOutCubic((t - 12.35) / 0.22);
+        app.style.opacity = String(1 - u); app.style.transform = `scale(${1 - 0.03 * u})`;
+        endLayer.style.opacity = String(u); endLayer.style.transform = `scale(${0.97 + 0.03 * u})`;
+        urlBtn.style.transform = `scale(${1.0 + 0.025 * Math.sin((t - 12.35) * 4.8)})`;
+        if (t >= 12.55) return;
+      } else { app.style.opacity = "1"; app.style.transform = "scale(1)"; endLayer.style.opacity = "0"; }
+      dupSplit.style.opacity = "0";
+      const scanSec = Math.min(8.4, t * 5.0);
+      scanTimer.textContent = scanSec < 8.4 ? `ANALYZING · ${scanSec.toFixed(1)}s` : "AUDIT COMPLETE · 8.4s";
+      tlFill.style.width = `${clamp(t / 12.40) * 100}%`;
+      emptyHint.style.opacity = t < 1.70 ? "1" : "0";
+
+      if (t < 1.70) {
+        tcBox.textContent = `00:0${(t * 4.0).toFixed(1)}`;
+        showVp(t < 0.80 ? 0 : 1, 1.02 + t * 0.05, -t * 14);
+        alertPill.style.opacity = "0"; proofCard.style.opacity = "0";
+        revealBug(bugs[0], t, 1.70, ""); revealBug(bugs[1], t, 3.70, ""); revealBug(bugs[2], t, 8.20, "");
+        insScore.className = "ins-score scan"; insScore.textContent = "SCANNING";
+      } else if (t < 3.70) {
+        const lt = t - 1.70;
+        tcBox.textContent = "00:07.4"; showVp(1, 1.04 + lt * 0.03);
+        dupSplit.style.opacity = "1";
+        dupL.style.transform = `scale(${1.02 + lt * 0.05})`; dupR.style.transform = `scale(${1.02 + lt * 0.05})`;
+        const sy = (lt * 64) % 100; scanL.style.top = `${sy}%`; scanR.style.top = `${sy}%`;
+        dupMatchPill.textContent = `MATCH: ${Math.min(98.4, 82.0 + easeOutCubic(lt / 0.65) * 16.4).toFixed(1)}% IDENTICAL`;
+        alertPill.className = "alert-pill alert-bad"; alertPill.textContent = "00:07.4 · DUPLICATE CLIP"; alertPill.style.opacity = "1";
+        proofCard.style.opacity = "0";
+        revealBug(bugs[0], t, 1.70, "active"); revealBug(bugs[1], t, 3.70, ""); revealBug(bugs[2], t, 8.20, "");
+        insScore.className = "ins-score"; insScore.textContent = "6.2 / 10";
+      } else if (t < 8.20) {
+        const lt = t - 3.70, fixed = t >= 6.05;
+        tcBox.textContent = "00:14.2"; showVp(2, 1.02 + lt * 0.025, -lt * 9);
+        alertPill.className = fixed ? "alert-pill alert-good" : "alert-pill alert-bad";
+        alertPill.textContent = fixed ? "00:14.2 · AUTO-DUCKED -20 dB" : "00:14.2 · AUDIO MASKING"; alertPill.style.opacity = "1";
+        proofCard.style.opacity = "1"; pcK.style.color = fixed ? "#93C2A6" : "#E0A458";
+        pcK.textContent = fixed ? "LIVE AUDIO RESCUE · DUCKED -20 dB" : "LIVE AUDIO · MUSIC MASKING NARRATION";
+        audioCanvas.style.display = "block"; pcStallRow.style.display = "none";
+        drawAudio(t, fixed);
+        revealBug(bugs[0], t, 1.70, "done"); revealBug(bugs[1], t, 3.70, "active"); revealBug(bugs[2], t, 8.20, "");
+        insScore.className = "ins-score"; insScore.textContent = "5.8 / 10";
+      } else if (t < 10.65) {
+        const lt = t - 8.20, froze = lt >= 0.90, m = Math.min(0.90, lt);
+        showVp(3, 1.02 + m * 0.17, -m * 92);
+        tcBox.textContent = froze ? `00:${(19.6 + Math.min(1.8, (lt - 0.90) * 1.15)).toFixed(1)}` : "00:18.8";
+        alertPill.className = "alert-pill alert-bad"; alertPill.textContent = froze ? "00:19.6 · FROZEN STALL" : "PLAYING -> STALL"; alertPill.style.opacity = "1";
+        proofCard.style.opacity = froze ? "1" : "0"; pcK.style.color = "#E06C6C"; pcK.textContent = "BACKGROUND FREEZE DETECTED";
+        audioCanvas.style.display = "none"; pcStallRow.style.display = "block";
+        const fs = Math.max(0, Math.min(1.8, (lt - 0.90) * 1.15));
+        stallTxt.textContent = `Frame delta = 0.00 · STALLED ${fs.toFixed(1)}s (${Math.round(fs * 60)} frames)`;
+        revealBug(bugs[0], t, 1.70, "done"); revealBug(bugs[1], t, 3.70, "done"); revealBug(bugs[2], t, 8.20, "active");
+        insScore.className = "ins-score"; insScore.textContent = "5.4 / 10";
+      } else {
+        const lt = t - 10.65;
+        tcBox.textContent = `00:${(21.8 + Math.min(2.2, lt * 1.4)).toFixed(1)}`; showVp(4, 1.02 + lt * 0.05, 0);
+        const f1 = lt >= 0.10, f2 = lt >= 0.27, f3 = lt >= 0.44;
+        revealBug(bugs[0], t, 1.70, f1 ? "fixed" : "done");
+        revealBug(bugs[1], t, 3.70, f2 ? "fixed" : "done");
+        revealBug(bugs[2], t, 8.20, f3 ? "fixed" : "active");
+        bts[0].textContent = f1 ? "FIXED" : "00:07.4"; bts[1].textContent = f2 ? "FIXED" : "00:14.2"; bts[2].textContent = f3 ? "FIXED" : "00:19.6";
+        alertPill.className = "alert-pill alert-good"; alertPill.textContent = f3 ? "ALL 3 FIXED · READY TO PUBLISH" : "APPLYING FIXES..."; alertPill.style.opacity = "1";
+        proofCard.style.opacity = "0";
+        insScore.className = f3 ? "ins-score pass" : "ins-score";
+        insScore.textContent = f3 ? "9.2 / 10" : (f2 ? "8.1 / 10" : "6.8 / 10");
+      }
+    };
+    window.__setTime(0.0);
+    window.__READY = true;
+  </script>
+</body>
+</html>
