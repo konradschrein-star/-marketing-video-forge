@@ -53,7 +53,7 @@ TRACK_MP3 = Path(r"C:\Projekte\marketing-video-forge\music_vault\tracks\gangstas
 W, H, FPS = 1920, 1080, 60
 SLICE_T0 = 23.80
 TOTAL_DUR = 25.60
-DROP_T = 5.561
+DROP_T = 5.552
 
 _VIG_CACHE: dict[float, np.ndarray] = {}
 
@@ -73,10 +73,53 @@ def ease_out_expo(x: float) -> float:
     return 1.0 if x >= 1.0 else 1.0 - math.pow(2.0, -9.0 * x)
 
 
-def velocity_ramp(u: float, strength: float = 0.35) -> float:
-    """Smooth S-curve speed ramp: fast kinetic entry -> epic slow-mo apex -> crisp exit."""
+def speed_ramp_curve(u: float, slow_center: float = 0.42, slow_width: float = 0.19, fast_mult: float = 5.6) -> tuple[float, float]:
+    """TRUE After-Effects speed ramping (Rule §35):
+    Rips in at ~5.5x hyper-speed -> brakes dramatically to 0.28x right on the visual peak / drum impact ->
+    rockets back out at ~6.0x straight into the next clip's fast entry!
+    Returns (source_progress [0..1], normalized_velocity)."""
     u = max(0.0, min(1.0, u))
-    return (1.0 - strength) * u + strength * (0.5 - 0.5 * math.cos(math.pi * u) + 0.16 * math.sin(2.0 * math.pi * u))
+    if not hasattr(speed_ramp_curve, "_cache"):
+        speed_ramp_curve._cache = {}
+    key = (round(slow_center, 3), round(slow_width, 3), round(fast_mult, 2))
+    if key not in speed_ramp_curve._cache:
+        grid = np.linspace(0.0, 1.0, 241)
+        vel = fast_mult - (fast_mult - 0.28) * np.exp(-0.5 * ((grid - slow_center) / slow_width) ** 2)
+        cdf = np.cumsum(vel)
+        cdf = (cdf - cdf[0]) / max(cdf[-1] - cdf[0], 1e-6)
+        vel_norm = vel / float(np.mean(vel))
+        speed_ramp_curve._cache[key] = (grid, cdf, vel_norm)
+    grid, cdf, vel_norm = speed_ramp_curve._cache[key]
+    return float(np.interp(u, grid, cdf)), float(np.interp(u, grid, vel_norm))
+
+
+def beat_impact(t: float, hits: list[float], strength: float = 1.0) -> tuple[float, float, float, float]:
+    """Discrete onset-triggered 115ms damped impact punch & micro-shake strictly on isolated drum hits (ZERO jitter!)."""
+    best_dt = 99.0
+    hit_idx = 0
+    for idx, h in enumerate(hits):
+        dt = t - h
+        if 0.0 <= dt < 0.120 and dt < best_dt:
+            best_dt = dt
+            hit_idx = idx
+    if best_dt >= 0.120:
+        return 0.0, 0.0, 0.0, 1.0
+    env = math.exp(-best_dt * 26.0) * strength
+    sc_add = 0.075 * env
+    sign = 1.0 if (hit_idx % 2 == 0) else -1.0
+    tx = sign * 18.0 * env * math.sin(best_dt * 105.0)
+    ty = 11.0 * env * math.cos(best_dt * 90.0)
+    fl = 1.0 + 0.16 * math.exp(-best_dt * 38.0) * strength
+    return sc_add, tx, ty, fl
+
+
+# Exact HPSS isolated drum hits for gangstas_paradise_slowed.mp3 (t0=23.80s, 127.95 BPM, drop=5.552s)
+GANGSTAS_DRUM_HITS = [
+    5.552, 6.031, 6.505, 6.974, 7.438, 7.912, 8.381, 8.845, 9.309, 9.783,
+    10.252, 10.721, 11.180, 11.654, 12.132, 12.596, 13.045, 13.524, 13.993,
+    14.462, 14.926, 15.400, 15.869, 16.338, 16.797, 17.271, 17.740, 18.209,
+    18.673, 19.146, 19.620, 20.084, 20.538, 21.020, 21.488, 21.956, 22.424,
+]
 
 
 def radial_zoom_blur(img: np.ndarray, amount: float) -> np.ndarray:
@@ -117,6 +160,8 @@ def load_clip(name: str, t_start: float, span_s: float) -> tuple[list[np.ndarray
 def grade_and_scale(
     img: np.ndarray,
     scale: float,
+    tx: float = 0.0,
+    ty: float = 0.0,
     contrast: float = 1.12,
     brightness: float = 1.0,
     desat: float = 0.0,
@@ -124,7 +169,7 @@ def grade_and_scale(
     vig: float = 0.34,
 ) -> np.ndarray:
     cx, cy = W * 0.5, H * 0.5
-    M = np.array([[scale, 0.0, cx * (1.0 - scale)], [0.0, scale, cy * (1.0 - scale)]], dtype=np.float32)
+    M = np.array([[scale, 0.0, cx * (1.0 - scale) + tx], [0.0, scale, cy * (1.0 - scale) + ty]], dtype=np.float32)
     out = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)
     if desat > 0.0:
         lum = 0.299 * out[:, :, 0:1] + 0.587 * out[:, :, 1:2] + 0.114 * out[:, :, 2:3]
@@ -211,18 +256,16 @@ def build_audio() -> np.ndarray:
     w_hp[-xf_n:] = 0.5 * (1.0 + np.cos(np.pi * np.linspace(0.0, 1.0, xf_n)))
     out[:hp_n] = hp_seg * w_hp[:, None] + out[:hp_n] * (1.0 - w_hp[:, None])
 
-    # Clean decisive drop-to-silence at 23.15s right before TUBEAPI.IO locks in at 23.32s with a deep 45 Hz cinematic sub hit!
-    i_cut = int(round(23.15 * SR))
-    out[i_cut:] = 0.0
-    fc = int(0.075 * SR)
-    out[i_cut - fc : i_cut] *= 0.5 * (1.0 + np.cos(np.pi * np.linspace(0.0, 1.0, fc)))[:, None]
-
-    i_sub = int(round(23.32 * SR))
-    ns = n_tot - i_sub
-    ts = np.arange(ns, dtype=np.float64) / SR
-    sub = (np.sin(2.0 * np.pi * 45.0 * ts) * 0.85 + np.sin(2.0 * np.pi * 90.0 * ts) * 0.15) * np.minimum(1.0, ts / 0.030) * np.exp(-ts * 0.95)
-    out[i_sub:] += (sub * 0.28)[:, None]
-    return apply_raised_cosine_fades(out, fade_in_s=0.12, fade_out_s=0.45)
+    # Rule §31 (Gen 11): ZERO synthetic 45 Hz sine-wave mains-hum drones!
+    # Natural low-pass close & smooth cosine music decay over the final TUBEAPI.IO brand lock (23.15 -> 25.60s)!
+    i_fade = int(round(23.15 * SR))
+    rem_n = n_tot - i_fade
+    sos_lp = butter(2, 380.0, btype="lowpass", fs=SR, output="sos")
+    tail_lp = sosfiltfilt(sos_lp, out[i_fade:], axis=0)
+    w_lp = np.linspace(0.0, 1.0, rem_n, dtype=np.float64)
+    env_close = 0.5 * (1.0 + np.cos(np.pi * w_lp))
+    out[i_fade:] = (out[i_fade:] * (1.0 - w_lp[:, None]) + tail_lp * w_lp[:, None]) * (env_close ** 1.45)[:, None]
+    return apply_raised_cosine_fades(out, fade_in_s=0.12, fade_out_s=0.22)
 
 
 def build_qc_sheet(mp4_path: Path, out_jpg: Path, stamps: list[float]) -> None:
@@ -249,25 +292,26 @@ def main() -> None:
     QA_DIR.mkdir(parents=True, exist_ok=True)
     WORK_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 12/12 UNIQUE IMAX clips locked to Gangstas Paradise Slowed beats (t0=23.80s, drop=5.561s)!
-    # Format: (t0, t1, clip_name, src_off, src_span, s_start, s_end, flash_in, blur_in, desat, warm)
+    # 12/12 UNIQUE IMAX clips locked to exact HPSS Gangstas Paradise Slowed drum beats (127.95 BPM, drop=5.552s)!
+    # Uses FULL 5.2-5.6s clip travel so TRUE speed ramping (5.6x IN -> 0.28x PEAK BRAKE -> 6.0x OUT) rips explosively!
+    # Format: (t0, t1, clip_name, src_off, src_span, s_start, s_end, flash_in, blur_in, desat, warm, slow_center)
     cuts = [
-        # ACT I — THE CAGE (Tight 175px monochrome letterbox cage with hairline frame — slams open at 5.561s!)
-        (0.000,  2.100, "qwA_01_iron_bars",          0.4, 3.6, 1.02, 1.11, 0.00, 0.00, 0.85, 0.0),
-        (2.100,  4.050, "qwA_02_chained_core",       0.8, 3.6, 1.02, 1.13, 0.00, 0.00, 0.65, 0.1),
-        (4.050,  5.561, "qwA_03_closed_eye",         0.85, 2.0, 1.03, 1.15, 0.00, 0.00, 0.45, 0.2),  # Bright crisp lashes, cuts BEFORE eye opens!
-        # ACT II — THE OBLITERATION DROP (Letterbox bars BLAST open -> Match-Cut Ascension!)
-        (5.561,  6.980, "qwA_04_chains_shatter",     1.4, 2.8, 1.16, 1.02, 0.72, 0.14, 0.00, 0.4),  # BOOM #1: Chains EXPLODE!
-        (6.980,  8.380, "qwA_05_golden_eye_open",    1.3, 2.9, 1.15, 1.02, 0.42, 0.10, 0.00, 0.5),  # MATCH CUT: Golden eclipse iris snaps open!
-        (8.380, 10.220, "qwA_06_vault_doors_blow",   1.2, 3.3, 1.14, 1.03, 0.45, 0.11, 0.00, 0.6),  # MATCH CUT: 40ft vault doors blast into god-rays!
-        # ACT III — GODLIKE UNLIMITED CREATION (100% Textless Awe & Scale!)
-        (10.220,12.080, "qwA_07_parting_ocean",      0.6, 3.6, 1.03, 1.14, 0.24, 0.08, 0.00, 0.4),  # MATCH CUT: Parting ocean waves
-        (12.080,13.940, "qwA_08_levitating_monoliths",0.9,3.8, 1.03, 1.14, 0.24, 0.08, 0.00, 0.3),  # MATCH CUT: Hand levitating marble monoliths
-        (13.940,15.800, "qwA_09_manuscript_vortex",  1.2, 3.8, 1.13, 1.03, 0.26, 0.09, 0.00, 0.5),  # MATCH CUT: 10,000 manuscripts hurricane
-        (15.800,17.660, "qwA_10_fingertip_lightning",1.3, 3.6, 1.14, 1.02, 0.36, 0.10, 0.00, 0.4),  # MATCH CUT: Fingertip lightning across storm sky
-        (17.660,20.800, "qwA_11_cloud_pierce_orbit", 0.5, 4.9, 1.02, 1.15, 0.30, 0.09, 0.00, 0.4),  # MATCH CUT: Supersonic ascent into orbital sunrise!
+        # ACT I — THE CAGE (Tight 175px monochrome letterbox cage — closed eye stays 100% CLOSED up to 5.552s drop!)
+        (0.000,  1.846, "qwA_01_iron_bars",          0.1, 5.4, 1.02, 1.16, 0.00, 0.00, 0.85, 0.0, 0.50),
+        (1.846,  3.746, "qwA_02_chained_core",       0.1, 3.6, 1.02, 1.18, 0.00, 0.00, 0.65, 0.1, 0.45),
+        (3.746,  5.552, "qwA_03_closed_eye",         0.4, 2.0, 1.03, 1.20, 0.00, 0.00, 0.45, 0.2, 0.55),  # 100% CLOSED up to 5.552s shatter!
+        # ACT II — THE OBLITERATION DROP (Letterbox bars BLAST open + TRUE 6x->0.28x->6x SPEED RAMPING + ZOOM-THROUGHS!)
+        (5.552,  6.974, "qwA_04_chains_shatter",     1.40,3.8, 1.22, 1.02, 0.82, 0.17, 0.00, 0.4, 0.34),  # Detonates IMMEDIATELY on 5.552s!
+        (6.974,  8.381, "qwA_05_golden_eye_open",    1.45,3.8, 1.22, 1.02, 0.50, 0.14, 0.00, 0.5, 0.38),  # Snaps IMMEDIATELY open to golden eclipse iris!
+        (8.381, 10.252, "qwA_06_vault_doors_blow",   1.15,4.2, 1.18, 1.03, 0.52, 0.14, 0.00, 0.6, 0.40),  # 40ft vault doors blast open immediately!
+        # ACT III — GODLIKE UNLIMITED CREATION (Speed-Ramped + Optical Zoom-Through Transitions!)
+        (10.252,12.132, "qwA_07_parting_ocean",      0.2, 5.4, 1.03, 1.18, 0.32, 0.12, 0.00, 0.4, 0.42),
+        (12.132,13.993, "qwA_08_levitating_monoliths",0.2,5.5, 1.03, 1.18, 0.32, 0.12, 0.00, 0.3, 0.44),
+        (13.993,15.869, "qwA_09_manuscript_vortex",  0.3, 5.4, 1.18, 1.03, 0.36, 0.13, 0.00, 0.5, 0.42),
+        (15.869,17.740, "qwA_10_fingertip_lightning",0.4, 5.3, 1.18, 1.02, 0.44, 0.14, 0.00, 0.4, 0.42),
+        (17.740,20.538, "qwA_11_cloud_pierce_orbit", 0.3, 5.4, 1.02, 1.20, 0.38, 0.13, 0.00, 0.4, 0.54),  # Blasts through clouds -> brakes into orbital sunrise!
         # FINALE — EXACT CIRCLE-BACK TO GOLDEN IRIS -> SOLAR ECLIPSE STILLNESS!
-        (20.800,TOTAL_DUR,"qwA_12_solar_eclipse_still",0.4,5.0,1.02, 1.12, 0.32, 0.08, 0.00, 0.5),
+        (20.538,TOTAL_DUR,"qwA_12_solar_eclipse_still",0.2,5.4,1.02, 1.13, 0.38, 0.10, 0.00, 0.5, 0.50),
     ]
     used = [c[2] for c in cuts]
     assert len(used) == len(set(used)), f"DUPLICATE CLIP: {used}"
@@ -311,28 +355,49 @@ def main() -> None:
                 if c[0] <= t < c[1]:
                     seg = c
                     break
-            t0, t1, cname, soff, sspan, s0, s1, fl_in, bl_in, desat, warm = seg
+            t0, t1, cname, soff, sspan, s0, s1, fl_in, bl_in, desat, warm, slow_c = seg
             lt = t - t0
             dur = max(1e-4, t1 - t0)
             u = lt / dur
 
             fl, sfps = get_c(cname, soff, sspan)
-            # Smooth cinema velocity ramp (gentle linear in Act I & Finale, crisp kinetic ramp in Act II-III)
-            if t < DROP_T or t >= 20.80:
-                prog = u
+            # TRUE After-Effects velocity speed ramp across EVERY shot (5.6x whip-in -> 0.28x peak brake -> 6.0x whip-out)!
+            if t >= 20.538:
+                prog, vel = u, 1.0
+            elif t < DROP_T:
+                # Accelerating tension ramp into each Act I cut
+                prog, vel = speed_ramp_curve(u, slow_center=slow_c, slow_width=0.28, fast_mult=3.2)
             else:
-                prog = velocity_ramp(u, strength=0.34)
-            c_idx = min(len(fl) - 1, max(0, int(prog * (len(fl) - 1))))
+                prog, vel = speed_ramp_curve(u, slow_center=slow_c, slow_width=0.19, fast_mult=5.6)
+            c_idx = min(len(fl) - 1, max(0, int(round(prog * (len(fl) - 1)))))
+            src_fr = fl[c_idx]
+            # 3-tap velocity-adaptive optical shutter motion blur whenever speed ramp exceeds 1.6x!
+            if vel > 1.60 and 1 <= c_idx < len(fl) - 1:
+                src_fr = np.clip(
+                    fl[c_idx].astype(np.float32) * 0.48
+                    + fl[c_idx - 1].astype(np.float32) * 0.30
+                    + fl[c_idx + 1].astype(np.float32) * 0.22,
+                    0, 255,
+                ).astype(np.uint8)
 
-            # Strictly monotonic 0.00% jitter smooth zoom curve (Rule §27!)
-            p_sc = ease_out_expo(u) if (DROP_T <= t < 17.66) else u
-            scale = s0 + (s1 - s0) * p_sc
-            bright = 1.24 if cname == "qwA_03_closed_eye" else (0.90 if t < DROP_T else (0.72 if t >= 21.05 else 1.02))
-            frame = grade_and_scale(fl[c_idx], scale, contrast=1.13, brightness=bright, desat=desat, warm_gold=warm, vig=0.34)
+            # Discrete onset-triggered 115ms beat impact punch + micro-shake + optical zoom-through whip transitions!
+            hit_sc, hit_tx, hit_ty, hit_fl = beat_impact(t, GANGSTAS_DRUM_HITS, strength=1.0 if (5.50 <= t < 23.00) else 0.0)
+            p_sc = ease_out_expo(u) if (DROP_T <= t < 17.74) else u
+            rem = max(0.0, t1 - t)
+            # Optical zoom-through punch into/out of every Act II-III beat cut!
+            zt_in = (0.38 * (1.0 - ease_out_expo(lt / 0.13))) if (DROP_T <= t < 20.54 and lt < 0.13) else 0.0
+            zt_out = (0.42 * math.pow(2.0, 9.5 * ((1.0 - rem / 0.12) - 1.0))) if (DROP_T <= t < 20.54 and rem < 0.12) else 0.0
+            scale = s0 + (s1 - s0) * p_sc + hit_sc + zt_in + zt_out
+            bright = 1.24 if cname == "qwA_03_closed_eye" else (0.90 if t < DROP_T else (0.72 if t >= 20.85 else 1.02))
+            frame = grade_and_scale(src_fr, scale, tx=hit_tx, ty=hit_ty, contrast=1.14, brightness=min(1.22, bright * hit_fl), desat=desat, warm_gold=warm, vig=0.34)
 
-            # One-sided decaying radial impact shockwave on drop & match-cut hits (ZERO oscillatory jitter!)
+            # Velocity-driven radial zoom blur during hyper-fast whip-in/whip-out ramp sections + cut impact!
+            rad_amt = max(zt_in * 0.42, zt_out * 0.42)
             if bl_in > 0.0 and lt < 0.14:
-                rad_amt = bl_in * (1.0 - ease_out_expo(lt / 0.14))
+                rad_amt = max(rad_amt, bl_in * (1.0 - ease_out_expo(lt / 0.14)))
+            if vel > 1.75 and DROP_T <= t < 20.50:
+                rad_amt = max(rad_amt, min(0.13, (vel - 1.75) * 0.05))
+            if rad_amt > 0.005:
                 frame = radial_zoom_blur(frame, rad_amt)
             if fl_in > 0.0 and lt < 0.11:
                 fa = fl_in * (1.0 - ease_out_expo(lt / 0.11))

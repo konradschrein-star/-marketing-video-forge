@@ -1,0 +1,114 @@
+[
+  {
+    "name": "arch_01_red_cell",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge theatrical cinematography, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. A lone dark-coated protagonist standing inside a tight frosted obsidian glass containment chamber bathed in cold dark shadows and faint red perimeter warning bars closing inward, fast forward tracking push toward the silhouette's back as tension surges."
+  },
+  {
+    "name": "arch_02_head_tilt_glow",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge cinema close-up, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. The same lone dark-coated protagonist inside the dark obsidian glass chamber lifting their head sharply toward camera as blinding white-gold light ignites across their eyes and sharp silhouette rim-light intensifies rapidly."
+  },
+  {
+    "name": "arch_03_fist_fracture",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge high-speed macro cinema shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. A dark silhouetted fist driving hard into thick black-tinted containment glass center-frame as incandescent white-gold lightning spiderweb cracks race explosively across the entire frame."
+  },
+  {
+    "name": "arch_04_barrier_detonate",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge Phantom high-speed shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. The entire obsidian containment glass wall detonating explosively outward straight toward camera into thousands of razor-sharp sparkling glass shards and white-gold shockwave sparks as the dark-coated protagonist steps powerfully through the blazing breach."
+  },
+  {
+    "name": "arch_05_stride_sparks",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge kinetic low-angle tracking shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. The same dark-coated protagonist striding relentlessly forward across a dark wet obsidian mirror floor as rivers of incandescent white-gold sparks erupt beneath every step, camera whipping rapidly forward."
+  },
+  {
+    "name": "arch_06_hand_raise_gravity",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge epic low-angle shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. The dark-coated protagonist raising one bare hand sharply skyward in silhouette as heavy shards of shattered obsidian stone and gleaming gold light dust tear upward off the ground in violent reverse-gravity acceleration."
+  },
+  {
+    "name": "arch_07_monoliths_rise",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge wide cinematic shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. Behind the lone dark-coated protagonist standing on a dark mirror ridge, dozens of towering brutalist black-obsidian skyscraper monoliths rocket rapidly straight up out of the mist, aligning into impossible symmetrical architectural towers lit by blazing golden sun shafts."
+  },
+  {
+    "name": "arch_08_wireframe_city_build",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge hyper-kinetic FPV camera shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. Blazing golden wireframe light beams sketching colossal futuristic dark obsidian skyscrapers into solid reality at hyperspeed around a rushing forward camera in a rain-slicked midnight metropolis."
+  },
+  {
+    "name": "arch_09_neural_rings_orbit",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge dramatic medium shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. The lone dark-coated protagonist standing centered in pitch darkness as concentric spinning halos of luminous white-gold geometric light filaments and molten energy rings orbit rapidly around them like a living Dyson sphere."
+  },
+  {
+    "name": "arch_10_energy_surge_arms",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge high-contrast macro shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. Close-up of the protagonist's outstretched dark-sleeved arms and open palms surging with brilliant white-gold plasma arcs racing down the fingers into a blinding concentrated sphere of pure light dead-center."
+  },
+  {
+    "name": "arch_11_sky_vortex_tear",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge wide upward tilt shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. Looking steeply up past the lone dark-coated protagonist as an entire ceiling of massive dark storm clouds violently spirals and tears wide open into a blinding circular shaft of pure white-gold celestial light."
+  },
+  {
+    "name": "arch_12_light_tunnel_warp",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge hyper-velocity FPV shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. Camera rocketing forward at blistering warp speed down an infinite architectural tunnel of dark obsidian arches lined with streaking golden-white light ribbons converging toward a blazing blinding core dead-center."
+  },
+  {
+    "name": "arch_13_shockwave_pulse",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge epic wide silhouette shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. The lone dark-coated protagonist standing centered on a black obsidian water mirror as a massive blinding white-gold spherical energy shockwave detonates outward across the entire frame, shattering dark clouds and illuminating thousands of suspended water droplets."
+  },
+  {
+    "name": "arch_14_supersonic_ascent",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge vertical aerial cinema shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. Blistering vertical camera ascent surging straight up through roaring storm clouds illuminated by gold lightning and bursting violently above the cloud deck into blazing blinding sunlit blue-black upper stratosphere."
+  },
+  {
+    "name": "arch_15_overlay_gold_sparks",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge pure-black VFX overlay element, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. Pure pitch-black `#000000` background filled with hyper-fast rushing streams of incandescent molten white-gold sparks, ember ribbons, and sharp circular light flares whipping dynamically across the frame for additive compositing."
+  },
+  {
+    "name": "arch_16_corona_architect",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Anamorphic 70mm full-bleed edge-to-edge monumental closing shot, ZERO black bars, ZERO text, ZERO watermarks, ZERO music. Back-lit iconic silhouette of the lone dark-coated protagonist standing in absolute calm mastery at the edge of an obsidian cliff facing a colossal radiant white-gold solar corona splitting the dark horizon dead-center, zero movement wobble."
+  }
+]

@@ -28,10 +28,11 @@ FORMAT_RUBRICS: dict[str, str] = {
         "FORMAT: High-impact 60fps beat-locked launch hard edit for X/Twitter.\n"
         "What makes a 9-10/10 iconic hard edit (NOT generic montage slop):\n"
         "- Instant tension in the first 0.5s with ULTRA-CLEAN 1-3 WORD MAXIMUM giant borderless typography chained on beats & sub-beats (FLAG ANY >3-word spec paragraphs, kickers+sublines stuffed into <1.5s cuts, or logically contradictory hooks like 'Stop switching providers' as CRITICAL!).\n"
-        "- SILKY SMOOTH 60FPS CAMERA MOTION: ZERO shaky zoom jitter, ZERO frame-to-frame scale wobble from volume-hooked zoom (instant FAIL <= 4/10 if camera zooms jitter back and forth!).\n"
+        "- SILKY SMOOTH 60FPS CAMERA MOTION + CRISP ON-BEAT IMPACT: ZERO raw-volume camera jitter/wobble (instant FAIL <= 4/10 if camera trembles randomly!), BUT DO deliver crisp discrete on-beat impact punch/shake locked to the actual drum hits.\n"
+        "- TRUE SPEED RAMPING, FAST BEAT-LOCKED CUTS & REAL EDITING CRAFT (NOT SLOW-MO CHAINED CLIPS!): Flag sluggish slow-motion playback, off-beat cuts (e.g. lazy 2-second holds over a 150-165 BPM track!), or 'random unrelated clips chained end-to-end with zero layering/transitions/editing craft' as CRITICAL! Demand fast beat/half-beat cuts, real speed ramping (fast whip-in -> impact brake -> fast whip-out), multi-layer blending/compositing, whip-pans, zoom-throughs, and genuine life & emotion.\n"
         "- 1 CUT = 1 UNIQUE SHOT: Zero repeated B-roll clips anywhere.\n"
         "- VISUAL PRODUCT PROOF OVER UNRELATED STOCK: Concrete features (like 14-ref image editing, 14 aspect ratios, 4-layer split, stems, video QC) should be visually demonstrated (e.g. crisp Three.js 3D product animation) rather than unrelated random stock like Greek columns.\n"
-        "- CLEAN MUSICAL AUDIO: Razor-tight beat & sub-beat sync; ZERO weird/noisy raw SFX splashes or hisses pasted over already-dense mastered music choruses.\n"
+        "- CLEAN MUSICAL AUDIO: Razor-tight beat & sub-beat sync; ZERO weird/noisy raw SFX splashes over music choruses, and ZERO weird synthetic constant-pitch 45-60 Hz electrical-hum drones at the end (instant FAIL if an ugly low synthetic buzz hums in silence!).\n"
         "- No cluttered paragraphs, no vibe-coded translucent red-bordered label boxes, no trailing heading dots, no purple/indigo boilerplate.\n"
         "- A memorable final drop-to-silence twist/CTA lock."
     ),
@@ -53,7 +54,7 @@ FORMAT_RUBRICS: dict[str, str] = {
         "- GENUINE ORIGINALITY & CHARACTER CHARISMA: Fresh unexpected setting, vivid distinct cast personalities, actual comedic timing and punchline twist (zero tired penthouse-desk mafia boss cliché or stiff corporate office actors).\n"
         "- 100% DIEGETIC WORLD IMMERSION: Any numbers/prices/proof live PHYSICALLY inside the world (e.g. a wall chalkboard pointed at by a character, CRT screen, receipt) — NEVER smash-cut into a sterile flat dark-mode HTML bar-chart slide mid-story.\n"
         "- NATURAL ACTING RHYTHM & SEAMLESS AMBIENCE CROSSFADES: Every spoken word finishes cleanly with a natural reaction/foley beat, WITHOUT stacking sluggish 0.8s+ blank AI gaps before the next actor responds. Background rain/room ambience MUST crossfade smoothly across cuts (ZERO silence audio dropouts where ambient sound suddenly stops and restarts between shots!). Flag ANY cut within <0.25s of a spoken syllable, ANY sluggish stalled acting gap, OR ANY inter-clip ambience dropout as CRITICAL.\n"
-        "- RAW EXPRESSIVE ACTING & STEADY NON-PUMPING MUSIC BED: Authentic emotional voices + physical SFX (keys, taps, sighs, door knocks) matched cleanly across cuts, with the signature slowed PS2 track sitting flat and steady underneath dialogue (ZERO aggressive sidechain pumping/volume spikes in brief pauses between sentences!) and blooming emotionally ONLY on the closing end card.\n"
+        "- RAW EXPRESSIVE ACTING, CLEAN ROOM AUDIO & ZERO LIP-SYNC BLEED: Authentic emotional voices with clean quiet room acoustics — INSTANT CRITICAL FAIL (<= 4/10) if: (1) an annoying mechanical/projector rolling/clicking sound overshadows dialogue, (2) a NON-SPEAKING / background character moves their mouth while another character is speaking, OR (3) a background character suddenly vanishes from their seat in one shot and reappears in the next shot! Music sits flat and steady underneath dialogue (ZERO aggressive sidechain pumping!) and blooms cleanly on the closing end card.\n"
         "- CHALKBOARD / PROP LEGIBILITY & SUBTITLES: Zero typos, warped digits, garbled chalk text, or yellow/trailing-dot subtitles. Pure white thick-outlined crisp captions only."
     ),
 }
@@ -65,6 +66,9 @@ Audit BOTH the actual video stream AND the actual audio stream frame-by-frame ac
 
 CAMPAIGN BRIEF & GROUND-TRUTH FACTS (verify every spoken/written number against this!):
 {brief}
+
+EXPLICIT EMOTIONAL & CREATIVE GOAL (judge ruthlessly whether this video ACTUALLY achieves this feeling — does it have genuine LIFE, EMOTION, and IMPACT, or does it feel lifeless, off-beat, slow, random, or low-effort?):
+{goal}
 
 ANTI-SYCOPHANCY SCORING SCALE (strictly NO grade inflation):
 - 1-4: Unshippable (shaky zoom jitter / volume-wobble, broken audio, weird SFX clashing over music, aggressive sidechain music pumping/spiking between sentences, clipped words, glaring repeated B-roll, contradictory or overcrowded unreadable edit copy, incoherent product message, fake/wrong numbers, cringe).
@@ -242,11 +246,23 @@ def extract_review_text(data: dict[str, Any]) -> str:
     return json.dumps(data, indent=2)[:5000]
 
 
-def run_director_qc(video_path: Path, video_type: str, brief: str, model: str = "qc-deep", ingest: str = "high") -> dict[str, Any]:
+def run_director_qc(
+    video_path: Path,
+    video_type: str,
+    brief: str,
+    model: str = "qc-deep",
+    ingest: str = "high",
+    goal: str = "",
+) -> dict[str, Any]:
     if not VPS_HOST:
         raise RuntimeError("Set TUBEAPI_QC_SSH_HOST env var (SSH alias or host running TubeAPI /v1/video-qc/chats).")
     rubric = FORMAT_RUBRICS.get(video_type, FORMAT_RUBRICS["launch_video"])
-    prompt = BASE_DIRECTOR_PROMPT.format(format_rubric=rubric, brief=brief or "High-converting developer & creator launch ad.")
+    goal_txt = goal.strip() or "Feel genuinely alive, emotionally captivating, razor-tight on beat, and impossible to scroll past — never lifeless, random, or like chained raw clips."
+    prompt = BASE_DIRECTOR_PROMPT.format(
+        format_rubric=rubric,
+        brief=brief or "High-converting developer & creator launch ad.",
+        goal=goal_txt,
+    )
     with tempfile.TemporaryDirectory() as td:
         proxy = Path(td) / f"{video_path.stem}_720p.mp4"
         proxy_fps = 60 if video_type == "hard_edit" else 30
@@ -288,11 +304,14 @@ def main() -> None:
     ap.add_argument("--type", choices=("hard_edit", "launch_video", "ps2_comedy"), default="launch_video")
     ap.add_argument("--brief", default="")
     ap.add_argument("--brief-file", type=Path, default=None, help="Read campaign brief UTF-8 text from file (avoids shell quote splitting)")
+    ap.add_argument("--goal", default="", help="Explicit emotional/creative goal the video must achieve")
+    ap.add_argument("--goal-file", type=Path, default=None, help="Read explicit creative goal UTF-8 text from file")
     ap.add_argument("--model", choices=("qc-fast", "qc-standard", "qc-deep", "qc-max"), default="qc-deep")
     ap.add_argument("--ingest", choices=("auto", "low", "medium", "high", "original"), default="high")
     args = ap.parse_args()
     brief_text = args.brief_file.read_text(encoding="utf-8").strip() if args.brief_file else args.brief
-    run_director_qc(args.video, args.type, brief_text, args.model, args.ingest)
+    goal_text = args.goal_file.read_text(encoding="utf-8").strip() if args.goal_file else args.goal
+    run_director_qc(args.video, args.type, brief_text, args.model, args.ingest, goal=goal_text)
 
 
 if __name__ == "__main__":

@@ -171,3 +171,28 @@
   - Multi-character interaction inside the same world (Confident Bullshitter + Frustrated Fact-Checker + Deadpan Boss).
   - **Escalating Rule-of-Three progression** where every beat teaches a total stranger a concrete capability of the product naturally inside the joke.
   - **Surprising reversal twist payoff** at the climax so the viewer laughs, immediately understands the product, and shares it.
+
+---
+
+## 31. ZERO Synthetic Low-Frequency Sine-Wave Hums (`[SYNTH_HUM_BAN]` — Gen 11)
+- **HARD BAN** on synthesizing constant-pitch `35-90 Hz` sine waves (`np.sin(2*pi*48*ts) * exp(...)`) in silence at the end of a hard edit. A flat 48-50 Hz sine wave sounds like broken electrical mains hum / ground-loop buzz!
+- Always let the **real mastered music track** end cleanly on a downbeat or smooth raised-cosine fade-out. Enforced statically by `tools/taste_gate.py` (`[SYNTH_HUM_BAN]`).
+
+## 32. ZERO Annoying Mechanical / Projector Background Noise in Dialogue Ads (`[PS2_NOISY_PROP_BAN]` — Gen 11)
+- **NEVER** prompt noisy rhythmic mechanical props (film projector rolling/clicking, loud appliances, machinery, rattling fans) inside dialogue comedy clips — video models generate loud repetitive clicking/whirring that overshadows the actors' voices.
+- Always prompt clean, quiet acoustically treated room acoustics (`ZERO projector noise, ZERO mechanical clicking, ZERO background music`) and keep continuous room-tone beds ultra-soft (`<= -42 dBFS`, low-passed `<1800 Hz`).
+
+## 33. Spatial Cast Continuity & Motivated Camera Movement (Gen 11)
+- If a background character is seated in the room, **NEVER** cut to a plate of the same room where that character suddenly vanishes from their seat and reappears one shot later!
+- Maintain 100% spatial cast persistence across every wide shot, and when shifting focus to a background character (e.g. for a punchline twist), physically **track/dolly/push the camera smoothly onto them** instead of a jarring senseless cut.
+
+## 34. Strict Non-Speaker Closed-Mouth Discipline (Gen 11)
+- Multi-character video generations frequently bleed lip movement onto silent listening characters in the same frame — this immediately breaks immersion.
+- Every multi-character Omni prompt MUST explicitly enforce: `STRICT LIP-SYNC DISCIPLINE: ONLY the active speaker opens or moves their mouth while delivering their line; every listening/non-speaking character MUST keep their mouth completely closed and still.`
+- Always inspect generated multi-character clips frame-by-frame and via live `qc-deep` (`ps2_comedy` instant-fail rule), and re-roll any clip showing non-speaker mouth movement.
+
+## 35. Real After-Effects Speed Ramping, Discrete On-Beat Impact Shake, Fast Beat-Locked Cuts & Layered Transitions (Gen 11)
+- **NO sluggish slow-motion clip chains** over high-energy music! Use true velocity **speed ramping (`4.5x-6x` fast whip-in -> `0.35x` peak-impact brake -> `5x-6x` fast whip-out)** with directional/frame-blended motion blur so every shot feels alive and explosive.
+- **Discrete On-Beat Impact Punch & Shake (WITHOUT continuous volume jitter):** Extract exact isolated drum hits via **Demucs `drums` stem** and trigger crisp `90-120ms` damped impact punch + micro-shake strictly at discrete drum-onset timestamps (`0.00` movement between hits).
+- **Fast-BPM Edits (140+ BPM):** Never lazily cut every 2.2s across random unrelated shots! Lock cuts to exact **1-beat (`~0.37s`) and half-beat (`~0.185s`)** drum hits across **ONE cohesive visual universe/protagonist**, combining **multi-layer screen/add energy compositing**, **velocity whip-pans**, **zoom-through radial blur transitions**, and **beat-synced multi-panel splits**.
+- **Goal-Aware Director QC (`--goal`):** Always pass the explicit emotional/creative goal to `tools/gemini_video_qc.py --goal` so the reviewer judges whether the video actually feels alive, emotionally gripping, and on-beat against the stated goal.

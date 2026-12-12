@@ -64,9 +64,53 @@ def ease_out_expo(x: float) -> float:
     return 1.0 if x >= 1.0 else 1.0 - math.pow(2.0, -10.0 * x)
 
 
-def velocity_ramp(u: float) -> float:
+def speed_ramp_curve(u: float, slow_center: float = 0.44, slow_width: float = 0.22) -> tuple[float, float]:
+    """True After-Effects velocity speed ramp (Rule §35): fast 4.5x entry -> dramatic 0.35x beat brake -> 5.0x exit!
+    Returns (normalized_source_pos [0..1], instantaneous_speed_multiplier)."""
     u = max(0.0, min(1.0, u))
-    return 0.55 * u + 0.45 * (0.5 - 0.5 * math.cos(math.pi * u) + 0.14 * math.sin(2.0 * math.pi * u))
+    n = 200
+    if not hasattr(speed_ramp_curve, "_cache"):
+        speed_ramp_curve._cache = {}
+    key = (round(slow_center, 3), round(slow_width, 3))
+    if key not in speed_ramp_curve._cache:
+        grid = np.linspace(0.0, 1.0, n + 1)
+        vel = 4.6 - 4.25 * np.exp(-0.5 * ((grid - slow_center) / slow_width) ** 2)
+        cdf = np.cumsum(vel)
+        cdf = (cdf - cdf[0]) / max(cdf[-1] - cdf[0], 1e-6)
+        vel_norm = vel / float(np.mean(vel))
+        speed_ramp_curve._cache[key] = (grid, cdf, vel_norm)
+    grid, cdf, vel_norm = speed_ramp_curve._cache[key]
+    return float(np.interp(u, grid, cdf)), float(np.interp(u, grid, vel_norm))
+
+
+def beat_impact(t: float, hits: list[float], strength: float = 1.0) -> tuple[float, float, float, float]:
+    """Discrete onset-triggered 105ms damped impact punch & micro-shake strictly on exact isolated drum hits!
+    Returns (add_scale, shake_tx, shake_ty, flash_mul) — strictly 0.0 between beats (ZERO volume jitter!)."""
+    best_dt = 99.0
+    hit_idx = 0
+    for idx, h in enumerate(hits):
+        dt = t - h
+        if 0.0 <= dt < 0.115 and dt < best_dt:
+            best_dt = dt
+            hit_idx = idx
+    if best_dt >= 0.115:
+        return 0.0, 0.0, 0.0, 1.0
+    env = math.exp(-best_dt * 28.0) * strength
+    sc_add = 0.068 * env
+    sign = 1.0 if (hit_idx % 2 == 0) else -1.0
+    tx = sign * 16.0 * env * math.sin(best_dt * 110.0)
+    ty = 10.0 * env * math.cos(best_dt * 96.0)
+    fl = 1.0 + 0.14 * math.exp(-best_dt * 42.0) * strength
+    return sc_add, tx, ty, fl
+
+
+# Exact HPSS-isolated drum beat timestamps for alfie_castley_killer_baby.mp3 (t0=56.00s, 99.4 BPM)
+KILLER_DRUM_HITS = [
+    1.377, 2.005, 2.619, 3.178, 3.836, 4.445, 5.054, 5.647, 6.271, 6.879,
+    7.483, 8.087, 8.685, 9.294, 9.898, 10.501, 11.100, 11.693, 12.317, 12.891,
+    13.480, 13.844, 14.447, 15.051, 15.659, 16.263, 16.862, 17.480, 18.084,
+    18.693, 19.296, 19.905, 20.508, 21.112, 21.716,
+]
 
 
 def directional_blur(img: np.ndarray, axis: str, px: int) -> np.ndarray:
@@ -235,15 +279,15 @@ def build_audio_and_env() -> tuple[np.ndarray, np.ndarray]:
         out = pad
     out = level_rms(out, target_dbfs=-14.0)
 
-    # Hard drop-to-silence vacuum at 21.728s right on the decisive chess slam + deep resonant sub lock!
-    i_cut = int(round(21.728 * SR))
+    # Hard drop-to-silence vacuum at 21.716s right on the decisive chess slam (Rule §31: ZERO synthetic 46 Hz sine hum!)
+    i_cut = int(round(21.716 * SR))
     out[i_cut:] = 0.0
     fade_c = int(0.045 * SR)
     out[i_cut - fade_c : i_cut] *= 0.5 * (1.0 + np.cos(np.pi * np.linspace(0.0, 1.0, fade_c)))[:, None]
 
-    # ONLY place clean steel chess slam inside the silence vacuum at 21.728s (ZERO noisy foley over vocals — Rule §28!)
+    # ONLY place clean steel chess slam inside the silence vacuum at 21.716s (ZERO noisy foley over vocals — Rule §28!)
     for dt0, cname, st, ddur, dbfs in (
-        (21.728, "e2_14_steel_chess", 1.10, 1.05, -10.5),
+        (21.716, "e2_14_steel_chess", 1.10, 1.25, -9.5),
     ):
         cp = BROLL_DIR / f"{cname}.mp4"
         if cp.is_file():
@@ -253,26 +297,8 @@ def build_audio_and_env() -> tuple[np.ndarray, np.ndarray]:
             if nc > 0:
                 out[i0 : i0 + nc] += fx[:nc]
 
-    # Deep sub resonant lock on chess slam (21.728s)
-    i_sub = int(round(21.728 * SR))
-    ns = n_tot - i_sub
-    ts = np.arange(ns, dtype=np.float64) / SR
-    sub = (np.sin(2.0 * np.pi * 46.0 * ts) * 0.8 + np.sin(2.0 * np.pi * 92.0 * ts) * 0.2) * np.minimum(1.0, ts / 0.025) * np.exp(-ts * 1.1)
-    out[i_sub:] += (sub * 0.25)[:, None]
-    out = apply_raised_cosine_fades(out, fade_in_s=0.02, fade_out_s=0.45)
-
-    # Extract 60fps <110 Hz kick envelope
-    mono = 0.5 * (out[:, 0] + out[:, 1])
-    sos_sub = butter(4, 110.0, btype="lowpass", fs=SR, output="sos")
-    sub_sig = sosfiltfilt(sos_sub, mono)
-    n_frames = int(round(TOTAL_DUR * FPS))
-    spf = SR / float(FPS)
-    sub_env = np.array(
-        [float(np.sqrt(np.mean(sub_sig[int(f * spf) : min(n_tot, int((f + 1) * spf))] ** 2) + 1e-12)) for f in range(n_frames)],
-        dtype=np.float32,
-    )
-    sub_env /= max(float(np.percentile(sub_env, 97)), 1e-6)
-    return out, np.clip(sub_env, 0.0, 1.35)
+    out = apply_raised_cosine_fades(out, fade_in_s=0.02, fade_out_s=0.35)
+    return out, np.zeros(int(round(TOTAL_DUR * FPS)), dtype=np.float32)
 
 
 def build_qc_sheet(mp4_path: Path, out_jpg: Path, stamps: list[float]) -> None:
@@ -374,29 +400,33 @@ def main() -> None:
             cache[key] = load_clip(key, start_s=start_s, span_s=span_s)
         return cache[key]
 
-    def sample_frame(key: str, lt: float, dur: float, speed: float = 1.35, start_s: float = 0.3) -> np.ndarray:
-        fl, sfps = get_c(key, start_s=start_s, span_s=dur * speed + 0.6)
-        rt = velocity_ramp(lt / max(dur, 1e-4)) * dur * speed
-        return fl[min(len(fl) - 1, max(0, int(rt * sfps)))]
+    def sample_frame(key: str, lt: float, dur: float, speed: float = 1.65, start_s: float = 0.2) -> np.ndarray:
+        fl, sfps = get_c(key, start_s=start_s, span_s=5.4)
+        pos, vel = speed_ramp_curve(lt / max(dur, 1e-4))
+        idx_f = pos * (len(fl) - 1)
+        idx = min(len(fl) - 1, max(0, int(round(idx_f))))
+        if vel > 1.75 and 1 <= idx < len(fl) - 1:
+            return np.clip(fl[idx].astype(np.float32) * 0.52 + fl[idx - 1].astype(np.float32) * 0.28 + fl[idx + 1].astype(np.float32) * 0.20, 0, 255).astype(np.uint8)
+        return fl[idx]
 
-    # Single-frame sections before the 12.896s synth drop
+    # Single-frame sections locked ±5ms to exact HPSS isolated drum beats (99.4 BPM)!
     singles = [
-        (0.000, 1.381, "e2_01_cufflinks_elevator", 0.3, 1.2, 0.62, "intro",   "none"),
-        (1.381, 3.840, "e2_02_vinyl_needle",       0.3, 1.3, 0.64, "meet",    "x"),
-        (3.840, 5.808, "e2_03_tourbillon_gears",   0.4, 1.4, 0.64, "veo",     "x"),
-        (5.808, 7.451, "e2_04_fjord_glider",       0.4, 1.5, 0.68, "price",   "x"),  # "know what the PRICE is"!
-        (7.451, 9.301, "e2_05_silk_blade",         0.4, 1.4, 0.68, "audio4k", "y"),
-        (9.301, 11.104,"e2_06_crystal_prism",      0.4, 1.4, 0.66, "nb3",     "x"),
-        (11.104,12.896,"black",                    0.0, 1.0, 1.00, "slam",    "none"),
+        (0.000, 1.377, "e2_01_cufflinks_elevator", 0.2, 1.6, 0.64, "intro",   "none"),
+        (1.377, 3.836, "e2_02_vinyl_needle",       0.2, 1.6, 0.66, "meet",    "x"),
+        (3.836, 5.647, "e2_03_tourbillon_gears",   0.2, 1.7, 0.66, "veo",     "x"),
+        (5.647, 7.483, "e2_04_fjord_glider",       0.2, 1.8, 0.68, "price",   "x"),  # Exact beat 5.647s -> "know what the PRICE is"!
+        (7.483, 9.294, "e2_05_silk_blade",         0.2, 1.7, 0.68, "audio4k", "y"),
+        (9.294, 11.100,"e2_06_crystal_prism",      0.2, 1.7, 0.66, "nb3",     "x"),
+        (11.100,12.891,"black",                    0.0, 1.0, 1.00, "slam",    "none"),
     ]
 
     try:
         for f in range(n_frames):
             t = f / float(FPS)
-            # Rule §27: ZERO raw audio-volume camera zoom jitter — pure monotonic smooth 60fps zoom!
-            bz = 0.0
+            # Rule §35: Discrete 105ms onset-triggered impact punch + micro-shake strictly on exact isolated drum hits (ZERO continuous volume jitter!)
+            hit_sc, hit_tx, hit_ty, hit_fl = beat_impact(t, KILLER_DRUM_HITS, strength=1.0 if t < 21.85 else 0.0)
 
-            if t < 12.896:
+            if t < 12.891:
                 seg = singles[-1]
                 for s in singles:
                     if s[0] <= t < s[1]:
@@ -406,7 +436,6 @@ def main() -> None:
                 lt, dur = t - t0, max(1e-4, t1 - t0)
                 if key == "black":
                     frame = black_frame.copy()
-                    # Crisp kinetic precision hairline HUD grid charging into the 12.896s synth drop (no flat dead void!)
                     prog = lt / dur
                     glow = int(28 + 38 * prog)
                     cx_g, cy_g = W // 2, H // 2
@@ -418,99 +447,106 @@ def main() -> None:
                     cv2.rectangle(frame, (cx_g - bar_w // 2, H - 140), (cx_g + bar_w // 2, H - 134), (176, 198, 220), -1)
                 else:
                     raw_f = sample_frame(key, lt, dur, spd, st)
-                    sc = 1.18 - 0.13 * ease_out_expo(lt / dur) + bz
-                    tx = ty = 0.0
+                    sc = 1.18 - 0.13 * ease_out_expo(lt / dur) + hit_sc
+                    tx, ty = hit_tx, hit_ty
                     bpx = 0
                     if baxis != "none" and lt < 0.075:
                         wi = 1.0 - ease_out_expo(lt / 0.075)
                         if baxis == "x":
-                            tx = -220.0 * wi
+                            tx += -240.0 * wi
                         else:
-                            ty = 160.0 * wi
-                        bpx = int(wi * 24)
-                    frame = transform_full(raw_f, sc, tx, ty, brightness=dim)
+                            ty += 170.0 * wi
+                        bpx = int(wi * 28)
+                    frame = transform_full(raw_f, sc, tx, ty, brightness=min(1.05, dim * hit_fl))
                     if bpx > 3:
                         frame = directional_blur(frame, baxis, bpx)
                 trgb, talpha = txt[tk]
-                tsc = 1.0 + 0.15 * (1.0 - ease_out_expo(lt / 0.16))
+                tsc = 1.0 + 0.16 * (1.0 - ease_out_expo(lt / 0.14)) + hit_sc * 0.45
                 frame = composite_box(frame, trgb, talpha, tsc, 1.0)
-                if lt < 0.035 and t >= 1.38:
-                    fa = 0.24 * (1.0 - lt / 0.035)
+                if lt < 0.040 and t >= 1.37:
+                    fa = 0.28 * (1.0 - lt / 0.040)
                     frame = np.clip(frame.astype(np.float32) * (1.0 - fa) + 255.0 * fa, 0, 255).astype(np.uint8)
 
-            elif t < 15.061:
-                # SYNTH DROP BAR 1: 2-PANEL VERTICAL SPLIT — Left (12.896s) -> Right slams open fast on 13.440s kick!
+            elif t < 15.051:
+                # SYNTH DROP BAR 1: 2-PANEL VERTICAL SPLIT — Left (12.891s) -> Right slams open DEAD-ON 13.480s drum hit!
                 frame = black_frame.copy()
-                lt = t - 12.896
-                dur = 15.061 - 12.896
-                f_l = fit_crop(sample_frame("e2_07_marble_bust", lt, dur, 1.4), W // 2, H, 1.08 + bz, 0.48)
-                f_l = composite_box(f_l, *ptxt["p_left"], 1.0 + 0.10 * (1.0 - ease_out_expo(lt / 0.15)), 1.0)
+                lt = t - 12.891
+                dur = 15.051 - 12.891
+                f_l = fit_crop(sample_frame("e2_07_marble_bust", lt, dur, 1.6), W // 2, H, 1.08 + hit_sc, 0.50 * hit_fl)
+                f_l = composite_box(f_l, *ptxt["p_left"], 1.0 + 0.12 * (1.0 - ease_out_expo(lt / 0.14)) + hit_sc * 0.4, 1.0)
                 frame[:, : W // 2] = f_l
-                if t >= 13.440:
-                    rt = t - 13.440
-                    rev = ease_out_expo(rt / 0.15)
-                    f_r = fit_crop(sample_frame("e2_08_subwoofer_water", rt, 15.061 - 13.440, 1.5), W // 2, H, 1.12 - 0.06 * rev + bz, 0.68)
-                    f_r = composite_box(f_r, *ptxt["p_right"], 1.0 + 0.10 * (1.0 - rev), 1.0)
+                if t >= 13.480:
+                    rt = t - 13.480
+                    rev = ease_out_expo(rt / 0.13)
+                    f_r = fit_crop(sample_frame("e2_08_subwoofer_water", rt, 15.051 - 13.480, 1.7), W // 2, H, 1.12 - 0.06 * rev + hit_sc, 0.68 * hit_fl)
+                    f_r = composite_box(f_r, *ptxt["p_right"], 1.0 + 0.12 * (1.0 - rev) + hit_sc * 0.4, 1.0)
                     vis_w = max(2, int(round((W // 2) * rev)))
                     frame[:, W // 2 : W // 2 + vis_w] = f_r[:, :vis_w]
                     frame[:, W // 2 - 2 : W // 2 + 2] = (232, 238, 246)
                 else:
-                    # Subtle charging hairline on right half during the brief 0.54s stagger
                     cv2.line(frame, (W // 2, 0), (W // 2, H), (55, 68, 84), 2)
+                if abs(hit_tx) > 0.5 or abs(hit_ty) > 0.5:
+                    M_sh = np.array([[1.0 + hit_sc * 0.45, 0.0, hit_tx - W * 0.5 * hit_sc * 0.45], [0.0, 1.0 + hit_sc * 0.45, hit_ty - H * 0.5 * hit_sc * 0.45]], dtype=np.float32)
+                    frame = cv2.warpAffine(frame, M_sh, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
 
-            elif t < 17.488:
-                # SYNTH DROP BAR 2: 2-PANEL HORIZONTAL SPLIT — Top (15.061s) -> Bottom slams open fast on 15.625s kick!
+            elif t < 17.480:
+                # SYNTH DROP BAR 2: 2-PANEL HORIZONTAL SPLIT — Top (15.051s) -> Bottom slams open DEAD-ON 15.659s drum hit!
                 frame = black_frame.copy()
-                lt = t - 15.061
-                dur = 17.488 - 15.061
-                f_t = fit_crop(sample_frame("e2_09_piano_hammers", lt, dur, 1.45), W, H // 2, 1.08 + bz, 0.64)
-                f_t = composite_box(f_t, *ptxt["p_top"], 1.0 + 0.10 * (1.0 - ease_out_expo(lt / 0.15)), 1.0)
+                lt = t - 15.051
+                dur = 17.480 - 15.051
+                f_t = fit_crop(sample_frame("e2_09_piano_hammers", lt, dur, 1.65), W, H // 2, 1.08 + hit_sc, 0.64 * hit_fl)
+                f_t = composite_box(f_t, *ptxt["p_top"], 1.0 + 0.12 * (1.0 - ease_out_expo(lt / 0.14)) + hit_sc * 0.4, 1.0)
                 frame[: H // 2, :] = f_t
-                if t >= 15.625:
-                    bt = t - 15.625
-                    rev = ease_out_expo(bt / 0.15)
-                    f_b = fit_crop(sample_frame("e2_10_film_scanner", bt, 17.488 - 15.625, 1.5), W, H // 2, 1.12 - 0.06 * rev + bz, 0.68)
-                    f_b = composite_box(f_b, *ptxt["p_bot"], 1.0 + 0.10 * (1.0 - rev), 1.0)
+                if t >= 15.659:
+                    bt = t - 15.659
+                    rev = ease_out_expo(bt / 0.13)
+                    f_b = fit_crop(sample_frame("e2_10_film_scanner", bt, 17.480 - 15.659, 1.7), W, H // 2, 1.12 - 0.06 * rev + hit_sc, 0.68 * hit_fl)
+                    f_b = composite_box(f_b, *ptxt["p_bot"], 1.0 + 0.12 * (1.0 - rev) + hit_sc * 0.4, 1.0)
                     vis_h = max(2, int(round((H // 2) * rev)))
                     frame[H // 2 : H // 2 + vis_h, :] = f_b[:vis_h, :]
                     frame[H // 2 - 2 : H // 2 + 2, :] = (232, 238, 246)
                 else:
                     cv2.line(frame, (0, H // 2), (W, H // 2), (55, 68, 84), 2)
+                if abs(hit_tx) > 0.5 or abs(hit_ty) > 0.5:
+                    M_sh = np.array([[1.0 + hit_sc * 0.45, 0.0, hit_tx - W * 0.5 * hit_sc * 0.45], [0.0, 1.0 + hit_sc * 0.45, hit_ty - H * 0.5 * hit_sc * 0.45]], dtype=np.float32)
+                    frame = cv2.warpAffine(frame, M_sh, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
 
-            elif t < 20.528:
-                # SYNTH DROP BAR 3: 3-PANEL ARCHITECTURAL TRIPTYCH — Tight kicks: 17.488 -> 18.096 -> 18.698!
+            elif t < 20.508:
+                # SYNTH DROP BAR 3: 3-PANEL ARCHITECTURAL TRIPTYCH — Exact drum hits: 17.480 -> 18.084 -> 18.693!
                 frame = black_frame.copy()
                 cw = W // 3
                 panels = [
-                    (17.488, "e2_11_mocap_actor",       "p_c1", 0),
-                    (18.096, "e2_12_aluminum_dominoes", "p_c2", cw),
-                    (18.698, "e2_13_jet_turbine",       "p_c3", cw * 2),
+                    (17.480, "e2_11_mocap_actor",       "p_c1", 0),
+                    (18.084, "e2_12_aluminum_dominoes", "p_c2", cw),
+                    (18.693, "e2_13_jet_turbine",       "p_c3", cw * 2),
                 ]
                 for pt0, pkey, ptk, x0 in panels:
                     if t >= pt0:
                         pl = t - pt0
-                        rev = ease_out_expo(pl / 0.15)
-                        pf = fit_crop(sample_frame(pkey, pl, 20.528 - pt0, 1.45), cw, H, 1.12 - 0.06 * rev + bz, 0.68)
-                        pf = composite_box(pf, *ptxt[ptk], 1.0 + 0.10 * (1.0 - rev), 1.0)
+                        rev = ease_out_expo(pl / 0.13)
+                        pf = fit_crop(sample_frame(pkey, pl, 20.508 - pt0, 1.65), cw, H, 1.12 - 0.06 * rev + hit_sc, 0.68 * hit_fl)
+                        pf = composite_box(pf, *ptxt[ptk], 1.0 + 0.12 * (1.0 - rev) + hit_sc * 0.4, 1.0)
                         vis_h = max(2, int(round(H * rev)))
                         frame[H - vis_h :, x0 : x0 + cw] = pf[:vis_h, :]
                         if x0 > 0:
                             frame[:, x0 - 2 : x0 + 2] = (232, 238, 246)
+                if abs(hit_tx) > 0.5 or abs(hit_ty) > 0.5:
+                    M_sh = np.array([[1.0 + hit_sc * 0.45, 0.0, hit_tx - W * 0.5 * hit_sc * 0.45], [0.0, 1.0 + hit_sc * 0.45, hit_ty - H * 0.5 * hit_sc * 0.45]], dtype=np.float32)
+                    frame = cv2.warpAffine(frame, M_sh, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
 
             else:
-                # FINAL DECISIVE CHESS KING SLAM (20.528 -> 24.400s) -> TUBEAPI.IO BRAND LOCK AT 21.728s!
-                lt = t - 20.528
-                dur = TOTAL_DUR - 20.528
-                raw_f = sample_frame("e2_14_steel_chess", lt, dur, 1.05, start_s=0.1)
-                frame = transform_full(raw_f, 1.03 + 0.12 * (lt / dur), 0.0, 0.0, brightness=0.48 + 0.12 * (lt / dur))
-                # Clean 0.18s empty frame gap (21.55 -> 21.73s) prevents ANY ghosting over TUBEAPI.IO!
+                # FINAL DECISIVE CHESS KING SLAM (20.508 -> 24.400s) -> TUBEAPI.IO BRAND LOCK AT 21.716s!
+                lt = t - 20.508
+                dur = TOTAL_DUR - 20.508
+                raw_f = sample_frame("e2_14_steel_chess", lt, dur, 1.25, start_s=0.1)
+                frame = transform_full(raw_f, 1.03 + 0.12 * (lt / dur) + hit_sc, hit_tx, hit_ty, brightness=0.48 + 0.12 * (lt / dur))
                 if t < 21.550:
-                    op = min(1.0, lt / 0.16) * min(1.0, (21.550 - t) / 0.14)
-                    frame = composite_box(frame, *txt["chess1"], 0.99 + 0.03 * (lt / 1.02), op)
-                elif t >= 21.728:
-                    ct = t - 21.728
-                    op = min(1.0, ct / 0.14) * min(1.0, (TOTAL_DUR - t) / 0.30)
-                    frame = composite_box(frame, *txt["chess2"], 1.08 - 0.08 * ease_out_expo(ct / 0.22), op)
+                    op = min(1.0, lt / 0.12) * min(1.0, (21.550 - t) / 0.12)
+                    frame = composite_box(frame, *txt["chess1"], 1.0 + 0.04 * (lt / 1.04) + hit_sc * 0.4, op)
+                elif t >= 21.716:
+                    ct = t - 21.716
+                    op = min(1.0, ct / 0.08) * min(1.0, (TOTAL_DUR - t) / 0.28)
+                    frame = composite_box(frame, *txt["chess2"], 1.12 - 0.12 * ease_out_expo(ct / 0.18), op)
 
             proc.stdin.write(frame.tobytes())
             if f > 0 and f % 300 == 0:

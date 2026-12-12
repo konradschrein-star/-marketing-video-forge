@@ -42,7 +42,7 @@ from viral_master_lib import (  # noqa: E402
 )
 
 BASE = Path(r"C:\Projekte\marketing-video-forge\campaigns\tubeapi-all-models-edits")
-CLIPS_DIR = BASE / "ps2_screening"
+CLIPS_DIR = BASE / "ps2_screening_v2"
 OUT_DIR = BASE / "out"
 QA_DIR = BASE / "qa"
 PS2_BGM_WAV = Path(r"C:\Projekte\marketing-video-forge\assets\music\ps2_drama_still_love_you_slowed.wav")
@@ -53,74 +53,75 @@ ENDCARD_DUR = 3.20
 
 CLIPS_PLAN = [
     {
-        "clip": "scr_01_setup.mp4",
-        "t_in": 0.08,
-        "dur": 7.24,  # Cuts right after "Never heard of it." (7.18s) BEFORE tablet vanishes at 7.4s!
-        "cams": [(0.00, 7.24, 1.00, 0.50, 0.50)],
-        "subs": [
-            (0.00, 1.65, "You checked the whole final cut?"),
-            (2.18, 3.82, "Every frame. Flawless."),
-            (4.28, 6.18, "I ran TubeAPI Footage Analysis."),
-            (6.52, 7.22, "Never heard of it."),
-        ],
-    },
-    {
-        "clip": "scr_02_boom_mic.mp4",
+        "clip": "scr2_01_setup.mp4",
         "t_in": 0.00,
-        "dur": 7.92,
-        "cams": [(0.00, 7.92, 1.00, 0.50, 0.50)],
+        "dur": 7.82,
+        "cams": [(0.00, 7.82, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 3.22, "At 0:14, a boom mic drops into a medieval battle."),
-            (3.36, 4.52, "Historical weather balloon."),
-            (4.95, 6.38, "Hmm. Bold choice."),
-            (6.80, 7.62, "Viktor?!"),
+            (0.00, 1.56, "You checked the whole final cut?"),
+            (2.20, 3.65, "Every frame. Flawless."),
+            (4.35, 6.18, "I ran TubeAPI Footage Analysis."),
+            (6.95, 7.72, "Never heard of it."),
         ],
     },
     {
-        "clip": "scr_03_audio_jazz.mp4",
+        "clip": "scr2_02_boom_mic.mp4",
         "t_in": 0.00,
         "dur": 7.90,
         "cams": [(0.00, 7.90, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 3.04, "At 0:42, the music drowns the voice mid-word."),
-            (3.22, 4.34, "Experimental jazz."),
-            (4.70, 5.82, "It's a finance tutorial!"),
-            (6.00, 7.62, "Hmm. Keeps them guessing."),
+            (0.00, 3.55, "At 14 seconds, a boom mic drops into a medieval battle."),
+            (3.68, 4.86, "Historical weather balloon."),
+            (5.26, 6.62, "Hmm. Bold choice."),
+            (7.06, 7.76, "Viktor?!"),
         ],
     },
     {
-        "clip": "scr_04_horse_vacuum.mp4",
+        "clip": "scr2_03_audio_jazz.mp4",
         "t_in": 0.00,
-        "dur": 6.95,
-        "cams": [(0.00, 6.95, 1.00, 0.50, 0.50)],
+        "dur": 7.86,
+        "cams": [(0.00, 7.86, 1.00, 0.50, 0.50)],
+        "subs": [
+            (0.00, 3.04, "At 42 seconds, the music drowns the voice mid-word."),
+            (3.06, 3.85, "Experimental jazz."),
+            (4.06, 5.28, "It's a finance tutorial!"),
+            (5.88, 7.66, "Hmm. Keeps them guessing."),
+        ],
+    },
+    {
+        "clip": "scr2_04_horse_vacuum.mp4",
+        "t_in": 0.00,
+        "dur": 6.85,
+        "cams": [(0.00, 6.85, 1.00, 0.50, 0.50)],
         "subs": [
             (0.00, 2.15, "Same horse clip repeated four times!"),
-            (2.48, 3.92, "Exact timestamps in ten seconds!"),
-            (3.94, 5.06, "That horse is the main character."),
-            (5.30, 6.46, "It's a vacuum commercial!"),
+            (2.50, 3.80, "Exact timestamps in ten seconds!"),
+            (3.82, 5.10, "That horse is the main character."),
+            (5.40, 6.50, "It's a vacuum commercial!"),
         ],
     },
     {
-        "clip": "scr_05_automated.mp4",
+        "clip": "scr2_05_automated.mp4",
         "t_in": 0.00,
-        "dur": 7.96,
-        "cams": [(0.00, 7.96, 1.00, 0.50, 0.50)],
+        "dur": 7.85,
+        "cams": [(0.00, 7.85, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 3.16, "Viktor, TubeAPI found 12 bugs in 10 seconds!"),
-            (3.56, 4.10, "Fire him!"),
-            (4.26, 6.84, "Hmm. Already automated his job with TubeAPI."),
-            (6.98, 7.86, "You're firing me?!"),
+            (0.00, 3.08, "Viktor, TubeAPI found 12 bugs in 10 seconds!"),
+            (3.64, 4.14, "Fire him!"),
+            (4.36, 6.38, "Already automated his job with TubeAPI."),
+            (6.58, 7.72, "Wait, you're firing me?!"),
         ],
     },
     {
-        "clip": "scr_06_popcorn_twist.mp4",
+        "clip": "scr2_06_popcorn_dolly.mp4",
         "t_in": 0.00,
-        "dur": 8.00,  # Full 1.6s deadpan popcorn-chewing hold after "free popcorn" so punchline + music swell land!
+        "dur": 8.00,  # Smooth continuous camera dolly past Claire & Chad onto Viktor + crisp popcorn crunch!
         "cams": [(0.00, 8.00, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 3.22, "Hmm. I replaced myself last Tuesday."),
-            (3.74, 4.66, "Then who are you?!"),
-            (5.32, 6.62, "Just here for the free popcorn."),
+            (0.00, 0.65, "Hmm."),
+            (1.72, 3.40, "I replaced myself last Tuesday."),
+            (4.02, 4.96, "Then who are you?!"),
+            (5.44, 6.68, "Just here for the free popcorn."),
         ],
     },
 ]
@@ -257,14 +258,14 @@ def main() -> None:
         total_dur = probe_duration(vid_silent)
         n_tot = int(round(total_dur * SR))
 
-        # Continuous real screening-room vintage projector air from scr_04_horse_vacuum.mp4 (ZERO synthetic noise!)
+        # Rule §32 (Gen 11): Ultra-clean quiet studio room tone from scr2_04 (ZERO projector clicking/rolling noise!)
         room_bed = build_real_ambience_loop(
-            CLIPS_DIR / "scr_04_horse_vacuum.mp4",
-            t_start=6.88,
+            CLIPS_DIR / "scr2_04_horse_vacuum.mp4",
+            t_start=7.02,
             t_end=7.96,
             target_dur_s=ec_t0 + 0.85,
-            target_dbfs=-35.5,
-            xfade_s=0.32,
+            target_dbfs=-44.0,
+            xfade_s=0.30,
             fade_in_s=0.20,
             fade_out_s=0.85,
         )

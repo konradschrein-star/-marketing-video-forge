@@ -1,0 +1,62 @@
+[
+  {
+    "name": "scr2_01_setup",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside a dimly lit private Hollywood screening room with burgundy velvet seats. Clean quiet acoustically treated theater room audio: ZERO projector noise, ZERO film rolling or clicking sounds, ZERO background music, crystal clear dry dialogue only. STRICT LIP-SYNC DISCIPLINE: ONLY the single character currently speaking opens or moves their mouth; all other visible characters keep their mouths strictly closed and still while listening. Steady medium-wide three-shot camera with producer Claire standing left holding her silver TUBEAPI tablet, spiky-haired editor Chad reclining center in amber aviators, and studio boss Viktor sitting quietly in the back right row holding his striped popcorn bucket with his mouth completely closed throughout this entire scene. Fast deadpan comedy exchange starting at frame zero: Claire glares at Chad and asks sharply: \"You checked the whole final cut?\" Chad keeps his mouth closed until Claire finishes, then smirks lazily and replies: \"Every frame. Flawless.\" Claire taps her tablet: \"I ran Tube API Footage Analysis.\" Chad squints smugly over his sunglasses: \"Never heard of it.\" Viktor remains completely silent and stone-faced in the back row throughout."
+  },
+  {
+    "name": "scr2_02_boom_mic",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same dimly lit private Hollywood screening room with burgundy velvet seats. Clean quiet acoustically treated room audio: ZERO projector noise, ZERO film rolling or clicking sounds, ZERO background music, crystal clear dry dialogue only. STRICT LIP-SYNC DISCIPLINE: ONLY the single character currently speaking moves their mouth; every listening character keeps their lips tightly shut and motionless until their own turn. Steady medium-wide three-shot camera with Claire left, Chad center, and Viktor seated in the back right row holding his striped popcorn bucket. Snappy deadpan exchange starting at frame zero: Claire snaps sharply while pointing at her tablet (Chad and Viktor mouths completely shut): \"At fourteen seconds, a boom mic drops into a medieval battle.\" Chad shrugs shamelessly (Claire and Viktor mouths completely shut): \"Historical weather balloon.\" Back right, stone-faced Viktor speaks in a deep gravelly deadpan voice (Claire and Chad mouths completely shut): \"Hmm. Bold choice.\" Claire whips her head toward Viktor (Chad and Viktor mouths closed): \"Viktor?!\""
+  },
+  {
+    "name": "scr2_03_audio_jazz",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same dimly lit private Hollywood screening room with burgundy velvet seats. Clean quiet acoustically treated room audio: ZERO projector noise, ZERO film rolling or clicking sounds, ZERO background music, crystal clear dry dialogue only. STRICT LIP-SYNC DISCIPLINE: ONLY the active speaker moves their mouth; listening characters MUST keep their mouths completely closed and motionless. Steady medium-wide three-shot camera keeping Claire left, Chad center, and Viktor in the back right row. Brisk deadpan comedy ping-pong starting at frame zero: Claire taps her tablet furiously (Chad and Viktor silent with mouths closed): \"At forty-two seconds, the music drowns the voice mid-word.\" Chad snaps his fingers proudly (Claire and Viktor mouths closed): \"Experimental jazz.\" Claire throws a hand up (Chad and Viktor mouths closed): \"It's a finance tutorial!\" Back right, Viktor mutters flatly in his deep gravelly monotone (Claire and Chad mouths closed): \"Hmm. Keeps them guessing.\""
+  },
+  {
+    "name": "scr2_04_horse_vacuum",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same dimly lit private Hollywood screening room with burgundy velvet seats. Clean quiet acoustically treated room audio: ZERO projector noise, ZERO film rolling or clicking sounds, ZERO background music, crystal clear dry dialogue only. STRICT LIP-SYNC DISCIPLINE: ONLY the active speaker opens their mouth; every other character keeps their mouth completely shut and still. Steady medium-wide three-shot camera with Claire left, Chad center, and Viktor visibly seated silently in the back right row eating popcorn with his mouth closed throughout. Rapid deadpan comedy starting at frame zero: Claire jabs her tablet screen incredulously (Chad and Viktor mouths closed): \"Same horse clip repeated four times! Exact timestamps in ten seconds!\" Chad lifts his chin smugly (Claire and Viktor mouths closed): \"That horse is the main character.\" Claire stares in total disbelief (Chad and Viktor mouths closed): \"It's a vacuum commercial!\" Brief stunned silence at the end while Viktor sits calmly in the back row."
+  },
+  {
+    "name": "scr2_05_automated",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same dimly lit private Hollywood screening room with burgundy velvet seats. Clean quiet acoustically treated room audio: ZERO projector noise, ZERO film rolling or clicking sounds, ZERO background music, crystal clear dry dialogue only. STRICT LIP-SYNC DISCIPLINE: ONLY the single active speaker opens their mouth; non-speaking characters keep their mouths strictly closed and motionless. Steady medium-wide three-shot camera with Claire left, Chad center, and Viktor back right. Fast deadpan payoff starting at frame zero: Claire turns toward Viktor holding her silver tablet (Chad and Viktor mouths closed): \"Viktor, Tube API found twelve bugs in ten seconds! Fire him!\" Back right, Viktor replies calmly in a deep gravelly deadpan voice (Claire and Chad mouths closed): \"Hmm. Already automated his job with Tube API.\" Center, Chad's smirk drops as he pulls his sunglasses slightly forward and stammers nervously (Claire and Viktor mouths closed): \"Wait... you're firing me?\""
+  },
+  {
+    "name": "scr2_06_popcorn_dolly",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside the same dimly lit private Hollywood screening room with burgundy velvet seats. Clean quiet acoustically treated room audio: ZERO projector noise, ZERO film rolling or clicking sounds, ZERO background music, crystal clear dry dialogue only. STRICT LIP-SYNC DISCIPLINE: ONLY the active speaker moves their mouth; non-speaking characters keep their mouths strictly closed. Continuous single-take smooth camera dolly-in: starting from the medium-wide three-shot, the camera glides smoothly forward and rightward past Claire and Chad directly into a crisp medium close-up of stone-faced Viktor in the back row holding his red-and-white striped popcorn bucket (ZERO hard cut, one fluid camera push-in!). As the camera glides onto him, Viktor speaks calmly in his deep gravelly deadpan voice: \"Hmm. I replaced myself last Tuesday.\" From off-screen left, Claire's shocked voice snaps: \"Then who are you?!\" Now framed cleanly in medium close-up, Viktor lifts his striped popcorn bucket slightly and delivers completely deadpan: \"Just here for the free popcorn.\" He holds an unblinking deadpan stare eating one kernel for a full beat at the end."
+  }
+]

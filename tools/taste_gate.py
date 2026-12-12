@@ -71,6 +71,12 @@ def check_script(path: Path) -> list[str]:
                 f"[VOLUME_JITTER_BAN] {path.name} couples camera scale/zoom directly to raw per-frame audio volume/sub_env — "
                 f"causes shaky camera jitter on sustained bass! Use smooth deterministic beat-triggered one-sided decay only (KONRAD_TASTE_RULES §27)"
             )
+        # Rule 31 (Gen 11): Hard ban on constant-pitch 35-90 Hz synthetic sine-wave drones ("mains hum") in silence!
+        if re.search(r"np\.sin\s*\(\s*2(?:\.0)?\s*\*\s*np\.pi\s*\*\s*(?:[3-8][0-9](?:\.[0-9]+)?|90(?:\.0)?)\s*\*", txt):
+            errs.append(
+                f"[SYNTH_HUM_BAN] {path.name} synthesizes a constant-pitch 35-90 Hz sine-wave drone — "
+                f"sounds like weird electrical mains hum in silence! Let the real mastered track fade out cleanly instead (KONRAD_TASTE_RULES §31)"
+            )
     return errs
 
 
@@ -91,6 +97,14 @@ def check_jobs(path: Path) -> list[str]:
             errs.append(f"[VENDOR_LEAK] Spoken line in `{nm}` leaks `{m.group(0)}`")
         if "—" in line or "–" in line:
             errs.append(f"[EM_DASH] Spoken line in `{nm}` contains em/en dash")
+        # Rule 32 (Gen 11): Ban prompting noisy projector hum/rolling/clicking inside dialogue comedy clips!
+        if re.search(r"(projector\s+(hum|whir|click|roll|clatter)|vintage\s+projector\s+sound)", prompt, re.I) and not re.search(
+            r"ZERO\s+projector", prompt, re.I
+        ):
+            errs.append(
+                f"[PS2_NOISY_PROP_BAN] Job `{nm}` prompts mechanical projector hum/clicking noise — "
+                f"overshadows dialogue! Prompt clean quiet room acoustics + ZERO projector noise (KONRAD_TASTE_RULES §32)"
+            )
     return errs
 
 
@@ -178,7 +192,7 @@ def check_no_repeated_shots(mp4: Path, max_hamming: int = 12, max_corr: float = 
     total_t = f_idx / fps
     cut_times.append(total_t)
 
-    sigs: list[tuple[float, np.ndarray, np.ndarray]] = []
+    raw_sigs: list[tuple[float, np.ndarray, np.ndarray, np.ndarray, float]] = []
     for i in range(len(cut_times) - 1):
         mid_t = 0.5 * (cut_times[i] + cut_times[i + 1])
         cap.set(cv2.CAP_PROP_POS_FRAMES, int(round(mid_t * fps)))
@@ -198,27 +212,45 @@ def check_no_repeated_shots(mp4: Path, max_hamming: int = 12, max_corr: float = 
         hist = cv2.calcHist([hsv], [0, 1, 2], border_mask, [12, 8, 8], [0, 180, 0, 256, 0, 256]).flatten()
         top1_bin = float(hist.max() / max(float(hist.sum()), 1.0))
         cv2.normalize(hist, hist)
-        sigs.append((mid_t, _dhash(gray), hist, top1_bin))
+        raw_sigs.append((mid_t, _dhash(gray, 8), _dhash(gray, 12), hist, top1_bin))
     cap.release()
+
+    # Merge adjacent flash/beat-shake split segments that belong to the SAME continuous shot
+    # (discrete 100ms on-beat drum flashes spike frame-delta > 28 without actually changing shots).
+    sigs: list[tuple[float, np.ndarray, np.ndarray, np.ndarray, float]] = []
+    for item in raw_sigs:
+        if sigs:
+            pt, ph, ph12, pc, pt1 = sigs[-1]
+            ct, ch, ch12, cc, ct1 = item
+            adj_ham = int(np.sum(ph != ch))
+            adj_corr = float(cv2.compareHist(pc.astype(np.float32), cc.astype(np.float32), cv2.HISTCMP_CORREL))
+            if (ct - pt) <= 1.85 and (adj_ham <= 14 or (adj_ham <= 18 and adj_corr >= 0.85)):
+                continue
+        sigs.append(item)
 
     errs: list[str] = []
     seen_pairs: set[tuple[int, int]] = set()
     for i in range(len(sigs)):
-        ti, hi, ci, t1i = sigs[i]
+        ti, hi, h12i, ci, t1i = sigs[i]
         for j in range(i + 1, len(sigs)):
-            tj, hj, cj, t1j = sigs[j]
+            tj, hj, h12j, cj, t1j = sigs[j]
             ham = int(np.sum(hi != hj))
+            ham12 = int(np.sum(h12i != h12j))
             corr = float(cv2.compareHist(ci.astype(np.float32), cj.astype(np.float32), cv2.HISTCMP_CORREL))
-            # Two distinct flat brand-system UI/pricing slides place >=62% of border pixels in one solid HSV bin (corr~1.0);
-            # require near-identical full-frame dHash there while keeping strict border matching for real video B-roll.
-            both_flat_ui = t1i >= 0.62 and t1j >= 0.62
-            is_dup = (ham <= 8) if both_flat_ui else ((ham <= max_hamming and corr >= 0.45) or (corr >= 0.94 and ham <= 18))
+            # Two distinct flat brand-system UI/pricing slides or heavy-obsidian backlit silhouettes place >=48% of
+            # border pixels in one solid HSV bin (corr~1.0); require near-identical full-frame dHash there while
+            # keeping strict 144-bit dHash confirmation so two distinct dark radial match-cuts (fist glass vs eclipse)
+            # don't false-positive while genuine repeated B-roll clips (ham12 <= 32) ALWAYS fail!
+            both_flat_border = t1i >= 0.48 and t1j >= 0.48
+            is_dup = (ham <= 8 and ham12 <= 24) if both_flat_border else (
+                ((ham <= max_hamming and corr >= 0.55) or (corr >= 0.94 and ham <= 12)) and ham12 <= 32
+            )
             if is_dup:
                 if (i, j) not in seen_pairs:
                     seen_pairs.add((i, j))
                     errs.append(
                         f"[RULE_22_DUPLICATE_BROLL] {mp4.name}: shot at t={ti:.2f}s repeats at t={tj:.2f}s "
-                        f"(dHash_dist={ham}, border_hist_corr={corr:.2f})"
+                        f"(dHash_dist={ham}, dHash12={ham12}, border_hist_corr={corr:.2f})"
                     )
     return errs
 

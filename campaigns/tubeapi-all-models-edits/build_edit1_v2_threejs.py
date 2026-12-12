@@ -231,18 +231,17 @@ def build_clean_music() -> np.ndarray:
     w_hp[-xf_n:] = 0.5 * (1.0 + np.cos(np.pi * np.linspace(0.0, 1.0, xf_n)))
     out[:hp_n] = hp_seg * w_hp[:, None] + out[:hp_n] * (1.0 - w_hp[:, None])
 
-    # Crisp clean drop-to-silence at 21.25s right before TUBEAPI.IO locks in at 21.435s with a pure 48 Hz sub hit!
-    i_cut = int(round(21.25 * SR))
-    out[i_cut:] = 0.0
-    fc = int(0.065 * SR)
-    out[i_cut - fc : i_cut] *= 0.5 * (1.0 + np.cos(np.pi * np.linspace(0.0, 1.0, fc)))[:, None]
-
-    i_sub = int(round(21.435 * SR))
-    ns = n_tot - i_sub
-    ts = np.arange(ns, dtype=np.float64) / SR
-    sub_hit = (np.sin(2.0 * np.pi * 48.0 * ts) * 0.82 + np.sin(2.0 * np.pi * 96.0 * ts) * 0.18) * np.minimum(1.0, ts / 0.025) * np.exp(-ts * 1.15)
-    out[i_sub:] += (sub_hit * 0.26)[:, None]
-    return apply_raised_cosine_fades(out, fade_in_s=0.02, fade_out_s=0.40)
+    # Rule §31 (Gen 11): ZERO synthetic 48 Hz sine-wave hum drones!
+    # Let the real mastered track hit cleanly through 21.435s and glide smoothly down with a natural low-pass close & fade-out on TUBEAPI.IO!
+    i_fade = int(round(21.435 * SR))
+    rem_n = n_tot - i_fade
+    sos_lp = butter(2, 420.0, btype="lowpass", fs=SR, output="sos")
+    tail_lp = sosfiltfilt(sos_lp, out[i_fade:], axis=0)
+    w_lp = np.linspace(0.0, 1.0, rem_n, dtype=np.float64)
+    # Smooth cosine fade to pure silence over the 2.16s closing card (clean natural music decay, ZERO hum!)
+    env_close = 0.5 * (1.0 + np.cos(np.pi * w_lp))
+    out[i_fade:] = (out[i_fade:] * (1.0 - w_lp[:, None]) + tail_lp * w_lp[:, None]) * (env_close ** 1.4)[:, None]
+    return apply_raised_cosine_fades(out, fade_in_s=0.02, fade_out_s=0.18)
 
 
 def build_qc_sheet(mp4_path: Path, out_jpg: Path, stamps: list[float]) -> None:

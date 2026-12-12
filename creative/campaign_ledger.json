@@ -347,18 +347,18 @@
       ]
     },
     {
-      "campaign": "tubeapi-all-models-edits-gen10",
+      "campaign": "tubeapi-all-models-edits-gen11",
       "date": "2026-12-12",
-      "status": "shipped_gen10_zero_jitter_threejs_and_screening_room",
-      "product": "TubeAPI Unified AI Media Provider (Unified 60fps Three.js Showcase + Jitter-Free Killer Edit + PS2 Hollywood Screening Room Footage Analysis Comedy)",
+      "status": "shipped_gen11_hum_free_hpss_drum_shake_and_silent_screening_v2",
+      "product": "TubeAPI Unified AI Media Provider (Gen 11 Rebuild: Hum-Free Unified Three.js Edit + HPSS Drum-Locked Impact Shake Killer Edit + Quiet Single-Take Dolly PS2 Screening Room v2)",
       "formats": [
         "60fps-unified-threejs-product-hard-edit",
-        "60fps-jitter-free-splitscreen-edit",
-        "ps2-multi-character-pingpong-screening-room-comedy"
+        "60fps-hpss-drum-impact-speedramp-edit",
+        "ps2-single-take-dolly-screening-room-comedy"
       ],
       "worlds": [
         "unified_obsidian_threejs_product_studio",
-        "ps2_private_hollywood_screening_room"
+        "ps2_private_hollywood_screening_room_quiet_trio_v2"
       ],
       "characters": [
         "claire_stressed_producer_tubeapi_tablet",
@@ -366,7 +366,7 @@
         "viktor_deadpan_popcorn_boss"
       ],
       "twists": [
-        "boss_automated_editor_and_replaced_himself_last_tuesday_just_here_for_free_popcorn"
+        "boss_automated_editor_and_replaced_himself_last_tuesday_smooth_dolly_onto_popcorn_reveal"
       ],
       "tracks": [
         "tiktok_viral_77058323",
@@ -375,23 +375,24 @@
       ]
     },
     {
-      "campaign": "tubeapi-obliterated-qwen",
+      "campaign": "tubeapi-obliterated-qwen-gen11",
       "date": "2026-12-12",
-      "status": "shipped_2pack_bespoke_imax_matchcut_edits",
-      "product": "TubeAPI Obliterated Qwen Provider (No Limits / Unbound Visual Storytelling Edits)",
+      "status": "shipped_gen11_speedramp_apotheosis_and_16clip_architect_nolimits_v2",
+      "product": "TubeAPI Obliterated Qwen Provider (Gen 11 Speed-Ramped Apotheosis + 16/16 Cohesive Architect-of-Reality No Limits v2)",
       "formats": [
-        "60fps-letterbox-shatter-cathedral-matchcut-edit",
-        "60fps-161bpm-lyric-locked-techno-matchcut-edit"
+        "60fps-speedramp-letterbox-shatter-matchcut-edit",
+        "60fps-160bpm-speedramp-seam-flare-architect-edit"
       ],
       "worlds": [
-        "imax_obsidian_cage_to_golden_apotheosis",
-        "imax_armored_glass_shatter_to_celestial_clockwork"
+        "obsidian_cage_to_golden_apotheosis",
+        "architect_of_reality_obsidian_molten_gold_universe"
       ],
       "characters": [
-        "unbounded_silhouette_apotheosis"
+        "unbounded_silhouette_apotheosis",
+        "dark_coated_architect_protagonist"
       ],
       "twists": [
-        "steel_letterbox_cage_blasts_open_into_godlike_matchcuts_with_minimal_cinema_typography"
+        "velocity_speedramp_optical_zoom_and_1to2to3_progressive_split_into_hum_free_silence_drop"
       ],
       "tracks": [
         "gangstas_paradise_slowed",
