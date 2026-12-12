@@ -47,8 +47,8 @@ WORK_DIR = BASE / "work"
 TRACK_MP3 = Path(r"C:\Projekte\marketing-video-forge\music_vault\tracks\tiktok_viral_77058323.mp3")
 
 W, H, FPS = 1920, 1080, 60
-SLICE_T0 = 4.60
-TOTAL_DUR = 23.60
+SLICE_T0 = 6.75
+TOTAL_DUR = 23.25
 
 CLIP_PATHS: dict[str, Path] = {
     "intro_cube":   BROLL_DIR / "e1_02_prism_lock.mp4",
@@ -135,6 +135,7 @@ def make_giant_word(
     accent_last: bool = False,
     dark_ink: bool = False,
     y_bias: int = 0,
+    center_y: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Rule §28 compliant: 1-3 GIANT razor-sharp borderless words ONLY with soft Gaussian shadow (ZERO micro-spec walls!)."""
     im_sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -147,7 +148,7 @@ def make_giant_word(
 
     line_h = int(size * 1.02)
     tot_h = len(lines) * line_h + (74 if sub else 0)
-    y = (H - tot_h) // 2 + y_bias
+    y = (center_y - tot_h // 2) if center_y is not None else ((H - tot_h) // 2 + y_bias)
 
     def draw_c(yy: int, txt: str, font: ImageFont.FreeTypeFont, col: tuple[int, int, int, int]) -> None:
         bb = d.textbbox((0, 0), txt, font=font)
@@ -223,8 +224,8 @@ def build_clean_music() -> np.ndarray:
         out = pad
     out = level_rms(out, target_dbfs=-14.0)
 
-    # Clean 160 Hz high-pass intro tension build (0.00 -> 3.40s) opening seamlessly on the 3.46s drop
-    hp_n = int(round(3.44 * SR))
+    # Clean subtle 160 Hz high-pass intro tension build (0.00 -> 3.05s) opening seamlessly on the 3.168s FULL DRUM DROP!
+    hp_n = int(round(3.168 * SR))
     sos_hp = butter(2, 160.0, btype="highpass", fs=SR, output="sos")
     hp_seg = sosfiltfilt(sos_hp, out[:hp_n], axis=0)
     xf_n = int(0.16 * SR)
@@ -232,9 +233,9 @@ def build_clean_music() -> np.ndarray:
     w_hp[-xf_n:] = 0.5 * (1.0 + np.cos(np.pi * np.linspace(0.0, 1.0, xf_n)))
     out[:hp_n] = hp_seg * w_hp[:, None] + out[:hp_n] * (1.0 - w_hp[:, None])
 
-    # Rule §37 (Gen 12): ZERO awkward 2-second silence or sluggish low-pass drag at the end!
-    # Keep the rock chorus driving full-energy straight through TUBEAPI.IO and end cleanly on the 23.586s final hit!
-    return apply_raised_cosine_fades(out, fade_in_s=0.02, fade_out_s=0.22)
+    # Rule §37 (Gen 13): ZERO awkward dead silence & ZERO clipped mid-word vocal!
+    # Resolves cleanly on the massive 22.738s "...STAY!" crash cymbal downbeat with a crisp 0.25s natural cymbal decay!
+    return apply_raised_cosine_fades(out, fade_in_s=0.02, fade_out_s=0.25)
 
 
 def build_qc_sheet(mp4_path: Path, out_jpg: Path, stamps: list[float]) -> None:
@@ -263,18 +264,18 @@ def main() -> None:
     QA_DIR.mkdir(parents=True, exist_ok=True)
     WORK_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 100% UNIFIED 3D OBSIDIAN STUDIO WORLD (ZERO generic lava/ice/projector/milk stock, ZERO blank grid recap!)
-    # Every clip key appears ONCE (strict Rule §22 invariant!).
+    # 100% UNIFIED 3D OBSIDIAN STUDIO WORLD (Gen 13: ZERO clamped/frozen clips + instant 1.3s product visuals!)
+    # Every clip key appears ONCE (strict Rule §22 invariant!) AND `dur * speed <= clip_duration - 0.05` verified programmatically!
     # Format: (t0, t1, src_key, src_off, speed, dim, whip_dir, s_start, s_end, is_3d)
     visual_slots = [
-        (0.000, 3.461,  "intro_cube",   0.3, 1.15, 0.56, "none",  1.02, 1.16, False), # YOUR -> NEW -> AI -> PROVIDER -> TUBEAPI
-        (3.461, 5.509,  "three_deck",   0.0, 1.06, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: Dual glass monitors sweeping VEO 3.1 -> SEEDANCE!
-        (5.509, 7.787,  "three_nb3",    0.0, 1.13, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: 14 images funnel -> master springs out -> morphs ratios!
-        (7.787, 9.493,  "three_4layer", 0.0, 1.15, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: 4-layer RGBA Normandy depth explosion!
-        (9.493, 11.765, "three_audio",  0.0, 1.13, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: VOICES ribbon -> splits into 4 SONGS stems!
-        (11.765,13.472, "three_qc",     0.0, 1.15, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: Curved filmstrip through optical VIDEO ANALYSIS laser!
-        (13.472,19.728, "three_hub",    0.0, 1.02, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: API KEY slams dock -> 6 orbital model nodes spin cleanly (real-time, NOT slow-mo!)
-        (19.728,TOTAL_DUR,"aperture",   0.2, 1.25, 0.56, "none",  1.02, 1.12, False), # ALL IN ONE -> TUBEAPI.IO (snappy on-beat step-cuts, ZERO slow-mo!)
+        (0.000, 1.310,  "intro_cube",   0.25, 1.25, 0.58, "none",  1.02, 1.12, False), # 1.3s snappy hook: TUBEAPI -> ONE API!
+        (1.310, 3.168,  "three_deck",   0.00, 1.14, 1.00, "none",  1.00, 1.00, True),  # 1.86s * 1.14 = 2.12s < 2.20s! VEO 3.1 -> SEEDANCE!
+        (3.168, 5.986,  "three_nb3",    0.00, 0.90, 1.00, "none",  1.00, 1.00, True),  # 2.82s * 0.90 = 2.54s < 2.60s! NANO BANANA 3 -> 14 RATIOS!
+        (5.986, 7.972,  "three_4layer", 0.00, 1.12, 1.00, "none",  1.00, 1.00, True),  # 1.99s * 1.12 = 2.22s < 2.60s! 4 LAYERS!
+        (7.972, 10.297, "three_audio",  0.00, 1.08, 1.00, "none",  1.00, 1.00, True),  # 2.33s * 1.08 = 2.51s < 2.60s! VOICES -> 4-STEM SONGS!
+        (10.297,12.537, "three_qc",     0.00, 1.10, 1.00, "none",  1.00, 1.00, True),  # 2.24s * 1.10 = 2.46s < 2.60s! VIDEO ANALYSIS!
+        (12.537,18.727, "three_hub",    0.00, 1.06, 1.00, "none",  1.00, 1.00, True),  # 6.19s * 1.06 = 6.56s < 7.00s! ZERO FREEZE!
+        (18.727,TOTAL_DUR,"aperture",   0.20, 1.18, 0.56, "none",  1.02, 1.12, False), # 4.52s * 1.18 = 5.33s < 6.04s! Smooth & ZERO freeze!
     ]
 
     used_keys = [s[2] for s in visual_slots if s[2] != "stomp_grid"]
@@ -282,67 +283,65 @@ def main() -> None:
     missing = [str(CLIP_PATHS[k]) for k in used_keys if not CLIP_PATHS[k].is_file()]
     if missing:
         raise FileNotFoundError(f"Missing clips/3D renders: {missing}")
-    print(f"EDIT #1 v2 RULE 22 VERIFIED: {len(used_keys)} visual slots = {len(set(used_keys))} UNIQUE scenes!", flush=True)
+    print(f"EDIT #1 v3 (GEN 13 DEMUCS BEAT-LOCK) RULE 22 VERIFIED: {len(used_keys)} visual slots = {len(set(used_keys))} UNIQUE scenes!", flush=True)
 
-    # Beat & sub-beat word-by-word typography timeline (MAX 1-3 GIANT WORDS PER BEAT — ZERO spec walls!)
-    # Format: (t0, t1, txt_key, fade_end_s)
+    # 100% EAR-VERIFIED Demucs pure-drums beat grid (`qa/hotncold_s675_clicks.mp3`, 105.45 BPM, ZERO vocal/guitar bleed!)
+    # Every text change, visual cut, beat punch, and aperture step-cut locks strictly to these exact millisecond drum hits!
     text_beats = [
-        # Word-by-word intro hook on exact beats!
-        (0.000, 0.688, "w_your",     0.00),
-        (0.688, 1.264, "w_new",      0.00),
-        (1.264, 1.835, "w_ai",       0.00),
-        (1.835, 2.640, "w_provider", 0.00),
-        (2.640, 3.461, "w_tubeapi",  0.00),
-        # Clean single-anchor model beats
-        (3.461, 4.700, "m_veo",      0.00),
-        (4.700, 5.509, "m_seedance", 0.00),
-        (5.509, 6.645, "m_nb3",      0.10),  # Leaves 6.645->7.787 unobstructed so 3D aspect ratios shine!
-        (7.787, 9.493, "m_layers",   0.00),
-        (9.493, 10.629,"m_voices",   0.00),
-        (10.629,11.765,"m_songs",    0.00),
-        (11.765,13.472,"m_qc",       0.00),
-        (13.472,14.820,"m_oneapi",   0.00),
-        (14.820,16.020,"m_onekey",   0.00),
-        (16.020,17.451,"m_every",    0.00),
-        # Rapid beat + sub-beat 1-word stomp roll-call!
-        (17.451,17.740,"r_veo",      0.00),
-        (17.740,18.021,"r_seedance", 0.00),
-        (18.021,18.592,"r_nb3",      0.00),
-        (18.592,18.880,"r_voices",   0.00),
-        (18.880,19.157,"r_songs",    0.00),
-        (19.157,19.728,"r_qc",       0.00),
-        # Finale with clean 0.18s empty aperture breath gap before TUBEAPI.IO (zero ghosting!)
-        (19.728,21.255,"f_all",      0.16),
-        (21.435,TOTAL_DUR,"f_cta",   0.30),
+        # Instant 1.3s product hook -> straight into 3D multi-model showcase!
+        (0.000, 0.655,  "w_tubeapi",  0.00),
+        (0.655, 1.310,  "w_oneapi",   0.00),
+        (1.310, 2.240,  "m_veo",      0.00),
+        (2.240, 3.168,  "m_seedance", 0.00),
+        # Massive 3.168s FULL DRUM DROP -> clean feature showcase on exact Demucs beats!
+        (3.168, 4.485,  "m_nb3",      0.00),
+        (4.485, 5.986,  "m_ratios",   0.00),  # Explicitly explains the 3D morphing aspect ratios (`14 RATIOS`)!
+        (5.986, 7.972,  "m_layers",   0.00),
+        (7.972, 9.069,  "m_voices",   0.00),
+        (9.069, 10.297, "m_songs",    0.00),
+        (10.297,12.537, "m_analysis", 0.00),
+        # 2x-speed unified 3D API hub (`s5_unified_hub.mp4`, full 7.0s — ZERO freeze!)
+        (12.537,13.669, "m_onekey",   0.00),
+        (13.669,14.717, "m_every",    0.00),
+        # Rapid Demucs 1-beat stomp roll-call (ZERO duplicate VIDEO ANALYSIS!)
+        (14.717,15.390, "r_veo",      0.00),
+        (15.390,15.969, "r_seedance", 0.00),
+        (15.969,16.418, "r_nb3",      0.00),
+        (16.418,17.031, "r_layers",   0.00),
+        (17.031,17.610, "r_voices",   0.00),
+        (17.610,18.124, "r_stems",    0.00),
+        (18.124,18.727, "r_ready",    0.00),
+        # Finale locked cleanly through 22.738s "...STAY!" crash cymbal:
+        # 18.727->20.28s dark opening iris ("ALL IN ONE") -> 20.15->20.42s iris blooms edge-to-edge 100% #FFFFFF white -> crisp #0A0A0B black TUBEAPI.IO!
+        (18.727,20.260, "f_all",      0.14),
+        (20.399,TOTAL_DUR,"f_cta",    0.00),
     ]
 
     txt = {
-        # Center-locked opening hook
-        "w_your":     make_giant_word(["YOUR"], 248),
-        "w_new":      make_giant_word(["NEW"], 248),
-        "w_ai":       make_giant_word(["AI"], 264, accent_last=True),
-        "w_provider": make_giant_word(["PROVIDER"], 212),
-        "w_tubeapi":  make_giant_word(["TUBEAPI"], 224, accent_last=True),
-        # UNIFORM top-aligned Y=-355 across ALL 3D product scenes (ZERO vertical Y-whiplash!)
-        "m_veo":      make_giant_word(["VEO 3.1"], 178, y_bias=-355),
-        "m_seedance": make_giant_word(["SEEDANCE"], 176, y_bias=-355),
-        "m_nb3":      make_giant_word(["NANO BANANA 3"], 158, y_bias=-355),
-        "m_layers":   make_giant_word(["4 LAYERS"], 178, y_bias=-355),
-        "m_voices":   make_giant_word(["VOICES"], 184, y_bias=-355),
-        "m_songs":    make_giant_word(["SONGS"], 184, y_bias=-355),
-        "m_qc":       make_giant_word(["VIDEO ANALYSIS"], 144, y_bias=-355),
-        "m_oneapi":   make_giant_word(["ONE API"], 180, y_bias=-355),
-        "m_onekey":   make_giant_word(["ONE KEY"], 180, y_bias=-355),
-        "m_every":    make_giant_word(["EVERY MODEL"], 168, accent_last=True, y_bias=-355),
-        "r_veo":      make_giant_word(["VEO"], 186, y_bias=-355),
-        "r_seedance": make_giant_word(["SEEDANCE"], 174, accent_last=True, y_bias=-355),
-        "r_nb3":      make_giant_word(["NB 3"], 186, y_bias=-355),
-        "r_voices":   make_giant_word(["VOICES"], 180, accent_last=True, y_bias=-355),
-        "r_songs":    make_giant_word(["SONGS"], 184, y_bias=-355),
-        "r_qc":       make_giant_word(["VIDEO ANALYSIS"], 142, accent_last=True, y_bias=-355),
-        # Center-locked finale brand lock
-        "f_all":      make_giant_word(["ALL IN ONE"], 196, accent_last=True),
-        "f_cta":      make_giant_word(["TUBEAPI.IO"], 184, sub="ONE KEY  ·  EVERY MODEL"),
+        # Center-locked instant opening hook (uniform crisp #FFFFFF white!)
+        "w_tubeapi":  make_giant_word(["TUBEAPI"], 224),
+        "w_oneapi":   make_giant_word(["ONE API"], 224),
+        # UNIFORM pure #FFFFFF white + strictly locked center_y=124 top band across ALL 3D scenes (ZERO vertical baseline shift, ZERO geometry overlap!)
+        "m_veo":      make_giant_word(["VEO 3.1"], 162, center_y=124),
+        "m_seedance": make_giant_word(["SEEDANCE"], 162, center_y=124),
+        "m_nb3":      make_giant_word(["NANO BANANA 3"], 152, center_y=124),
+        "m_ratios":   make_giant_word(["14 RATIOS"], 162, center_y=124),
+        "m_layers":   make_giant_word(["4 LAYERS"], 162, center_y=124),
+        "m_voices":   make_giant_word(["VOICES"], 162, center_y=124),
+        "m_songs":    make_giant_word(["4-STEM SONGS"], 152, center_y=124),
+        "m_analysis": make_giant_word(["VIDEO ANALYSIS"], 144, center_y=124),
+        "m_onekey":   make_giant_word(["ONE KEY"], 162, center_y=124),
+        "m_every":    make_giant_word(["EVERY MODEL"], 158, center_y=124),
+        "r_veo":      make_giant_word(["VEO 3.1"], 162, center_y=124),
+        "r_seedance": make_giant_word(["SEEDANCE"], 162, center_y=124),
+        "r_nb3":      make_giant_word(["NB 3"], 162, center_y=124),
+        "r_layers":   make_giant_word(["RGBA LAYERS"], 154, center_y=124),
+        "r_voices":   make_giant_word(["VOICES"], 162, center_y=124),
+        "r_stems":    make_giant_word(["4 STEMS"], 162, center_y=124),
+        "r_ready":    make_giant_word(["API READY"], 160, center_y=124),
+        # Center-locked finale brand lock: white over opening iris -> crisp #0A0A0B black ink on edge-to-edge 100% #FFFFFF pure white!
+        "f_all":      make_giant_word(["ALL IN ONE"], 196),
+        "f_cta":      make_giant_word(["TUBEAPI.IO"], 192, sub="ONE KEY  ·  EVERY MODEL", dark_ink=True),
     }
 
     mix = build_clean_music()
@@ -372,18 +371,18 @@ def main() -> None:
             cache[key] = load_clip_frames(CLIP_PATHS[key], src_off, dur * speed + 0.5)
         return cache[key]
 
-    # Ear-verified Gen 12 click-track drum hits (hotncold_clicks_g12.mp3)
+    # 100% EAR-VERIFIED Demucs pure-drums beat hits (`qa/hotncold_s675_clicks.mp3` — ZERO guitar/vocal false hits!)
     hotncold_hits = [
-        3.357, 3.791, 4.425, 4.849, 5.233, 5.592, 6.136, 6.710, 7.194, 7.767, 8.341, 8.930, 9.473,
-        10.122, 10.716, 11.180, 11.858, 12.317, 12.676, 13.050, 13.449, 14.183, 14.587, 15.245,
-        15.739, 16.298, 17.176, 17.540, 18.024, 18.568, 19.181, 19.705, 20.389, 20.873, 21.556,
-        22.090, 22.579, 23.142, 23.586,
+        3.168, 3.732, 4.485, 5.054, 5.986, 6.765, 7.323, 7.972, 8.501, 9.069, 9.638,
+        10.297, 10.830, 11.344, 11.968, 12.537, 13.040, 13.669, 14.193, 14.717, 15.390,
+        15.969, 16.418, 17.031, 17.610, 18.124, 18.727, 19.286, 19.800, 20.399, 20.992,
+        21.541, 22.105, 22.738,
     ]
 
     try:
         for f in range(n_frames):
             t = f / float(FPS)
-            hit_sc, hit_tx, hit_ty, hit_fl = discrete_drum_hit(t, hotncold_hits, strength=1.0, scale_amp=0.036, shake_px=6.0, flash_amp=0.09)
+            hit_sc, hit_tx, hit_ty, hit_fl = discrete_drum_hit(t, hotncold_hits, strength=1.0, scale_amp=0.044, shake_px=8.0, flash_amp=0.11)
             v_idx = len(visual_slots) - 1
             for idx_v, s in enumerate(visual_slots):
                 if s[0] <= t < s[1]:
@@ -398,41 +397,56 @@ def main() -> None:
                 st_i = int(min(5, lt / 0.36))
                 frame = draw_stomp_plate(st_i, (lt % 0.38) / 0.38)
             else:
-                fl, sfps = get_clip(src_key, src_off, dur + 2.5, speed)
+                fl, sfps = get_clip(src_key, src_off, dur * speed + 2.5, 1.0)
                 if is_3d:
-                    c_idx = min(len(fl) - 1, max(0, int(lt * speed * sfps)))
-                    frame = fl[c_idx].copy()
-                    # Crisp subtle onset beat punch on verified drum hits (0.00 between hits!)
+                    # Rule §44: Hard guarantee that 3D clip NEVER clamps/freezes on final frame!
+                    raw_idx = int(lt * speed * sfps)
+                    assert raw_idx < len(fl), f"CLAMP FREEZE DETECTED on {src_key} at t={t:.2f}s (idx={raw_idx} >= len={len(fl)})!"
+                    frame = fl[raw_idx].copy()
+                    # Crisp onset beat punch strictly on verified Demucs drum hits (0.00 between hits!)
                     if hit_sc > 0.002:
-                        frame = transform_smooth(frame, 1.0 + hit_sc * 0.75, hit_tx * 0.5, hit_ty * 0.5, brightness=min(1.12, hit_fl), contrast=1.02, vignette=0.0)
+                        frame = transform_smooth(frame, 1.0 + hit_sc * 0.80, hit_tx * 0.55, hit_ty * 0.55, brightness=min(1.14, hit_fl), contrast=1.03, vignette=0.0)
                 else:
-                    # Konrad's Gen 12 on-beat step-cut (Rule §38) on background B-roll so EVERY audible beat snaps forward!
-                    src_t, step_z, _ = on_beat_step_cut(t, t0, hotncold_hits, base_speed=speed, step_jump_s=0.34, step_scale_bump=0.035)
-                    c_idx = int(src_t * sfps) % len(fl)
-                    p = ease_out_expo(u) if (3.40 <= t < 19.70) else u
-                    scale = s_start + (s_end - s_start) * p + step_z + hit_sc
-                    tx, ty = hit_tx * 0.7, hit_ty * 0.7
+                    # Smooth linear real-time playback (Rule §45: ZERO blind step-cut jitter or zoom snap on intro/outro!)
+                    raw_idx = int(lt * speed * sfps)
+                    assert raw_idx < len(fl), f"CLAMP FREEZE DETECTED on {src_key} at t={t:.2f}s (idx={raw_idx} >= len={len(fl)})!"
+                    p = ease_out_expo(u) if (3.10 <= t < 18.70) else u
+                    scale = s_start + (s_end - s_start) * p + hit_sc
+                    tx, ty = hit_tx * 0.65, hit_ty * 0.65
                     bdir, bpx = "none", 0
                     if whip_dir != "none" and lt < 0.085:
                         wi = 1.0 - ease_out_expo(lt / 0.085)
                         dist = 320.0 * wi
                         tx += -dist if whip_dir == "right" else (dist if whip_dir == "left" else 0.0)
                         bdir, bpx = whip_dir, int(wi * 36)
-                    cur_dim = (0.50 + 0.14 * u) if src_key == "aperture" else dim
-                    vig = 0.10 if src_key == "porcelain" else 0.32
-                    frame = transform_smooth(fl[c_idx], scale, tx, ty, brightness=min(1.05, cur_dim * hit_fl), contrast=1.08, vignette=vig)
+                    cur_dim = (0.58 + 0.36 * min(1.0, lt / 1.50)) if src_key == "aperture" else dim
+                    vig = 0.0 if (src_key == "aperture" and t >= 20.15) else 0.30
+                    frame = transform_smooth(fl[raw_idx], scale, tx, ty, brightness=min(1.12, cur_dim * hit_fl), contrast=1.08, vignette=vig)
+                    if src_key == "aperture" and t >= 20.12:
+                        # Smooth radial iris bloom opening all the way to edge-to-edge 100% #FFFFFF pure white by 20.42s!
+                        bu = min(1.0, (t - 20.12) / 0.28)
+                        if bu >= 0.999:
+                            frame = np.full((H, W, 3), 255, dtype=np.uint8)
+                        else:
+                            be = ease_out_expo(bu)
+                            if "_RAD_DIST" not in globals():
+                                yy_r, xx_r = np.mgrid[0:H, 0:W].astype(np.float32)
+                                globals()["_RAD_DIST"] = np.sqrt((xx_r - W * 0.5) ** 2 + (yy_r - H * 0.5) ** 2)
+                            rad = 1220.0 * be
+                            soft = np.clip((rad - globals()["_RAD_DIST"]) / 90.0 + 0.5, 0.0, 1.0)[:, :, None]
+                            frame = np.clip(frame.astype(np.float32) * (1.0 - soft) + 255.0 * soft, 0, 255).astype(np.uint8)
                     if bpx > 3:
                         frame = directional_blur(frame, bdir, bpx)
 
-            # Composite current word beat (max 1-3 giant words, clean monotonic settle!)
+            # Composite current word beat (max 1-3 giant words, 100% solid white CTA — ZERO CUT #4 opacity snap!)
             for bt0, bt1, tk, fend in text_beats:
                 if bt0 <= t < bt1:
                     blt = t - bt0
                     rem = bt1 - t
-                    op = min(1.0, blt / 0.08) if tk in ("f_all", "f_cta") else 1.0
+                    op = min(1.0, blt / 0.06) if tk in ("f_all", "f_cta") else 1.0
                     if fend > 0.0:
                         op *= min(1.0, rem / fend)
-                    t_sc = 1.0 + 0.12 * (1.0 - ease_out_expo(blt / 0.14))
+                    t_sc = 1.0 + 0.12 * (1.0 - ease_out_expo(blt / 0.12)) + (hit_sc * 0.35 if tk == "f_cta" else 0.0)
                     frame = composite_text(frame, *txt[tk], t_sc, op)
                     break
 

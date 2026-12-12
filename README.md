@@ -1,4 +1,4 @@
-# Marketing Video Forge v12.0
+# Marketing Video Forge v13.0
 
 An **ever-improving, agent-driven marketing & launch video engine** built to ship high-retention, broadcast-clean product films, 3D WebGL showcases, 60fps beat-locked hard edits, and iconic PS2/Vice-City character commercials without corporate AI slop.
 
@@ -23,9 +23,9 @@ Most AI marketing video pipelines fail in predictable ways:
 
 ### 1. Ever-Improving Agent Loop (`AGENTS.md` + `KONRAD_TASTE_RULES.md` + `EVOLUTION_LOG.md`)
 - **`AGENTS.md`** — Mandatory boot protocol for any coding/video agent working in this repo.
-- **`KONRAD_TASTE_RULES.md`** — 42 hard design, copy, audio, beat-lock, multi-angle cinematography, acting-life, and propaganda-clarity invariants codified from real shipped campaigns (Generations 1–12).
-- **`EVOLUTION_LOG.md`** — Chronological ledger mapping every past failure to its root cause and permanent mechanical upgrade (Gen 1–12).
-- **`tools/beat_grid.py`** — Dual-band real audible drum-transient detector (`35-115 Hz` kick + `185-3800 Hz` snare positive flux + audibility gate), mandatory **Click-Track Audition MP3** synthesizer, Konrad's **`on_beat_step_cut()`** micro-skip primitive, and surgical `tasteful_bridge_ramp()`.
+- **`KONRAD_TASTE_RULES.md`** — 46 hard design, copy, audio, Demucs beat-lock, content-aware splicing, multi-angle cinematography, foley-free room tone, and multi-iteration `qc-deep >= 8.0/10` convergence invariants codified from real shipped campaigns (Generations 1–13).
+- **`EVOLUTION_LOG.md`** — Chronological ledger mapping every past failure to its root cause and permanent mechanical upgrade (Gen 1–13).
+- **`tools/beat_grid.py`** — Pure Demucs drum-stem (`--demucs`, `htdemucs --two-stems=drums`) + dual-band audible transient detector (`35-115 Hz` kick + `185-3800 Hz` snare positive flux + audibility gate), mandatory **Click-Track Audition MP3** synthesizer, frame-inspected **`splice_clip_time()`** editorial splicer, `on_beat_step_cut()`, and surgical `tasteful_bridge_ramp()`.
 - **`tools/nb3_multi_angle.py`** — Multi-Angle Reference-Locked Cinematography generator calling TubeAPI NB 3 (`image-3`, up to 14 refs) to turn 1 Master Room Plate into 4-5 100%-consistent cinematic camera angles obeying the 180-degree rule.
 - **`tools/gemini_video_qc.py`** — Multi-iteration native multimodal Gemini `qc-deep` director review runner (`/v1/video-qc/chats`, `high` ingest, 60fps `hard_edit` proxy, `--goal`/`--goal-file` emotional goal auditing, `auto_detect_cuts=True`) with format-specific anti-sycophancy rubrics (`hard_edit`, `launch_video`, `ps2_comedy`).
 - **`tools/taste_gate.py`** — Automated CLI validator checking scripts, job manifests, 3D RGBA layer folders, and final rendered MP4s before delivery:
@@ -37,6 +37,9 @@ Most AI marketing video pipelines fail in predictable ways:
     --layers campaigns/<slug>/layers_dir
   ```
   Automatically catches:
+  - Clamped/frozen 3D or B-roll video stalls (`[FROZEN_VIDEO_STALL_BAN]` & `[SILENT_CLAMP_FREEZE_BAN]` — Rule §44)
+  - Modulo `% len(fl)` frame-0 wrap glitches (`[MODULO_WRAP_GLITCH_BAN]` — Rule §45)
+  - Foley/chewing transient leaks inside room-tone beds (`[ROOM_TONE_FOLEY_LEAK_BAN]` in `viral_master_lib.py` — Rule §46)
   - Synthetic 35–90 Hz electrical mains-hum sine drones (`[SYNTH_HUM_BAN]` — Rule §31)
   - Noisy mechanical/projector background prompts in PS2 dialogue jobs (`[PS2_NOISY_PROP_BAN]` — Rule §32)
   - Raw audio-volume-hooked camera zoom jitter (`[VOLUME_JITTER_BAN]` — Rule §27)
@@ -110,11 +113,13 @@ python tools/taste_gate.py \
 ```text
 marketing-video-forge/
 ├── AGENTS.md                        # Self-improving agent startup & feedback-loop protocol
-├── KONRAD_TASTE_RULES.md            # 25 non-negotiable audio, visual, copy & originality rules
-├── EVOLUTION_LOG.md                 # Gen 1 -> Gen 8 failure-to-upgrade engineering log
+├── KONRAD_TASTE_RULES.md            # 46 non-negotiable audio, visual, beat-lock, copy & originality rules
+├── EVOLUTION_LOG.md                 # Gen 1 -> Gen 13 failure-to-upgrade engineering log
 ├── tools/
-│   ├── viral_master_lib.py          # Broadcast LUFS muxer, zero-pumping vocal-carve DSP, styled white subs
-│   ├── taste_gate.py                # Automated zero-repeat B-roll, anti-pumping, fan-noise & parallax gate
+│   ├── viral_master_lib.py          # Broadcast LUFS muxer, zero-pumping vocal-carve DSP, foley-free room tone
+│   ├── beat_grid.py                 # Demucs drum-stem beat extraction, click-track audition & splice_clip_time()
+│   ├── nb3_multi_angle.py           # Reference-locked multi-angle NB 3 scene generator
+│   ├── taste_gate.py                # Automated frozen-stall, modulo-wrap, zero-repeat B-roll & audio gate
 │   ├── gemini_video_qc.py           # Live multi-iteration native Gemini qc-deep director review CLI
 │   ├── creative_engine.py           # Combinatorial originality pitcher, copy linter & ledger auditor
 │   ├── music_vault.py               # Drum-stem beat-grid extractor & music catalog manager

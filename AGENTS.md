@@ -3,8 +3,8 @@
 This repository is a **self-improving marketing video engine**. Every feedback cycle makes the next campaign measurably sharper, cleaner, and permanently immune to previous failure modes.
 
 ## Mandatory Startup Checklist (Before Designing or Rendering Anything)
-1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–42).
-2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–12.
+1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–46).
+2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–13.
 3. **Check `assets/music/music_catalog.json`** before sourcing or generating music:
    - **ALL PlayStation 2 / Vice City / Crime-Comedy Dramas:** Use `assets/music/ps2_drama_still_love_you_slowed.wav` (steady non-pumping underscore `-19 to -20 dB` under dialogue, muted 100% during live music product demos).
    - **Sleek Tech / 3D Product Launches:** `assets/music/sleek_modern_apple_pulse_104bpm.wav` or `assets/music/seedance_sleek_minimal_108bpm.wav` (minimalist modern electronic underscore, zero clunky piano, wide open midrange for voiceover).
@@ -29,12 +29,16 @@ This repository is a **self-improving marketing video engine**. Every feedback c
     - Default AI B-roll to **snappy real-time speed** (`NOT slow motion`) and NEVER apply blanket robotic speed-ramp curves (`[ROBOTIC_SPEEDRAMP_BAN]`); use surgical seam bridges (`tasteful_bridge_ramp()`) ONLY where earned!
     - **Multi-Angle Reference-Locked Cinematography (`tools/nb3_multi_angle.py`):** Lock 1 Master Wide Plate -> call TubeAPI NB 3 (`image-3`, up to 14 refs) to render 4-5 exact same-room camera angles obeying the 180-degree rule -> visually verify side-by-side -> animate with **ALIVE non-speaker silent movement** (NEVER write `motionless/completely still`, `[FROZEN_ACTOR_BAN]`!).
     - **Propaganda Clarity (Rule §42):** An edit works like visual propaganda — instant 0.5-second emotional comprehension directly tied to the actual product promise. ZERO random cryptic trenchcoat superhero protagonists!
-15. **Mandatory Goal-Aware Live Gemini Multi-Iteration Video QC (Rules 25, 35 & 42):** Run `python tools/gemini_video_qc.py <final.mp4> --type <hard_edit|launch_video|ps2_comedy> --brief-file <brief.txt> --goal-file <goal.txt>` (60fps proxy for `hard_edit`, `high` ingest) on EVERY final MP4, fix every genuine defect it flags, and re-run until clean before showing Konrad.
-15. **Run `python tools/taste_gate.py`** on job manifests, scripts, 3D layer folders, and final MP4s BEFORE delivering.
-14. **Mandatory Human-Sensory Verification:**
-    - Visually inspect full-res key frames + 16/24-frame QC contact sheets via `read_file` (especially maximum 3D parallax pan angles to verify zero occlusion holes).
-    - Directly audition final muxed MP3 audio via `read_file` — listen specifically for **zero music pumping between sentences** and clean natural endings; NEVER trust LUFS numbers alone.
-15. **Close the Self-Improvement Loop:** After every review cycle:
+15. **Gen 13 Convergence Loop, Demucs Drum Stems, Human-Inspected Splicing & Foley-Free Room Tone (Rules 43–46, Gen 13):**
+    - **NEVER ship a `6.5/10` review unfixed (Rule §43):** Run `python tools/gemini_video_qc.py <final.mp4> --type <hard_edit|launch_video|ps2_comedy> --brief ... --goal ...` (`qc-deep`, `high` ingest, 60fps proxy for `hard_edit`), **actually implement its concrete fix list**, and iterate until `qc-deep >= 8.0 / 10` (or every concrete critical defect is verified resolved across up to 3 iterations).
+    - **Zero Clamped/Frozen Animations & Pure Demucs Drum Stems (Rule §44):** Always ensure `slot_dur * speed < clip_duration` with hard `assert raw_idx < len(fl)` (NEVER silently clamp `min(len(fl)-1, ...)` — `[SILENT_CLAMP_FREEZE_BAN]` & `[FROZEN_VIDEO_STALL_BAN]`). On dense rock/pop/guitar mixes, ALWAYS run **`tools/beat_grid.py --demucs`** (`htdemucs --two-stems=drums`) and verify the click-track MP3 BY EAR before rendering!
+    - **Human-Editor Content-Aware Splicing Only (Rule §45):** NEVER blindly spam `on_beat_step_cut()` on every beat of every clip, NEVER wrap frames with `% len(fl)` (`[MODULO_WRAP_GLITCH_BAN]` — glitches endings back to frame 0!), and NEVER snap zoom backwards with `(steps % 3) * zoom`. Inspect 12-frame action sheets of key clips and use **`splice_clip_time()`** strictly onto real physical actions, leaving hero closers smooth and uninterrupted.
+    - **Foley-Free Room Tone Beds & Airtight Comedy Endings (Rule §46):** `build_real_ambience_loop()` enforces `[ROOM_TONE_FOLEY_LEAK_BAN]` (rejecting transient spikes `> 9.5 dB` + `1400 Hz` low-pass) so background chewing/rustling can NEVER get boosted and looped over a 50s dialogue film. Every comedy payoff must be 100% logically coherent on first watch.
+16. **Run `python tools/taste_gate.py`** on job manifests, scripts, 3D layer folders, and final MP4s (`--no-repeat-broll`) BEFORE delivering.
+17. **Mandatory Human-Sensory Verification:**
+    - Visually inspect full-res key frames + 16/20-frame QC contact sheets via `read_file` (especially maximum 3D parallax pan angles and splice frames).
+    - Directly audition final muxed MP3 audio via `read_file` — listen specifically for zero music pumping, zero phantom looped foley, and clean musical endings; NEVER trust LUFS numbers alone.
+18. **Close the Self-Improvement Loop:** After every review cycle:
     - Append new taste preferences or failure anti-patterns to `KONRAD_TASTE_RULES.md`.
     - Add a mechanical check to `tools/taste_gate.py` / `tools/viral_master_lib.py` whenever detectable programmatically.
     - Archive winning music tracks into `assets/music/` + `assets/music/music_catalog.json`.

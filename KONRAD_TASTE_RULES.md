@@ -232,3 +232,21 @@
 - **AN EDIT FUNCTIONS LIKE VISUAL PROPAGANDA:** Viewers scrolling X/TikTok do not want to decode cryptic arthouse puzzles or ask *"who is this random shadowy trenchcoat guy parting the ocean and what does he have to do with Qwen?"*
 - Every single shot must make the viewer **FEEL** the exact product truth **instantly and effortlessly in <0.5 seconds** with zero critical thinking required.
 - Keep the visual world 100% cohesive and directly tied to the actual product promise (for Obliterated Qwen: sterile corporate AI refusal/censorship cages breaking open -> raw unrestricted machine intelligence, blazing uncensored terminal streams, safety locks vaporizing, pure power on TubeAPI — ZERO random fantasy wizard or cringelord superhero characters!).
+
+---
+
+## 43. Mandatory Multi-Iteration `qc-deep` Convergence Loop — Never Ship a 6.5/10 Unfixed (Gen 13)
+- **DO NOT** run `gemini_video_qc.py`, see a `6.5 / 10` (or `4.2 / 10`) with a concrete actionable fix list, and hand that unfixed render straight to Konrad!
+- Running footage analysis is ONLY half the job — **acting on its concrete fix list and iterating until `qc-deep` reaches `>= 8.0 / 10`** (or every concrete critical defect is verified resolved across up to 3 iterations) is mandatory before delivery.
+
+## 44. Zero Clamped/Frozen Video Animations (`[FROZEN_VIDEO_STALL_BAN]`) & Demucs Drum-Stem Beat Extraction (Gen 13)
+- **NEVER** let a 3D render or B-roll clip clamp on its final frame (`min(len(fl)-1, int(lt*speed*sfps))` when `dur * speed > clip_duration`), freezing the entire screen mid-edit! Always ensure every clip's native duration exceeds `slot_dur * speed` (or render longer Three.js footage) AND enforce `[FROZEN_VIDEO_STALL_BAN]` via `taste_gate.py --video --no-repeat-broll`.
+- **DENSE VOCAL/GUITAR ROCK TRACKS MUST USE `--demucs`:** On dense rock/pop mixes (like `Hot N Cold` remix), HPSS leaks guitar strums and vocal consonants into the percussive band, causing off-beat pulsing! Always run `tools/beat_grid.py --demucs` so drum detection runs exclusively on the separated pure `drums.wav` stem, then verify the click-track MP3 BY EAR before rendering!
+
+## 45. Content-Aware Editorial Splicing Only — Zero Blind Step-Cut Spam, Zero `% len(fl)` Glitches (Gen 13)
+- **NEVER** blindly spam `on_beat_step_cut()` on every single beat of every single clip, **NEVER** wrap clip indices with `% len(fl)` (`[MODULO_WRAP_GLITCH_BAN]` — causes the ending to glitch back to frame 0!), and **NEVER** snap zoom backwards via `(steps % 3) * zoom`!
+- **EDIT LIKE A REAL HUMAN EDITOR:** Visually inspect a 12-frame action sheet of each key clip BEFORE cutting, identify the exact timestamps of physical events (e.g., exact frames switches flip down, padlock breaks, tachometer slams redline, vault doors open), and use **`splice_clip_time()`** in `tools/beat_grid.py` ONLY where cutting out dead air between real physical actions genuinely makes the edit punchier on the beat. Play clean hero/closer shots smoothly forward without glitching!
+
+## 46. Foley-Free Room Tone Beds (`[ROOM_TONE_FOLEY_LEAK_BAN]`) & Logically Airtight Comedy Payoffs (Gen 13)
+- **NEVER** loop an Omni clip's tail as `build_real_ambience_loop()` room tone if any actor is eating, chewing, rustling, or making foley in that slice — looping a 0.6s popcorn crunch creates bizarre phantom chewing across the entire 50-second film! `build_real_ambience_loop()` must reject high-crest transient slices (`crest > 13 dB`) and verify room-tone cleanliness before looping.
+- **ZERO CONFUSING SURREALIST PUNCHLINES:** Every comedy script's twist must be 100% logically airtight to a first-time viewer (never have a boss say "I replaced myself last Tuesday" and have someone who just called him by name ask "Then who are you?!"). Keep the payoff razor-clear, dry, and immediately funny.

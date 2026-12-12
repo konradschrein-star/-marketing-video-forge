@@ -599,14 +599,17 @@ def build_real_ambience_loop(
     t_end: float,
     target_dur_s: float,
     *,
-    target_dbfs: float = -39.0,
+    target_dbfs: float = -46.0,
     xfade_s: float = 0.35,
     fade_in_s: float = 0.30,
     fade_out_s: float = 0.85,
+    lp_hz: float = 1400.0,
+    allow_transients: bool = False,
 ) -> np.ndarray:
     """Build a seamless continuous room-tone / rain ambience bed strictly from REAL recorded audio inside
     an Omni clip (NEVER synthetic Gaussian white noise, §11), looped with equal-power cosine crossfades
     so background ambience never stops, glitches, or drops to dead silence across scene cuts (§26).
+    Rule §46 (Gen 13): Rejects transient foley slices (e.g. chewing/popcorn crunch/rustling) via spike guard!
     """
     from scipy.signal import butter, sosfiltfilt
 
@@ -628,6 +631,23 @@ def build_real_ambience_loop(
 
     sos_hp = butter(2, 75.0, btype="highpass", fs=SR, output="sos")
     tile = sosfiltfilt(sos_hp, tile, axis=0)
+    if lp_hz > 200.0:
+        sos_lp = butter(2, lp_hz, btype="lowpass", fs=SR, output="sos")
+        tile = sosfiltfilt(sos_lp, tile, axis=0)
+
+    if not allow_transients:
+        # Check 40ms energy frames — if any transient spike jumps > 9.5 dB above median, slice contains foley (popcorn/clicks)!
+        win = int(0.04 * SR)
+        if len(tile) >= win * 4:
+            e = np.array([float(np.sqrt(np.mean(tile[i : i + win] ** 2) + 1e-14)) for i in range(0, len(tile) - win + 1, win // 2)])
+            db = 20.0 * np.log10(np.maximum(e, 1e-9))
+            spike_db = float(np.max(db) - np.median(db))
+            if spike_db > 9.5:
+                raise RuntimeError(
+                    f"[ROOM_TONE_FOLEY_LEAK_BAN] Ambience slice {src_mp4.name} [{t_start:.2f}..{t_end:.2f}s] has a +{spike_db:.1f} dB "
+                    f"transient foley spike (e.g. chewing/rustling/clicks) — pick a clean foley-free silence pocket (KONRAD_TASTE_RULES §46)!"
+                )
+
     tile = level_rms(tile, target_dbfs=target_dbfs)
 
     n_target = int(round(target_dur_s * SR))

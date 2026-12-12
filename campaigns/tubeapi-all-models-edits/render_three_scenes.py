@@ -17,12 +17,12 @@ VENDOR_ROOT = Path(r"C:\Projekte\marketing-graphics-forge\vendor")
 W, H, FPS = 1920, 1080, 60
 
 SCENES = [
-    ("s0", "s0_video_deck.mp4", 2.20),
-    ("s1", "s1_nb3_funnel_ratios.mp4", 2.60),
-    ("s2", "s2_4layer_explosion.mp4", 2.00),
-    ("s3", "s3_voices_4stems.mp4", 2.60),
-    ("s4", "s4_video_qc_scanner.mp4", 2.00),
-    ("s5", "s5_unified_hub.mp4", 4.20),
+    ("s0", "s0_video_deck.mp4", 2.80),
+    ("s1", "s1_nb3_funnel_ratios.mp4", 3.00),
+    ("s2", "s2_4layer_explosion.mp4", 2.60),
+    ("s3", "s3_voices_4stems.mp4", 3.00),
+    ("s4", "s4_video_qc_scanner.mp4", 2.60),
+    ("s5", "s5_unified_hub.mp4", 7.00),
 ]
 
 

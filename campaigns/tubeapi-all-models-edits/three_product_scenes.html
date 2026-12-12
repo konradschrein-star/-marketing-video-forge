@@ -9,8 +9,8 @@
     html, body { width: 1920px; height: 1080px; overflow: hidden; background: #08090A; }
     #gl { position: fixed; inset: 0; width: 1920px; height: 1080px; display: block; }
     #ratio-pill {
-      position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%);
-      font-family: "Geist Mono", monospace; font-size: 56px; font-weight: 800;
+      position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%);
+      font-family: "Geist Mono", monospace; font-size: 54px; font-weight: 800;
       letter-spacing: 0.14em; color: #FFFFFF; opacity: 0;
       text-shadow: 0 6px 24px rgba(0,0,0,0.92);
       pointer-events: none;
@@ -68,6 +68,12 @@
     const s0SdTex = await loadTex("/three_assets/s0_seedance_demo.jpg");
     const ww2Textures = await Promise.all(
       [0, 1, 2, 3].map((i) => loadTex(`/three_assets/ww2_layers/layer_0${i}.png`))
+    );
+    const scanTextures = await Promise.all(
+      Array.from({ length: 10 }, (_, i) => loadTex(`/three_assets/scan10/scan_${String(i + 1).padStart(2, "0")}.jpg`))
+    );
+    const freshHubTextures = await Promise.all(
+      Array.from({ length: 6 }, (_, i) => loadTex(`/three_assets/hub6/hub_${String(i + 1).padStart(2, "0")}.jpg`))
     );
 
     function makeBaseScene() {
@@ -144,12 +150,12 @@
     S1.sc.add(outGrp);
 
     const RATIOS = [
-      { label: "16 : 9", w: 4.30, h: 2.42 },
-      { label: "9 : 16", w: 1.56, h: 2.78 },
-      { label: "21 : 9", w: 5.10, h: 2.18 },
-      { label: "1 : 1",  w: 2.66, h: 2.66 },
-      { label: "4 : 1",  w: 5.50, h: 1.38 },
-      { label: "14 RATIOS", w: 4.50, h: 2.53 },
+      { label: "16 : 9", w: 4.00, h: 2.25 },
+      { label: "9 : 16", w: 1.44, h: 2.56 },
+      { label: "21 : 9", w: 4.80, h: 2.06 },
+      { label: "1 : 1",  w: 2.48, h: 2.48 },
+      { label: "4 : 1",  w: 5.20, h: 1.30 },
+      { label: "14 RATIOS", w: 4.20, h: 2.36 },
     ];
 
     function updateS1(t) {
@@ -231,7 +237,7 @@
         outGrp.visible = true;
         outMat.opacity = 1.0;
         const centerBlend = easeOutCubic(bt / 0.22);
-        outGrp.position.set(2.15 * (1 - centerBlend), 0.08, 0.45 * (1 - centerBlend));
+        outGrp.position.set(2.15 * (1 - centerBlend), -0.18 * centerBlend, 0.45 * (1 - centerBlend));
         outGrp.rotation.set(0, Math.sin(bt * 1.6) * 0.08, 0);
         outPlane.scale.set(cw, ch, 1);
         outBezel.scale.set(cw, ch, 1);
@@ -305,7 +311,7 @@
       ratioPill.style.opacity = "0";
       // Smooth split starting right at t = 1.15s (VOICES -> SONGS 4 STEMS)
       const split = t >= 1.15 ? easeOutCubic((t - 1.15) / 0.48) : 0.0;
-      const yTargets = [1.26, 0.42, -0.42, -1.26];
+      const yTargets = [0.84, 0.14, -0.56, -1.26];
       const zTargets = [0.75, 0.25, -0.25, -0.75];
 
       for (let s = 0; s < 4; s++) {
@@ -314,10 +320,10 @@
           const nx = (b - 17.5) * 0.24;
           // Pure smooth deterministic harmonic traveling wave (ZERO shaky noise!)
           const env = Math.exp(-Math.pow((b - 17.5) / 13.5, 2));
-          const wave = 0.22 + (0.65 + 0.55 * Math.sin(b * 0.42 - t * (5.2 + s * 0.7) + s * 1.4) * Math.cos(b * 0.17 + t * 2.4)) * env;
-          const h = Math.max(0.14, wave * (1.25 - 0.42 * split));
+          const wave = 0.20 + (0.60 + 0.48 * Math.sin(b * 0.42 - t * (5.2 + s * 0.7) + s * 1.4) * Math.cos(b * 0.17 + t * 2.4)) * env;
+          const h = Math.max(0.14, wave * (1.15 - 0.44 * split));
           m.scale.set(1, h, 1);
-          m.position.set(nx, yTargets[s] * split, zTargets[s] * split + Math.sin(b * 0.14) * 0.25 * (1 - split));
+          m.position.set(nx, yTargets[s] * split - 0.15 * (1 - split), zTargets[s] * split + Math.sin(b * 0.14) * 0.25 * (1 - split));
         }
       }
       const ang = -0.26 + easeInOutCubic(t / 2.6) * 0.58;
@@ -340,7 +346,7 @@
     const scanFrames = [];
     for (let i = 0; i < 10; i++) {
       const grp = new THREE.Group();
-      const mat = new THREE.MeshBasicMaterial({ map: refTextures[i], side: THREE.DoubleSide });
+      const mat = new THREE.MeshBasicMaterial({ map: scanTextures[i], side: THREE.DoubleSide });
       const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.76, 1.00), mat);
       const bMat = new THREE.LineBasicMaterial({ color: 0x526478 });
       const border = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.82, 1.06, 0.04)), bMat);
@@ -430,9 +436,10 @@
     const hubCards = [];
     const hubLines = [];
     const nodeAngles = [0, 1, 2, 3, 4, 5].map((k) => (k / 6) * Math.PI * 2);
+    const hubTextures = freshHubTextures;
     for (let i = 0; i < 6; i++) {
       const grp = new THREE.Group();
-      const mat = new THREE.MeshBasicMaterial({ map: refTextures[(i * 2) % 14], transparent: true, opacity: 0.0, side: THREE.DoubleSide });
+      const mat = new THREE.MeshBasicMaterial({ map: hubTextures[i], transparent: true, opacity: 0.0, side: THREE.DoubleSide });
       const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.76, 1.00), mat);
       const ed = new THREE.LineSegments(
         new THREE.EdgesGeometry(new THREE.BoxGeometry(1.82, 1.06, 0.04)),
@@ -451,26 +458,26 @@
 
     function updateS5(t) {
       ratioPill.style.opacity = "0";
-      // Phase 1 (0.0 -> 1.2s): API KEY slams down into central dock; Phase 2 (1.2 -> 4.2s): 6 model cards expand & orbit!
-      const lockU = easeOutCubic(t / 0.95);
+      // Gen 13: 2x snappier key lock (0.0 -> 0.55s) + continuous energetic 7.0s orbit (NEVER freezes or stalls!)
+      const lockU = easeOutCubic(t / 0.55);
       keyBar.position.set(0, 3.8 * (1 - lockU), 0);
-      keyBar.scale.setScalar(1.0 - 0.35 * easeOutCubic(clamp((t - 1.0) / 0.4)));
-      keyBar.visible = t < 1.55;
+      keyBar.scale.setScalar(1.0 - 0.35 * easeOutCubic(clamp((t - 0.55) / 0.30)));
+      keyBar.visible = t < 0.95;
 
-      const burst = t >= 1.05 ? easeOutCubic((t - 1.05) / 0.85) : 0.0;
-      hubCore.rotation.y = t * 1.1;
-      hubCore.rotation.x = t * 0.45;
-      hubWire.rotation.y = -t * 0.7;
-      hubCore.scale.setScalar(0.85 + 0.25 * burst);
+      const burst = t >= 0.52 ? easeOutCubic((t - 0.52) / 0.58) : 0.0;
+      hubCore.rotation.y = t * 1.9;
+      hubCore.rotation.x = t * 0.75;
+      hubWire.rotation.y = -t * 1.25;
+      hubCore.scale.setScalar(0.88 + 0.24 * burst);
 
-      const rot = t * 0.65;
+      const rot = t * 1.28;
       for (let i = 0; i < 6; i++) {
         const { grp, mat, ed, ang } = hubCards[i];
         const a = ang + rot;
-        const rad = 3.55 * burst;
+        const rad = 3.60 * burst;
         const px = Math.cos(a) * rad;
         const pz = Math.sin(a) * rad * 0.62;
-        const py = Math.sin(a * 2.0) * 0.42 * burst - 0.15;
+        const py = Math.sin(a * 2.0 + t * 0.8) * 0.40 * burst - 0.26;
         grp.position.set(px, py, pz);
         grp.lookAt(0, 0, 12);
         mat.opacity = clamp(burst * 1.35);
@@ -481,10 +488,10 @@
         hubLines[i].lm.opacity = clamp(burst * 0.65);
       }
 
-      // Smooth crane pullback then rapid cinematic orbit
-      const camAng = -0.35 + (t / 4.2) * 0.95;
-      const camRad = 5.4 + burst * 2.5;
-      S5.cam.position.set(Math.sin(camAng) * camRad, 0.85 + burst * 0.45, Math.cos(camAng) * camRad);
+      // Smooth continuous dynamic crane orbit across the full 7.0s timeline (ZERO freeze!)
+      const camAng = -0.35 + (t / 7.0) * 1.65;
+      const camRad = 5.5 + burst * 2.4 - Math.sin(t * 0.9) * 0.35;
+      S5.cam.position.set(Math.sin(camAng) * camRad, 0.85 + burst * 0.45 + Math.sin(t * 1.1) * 0.18, Math.cos(camAng) * camRad);
       S5.cam.lookAt(0, -0.08, 0);
       renderer.render(S5.sc, S5.cam);
     }

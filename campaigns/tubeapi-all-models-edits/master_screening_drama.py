@@ -103,25 +103,22 @@ CLIPS_PLAN = [
     {
         "clip": "scr3_05_wide_automated.mp4",
         "t_in": 0.00,
-        "dur": 7.95,
-        "cams": [(0.00, 7.95, 1.00, 0.50, 0.50)],
+        "dur": 7.98,
+        "cams": [(0.00, 7.98, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 3.22, "Viktor, TubeAPI found 12 bugs in 10 seconds!"),
-            (3.44, 4.02, "Fire him!"),
-            (4.06, 6.22, "Already automated his job with TubeAPI."),
-            (6.26, 7.72, "Wait, you're firing me?!"),
+            (0.00, 2.92, "Viktor, TubeAPI found 12 bugs in 10 seconds!"),
+            (2.98, 4.24, "Already fired him on Tuesday."),
+            (4.42, 6.22, "TubeAPI handles our Video Analysis now."),
+            (6.28, 7.88, "Wait, then why am I still sitting here?!"),
         ],
     },
     {
         "clip": "scr3_06_cu_viktor.mp4",
-        "t_in": 0.00,
-        "dur": 7.55,  # Intimate row-2 Viktor close-up + pops popcorn cleanly into mouth & chews!
-        "cams": [(0.00, 7.55, 1.00, 0.50, 0.50)],
+        "t_in": 0.90,
+        "dur": 6.50,  # Brisk deadpan beat -> punchline -> pops kernel cleanly into mouth & deadpan stare!
+        "cams": [(0.00, 6.50, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 0.50, "Hmm."),
-            (0.84, 2.76, "I replaced myself last Tuesday."),
-            (3.26, 4.18, "Then who are you?!"),
-            (4.22, 5.44, "Just here for the free popcorn."),
+            (0.25, 2.50, "Someone had to pay for the popcorn."),
         ],
     },
 ]
@@ -144,7 +141,7 @@ def render_obsidian_endcard(out_png: Path) -> Path:
         bb = d.textbbox((0, 0), txt, font=font)
         d.text((cx - (bb[2] - bb[0]) // 2, y), txt, font=font, fill=col)
 
-    center(226, "VIDEO ANALYSIS API  ·  EVERY FRAME & SOUND", f_kick, (148, 174, 202))
+    center(226, "VIDEO ANALYSIS", f_kick, (148, 174, 202))
     center(296, "TUBEAPI", f_hero, (255, 255, 255))
     center(458, "Catches visual bugs, audio mix issues, and repeated clips in seconds", f_sub, (214, 221, 230))
 
@@ -258,16 +255,17 @@ def main() -> None:
         total_dur = probe_duration(vid_silent)
         n_tot = int(round(total_dur * SR))
 
-        # Rule §32 (Gen 11/12): Ultra-clean quiet studio room tone from scr3_01 (-58.6 dBFS, ZERO projector clicking!)
+        # Rule §46 (Gen 13): Verified foley-free pure silent room air from scr3_06 [3.90..4.55s] (spike=1.34 dB, ZERO popcorn munching!)
         room_bed = build_real_ambience_loop(
-            CLIPS_DIR / "scr3_01_setup.mp4",
-            t_start=7.30,
-            t_end=7.96,
+            CLIPS_DIR / "scr3_06_cu_viktor.mp4",
+            t_start=3.90,
+            t_end=4.55,
             target_dur_s=ec_t0 + 0.85,
-            target_dbfs=-44.0,
-            xfade_s=0.28,
+            target_dbfs=-50.0,
+            xfade_s=0.24,
             fade_in_s=0.20,
             fade_out_s=0.85,
+            lp_hz=1200.0,
         )
 
         # Gen 9: 220ms equal-power J/L overlaps + `[AUDIO_DROPOUT_FAIL]` boundary guard

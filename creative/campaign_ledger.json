@@ -397,6 +397,38 @@
         "gangstas_paradise_slowed",
         "eczodia_ov3rdrive_techno"
       ]
+    },
+    {
+      "campaign": "tubeapi-gen13-convergence-rebuilds",
+      "date": "2026-12-12",
+      "status": "shipped_gen13_all_4_qc_deep_8_2_to_8_8",
+      "product": "TubeAPI All-Models Edit #1 (8.6/10) + PS2 Video Analysis Screening Comedy (8.6/10) + Obliterated Qwen Edit A (8.2/10) & Edit B (8.8/10)",
+      "formats": [
+        "60fps-demucs-beatlocked-threejs-product-edit",
+        "ps2-5angle-foley-clean-screening-comedy",
+        "60fps-human-spliced-hardware-propaganda-edit",
+        "60fps-real-json-terminal-splitscreen-edit"
+      ],
+      "worlds": [
+        "unified_obsidian_threejs_to_pure_white_iris_bloom",
+        "ps2_private_hollywood_screening_room_logical_popcorn_twist",
+        "obsidian_switches_vault_monolith_human_spliced",
+        "obsidian_padlock_redline_real_json_terminal_supernova"
+      ],
+      "characters": [
+        "claire_stressed_producer_tubeapi_tablet",
+        "chad_cocky_aviators_editor",
+        "viktor_deadpan_popcorn_boss"
+      ],
+      "twists": [
+        "viktor_already_fired_chad_on_tuesday_someone_had_to_pay_for_the_popcorn"
+      ],
+      "tracks": [
+        "tiktok_viral_77058323",
+        "ps2_drama_still_love_you_slowed",
+        "gangstas_paradise_slowed",
+        "eczodia_ov3rdrive_techno"
+      ]
     }
   ]
 }

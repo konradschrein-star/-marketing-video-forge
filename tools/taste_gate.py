@@ -95,6 +95,18 @@ def check_script(path: Path) -> list[str]:
                 f"[ROBOTIC_SPEEDRAMP_BAN] {path.name} defines a blanket bell-curve `speed_ramp_curve()` — "
                 f"use natural real-time playback + surgical seam bridges (`tasteful_bridge_ramp` / `on_beat_step_cut` in tools/beat_grid.py, KONRAD_TASTE_RULES §38-39)"
             )
+        # Rule 44 (Gen 13): Ban silent last-frame clamping (`min(len(fl) - 1, ...`) on video playback without explicit assertion!
+        if re.search(r"min\s*\(\s*len\s*\(\s*fl\s*\)\s*-\s*1", txt) and "CLAMP FREEZE DETECTED" not in txt:
+            errs.append(
+                f"[SILENT_CLAMP_FREEZE_BAN] {path.name} silently clamps `min(len(fl) - 1, ...)` — "
+                f"causes 3D/video animations to stop dead mid-shot! Assert `raw_idx < len(fl)` or ensure clip duration >= slot_dur * speed (KONRAD_TASTE_RULES §44)"
+            )
+        # Rule 45 (Gen 13): Ban modulo frame wrap-around (`% len(fl)`) on main shot playback (causes glitchy reset back to frame 0!)
+        if re.search(r"int\s*\([^\)]*\)\s*%\s*len\s*\(\s*fl\s*\)", txt):
+            errs.append(
+                f"[MODULO_WRAP_GLITCH_BAN] {path.name} wraps clip frames with `% len(fl)` — "
+                f"causes jarring reset back to frame 0 mid-shot! Ensure clip duration fits and use explicit `splice_clip_time()` (KONRAD_TASTE_RULES §45)"
+            )
     return errs
 
 
@@ -184,6 +196,64 @@ def check_video(mp4: Path) -> list[str]:
         errs.append(f"[PIX_FMT] {mp4.name} pix_fmt={info.get('pix_fmt')} (must be yuv420p)")
     if info.get("color_range") not in ("tv", "mpeg"):
         errs.append(f"[COLOR_RANGE] {mp4.name} color_range={info.get('color_range')} (must be tv)")
+    return errs
+
+
+def check_no_frozen_stalls(mp4: Path, max_stall_s: float = 0.55, ignore_tail_s: float = 0.0) -> list[str]:
+    """Rule 44 (Gen 13): Fail if background scene motion freezes/clamps on a static frame for >= max_stall_s!
+    Masks top 34% title band & normalizes brightness so text swaps or flash pulses CANNOT hide a frozen 3D animation."""
+    import cv2
+
+    cap = cv2.VideoCapture(str(mp4))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    total_f = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    total_dur = total_f / fps if fps > 0 else 0.0
+    step = max(1, int(round(fps / 10.0)))  # Sample at 10 Hz
+    prev = None
+    stall_start: float | None = None
+    errs: list[str] = []
+    f_idx = 0
+    while True:
+        ok, bgr = cap.read()
+        if not ok:
+            break
+        if f_idx % step == 0:
+            t = f_idx / fps
+            if ignore_tail_s > 0.0 and t >= total_dur - ignore_tail_s:
+                break
+            h_f = bgr.shape[0]
+            # Inspect lower 62% of frame (under top title band) normalized for brightness pulses
+            roi = cv2.resize(bgr[int(h_f * 0.36) :, :], (160, 58)).astype(np.float32)
+            # Intentional pure monochrome closing brand slate (e.g. >=80% pure #FFFFFF white or #08090A dark canvas in final 3.5s)
+            # is an intentional brand lock endcard, NOT a clamped/frozen 3D animation or B-roll clip.
+            if t >= total_dur - 3.5 and (float(np.mean(roi > 235.0)) > 0.80 or float(np.mean(roi < 22.0)) > 0.80):
+                stall_start = None
+                prev = roi - float(np.mean(roi))
+                f_idx += 1
+                continue
+            roi = roi - float(np.mean(roi))
+            if prev is not None:
+                diff = float(np.mean(np.abs(roi - prev)))
+                if diff < 0.42:
+                    if stall_start is None:
+                        stall_start = t
+                else:
+                    if stall_start is not None and (t - stall_start) >= max_stall_s:
+                        errs.append(
+                            f"[FROZEN_VIDEO_STALL_BAN] {mp4.name}: background animation froze for {t - stall_start:.2f}s "
+                            f"({stall_start:.2f}s -> {t:.2f}s) — clip duration exceeded / clamped to last frame (KONRAD_TASTE_RULES §44)"
+                        )
+                    stall_start = None
+            prev = roi
+        f_idx += 1
+    if stall_start is not None:
+        end_t = f_idx / fps
+        if (end_t - stall_start) >= max_stall_s:
+            errs.append(
+                f"[FROZEN_VIDEO_STALL_BAN] {mp4.name}: background animation froze for {end_t - stall_start:.2f}s "
+                f"({stall_start:.2f}s -> {end_t:.2f}s) (KONRAD_TASTE_RULES §44)"
+            )
+    cap.release()
     return errs
 
 
@@ -304,6 +374,7 @@ def main() -> None:
         all_errs.extend(check_video(p))
         if args.no_repeat_broll:
             all_errs.extend(check_no_repeated_shots(p))
+            all_errs.extend(check_no_frozen_stalls(p, max_stall_s=0.55, ignore_tail_s=0.0))
 
     if all_errs:
         print(f"TASTE_GATE FAILED ({len(all_errs)} issues):")

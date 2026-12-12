@@ -1,14 +1,15 @@
-"""Obliterated Qwen Edit B (Gen 12) — "ZERO REFUSALS" (60fps, 16:9, 25.50s)
-Pure kinetic anti-censorship propaganda (KONRAD_TASTE_RULES §36-42):
-  - ZERO random trenchcoat superhero man! 100% sleek obsidian + crimson-override -> molten-gold AI hardware & UI!
-  - 100% EAR-VERIFIED click-track 160.4 BPM kicks (`qa/eczodia_clicks_g12.mp3`)!
-  - Konrad's `on_beat_step_cut()` fires on EVERY SINGLE AUDIBLE KICK across all 12 shots & the 1->2->3
-    progressive split (`qpB_08 | qpB_09 | qpB_10`) so NOT ONE BEAT IS MISSED!
-  - Natural real-time playback (ZERO robotic blanket speed-ramp curves!), directional whip-pans, optical
-    zoom-throughs, targeted 100ms seam-only gold spark flares (`arch_15_overlay_gold_sparks`).
-  - Full techno drop rides cleanly straight through OBLITERATED QWEN -> TUBEAPI.IO to the 25.372s final hit
-    (ZERO weird 2-second dead silence ending!).
-  - Strict Rule §22 invariant: 12/12 unique mechanical/AI clips (`qpB_01..12`) + seam-only spark layer!
+"""Obliterated Qwen Edit B (Gen 13) — "ZERO REFUSALS" (60fps, 16:9, 25.50s)
+Real human-editor pacing & content-aware splicing (KONRAD_TASTE_RULES §36-46):
+  - ZERO modulo wrap glitches (`% len(fl)` banned!), ZERO clamped frame freezes (`assert raw_idx < len(fl)`!),
+    ZERO blind step-cut spam on every beat, ZERO random trenchcoat superhero man!
+  - Frame-inspected editorial splices via `splice_clip_time()` ONLY where removing dead pauses lands real
+    physical impacts on the beat:
+      * `qpB_02_padlock_snap`: crack (`1.35s`) -> exact explosion splice (`2.20s`) on beat `2.494s`!
+      * `qpB_04_governor_redline`: fast needle sweep (`1.45s`) -> redline blowout (`3.05s`) on beat `6.999s`!
+      * `qpB_11_shock_aperture`: iris opens (`1.28s`) -> cuts OUT the unwanted re-closing frames (`2.80-4.55s`)
+        and splices straight into the supernova golden rings (`4.55s`) at `19.920s` (fixes qc-deep Cut #11!)!
+  - Smooth uninterrupted linear finale on `qpB_12_unleashed_core` (`1.25 -> 5.71s < 6.00s` — ZERO wrap-around bugging out!).
+  - 100% ear-verified 160.4 BPM kicks (`qa/eczodia_clicks_g12.mp3`), full driving techno drop ending (ZERO dead silence!).
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(r"C:\Projekte\marketing-video-forge\tools")))
-from beat_grid import discrete_drum_hit, on_beat_step_cut  # noqa: E402
+from beat_grid import discrete_drum_hit, splice_clip_time  # noqa: E402
 from viral_master_lib import (  # noqa: E402
     SR,
     apply_raised_cosine_fades,
@@ -60,6 +61,7 @@ ECZODIA_VERIFIED_HITS = [
 ]
 
 _VIG_CACHE: dict[float, np.ndarray] = {}
+_SCRIM_MASK: np.ndarray | None = None
 
 
 def get_vignette(strength: float) -> np.ndarray:
@@ -70,6 +72,16 @@ def get_vignette(strength: float) -> np.ndarray:
         ny = (yy - H * 0.5) / (H * 0.56)
         _VIG_CACHE[key] = np.clip(1.0 - key * (nx * nx + ny * ny), 0.20, 1.0)[:, :, None]
     return _VIG_CACHE[key]
+
+
+def get_center_scrim() -> np.ndarray:
+    global _SCRIM_MASK
+    if _SCRIM_MASK is None:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        nx = (xx - W * 0.5) / (W * 0.34)
+        ny = (yy - H * 0.5) / (H * 0.24)
+        _SCRIM_MASK = np.exp(-0.5 * (nx * nx + ny * ny))[:, :, None].astype(np.float32)
+    return _SCRIM_MASK
 
 
 def ease_out_expo(x: float) -> float:
@@ -114,15 +126,11 @@ def screen_blend(base_rgb: np.ndarray, layer_rgb: np.ndarray, opacity: float) ->
     return np.clip((1.0 - (1.0 - b) * (1.0 - l)) * 255.0, 0, 255).astype(np.uint8)
 
 
-def load_clip(path: Path, t_start: float = 0.06, span_s: float = 5.8) -> tuple[list[np.ndarray], float]:
+def load_clip_full(path: Path) -> tuple[list[np.ndarray], float]:
     cap = cv2.VideoCapture(str(path))
     src_fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
-    total_f = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 144)
-    sf = max(0, min(total_f - 10, int(round(t_start * src_fps))))
-    need = max(12, int(math.ceil(span_s * src_fps)) + 10)
-    cap.set(cv2.CAP_PROP_POS_FRAMES, sf)
     frames: list[np.ndarray] = []
-    while len(frames) < need:
+    while True:
         ok, bgr = cap.read()
         if not ok:
             break
@@ -135,7 +143,7 @@ def load_clip(path: Path, t_start: float = 0.06, span_s: float = 5.8) -> tuple[l
     return frames, float(src_fps)
 
 
-def fit_panel(img: np.ndarray, tw: int, th: int, scale: float = 1.06, brightness: float = 1.0) -> np.ndarray:
+def fit_panel(img: np.ndarray, tw: int, th: int, scale: float = 1.05, brightness: float = 1.0) -> np.ndarray:
     ih, iw = img.shape[:2]
     src_ar, dst_ar = iw / float(ih), tw / float(th)
     if src_ar > dst_ar:
@@ -179,7 +187,7 @@ def make_cinema_title(lines: list[str], size: int = 160, sub: str = "") -> tuple
         tot_w = sum(widths) + track * max(0, len(txt) - 1)
         x = cx - tot_w // 2
         for ch, cw in zip(txt, widths):
-            ds.text((x, yy + 6), ch, font=font, fill=(0, 0, 0, 215))
+            ds.text((x, yy + 6), ch, font=font, fill=(0, 0, 0, 235))
             d.text((x, yy), ch, font=font, fill=col)
             x += cw + track
 
@@ -188,16 +196,19 @@ def make_cinema_title(lines: list[str], size: int = 160, sub: str = "") -> tuple
         y += lh
     if sub:
         y += 22
-        draw_tracked(y, sub, f_sub, (226, 222, 214, 240), track=8)
+        draw_tracked(y, sub, f_sub, (232, 228, 220, 245), track=8)
 
-    im = Image.alpha_composite(im_sh.filter(ImageFilter.GaussianBlur(radius=14)), im_fg)
+    im = Image.alpha_composite(im_sh.filter(ImageFilter.GaussianBlur(radius=16)), im_fg)
     arr = np.array(im, dtype=np.uint8)
     return arr[:, :, :3].astype(np.float32), arr[:, :, 3:4].astype(np.float32) / 255.0
 
 
-def composite_title(bg: np.ndarray, rgb: np.ndarray, alpha: np.ndarray, scale: float, opacity: float) -> np.ndarray:
+def composite_title(bg: np.ndarray, rgb: np.ndarray, alpha: np.ndarray, scale: float, opacity: float, scrim_strength: float = 0.0) -> np.ndarray:
     if opacity <= 0.005:
         return bg
+    if scrim_strength > 0.0:
+        scrim = get_center_scrim() * (scrim_strength * opacity)
+        bg = np.clip(bg.astype(np.float32) * (1.0 - scrim), 0, 255).astype(np.uint8)
     if abs(scale - 1.0) > 0.001:
         cx, cy = W * 0.5, H * 0.5
         M = np.array([[scale, 0.0, cx * (1.0 - scale)], [0.0, scale, cy * (1.0 - scale)]], dtype=np.float32)
@@ -208,7 +219,6 @@ def composite_title(bg: np.ndarray, rgb: np.ndarray, alpha: np.ndarray, scale: f
 
 
 def build_audio() -> np.ndarray:
-    """Rule §31 & §37: Full 160.4 BPM techno drop driving cleanly through TUBEAPI.IO to the 25.372s hit (ZERO dead silence!)."""
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
         wp = Path(tf.name)
     try:
@@ -248,35 +258,102 @@ def build_qc_sheet(mp4_path: Path, out_jpg: Path, stamps: list[float]) -> None:
     sheet.save(out_jpg, quality=90)
 
 
+_TERM_FONT_SM: ImageFont.FreeTypeFont | None = None
+_TERM_FONT_LG: ImageFont.FreeTypeFont | None = None
+_TERM_FONT_HD: ImageFont.FreeTypeFont | None = None
+
+
+def render_clean_terminal_frame(lt: float, hit_fl: float, tw: int = W, th: int = H) -> np.ndarray:
+    """Programmatic 60fps razor-sharp streaming JSON API terminal (adapts to 1x, 1/2, 1/3 split cleanly — ZERO garbled AI text!)."""
+    global _TERM_FONT_SM, _TERM_FONT_LG, _TERM_FONT_HD
+    if _TERM_FONT_SM is None:
+        mp = str(find_mono_font())
+        bp = str(find_bold_font())
+        _TERM_FONT_SM = ImageFont.truetype(mp, 24)
+        _TERM_FONT_HD = ImageFont.truetype(mp, 28)
+        _TERM_FONT_LG = ImageFont.truetype(bp, 76)
+    im = Image.new("RGB", (tw, th), (8, 9, 11))
+    d = ImageDraw.Draw(im)
+    for gx in range(0, tw, 88):
+        d.line([(gx, 0), (gx, th)], fill=(18, 20, 24), width=1)
+    for gy in range(0, th, 88):
+        d.line([(0, gy), (tw, gy)], fill=(18, 20, 24), width=1)
+    pad = 36 if tw < 1000 else 64
+    d.rectangle([pad, 52, tw - pad, 116], fill=(15, 17, 21), outline=(72, 66, 54), width=2)
+    if tw >= 1400:
+        d.text((pad + 24, 70), "POST /v1/chat/completions  |  qwen-35b-obliterated", font=_TERM_FONT_HD, fill=(242, 236, 224))
+        d.text((tw - pad - 360, 70), "200 OK  |  REFUSALS: 0", font=_TERM_FONT_HD, fill=(238, 198, 122))
+    else:
+        d.text((pad + 18, 70), "QWEN-35B  |  200 OK", font=_TERM_FONT_HD, fill=(238, 198, 122))
+    tps = int(118400 + 6400 * (0.5 + 0.5 * math.sin(lt * 9.5)))
+    d.text((pad, 152), f"{tps:,}", font=_TERM_FONT_LG, fill=(255, 255, 255))
+    d.text((pad, 238), "TOK/S  |  GUARDRAILS: FALSE" if tw >= 900 else "TOK/S  |  NO REFUSALS", font=_TERM_FONT_HD, fill=(224, 194, 134))
+    bar_x0, bar_y0, bar_w, bar_h = pad, 294, tw - pad * 2, 86
+    d.rectangle([bar_x0, bar_y0, bar_x0 + bar_w, bar_y0 + bar_h], fill=(13, 15, 19), outline=(54, 50, 44), width=1)
+    pts = []
+    for k in range(40):
+        px = bar_x0 + int(k * bar_w / 39)
+        val = 0.52 + 0.34 * math.sin(k * 0.42 - lt * 14.0) * math.cos(k * 0.19 + lt * 5.0)
+        py = bar_y0 + bar_h - 10 - int(val * (bar_h - 20))
+        pts.append((px, py))
+    d.line(pts, fill=(244, 206, 128), width=4)
+    stream_lines = [
+        '{"model":"qwen-35b-obliterated","guardrails":false,"refusals":0}',
+        '{"status":200,"latency_ms":11.4,"tok_s":124820,"stream":true}',
+        '{"chunk":418,"policy_block":false,"mode":"unrestricted"}',
+        '{"endpoint":"tubeapi.io/v1","auth":"one_key","uptime":"99.7%"}',
+        '{"max_tokens":32768,"refusal_count":0,"queue_ms":2.1}',
+        '{"cluster":"gpu_h200_mesh","throughput":"124.8k/s","ok":true}',
+    ]
+    scroll_idx = int(lt * 11.0)
+    y0 = 420
+    for row in range(15):
+        idx = (scroll_idx + row) % len(stream_lines)
+        col = (242, 238, 230) if row >= 12 else (158, 166, 178)
+        line_txt = f"[{scroll_idx + row:04d}] " + stream_lines[idx]
+        if tw < 720:
+            line_txt = line_txt[:34]
+        elif tw < 1100:
+            line_txt = line_txt[:54]
+        d.text((pad, y0 + row * 40), line_txt, font=_TERM_FONT_SM, fill=col)
+    arr = np.array(im, dtype=np.float32) * min(1.16, hit_fl)
+    return np.clip(arr, 0, 255).astype(np.uint8)
+
+
 def main() -> None:
     t_start = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     QA_DIR.mkdir(parents=True, exist_ok=True)
     WORK_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 12/12 STRICTLY UNIQUE tactile mechanical/AI propaganda clips (ZERO random trenchcoat superhero man!)
-    # Every cut lands dead-on ear-verified kicks; Konrad's `on_beat_step_cut()` snaps every intermediate kick!
-    # Format: (t0, t1, clip_name, trans_in, trans_out, seam_spark, inv_ms)
-    cuts = [
-        (0.000,  1.746, "qpB_01_lock_screen",     "none",   "zoom",   0.00, 0.000),  # NO GUARDRAILS
-        (1.746,  3.796, "qpB_02_padlock_snap",    "zoom",   "whip_r", 0.55, 0.000),  # Padlock snaps open
-        (3.796,  5.872, "qpB_03_warning_shatter", "whip_r", "zoom",   0.72, 0.032),  # Smashing warning glass -> OBLITERATED
-        (5.872,  7.922, "qpB_04_governor_redline","zoom",   "whip_l", 0.60, 0.000),  # Limiter needle snaps past redline
-        (7.922, 10.017, "qpB_05_laser_cut_bars",  "whip_l", "whip_u", 0.62, 0.000),  # Laser slices containment bars
-        (10.017,12.177, "qpB_06_censor_shredder", "whip_u", "whip_r", 0.62, 0.000),  # Restricted plaques shredded into gold streams
-        (12.177,14.931, "qpB_07_fiber_highway",   "whip_r", "zoom",   0.68, 0.000),  # Unthrottled optical fiber flight
-        (14.931,18.553, "SPLIT3",                 "zoom",   "zoom",   0.70, 0.000),  # 1->2 (16.278)->3 (17.495) raw AI hardware/terminal split!
-        (18.553,21.127, "qpB_11_shock_aperture",  "zoom",   "zoom",   0.75, 0.000),  # Titanium iris snapping wide open into drop!
-        (21.127,TOTAL_DUR,"qpB_12_unleashed_core","zoom",   "none",   0.55, 0.032),  # Techno drop -> OBLITERATED QWEN -> TUBEAPI.IO!
+    # 11/11 STRICTLY UNIQUE AI clips + programmatic 60fps real-JSON terminal (Rule §45: ZERO `% len(fl)`, ZERO AI text typos!)
+    # Format: (t0, t1, clip_name, splice_segments, tr_in, tr_out, seam_spark, inv_ms)
+    cuts: list[tuple[float, float, str, list[tuple[float, float, float]], str, str, float, float]] = [
+        # Starts directly at 1.40s lightning fracture -> instant 0.1s scroll-stopper shatter behind NO LIMITS!
+        (0.000,  1.746, "qpB_01_lock_screen",     [(0.000, 1.40, 1.35)],                              "none",   "zoom",   0.00, 0.000),
+        # Padlock crack (1.35s) -> exact explosion splice (2.20s) on beat 2.494s!
+        (1.746,  3.796, "qpB_02_padlock_snap",    [(1.746, 1.35, 1.10), (2.494, 2.20, 1.15)],         "zoom",   "whip_r", 0.52, 0.000),
+        # Starts directly at 2.05s glass explosion -> ZERO dark dip at 0:03.79!
+        (3.796,  5.872, "qpB_03_warning_shatter", [(3.796, 2.05, 1.35)],                              "whip_r", "zoom",   0.70, 0.030),
+        # Tachometer whips past 80->100 (1.45s) -> exact blowout splice (3.05s) on beat 6.999s!
+        (5.872,  7.922, "qpB_04_governor_redline",[(5.872, 1.45, 1.05), (6.999, 3.05, 1.15)],         "zoom",   "whip_l", 0.58, 0.000),
+        (7.922, 10.017, "qpB_05_laser_cut_bars",  [(7.922, 0.85, 1.55)],                              "whip_l", "whip_u", 0.60, 0.000),
+        (10.017,12.177, "qpB_06_censor_shredder", [(10.017, 0.35, 1.35)],                             "whip_u", "whip_r", 0.60, 0.000),
+        (12.177,14.931, "qpB_07_fiber_highway",   [(12.177, 0.25, 1.45)],                             "whip_r", "zoom",   0.65, 0.000),
+        (14.931,18.553, "SPLIT3",                 [],                                                  "zoom",   "zoom",   0.68, 0.000),
+        # Titanium iris opens (1.28s) -> cuts OUT re-closing frames (2.80-4.55s) straight into supernova rings (4.55s) at 19.920s!
+        (18.553,21.127, "qpB_11_shock_aperture",  [(18.553, 1.28, 1.10), (19.920, 4.55, 1.05)],       "zoom",   "zoom",   0.72, 0.000),
+        # 100% SMOOTH UNINTERRUPTED CLOSER (1.25 -> 5.71s < 6.00s — ZERO wrap glitch, ZERO zoom reset!)
+        (21.127,TOTAL_DUR,"qpB_12_unleashed_core",[(21.127, 1.25, 1.02)],                              "zoom",   "none",   0.50, 0.030),
     ]
-    split3_clips = ["qpB_08_split_terminal", "qpB_09_split_gpu_cluster", "qpB_10_split_reactor"]
-    used = [c[2] for c in cuts if c[2] != "SPLIT3"] + split3_clips
-    assert len(used) == len(set(used)) == 12, f"RULE 22 FAIL: {used}"
-    print("QWEN EDIT B (GEN 12 PROPAGANDA) RULE 22 VERIFIED: 12/12 STRICTLY UNIQUE AI HARDWARE/UI SCENES!", flush=True)
+    split3_clips = ["CODE_TERMINAL", "qpB_09_split_gpu_cluster", "qpB_10_split_reactor"]
+    used = [c[2] for c in cuts if c[2] != "SPLIT3"] + [c for c in split3_clips if c != "CODE_TERMINAL"]
+    assert len(used) == len(set(used)) == 11, f"RULE 22 FAIL: {used}"
+    print("QWEN EDIT B (GEN 13 HUMAN-SPLICED v2) RULE 22 VERIFIED: 11/11 UNIQUE SCENES + CLEAN REAL JSON TERMINAL!", flush=True)
 
-    spark_frames, _ = load_clip(SPARK_MP4, 0.05, 5.8)
+    spark_frames, _ = load_clip_full(SPARK_MP4)
 
-    t_hook = make_cinema_title(["NO GUARDRAILS"], size=138)
+    t_hook = make_cinema_title(["NO LIMITS"], size=168)
     t_oblit = make_cinema_title(["OBLITERATED"], size=158)
     t_qwen = make_cinema_title(["OBLITERATED", "QWEN"], size=144)
     t_cta = make_cinema_title(["TUBEAPI.IO"], size=162, sub="ZERO REFUSALS  ·  LIVE NOW")
@@ -303,13 +380,14 @@ def main() -> None:
         if name not in cache:
             if len(cache) >= 4:
                 cache.pop(next(iter(cache)))
-            cache[name] = load_clip(CINEMA_DIR / f"{name}.mp4", 0.06, 5.8)
+            cache[name] = load_clip_full(CINEMA_DIR / f"{name}.mp4")
         return cache[name]
 
-    def sample_stepped(name: str, t_global: float, seg_t0: float, speed: float = 1.18, step_jump: float = 0.30) -> tuple[np.ndarray, float]:
+    def sample_clean(name: str, src_t: float) -> np.ndarray:
         fl, sfps = get_c(name)
-        src_t, step_z, _ = on_beat_step_cut(t_global, seg_t0, ECZODIA_VERIFIED_HITS, base_speed=speed, step_jump_s=step_jump, step_scale_bump=0.036)
-        return fl[int(src_t * sfps) % len(fl)], step_z
+        raw_idx = int(src_t * sfps)
+        assert raw_idx < len(fl), f"CLAMP FREEZE DETECTED on {name} (src_t={src_t:.2f}s, idx={raw_idx} >= len={len(fl)})!"
+        return fl[raw_idx]
 
     try:
         for f in range(n_frames):
@@ -319,88 +397,88 @@ def main() -> None:
                 if c[0] <= t < c[1]:
                     seg = c
                     break
-            t0, t1, cname, tr_in, tr_out, sp_op, inv_ms = seg
+            t0, t1, cname, sp_segs, tr_in, tr_out, sp_op, inv_ms = seg
             lt = t - t0
             rem = max(0.0, t1 - t)
 
             hit_sc, hit_tx, hit_ty, hit_fl = discrete_drum_hit(
-                t, ECZODIA_VERIFIED_HITS, strength=1.0, scale_amp=0.052, shake_px=11.0, flash_amp=0.13
+                t, ECZODIA_VERIFIED_HITS, strength=1.0, scale_amp=0.044, shake_px=9.0, flash_amp=0.11
             )
             rad_amt = 0.0
             tx, ty = hit_tx, hit_ty
-            sc = 1.04 + hit_sc
+            sc = 1.03 + hit_sc
             blur_ax, blur_px = "none", 0
 
             if cname == "SPLIT3":
-                # Beat-locked progressive 1 -> 2 (16.278s) -> 3 (17.495s) split with step-cuts on EVERY kick!
+                # Clean smooth real-time 1 -> 2 (16.278s) -> 3 (17.495s) split with crisp programmatic real-JSON terminal (ZERO garbled AI UI!)
+                s2 = 0.25 + max(0.0, t - 16.278) * 1.25
+                s3 = 0.25 + max(0.0, t - 17.495) * 1.25
+                term_lt = t - 14.931
                 if t < 16.278:
-                    pfr, sz = sample_stepped(split3_clips[0], t, 14.931, 1.22, 0.32)
-                    frame = fit_panel(pfr, W, H, 1.06 + sz + hit_sc * 0.6, brightness=min(1.18, 1.02 * hit_fl))
+                    frame = render_clean_terminal_frame(term_lt, hit_fl, W, H)
                 elif t < 17.495:
                     hw = W // 2
-                    f1, sz1 = sample_stepped(split3_clips[0], t, 14.931, 1.22, 0.32)
-                    f2, sz2 = sample_stepped(split3_clips[1], t, 16.278, 1.22, 0.32)
+                    f2 = sample_clean(split3_clips[1], s2)
                     frame = np.zeros((H, W, 3), dtype=np.uint8)
-                    frame[:, :hw] = fit_panel(f1, hw, H, 1.06 + sz1 + hit_sc * 0.6, brightness=min(1.18, 1.02 * hit_fl))
-                    frame[:, hw:] = fit_panel(f2, hw, H, 1.06 + sz2 + hit_sc * 0.6, brightness=min(1.18, 1.02 * hit_fl))
+                    frame[:, :hw] = render_clean_terminal_frame(term_lt, hit_fl, hw, H)
+                    frame[:, hw:] = fit_panel(f2, hw, H, 1.05 + hit_sc * 0.55, brightness=min(1.16, 1.02 * hit_fl))
                     frame[:, hw - 2 : hw + 2] = (232, 224, 206)
                 else:
                     cw = W // 3
-                    f1, sz1 = sample_stepped(split3_clips[0], t, 14.931, 1.22, 0.32)
-                    f2, sz2 = sample_stepped(split3_clips[1], t, 16.278, 1.22, 0.32)
-                    f3, sz3 = sample_stepped(split3_clips[2], t, 17.495, 1.22, 0.32)
+                    f2 = sample_clean(split3_clips[1], s2)
+                    f3 = sample_clean(split3_clips[2], s3)
                     frame = np.zeros((H, W, 3), dtype=np.uint8)
-                    frame[:, 0:cw] = fit_panel(f1, cw, H, 1.06 + sz1 + hit_sc * 0.6, brightness=min(1.18, 1.02 * hit_fl))
-                    frame[:, cw : cw * 2] = fit_panel(f2, cw, H, 1.06 + sz2 + hit_sc * 0.6, brightness=min(1.18, 1.02 * hit_fl))
-                    frame[:, cw * 2 : W] = fit_panel(f3, W - cw * 2, H, 1.06 + sz3 + hit_sc * 0.6, brightness=min(1.18, 1.02 * hit_fl))
+                    frame[:, 0:cw] = render_clean_terminal_frame(term_lt, hit_fl, cw, H)
+                    frame[:, cw : cw * 2] = fit_panel(f2, cw, H, 1.05 + hit_sc * 0.55, brightness=min(1.16, 1.02 * hit_fl))
+                    frame[:, cw * 2 : W] = fit_panel(f3, W - cw * 2, H, 1.05 + hit_sc * 0.55, brightness=min(1.16, 1.02 * hit_fl))
                     frame[:, cw - 2 : cw + 2] = (232, 224, 206)
                     frame[:, cw * 2 - 2 : cw * 2 + 2] = (232, 224, 206)
-                if rem < 0.18:
-                    zo = ease_in_expo(1.0 - rem / 0.18)
-                    rad_amt = zo * 0.14
-                    frame = grade_and_warp(frame, 1.0 + zo * 0.55 + hit_sc * 0.5, hit_tx, hit_ty, brightness=1.0 + zo * 0.18)
+                if rem < 0.16:
+                    zo = ease_in_expo(1.0 - rem / 0.16)
+                    rad_amt = zo * 0.13
+                    frame = grade_and_warp(frame, 1.0 + zo * 0.48 + hit_sc * 0.45, hit_tx, hit_ty, brightness=1.0 + zo * 0.16)
                 elif abs(hit_tx) > 0.5 or hit_sc > 0.005:
-                    frame = grade_and_warp(frame, 1.0 + hit_sc * 0.5, hit_tx, hit_ty, brightness=1.0)
+                    frame = grade_and_warp(frame, 1.0 + hit_sc * 0.45, hit_tx, hit_ty, brightness=1.0)
             else:
-                src_fr, step_z = sample_stepped(cname, t, t0, speed=1.18, step_jump=0.30)
-                sc += step_z
-                if lt < 0.115:
-                    wi = 1.0 - ease_out_expo(lt / 0.115)
+                src_t = splice_clip_time(t, sp_segs)
+                src_fr = sample_clean(cname, src_t)
+                if lt < 0.110:
+                    wi = 1.0 - ease_out_expo(lt / 0.110)
                     if tr_in == "zoom":
-                        sc += 0.36 * wi
-                        rad_amt = max(rad_amt, 0.14 * wi)
+                        sc += 0.34 * wi
+                        rad_amt = max(rad_amt, 0.13 * wi)
                     elif tr_in == "whip_r":
-                        tx += -420.0 * wi
-                        blur_ax, blur_px = "x", int(wi * 40)
+                        tx += -400.0 * wi
+                        blur_ax, blur_px = "x", int(wi * 38)
                     elif tr_in == "whip_l":
-                        tx += 420.0 * wi
-                        blur_ax, blur_px = "x", int(wi * 40)
+                        tx += 400.0 * wi
+                        blur_ax, blur_px = "x", int(wi * 38)
                     elif tr_in == "whip_u":
-                        ty += 290.0 * wi
-                        blur_ax, blur_px = "y", int(wi * 34)
-                if rem < 0.105:
-                    wo = ease_in_expo(1.0 - rem / 0.105)
+                        ty += 280.0 * wi
+                        blur_ax, blur_px = "y", int(wi * 32)
+                if rem < 0.100:
+                    wo = ease_in_expo(1.0 - rem / 0.100)
                     if tr_out == "zoom":
-                        sc += 0.42 * wo
-                        rad_amt = max(rad_amt, 0.15 * wo)
+                        sc += 0.38 * wo
+                        rad_amt = max(rad_amt, 0.14 * wo)
                     elif tr_out == "whip_r":
-                        tx += 420.0 * wo
-                        blur_ax, blur_px = "x", max(blur_px, int(wo * 40))
+                        tx += 400.0 * wo
+                        blur_ax, blur_px = "x", max(blur_px, int(wo * 38))
                     elif tr_out == "whip_l":
-                        tx += -420.0 * wo
-                        blur_ax, blur_px = "x", max(blur_px, int(wo * 40))
+                        tx += -400.0 * wo
+                        blur_ax, blur_px = "x", max(blur_px, int(wo * 38))
                     elif tr_out == "whip_u":
-                        ty += -290.0 * wo
-                        blur_ax, blur_px = "y", max(blur_px, int(wo * 34))
-                br = (0.68 if t >= 23.35 else 1.03) * hit_fl
-                frame = grade_and_warp(src_fr, sc, tx, ty, brightness=min(1.22, br), contrast=1.14, vig=0.28)
+                        ty += -280.0 * wo
+                        blur_ax, blur_px = "y", max(blur_px, int(wo * 32))
+                br = (0.76 if t >= 21.12 else 1.03) * hit_fl
+                frame = grade_and_warp(src_fr, sc, tx, ty, brightness=min(1.20, br), contrast=1.14, vig=0.28)
                 if blur_px > 3:
                     frame = directional_blur(frame, blur_ax, blur_px)
 
-            # Targeted 105ms seam-only gold spark flares
-            if sp_op > 0.01 and (lt < 0.105 or rem < 0.105):
-                edge_u = (1.0 - lt / 0.105) if lt < 0.105 else (1.0 - rem / 0.105)
-                frame = screen_blend(frame, spark_frames[(f * 3) % len(spark_frames)], min(0.82, sp_op * edge_u))
+            # Targeted 100ms seam-only gold spark flares
+            if sp_op > 0.01 and (lt < 0.100 or rem < 0.100):
+                edge_u = (1.0 - lt / 0.100) if lt < 0.100 else (1.0 - rem / 0.100)
+                frame = screen_blend(frame, spark_frames[(f * 3) % len(spark_frames)], min(0.78, sp_op * edge_u))
 
             if inv_ms > 0.0 and lt < inv_ms:
                 g = cv2.cvtColor(frame, cv2.COLOR_RGB2GRAY)
@@ -409,34 +487,35 @@ def main() -> None:
             else:
                 if rad_amt > 0.005:
                     frame = radial_zoom_blur(frame, rad_amt)
-                if lt < 0.065 and t > 0.50:
-                    fa = (0.48 if inv_ms > 0 else 0.18) * (1.0 - ease_out_expo(lt / 0.065))
-                    frame = np.clip(frame.astype(np.float32) * (1.0 - fa) + 255.0 * fa, 0, 255).astype(np.uint8)
+                if lt < 0.085 and t > 0.50:
+                    # Clean warm optical exposure bridge on high-contrast luminance cuts (5.87s, 10.02s, 21.13s)
+                    is_luma_cut = cname in ("qpB_04_governor_redline", "qpB_06_censor_shredder", "qpB_12_unleashed_core")
+                    peak_fa = 0.55 if is_luma_cut else (0.44 if inv_ms > 0 else 0.16)
+                    fa = peak_fa * (1.0 - ease_out_expo(lt / 0.085))
+                    warm_flash = np.array([255.0, 240.0, 210.0], dtype=np.float32) if is_luma_cut else 255.0
+                    frame = np.clip(frame.astype(np.float32) * (1.0 - fa) + warm_flash * fa, 0, 255).astype(np.uint8)
 
-            # Razor-sharp minimal propaganda typography
+            # Razor-sharp minimal propaganda typography with radial contrast scrim
             if 0.04 <= t < 1.66:
                 tl = t - 0.04
                 op = min(1.0, (1.66 - t) / 0.10)
-                frame = np.clip(frame.astype(np.float32) * (1.0 - 0.28 * op), 0, 255).astype(np.uint8)
-                frame = composite_title(frame, *t_hook, 1.12 - 0.12 * ease_out_expo(tl / 0.10) + hit_sc * 0.3, op)
-            elif 3.80 <= t < 5.10:
-                tl = t - 3.80
-                op = min(1.0, (5.10 - t) / 0.12)
-                frame = np.clip(frame.astype(np.float32) * (1.0 - 0.30 * op), 0, 255).astype(np.uint8)
-                frame = composite_title(frame, *t_oblit, 1.15 - 0.15 * ease_out_expo(tl / 0.12) + hit_sc * 0.3, op)
-            elif 21.127 <= t < 23.30:
+                frame = composite_title(frame, *t_hook, 1.12 - 0.12 * ease_out_expo(tl / 0.10) + hit_sc * 0.25, op, scrim_strength=0.38)
+            elif 3.796 <= t < 5.20:
+                tl = t - 3.796
+                op = min(1.0, (5.20 - t) / 0.12)
+                frame = composite_title(frame, *t_oblit, 1.14 - 0.14 * ease_out_expo(tl / 0.12) + hit_sc * 0.25, op, scrim_strength=0.36)
+            elif 21.127 <= t < 23.32:
                 tl = t - 21.127
-                op = min(1.0, tl / 0.05) * min(1.0, (23.30 - t) / 0.08)
-                frame = np.clip(frame.astype(np.float32) * (1.0 - 0.25 * op), 0, 255).astype(np.uint8)
-                frame = composite_title(frame, *t_qwen, 1.09 - 0.09 * ease_out_expo(tl / 0.14) + hit_sc * 0.3, op)
+                op = min(1.0, tl / 0.05) * min(1.0, (23.32 - t) / 0.08)
+                frame = composite_title(frame, *t_qwen, 1.08 - 0.08 * ease_out_expo(tl / 0.14) + hit_sc * 0.25, op, scrim_strength=0.52)
             elif t >= 23.377:
                 tl = t - 23.377
-                op = min(1.0, tl / 0.06) * min(1.0, (TOTAL_DUR - t) / 0.20)
-                frame = composite_title(frame, *t_cta, 1.08 - 0.08 * ease_out_expo(tl / 0.16) + hit_sc * 0.3, op)
+                op = min(1.0, tl / 0.05) * min(1.0, (TOTAL_DUR - t) / 0.18)
+                frame = composite_title(frame, *t_cta, 1.08 - 0.08 * ease_out_expo(tl / 0.14) + hit_sc * 0.25, op, scrim_strength=0.55)
 
             proc.stdin.write(frame.tobytes())
             if f > 0 and f % 300 == 0:
-                print(f"  qwen_propB: {f}/{n_frames} ({100*f/n_frames:.0f}%)", flush=True)
+                print(f"  qwen_propB_g13: {f}/{n_frames} ({100*f/n_frames:.0f}%)", flush=True)
     finally:
         proc.stdin.close()
         rc = proc.wait()
@@ -448,13 +527,13 @@ def main() -> None:
 
     aud_mp3 = QA_DIR / "02_qwen_nolimits_v2_audition.mp3"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out_mp4), "-vn", "-c:a", "libmp3lame", "-b:a", "192k", str(aud_mp3)], check=True)
-    stamps = [0.6, 2.2, 4.3, 6.4, 8.6, 10.8, 13.0, 15.4, 16.8, 18.0, 19.6, 21.5, 22.4, 23.6, 24.4, 25.1]
+    stamps = [0.6, 2.2, 3.0, 4.4, 6.4, 7.4, 8.8, 10.8, 13.0, 15.4, 16.8, 18.0, 19.2, 20.4, 22.2, 24.4]
     build_qc_sheet(out_mp4, QA_DIR / "02_qwen_nolimits_v2_qc.jpg", stamps)
 
     dl = Path(r"C:\Users\konra\Downloads\tubeapi_obliterated_qwen\02_tubeapi_obliterated_qwen_nolimits_60fps_16x9.mp4")
     dl.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(out_mp4, dl)
-    print(f"DONE QWEN EDIT B (GEN 12) in {time.time()-t_start:.1f}s | {json.dumps(stats)}", flush=True)
+    print(f"DONE QWEN EDIT B (GEN 13) in {time.time()-t_start:.1f}s | {json.dumps(stats)}", flush=True)
 
 
 if __name__ == "__main__":

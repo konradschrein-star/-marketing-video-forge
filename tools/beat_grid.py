@@ -51,6 +51,28 @@ def _positive_flux_env(y: np.ndarray, sr: int, hop: int = 220) -> np.ndarray:
     return d * np.sqrt(rms + 1e-6)
 
 
+def _extract_demucs_drums(wav_path: Path, cache_key: str) -> Path:
+    """Separate pure `drums.wav` via Demucs (`htdemucs --two-stems=drums`) so dense rock vocals/guitars NEVER cause fake beat hits!"""
+    cache_dir = Path(r"C:\Projekte\marketing-video-forge\music_vault\demucs_cache") / cache_key
+    cached_drums = cache_dir / "drums.wav"
+    if cached_drums.is_file() and cached_drums.stat().st_size > 10_000:
+        return cached_drums
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(
+            ["python", "-m", "demucs", "--two-stems=drums", "-n", "htdemucs", "-o", td, str(wav_path)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        found = list(Path(td).rglob("drums.wav"))
+        if not found:
+            raise RuntimeError("Demucs produced no drums.wav")
+        import shutil
+        shutil.copy2(found[0], cached_drums)
+    return cached_drums
+
+
 def detect_real_drum_hits(
     mp3_path: Path,
     t0: float,
@@ -60,6 +82,7 @@ def detect_real_drum_hits(
     snare_weight: float = 0.72,
     loudness_gate_rel: float = 0.22,
     prominence_pct: float = 78.0,
+    use_demucs: bool = False,
 ) -> dict[str, Any]:
     """Detect strictly AUDIBLE real kick & snare transient hits (ZERO phantom pulses in quiet bars)."""
     sr = 44100
@@ -71,16 +94,20 @@ def detect_real_drum_hits(
             [
                 "ffmpeg", "-y", "-v", "error",
                 "-ss", f"{t0:.3f}", "-t", f"{dur:.3f}",
-                "-i", str(mp3_path), "-ac", "1", "-ar", str(sr), "-c:a", "pcm_s16le", str(wp),
+                "-i", str(mp3_path), "-ac", "2" if use_demucs else "1", "-ar", str(sr), "-c:a", "pcm_s16le", str(wp),
             ],
             check=True,
         )
-        y, _ = librosa.load(str(wp), sr=sr)
+        if use_demucs:
+            key = f"{mp3_path.stem}_{t0:.2f}_{dur:.2f}"
+            drums_wav = _extract_demucs_drums(wp, key)
+            y_perc, _ = librosa.load(str(drums_wav), sr=sr, mono=True)
+        else:
+            y, _ = librosa.load(str(wp), sr=sr)
+            # Isolate percussive component cleanly via HPSS
+            _, y_perc = librosa.effects.hpss(y, margin=3.2)
     finally:
         wp.unlink(missing_ok=True)
-
-    # Isolate percussive component cleanly via HPSS
-    _, y_perc = librosa.effects.hpss(y, margin=3.2)
     y_kick = _bandpass(y_perc, sr, 35.0, 118.0)
     y_snare = _bandpass(y_perc, sr, 185.0, 3800.0)
 
@@ -180,29 +207,48 @@ def render_click_track_mp3(mp3_path: Path, t0: float, dur: float, hits: list[flo
         w_out.unlink(missing_ok=True)
 
 
+def splice_clip_time(
+    t: float,
+    segments: list[tuple[float, float, float]],
+) -> float:
+    """Gen 13 Content-Aware Editorial Splice Helper (Rule §45).
+
+    Instead of blindly jumping forward every beat with random math (which slices mid-action and wraps
+    back to frame 0!), pass explicit frame-inspected splice segments:
+      segments = [(timeline_t0, src_start_s, speed), ...]
+    Example for a 5-switch toggle bank where switches physically snap at src=1.50s, 3.08s, 4.62s:
+      [(7.428, 1.50, 1.05), (8.401, 3.08, 1.05), (8.850, 4.62, 1.05)]
+    Cleanly removes dead pauses between physical actions and lands each real motion dead-on the beat,
+    with ZERO modulo wrap-arounds and ZERO fake zoom resets!
+    """
+    chosen = segments[0]
+    for seg in segments:
+        if t >= seg[0]:
+            chosen = seg
+        else:
+            break
+    tl_t0, src_t0, spd = chosen
+    return src_t0 + max(0.0, t - tl_t0) * spd
+
+
 def on_beat_step_cut(
     t: float,
     seg_t0: float,
     beat_hits: list[float],
     base_speed: float = 1.15,
     step_jump_s: float = 0.36,
-    step_scale_bump: float = 0.045,
+    step_scale_bump: float = 0.0,
 ) -> tuple[float, float, int]:
-    """Konrad's Gen 12 On-Beat Micro-Skip / Temporal Step-Cut primitive (Rule §38).
-
-    Instead of letting a single clip drift passively across multiple beats (missing beats!),
-    every verified audible beat inside `[seg_t0, t]` jumps the clip's source playback forward
-    by `step_jump_s` seconds and optionally steps camera focal zoom slightly so EVERY beat pops!
-
-    Returns: (source_time_s, subtle_step_zoom_add, step_count_inside_segment)
-    """
+    """Use ONLY sparingly on intentionally selected rhythmic B-roll beats (NEVER blindly across every clip
+    or with `(steps % 3)` backwards zoom resets, and NEVER modulo-wrapped `% len(fl)` — Rule §45!).
+    Prefer `splice_clip_time()` with frame-inspected action timestamps for real editorial precision."""
     steps = 0
     for h in beat_hits:
         if h > seg_t0 + 0.08 and h <= t:
             steps += 1
     src_t = (t - seg_t0) * base_speed + steps * step_jump_s
-    # Alternate subtle focal zoom step cleanly on each beat-skip (never oscillates mid-beat!)
-    zoom_add = (steps % 3) * step_scale_bump
+    # Strictly monotonic gentle creep (NEVER snapping backwards via `steps % 3`!)
+    zoom_add = min(0.08, steps * step_scale_bump)
     return src_t, zoom_add, steps
 
 
@@ -270,6 +316,7 @@ def main() -> None:
     ap.add_argument("--snare-weight", type=float, default=0.72)
     ap.add_argument("--loudness-gate", type=float, default=0.22)
     ap.add_argument("--prominence-pct", type=float, default=78.0)
+    ap.add_argument("--demucs", action="store_true", help="Isolate pure drums stem via Demucs (essential for rock/vocal tracks!)")
     ap.add_argument("--out-json", type=Path, required=True)
     ap.add_argument("--click-mp3", type=Path, required=True)
     args = ap.parse_args()
@@ -281,6 +328,7 @@ def main() -> None:
         snare_weight=args.snare_weight,
         loudness_gate_rel=args.loudness_gate,
         prominence_pct=args.prominence_pct,
+        use_demucs=args.demucs,
     )
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(res, indent=2), encoding="utf-8")
