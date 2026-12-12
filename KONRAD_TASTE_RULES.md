@@ -196,3 +196,39 @@
 - **Discrete On-Beat Impact Punch & Shake (WITHOUT continuous volume jitter):** Extract exact isolated drum hits via **Demucs `drums` stem** and trigger crisp `90-120ms` damped impact punch + micro-shake strictly at discrete drum-onset timestamps (`0.00` movement between hits).
 - **Fast-BPM Edits (140+ BPM):** Never lazily cut every 2.2s across random unrelated shots! Lock cuts to exact **1-beat (`~0.37s`) and half-beat (`~0.185s`)** drum hits across **ONE cohesive visual universe/protagonist**, combining **multi-layer screen/add energy compositing**, **velocity whip-pans**, **zoom-through radial blur transitions**, and **beat-synced multi-panel splits**.
 - **Goal-Aware Director QC (`--goal`):** Always pass the explicit emotional/creative goal to `tools/gemini_video_qc.py --goal` so the reviewer judges whether the video actually feels alive, emotionally gripping, and on-beat against the stated goal.
+
+---
+
+## 36. Real Audible Drum Transient Detection & Mandatory Click-Track Verification (`[CLICK_TRACK_REQUIRED]` — Gen 12)
+- **NEVER** blindly feed `librosa.beat.beat_track()` evenly spaced estimated tempo ticks into `beat_impact()` or cut grids — dynamic-programming tempo estimators drift off syncopated beats (like `t=17s` in Killer) and fire phantom half-beat pulses during quiet choir/vocal bars (like `0.468s` ticks in Gangsta's Paradise)!
+- Always extract **TRUE audible drum hits** via `tools/beat_grid.py` (dual-band sub-kick `35-115 Hz` + snare/clap `180-3800 Hz` positive spectral flux filtered by a strict local loudness gate — ZERO phantom pulses where no drum hits!).
+- **MANDATORY CLICK-TRACK AUDITION:** Synthesize a click-track MP3 (music mixed with sharp woodblock clicks strictly at the detected beat timestamps) and **audit it by ear** before rendering video frames. Never ship an edit whose click-track isn't dead-on every audible beat!
+
+## 37. Zero Awkward Dead-Silence Endings, Zero Slow-Mo Drags & Plain Human Product Naming (`VIDEO ANALYSIS`, NOT `VIDEO QC` — Gen 12)
+- **NEVER** hard-mute the closing 1.5-2.7 seconds of a hard edit into awkward dead silence (`out[i_cut:] = 0.0`) or stretch the closing clip into sluggish slow motion. Let the mastered music drive cleanly through the CTA and resolve naturally on a real musical beat (`0.18-0.30s` clean decay).
+- **PLAIN HUMAN COPY ONLY:** Ordinary creators & founders do not know what `"VIDEO QC"` means. Always write **`VIDEO ANALYSIS`** (never `"VIDEO QC"`) in on-screen graphics, titles, and dialogue.
+
+## 38. On-Beat Micro-Skip / Temporal Step-Cut Editing (`on_beat_step_cut()` — Gen 12)
+- **NEVER randomly miss audible beats** inside a high-energy edit — missing beats while pulsing/cutting on others feels amateur and disconnected.
+- Whenever a single background or showcase clip spans multiple beats, apply Konrad's **on-beat temporal step-cut** (`on_beat_step_cut()` in `tools/beat_grid.py`): on every exact click-track beat where you don't switch clips, cleanly cut out `0.25-0.55s` and skip forward in the clip (optionally paired with a crisp 3-5% focal step-in) so **something rhythmic happens on EVERY SINGLE AUDIBLE BEAT**.
+
+## 39. Surgical Tasteful Speed Ramping & Natural Real-Time B-Roll (ZERO Robotic Rubber-Band Slop — Gen 12)
+- **NEVER** blindly slap an identical `5.6x -> 0.28x -> 6.0x` rubber-band speed-ramp curve onto every clip! Overusing a new technique everywhere turns a tasteful stylistic bridge into unwatchable nausea.
+- **DEFAULT TO REAL-TIME B-ROLL:** Explicitly prompt AI video clips for **real-time normal speed (`1.0x-1.35x`, crisp natural camera & subject motion, NOT slow motion)** unless a specific single hero drop genuinely calls for slow-mo.
+- **SURGICAL SPEED RAMPS ONLY:** Use speed ramping ONLY to bridge specific transition seams (`0.22-0.35s` acceleration into/out of a motivated cut) or ONE earned climax beat — never on every shot by default.
+
+## 40. Alive Non-Speaker Body Language & Expressive Acting (`[FROZEN_ACTOR_BAN]` — Gen 12)
+- **NEVER** write `"motionless"`, `"completely still"`, or `"stone-faced frozen"` for listening characters in multi-character Omni prompts — AI video models obey literally and freeze everyone except the active speaker like a static JPEG (e.g. a hand welded inside a popcorn bucket while the woman stands like a statue)!
+- **SEPARATE LIP-DISCIPLINE FROM BODY LIFE:** Keep non-speakers' **lips cleanly closed** while directing rich **living silent business**: blinking, glancing between speakers, subtle closed-mouth smirks/eyebrow raises/head tilts, shifting posture, actively grabbing and eating popcorn silently, natural breathing, lively hand gesticulations from the speaker, and live ambient light movement in the room.
+
+## 41. Multi-Angle Reference-Locked Cinematography via NB 3 (`tools/nb3_multi_angle.py` — Gen 12)
+- **NEVER** shoot an entire 45-60s dialogue commercial from ONE boring static wide camera angle out of fear of breaking room consistency!
+- **HOW TO KEEP 100% ROOM + CHARACTER CONSISTENCY ACROSS CINEMATIC ANGLES:**
+  1. Lock **1 Master Wide Anchor Plate** establishing exact room architecture, props, seating geometry, lighting, and every character's face & wardrobe.
+  2. Feed that anchor plate into **TubeAPI NB 3 Image Editing (`model: "image-3"`, up to 14 reference images)** via `tools/nb3_multi_angle.py` to render **4-5 exact same-room camera angles** (Wide Establishing, Over-the-Shoulder A, Reverse OTS B, Side/Intimate Reaction Close-Up, Tight Prop/Screen Insert) strictly honoring the 180-degree screen-direction rule.
+  3. Visually verify all angle plates together on a contact sheet BEFORE generating video, then animate each angle with Omni `first_frame` + living silent acting and cut cinematically across shot / reverse-shot / reaction / insert angles!
+
+## 42. Propaganda Clarity Over Arthouse Ego — Zero Random Unrelated Protagonists (Gen 12)
+- **AN EDIT FUNCTIONS LIKE VISUAL PROPAGANDA:** Viewers scrolling X/TikTok do not want to decode cryptic arthouse puzzles or ask *"who is this random shadowy trenchcoat guy parting the ocean and what does he have to do with Qwen?"*
+- Every single shot must make the viewer **FEEL** the exact product truth **instantly and effortlessly in <0.5 seconds** with zero critical thinking required.
+- Keep the visual world 100% cohesive and directly tied to the actual product promise (for Obliterated Qwen: sterile corporate AI refusal/censorship cages breaking open -> raw unrestricted machine intelligence, blazing uncensored terminal streams, safety locks vaporizing, pure power on TubeAPI — ZERO random fantasy wizard or cringelord superhero characters!).

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "angle_01_wide_master",
+    "copy_from": "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+  },
+  {
+    "name": "angle_02_ots_claire",
+    "refs": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "2003 PlayStation 2 low-poly 3D cel-shaded game cutscene. Keep the EXACT same dark walnut paneled private Hollywood screening room, burgundy velvet cinema seats, triangular cream wall sconces, and EXACT same characters and clothing from the reference image. Reposition the camera into a cinematic over-the-shoulder medium close-up from behind Chad's right shoulder (Chad's spiky brown hair and tan blazer shoulder softly blurred in lower right foreground), looking across at producer Claire (same brown ponytail, charcoal blazer, white shirt, silver TUBEAPI tablet held in front of her) standing screen-left arguing intensely with furrowed brows. Strictly maintain the exact 2003 PS2 faceted low-poly art style, warm sconce lighting, and room architecture from the reference image. Zero text overlays, zero watermarks."
+  },
+  {
+    "name": "angle_03_ots_chad_viktor",
+    "refs": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "2003 PlayStation 2 low-poly 3D cel-shaded game cutscene. Keep the EXACT same dark walnut paneled screening room, burgundy velvet cinema seats, warm triangular wall sconces, projection booth window beam, and EXACT same characters and clothing from the reference image. Reposition the camera into a cinematic reverse over-the-shoulder two-shot from behind Claire's charcoal blazer shoulder (blurred in left foreground), framing editor Chad in crisp medium close-up center-left reclining smugly in his burgundy velvet seat wearing his amber aviator sunglasses, rumpled tan jacket, and loosened brown tie, while studio boss Viktor sits clearly visible in the row behind him on the right in his grey pinstripe suit and burgundy tie holding his red-and-white striped popcorn bucket mid-bite (hand lifting popcorn near mouth, NOT stuck flat in bucket). Maintain exact 2003 PS2 low-poly art style and room continuity. Zero text overlays."
+  },
+  {
+    "name": "angle_04_cu_viktor_popcorn",
+    "refs": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "2003 PlayStation 2 low-poly 3D cel-shaded game cutscene. Keep the EXACT same dark walnut paneled screening room, burgundy velvet seats, warm triangular wall sconces, projection booth window behind, and EXACT same boss character Viktor (slicked dark hair, stern chiseled face, grey pinstripe suit, white pocket square, burgundy tie, red-and-white striped popcorn bucket) from the reference image. Reposition the camera to an intimate cinematic medium close-up in the back row angled slightly upward at Viktor sitting in his burgundy velvet seat, casually holding a piece of popcorn between his fingers midway to his mouth with his other hand gripping the striped popcorn bucket on his lap, blurred back of Chad's spiky head in far lower-left foreground. Exact 2003 PS2 low-poly faceted shading and warm lighting from the reference image. Zero text overlays."
+  },
+  {
+    "name": "angle_05_tablet_insert",
+    "refs": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_screening\\screening_trio_wide.jpg"
+    ],
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "2003 PlayStation 2 low-poly 3D cel-shaded game cutscene. Keep the EXACT same dark walnut screening room, burgundy velvet seats, and Claire's charcoal blazer sleeves and hands from the reference image. Reposition the camera to a crisp over-the-shoulder close-up insert angle looking down at the glowing screen of Claire's silver tablet held in her hands, clearly displaying a clean minimalist dark-mode interface titled 'TUBEAPI VIDEO ANALYSIS' with a video timeline scrubber and three crisp timestamp issue flags ('0:14 BOOM MIC', '0:42 AUDIO DROWN', '0:58 REPEAT CLIP'), while Chad's blurred tan-jacketed figure sits across in the burgundy theater seats in soft background bokeh. Exact 2003 PS2 faceted art style and lighting from the reference image."
+  }
+]

@@ -77,6 +77,24 @@ def check_script(path: Path) -> list[str]:
                 f"[SYNTH_HUM_BAN] {path.name} synthesizes a constant-pitch 35-90 Hz sine-wave drone — "
                 f"sounds like weird electrical mains hum in silence! Let the real mastered track fade out cleanly instead (KONRAD_TASTE_RULES §31)"
             )
+        # Rule 37 (Gen 12): Plain human product terminology — NEVER put opaque jargon "VIDEO QC" in on-screen copy!
+        if re.search(r'["\']VIDEO\s+QC["\']', txt):
+            errs.append(
+                f"[JARGON_VIDEO_QC_BAN] {path.name} uses opaque on-screen copy `VIDEO QC` — "
+                f"use plain human wording `VIDEO ANALYSIS` instead (KONRAD_TASTE_RULES §37)"
+            )
+        # Rule 37 (Gen 12): Ban hard-muting the closing >1.0s of a hard edit into dead silence (`out[i_cut:] = 0.0`)!
+        if re.search(r"out\[\s*i_cut\s*:\s*\]\s*=\s*0\.0", txt):
+            errs.append(
+                f"[DEAD_SILENCE_OUTRO_BAN] {path.name} hard-mutes the closing tail (`out[i_cut:] = 0.0`) — "
+                f"weird dead silence at the end ruins edit energy! Let the music drive cleanly through the CTA (KONRAD_TASTE_RULES §37)"
+            )
+        # Rule 39 (Gen 12): Ban blanket robotic rubber-band speed-ramp curves (`vel = 5.6 - ...`) across every clip!
+        if re.search(r"def\s+speed_ramp_curve\b", txt):
+            errs.append(
+                f"[ROBOTIC_SPEEDRAMP_BAN] {path.name} defines a blanket bell-curve `speed_ramp_curve()` — "
+                f"use natural real-time playback + surgical seam bridges (`tasteful_bridge_ramp` / `on_beat_step_cut` in tools/beat_grid.py, KONRAD_TASTE_RULES §38-39)"
+            )
     return errs
 
 
@@ -104,6 +122,17 @@ def check_jobs(path: Path) -> list[str]:
             errs.append(
                 f"[PS2_NOISY_PROP_BAN] Job `{nm}` prompts mechanical projector hum/clicking noise — "
                 f"overshadows dialogue! Prompt clean quiet room acoustics + ZERO projector noise (KONRAD_TASTE_RULES §32)"
+            )
+        # Rule 40 (Gen 12): NEVER tell Omni to freeze non-speakers "motionless" or "completely still" — causes stiff JPEG mannequins!
+        if re.search(r"\b(motionless|completely\s+still|frozen\s+still|stone-still)\b", prompt, re.I):
+            errs.append(
+                f"[FROZEN_ACTOR_BAN] Job `{nm}` prompts `motionless/completely still` — freezes background actors like a JPEG! "
+                f"Keep lips closed ONLY while prompting natural living silent movement (blinking, glancing, eating popcorn, gesturing, KONRAD_TASTE_RULES §40)"
+            )
+        # Rule 37 (Gen 12): Plain human copy ("Video Analysis", not "Video QC")
+        if re.search(r"\bVideo\s+QC\b", line, re.I):
+            errs.append(
+                f"[JARGON_VIDEO_QC_BAN] Spoken line in `{nm}` says `Video QC` — use `Video Analysis` instead (KONRAD_TASTE_RULES §37)"
             )
     return errs
 

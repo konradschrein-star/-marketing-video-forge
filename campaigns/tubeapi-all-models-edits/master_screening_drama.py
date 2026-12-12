@@ -42,7 +42,7 @@ from viral_master_lib import (  # noqa: E402
 )
 
 BASE = Path(r"C:\Projekte\marketing-video-forge\campaigns\tubeapi-all-models-edits")
-CLIPS_DIR = BASE / "ps2_screening_v2"
+CLIPS_DIR = BASE / "ps2_screening_v3"
 OUT_DIR = BASE / "out"
 QA_DIR = BASE / "qa"
 PS2_BGM_WAV = Path(r"C:\Projekte\marketing-video-forge\assets\music\ps2_drama_still_love_you_slowed.wav")
@@ -53,75 +53,75 @@ ENDCARD_DUR = 3.20
 
 CLIPS_PLAN = [
     {
-        "clip": "scr2_01_setup.mp4",
+        "clip": "scr3_01_setup.mp4",
+        "t_in": 0.00,
+        "dur": 7.65,
+        "cams": [(0.00, 7.65, 1.00, 0.50, 0.50)],
+        "subs": [
+            (0.00, 1.72, "You checked the whole final cut?"),
+            (1.74, 3.40, "Every frame. Flawless."),
+            (3.62, 5.74, "I ran TubeAPI Video Analysis."),
+            (5.80, 7.35, "Never heard of it."),
+        ],
+    },
+    {
+        "clip": "scr3_02_tablet_boom.mp4",
         "t_in": 0.00,
         "dur": 7.82,
         "cams": [(0.00, 7.82, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 1.56, "You checked the whole final cut?"),
-            (2.20, 3.65, "Every frame. Flawless."),
-            (4.35, 6.18, "I ran TubeAPI Footage Analysis."),
-            (6.95, 7.72, "Never heard of it."),
+            (0.00, 3.36, "At 14 seconds, a boom mic drops into a medieval battle."),
+            (3.52, 4.86, "Historical weather balloon."),
+            (5.18, 6.62, "Hmm. Bold choice."),
+            (6.98, 7.56, "Viktor?!"),
         ],
     },
     {
-        "clip": "scr2_02_boom_mic.mp4",
+        "clip": "scr3_03_ots_chad_viktor.mp4",
+        "t_in": 0.00,
+        "dur": 7.98,
+        "cams": [(0.00, 7.98, 1.00, 0.50, 0.50)],
+        "subs": [
+            (0.00, 3.18, "At 42 seconds, the music drowns the voice mid-word."),
+            (3.44, 4.36, "Experimental jazz."),
+            (4.42, 5.62, "It's a finance tutorial!"),
+            (6.40, 7.88, "Hmm. Keeps them guessing."),
+        ],
+    },
+    {
+        "clip": "scr3_04_ots_claire.mp4",
         "t_in": 0.00,
         "dur": 7.90,
         "cams": [(0.00, 7.90, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 3.55, "At 14 seconds, a boom mic drops into a medieval battle."),
-            (3.68, 4.86, "Historical weather balloon."),
-            (5.26, 6.62, "Hmm. Bold choice."),
-            (7.06, 7.76, "Viktor?!"),
+            (0.00, 2.10, "Same horse clip repeated four times!"),
+            (2.16, 3.94, "Exact timestamps in ten seconds!"),
+            (4.16, 5.88, "That horse is the main character."),
+            (6.02, 7.62, "It's a vacuum commercial!"),
         ],
     },
     {
-        "clip": "scr2_03_audio_jazz.mp4",
+        "clip": "scr3_05_wide_automated.mp4",
         "t_in": 0.00,
-        "dur": 7.86,
-        "cams": [(0.00, 7.86, 1.00, 0.50, 0.50)],
+        "dur": 7.95,
+        "cams": [(0.00, 7.95, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 3.04, "At 42 seconds, the music drowns the voice mid-word."),
-            (3.06, 3.85, "Experimental jazz."),
-            (4.06, 5.28, "It's a finance tutorial!"),
-            (5.88, 7.66, "Hmm. Keeps them guessing."),
+            (0.00, 3.22, "Viktor, TubeAPI found 12 bugs in 10 seconds!"),
+            (3.44, 4.02, "Fire him!"),
+            (4.06, 6.22, "Already automated his job with TubeAPI."),
+            (6.26, 7.72, "Wait, you're firing me?!"),
         ],
     },
     {
-        "clip": "scr2_04_horse_vacuum.mp4",
+        "clip": "scr3_06_cu_viktor.mp4",
         "t_in": 0.00,
-        "dur": 6.85,
-        "cams": [(0.00, 6.85, 1.00, 0.50, 0.50)],
+        "dur": 7.55,  # Intimate row-2 Viktor close-up + pops popcorn cleanly into mouth & chews!
+        "cams": [(0.00, 7.55, 1.00, 0.50, 0.50)],
         "subs": [
-            (0.00, 2.15, "Same horse clip repeated four times!"),
-            (2.50, 3.80, "Exact timestamps in ten seconds!"),
-            (3.82, 5.10, "That horse is the main character."),
-            (5.40, 6.50, "It's a vacuum commercial!"),
-        ],
-    },
-    {
-        "clip": "scr2_05_automated.mp4",
-        "t_in": 0.00,
-        "dur": 7.85,
-        "cams": [(0.00, 7.85, 1.00, 0.50, 0.50)],
-        "subs": [
-            (0.00, 3.08, "Viktor, TubeAPI found 12 bugs in 10 seconds!"),
-            (3.64, 4.14, "Fire him!"),
-            (4.36, 6.38, "Already automated his job with TubeAPI."),
-            (6.58, 7.72, "Wait, you're firing me?!"),
-        ],
-    },
-    {
-        "clip": "scr2_06_popcorn_dolly.mp4",
-        "t_in": 0.00,
-        "dur": 8.00,  # Smooth continuous camera dolly past Claire & Chad onto Viktor + crisp popcorn crunch!
-        "cams": [(0.00, 8.00, 1.00, 0.50, 0.50)],
-        "subs": [
-            (0.00, 0.65, "Hmm."),
-            (1.72, 3.40, "I replaced myself last Tuesday."),
-            (4.02, 4.96, "Then who are you?!"),
-            (5.44, 6.68, "Just here for the free popcorn."),
+            (0.00, 0.50, "Hmm."),
+            (0.84, 2.76, "I replaced myself last Tuesday."),
+            (3.26, 4.18, "Then who are you?!"),
+            (4.22, 5.44, "Just here for the free popcorn."),
         ],
     },
 ]
@@ -144,7 +144,7 @@ def render_obsidian_endcard(out_png: Path) -> Path:
         bb = d.textbbox((0, 0), txt, font=font)
         d.text((cx - (bb[2] - bb[0]) // 2, y), txt, font=font, fill=col)
 
-    center(226, "FOOTAGE ANALYSIS API  ·  EVERY FRAME & SOUND", f_kick, (148, 174, 202))
+    center(226, "VIDEO ANALYSIS API  ·  EVERY FRAME & SOUND", f_kick, (148, 174, 202))
     center(296, "TUBEAPI", f_hero, (255, 255, 255))
     center(458, "Catches visual bugs, audio mix issues, and repeated clips in seconds", f_sub, (214, 221, 230))
 
@@ -156,7 +156,7 @@ def render_obsidian_endcard(out_png: Path) -> Path:
     d.rounded_rectangle([cx - pw // 2, y_cta, cx + pw // 2, y_cta + ph], radius=14, fill=(255, 255, 255))
     d.text((cx - (bb[2] - bb[0]) // 2, y_cta + (ph - (bb[3] - bb[1])) // 2 - 4), cta, font=f_cta, fill=(8, 9, 10))
 
-    center(706, "VEO · SEEDANCE · NANO BANANA 3 · VOICE · SONG GEN · VIDEO QC", f_foot, (196, 210, 224))
+    center(706, "VEO · SEEDANCE · NANO BANANA 3 · VOICE · SONG GEN · VIDEO ANALYSIS", f_foot, (196, 210, 224))
     img.save(out_png)
     return out_png
 
@@ -258,14 +258,14 @@ def main() -> None:
         total_dur = probe_duration(vid_silent)
         n_tot = int(round(total_dur * SR))
 
-        # Rule §32 (Gen 11): Ultra-clean quiet studio room tone from scr2_04 (ZERO projector clicking/rolling noise!)
+        # Rule §32 (Gen 11/12): Ultra-clean quiet studio room tone from scr3_01 (-58.6 dBFS, ZERO projector clicking!)
         room_bed = build_real_ambience_loop(
-            CLIPS_DIR / "scr2_04_horse_vacuum.mp4",
-            t_start=7.02,
+            CLIPS_DIR / "scr3_01_setup.mp4",
+            t_start=7.30,
             t_end=7.96,
             target_dur_s=ec_t0 + 0.85,
             target_dbfs=-44.0,
-            xfade_s=0.30,
+            xfade_s=0.28,
             fade_in_s=0.20,
             fade_out_s=0.85,
         )

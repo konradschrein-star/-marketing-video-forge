@@ -1,4 +1,4 @@
-# Marketing Video Forge v11.0
+# Marketing Video Forge v12.0
 
 An **ever-improving, agent-driven marketing & launch video engine** built to ship high-retention, broadcast-clean product films, 3D WebGL showcases, 60fps beat-locked hard edits, and iconic PS2/Vice-City character commercials without corporate AI slop.
 
@@ -23,8 +23,10 @@ Most AI marketing video pipelines fail in predictable ways:
 
 ### 1. Ever-Improving Agent Loop (`AGENTS.md` + `KONRAD_TASTE_RULES.md` + `EVOLUTION_LOG.md`)
 - **`AGENTS.md`** — Mandatory boot protocol for any coding/video agent working in this repo.
-- **`KONRAD_TASTE_RULES.md`** — 35 hard design, copy, audio, motion, speed-ramping, lip-sync, and originality invariants codified from real shipped campaigns (Generations 1–11).
-- **`EVOLUTION_LOG.md`** — Chronological ledger mapping every past failure to its root cause and permanent mechanical upgrade (Gen 1–11).
+- **`KONRAD_TASTE_RULES.md`** — 42 hard design, copy, audio, beat-lock, multi-angle cinematography, acting-life, and propaganda-clarity invariants codified from real shipped campaigns (Generations 1–12).
+- **`EVOLUTION_LOG.md`** — Chronological ledger mapping every past failure to its root cause and permanent mechanical upgrade (Gen 1–12).
+- **`tools/beat_grid.py`** — Dual-band real audible drum-transient detector (`35-115 Hz` kick + `185-3800 Hz` snare positive flux + audibility gate), mandatory **Click-Track Audition MP3** synthesizer, Konrad's **`on_beat_step_cut()`** micro-skip primitive, and surgical `tasteful_bridge_ramp()`.
+- **`tools/nb3_multi_angle.py`** — Multi-Angle Reference-Locked Cinematography generator calling TubeAPI NB 3 (`image-3`, up to 14 refs) to turn 1 Master Room Plate into 4-5 100%-consistent cinematic camera angles obeying the 180-degree rule.
 - **`tools/gemini_video_qc.py`** — Multi-iteration native multimodal Gemini `qc-deep` director review runner (`/v1/video-qc/chats`, `high` ingest, 60fps `hard_edit` proxy, `--goal`/`--goal-file` emotional goal auditing, `auto_detect_cuts=True`) with format-specific anti-sycophancy rubrics (`hard_edit`, `launch_video`, `ps2_comedy`).
 - **`tools/taste_gate.py`** — Automated CLI validator checking scripts, job manifests, 3D RGBA layer folders, and final rendered MP4s before delivery:
   ```bash

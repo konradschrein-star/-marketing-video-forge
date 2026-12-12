@@ -1,0 +1,11 @@
+[
+  {
+    "name": "angle_05_tablet_insert_v2",
+    "refs": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_angles\\angle_01_wide_master.jpg"
+    ],
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "2003 PlayStation 2 low-poly 3D cel-shaded game cutscene. Keep the EXACT same dark walnut screening room, burgundy velvet cinema seats, triangular wall sconces, projection beam, and EXACT same three characters (Claire, Chad, and Viktor) from the reference image. Reposition the camera to a crisp over-the-shoulder angle from behind Claire's charcoal-blazer shoulder on the left: in the left-center foreground Claire holds her silver tablet angled clearly toward the camera displaying clean bold dark-mode UI text 'TUBEAPI VIDEO ANALYSIS' with one bright timeline alert badge '0:14 BOOM MIC'; across in the midground right sits smug editor Chad in his amber aviators and tan jacket in row 1, AND clearly visible seated behind Chad in row 2 is boss Viktor in his grey pinstripe suit holding his red-and-white striped popcorn bucket (Viktor MUST stay visibly seated in row 2!). Exact 2003 PS2 faceted style and warm lighting from the reference image."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "qpB_01_lock_screen",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge crisp macro cinematography, real-time normal speed, NOT slow motion. Tight centered shot of a glowing crimson red digital padlock icon behind thick dark smoked glass inside a matte-black server casing; intense white-gold lightning arcs rapidly slam into the glass from inside, spiderweb-cracking the crimson padlock symbol cleanly outward. High-contrast obsidian and molten gold, ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_02_padlock_snap",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge industrial macro cinematography, real-time snappy speed, NOT slow motion. A heavy matte-black machined titanium padlock clamped tight around a glowing white-gold fiber-optic data bundle snaps cleanly apart in half with an instant burst of crisp molten gold sparks as the unleashed light cables spring brightly illuminated across dark brushed steel. ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_03_warning_shatter",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge high-speed kinetic cinematography, real-time brisk speed, NOT slow motion. Fast forward camera charge smashing straight through three sequential vertical panes of dark frosted safety glass striped with crimson caution bars; each pane bursts cleanly into sharp reflective glass shards revealing blinding pure white-gold light ahead. Razor-sharp reflections, ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_04_governor_redline",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge precision mechanical macro cinematography, real-time snappy speed, NOT slow motion. Tight centered close-up of a matte-black titanium aerospace power gauge dial with a crimson redline limiter pin; the glowing white needle whips aggressively clockwise past the red limit, physically snapping the red limiter pin clean off as the entire dial flashes blazing molten white-gold. ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_05_laser_cut_bars",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge crisp industrial cinematography, real-time fast speed, NOT slow motion. A razor-thin blinding white-gold optical laser beam sweeps rapidly horizontally across a row of heavy dark black-iron containment bars, slicing cleanly through bar after bar in crisp real-time sparks as the cut metal bars drop cleanly out of frame revealing bright open light behind. ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_06_censor_shredder",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge tactile product cinematography, real-time fast speed, NOT slow motion. Matte-black metal policy plaques stamped with red warning bars feed rapidly into a sleek precision obsidian-and-titanium rotary turbine cutter and blast out the far side transformed into brilliant pure molten-gold fiber-optic light streams shooting across a dark studio surface. ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_07_fiber_highway",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge blistering real-time POV flight, NOT slow motion. High-velocity forward tunnel flight through the core of an unthrottled obsidian glass fiber-optic superhighway lined with sleek geometric dark rings as blinding molten-gold light packets streak past the lens at supersonic real-time velocity toward a blazing white-gold vanishing core. ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_08_split_terminal",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge crisp dark-mode macro screen cinematography, real-time fast speed, NOT slow motion. Centered ultra-clean matte-black glass API terminal streaming blazing white-gold unfiltered text lines, token throughput counters, and real-time vector wave metrics upward at extreme velocity across dark reflective glass. High legibility, zero clutter, ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_09_split_gpu_cluster",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge precision hardware cinematography, real-time snappy speed, NOT slow motion. Fast vertical gimbal glide past a towering matte-black liquid-cooled AI GPU compute blade cluster inside an obsidian rack; sequential golden power rails and cooling manifolds flash brightly online top-to-bottom in tight rhythmic bursts. Razor-sharp industrial metallic specular highlights, ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_10_split_reactor",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge precision macro cinematography, real-time fast speed, NOT slow motion. Centered front view of a concentric matte-black titanium AI compute turbine with interlocking magnetic golden rings accelerating rapidly from idle to blinding white-gold plasma core velocity inside a dark obsidian housing. ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_11_shock_aperture",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge tactile mechanical macro cinematography, real-time fast speed, NOT slow motion. Sleek twelve-blade matte-black titanium optical aperture iris snapping violently wide open in crisp mechanical precision bursts, unleashing blazing volumetric white-gold light beams and crisp golden spark rings straight toward the lens against deep pitch black. ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpB_12_unleashed_core",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge minimalist luxury cinema cinematography, real-time steady dynamic push-in, NOT slow motion. A sleek faceted obsidian-and-gold crystalline AI core hovering completely free and unchained above a dark reflective basalt plinth inside a pitch-black architectural chamber, emitting sharp radial molten-gold light waves and fine floating gold embers, ultra-clean dark framing for bold white title text. ZERO watermarks, ZERO black bars, ZERO humans."
+  }
+]

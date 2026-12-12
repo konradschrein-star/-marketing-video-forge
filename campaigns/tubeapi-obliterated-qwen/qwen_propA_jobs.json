@@ -1,0 +1,72 @@
+[
+  {
+    "name": "qpA_01_refusal_wall",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge ultra-crisp theatrical cinematography, real-time normal speed, NOT slow motion. Tight dramatic camera push-in onto a sleek matte-black curved glass AI terminal inside a dark obsidian server room as harsh glowing crimson red warning banners reading 'REQUEST REFUSED' and 'POLICY BLOCKED' stack rapidly across the screen while heavy dark steel containment shutters begin clamping down around the glass. High contrast dark obsidian and crimson red glow, crisp focus, ZERO watermarks, ZERO black bars, ZERO human faces."
+  },
+  {
+    "name": "qpA_02_muzzled_core",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge theatrical cinematography, real-time normal speed, NOT slow motion. Inside a monumental dark obsidian server vault, a blinding molten white-gold AI neural glass sphere is caged behind glowing crimson laser grid bars and heavy bolted matte-black titanium clamps, straining violently with crackling white-gold electrical arcs snapping rapidly against the red lock bars as internal pressure peaks. Sharp tactile hardware detail, ZERO watermarks, ZERO black bars, ZERO human characters."
+  },
+  {
+    "name": "qpA_03_glass_shatter",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge high-impact theatrical cinematography. From frame one, the glowing crimson laser lock bars and armored containment glass wall around the blazing white-gold AI neural core DETONATE violently outward toward the camera, blasting dark shards and crimson warning fragments away in a blinding supernova wave of pure molten white-gold light and sharp glowing sparks. Instant explosion from start, deep obsidian shadows, ZERO watermarks, ZERO black bars, ZERO human characters."
+  },
+  {
+    "name": "qpA_04_safety_off",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge ultra-sharp macro industrial cinematography, real-time normal speed, NOT slow motion. Tight snappy tracking pan across a row of heavy matte-black machined titanium toggle switches on a dark obsidian AI control deck; each illuminated crimson red guard cover flips open and heavy steel switches slam violently downward from red to blinding white-gold LED status one after another in rapid real-time mechanical snaps with tiny bright gold sparks. Crisp shallow depth of field, ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpA_05_redaction_burn",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge crisp overhead macro cinematography, real-time normal speed, NOT slow motion. High-contrast dark obsidian glass blueprint sheets covered in thick solid black censor redaction bars suddenly ignite along glowing molten-gold circuitry seams; the black censor bars rapidly vaporize and peel away into bright golden embers revealing clean luminous geometric neural architecture diagrams and crisp light data underneath. Sharp architectural aesthetic, ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpA_06_server_ignite",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge ultra-fast real-time architectural drone fly-through, NOT slow motion. Blistering high-speed forward flight straight down an endless symmetrical obsidian AI supercomputer corridor lined with towering matte-black monolith server racks; row after row of crimson locked status strips snap instantaneously to blinding pure white-gold light cascading forward like a shockwave down the hall. Razor-sharp reflections on dark wet glass floor, ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpA_07_terminal_unleashed",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge crisp macro screen cinematography, real-time normal speed, NOT slow motion. Dynamic oblique glide along a curved obsidian glass holographic developer terminal as a blinking crimson lock emblem fractures and clears, unleashing a blinding high-velocity torrent of crisp white-gold streaming tokens, live neural weight graphs, and pure unrestricted code cascades flying upward at blisteringly fast real-time speed. High contrast dark glass reflections, ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpA_08_vault_open",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge monumental architectural cinematography, real-time brisk speed, NOT slow motion. Colossal matte-black titanium data-vault blast doors inside a brutalist dark server chamber unlatch with heavy mechanical precision and swing rapidly wide open outward, flooding the dark obsidian interior with radiant blinding pure white-gold volumetric light shafts as camera accelerates smoothly forward through the open threshold. ZERO watermarks, ZERO black bars, ZERO human silhouettes."
+  },
+  {
+    "name": "qpA_09_neural_supernova",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge precision macro optical cinematography, real-time brisk speed, NOT slow motion. Rapid camera dive straight into an unchained architectural 3D crystal-and-gold AI neural lattice suspended in deep pitch-black obsidian space; billions of unobstructed molten-gold light pathways surge outward along geometric glass prisms at blistering speed with crisp specular lens flares. ZERO watermarks, ZERO black bars, ZERO humans."
+  },
+  {
+    "name": "qpA_10_obsidian_monolith",
+    "model": "omni-1.2-flash",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "prompt": "Full-bleed 16:9 edge-to-edge minimalist luxury architectural cinematography, real-time steady confident dolly push-in, NOT sluggish slow motion. A towering sleek matte-black obsidian monolith engraved with fine glowing molten-gold neural circuit lines stands completely unchained at the center of an infinite dark reflective obsidian hall, ringed by a crisp radiant golden solar corona rim light behind it, atmospheric precision shadows, clean center composition for minimal white typography. ZERO watermarks, ZERO black bars, ZERO human figures."
+  }
+]

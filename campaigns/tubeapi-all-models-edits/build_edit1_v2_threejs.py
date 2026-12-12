@@ -27,6 +27,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy.signal import butter, sosfiltfilt
 
 sys.path.insert(0, str(Path(r"C:\Projekte\marketing-video-forge\tools")))
+from beat_grid import discrete_drum_hit, on_beat_step_cut  # noqa: E402
 from viral_master_lib import (  # noqa: E402
     SR,
     apply_raised_cosine_fades,
@@ -231,17 +232,9 @@ def build_clean_music() -> np.ndarray:
     w_hp[-xf_n:] = 0.5 * (1.0 + np.cos(np.pi * np.linspace(0.0, 1.0, xf_n)))
     out[:hp_n] = hp_seg * w_hp[:, None] + out[:hp_n] * (1.0 - w_hp[:, None])
 
-    # Rule §31 (Gen 11): ZERO synthetic 48 Hz sine-wave hum drones!
-    # Let the real mastered track hit cleanly through 21.435s and glide smoothly down with a natural low-pass close & fade-out on TUBEAPI.IO!
-    i_fade = int(round(21.435 * SR))
-    rem_n = n_tot - i_fade
-    sos_lp = butter(2, 420.0, btype="lowpass", fs=SR, output="sos")
-    tail_lp = sosfiltfilt(sos_lp, out[i_fade:], axis=0)
-    w_lp = np.linspace(0.0, 1.0, rem_n, dtype=np.float64)
-    # Smooth cosine fade to pure silence over the 2.16s closing card (clean natural music decay, ZERO hum!)
-    env_close = 0.5 * (1.0 + np.cos(np.pi * w_lp))
-    out[i_fade:] = (out[i_fade:] * (1.0 - w_lp[:, None]) + tail_lp * w_lp[:, None]) * (env_close ** 1.4)[:, None]
-    return apply_raised_cosine_fades(out, fade_in_s=0.02, fade_out_s=0.18)
+    # Rule §37 (Gen 12): ZERO awkward 2-second silence or sluggish low-pass drag at the end!
+    # Keep the rock chorus driving full-energy straight through TUBEAPI.IO and end cleanly on the 23.586s final hit!
+    return apply_raised_cosine_fades(out, fade_in_s=0.02, fade_out_s=0.22)
 
 
 def build_qc_sheet(mp4_path: Path, out_jpg: Path, stamps: list[float]) -> None:
@@ -279,9 +272,9 @@ def main() -> None:
         (5.509, 7.787,  "three_nb3",    0.0, 1.13, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: 14 images funnel -> master springs out -> morphs ratios!
         (7.787, 9.493,  "three_4layer", 0.0, 1.15, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: 4-layer RGBA Normandy depth explosion!
         (9.493, 11.765, "three_audio",  0.0, 1.13, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: VOICES ribbon -> splits into 4 SONGS stems!
-        (11.765,13.472, "three_qc",     0.0, 1.15, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: Curved filmstrip through optical VIDEO QC laser!
-        (13.472,19.728, "three_hub",    0.0, 0.66, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: API KEY slams dock -> 6 orbital model nodes spin cleanly!
-        (19.728,TOTAL_DUR,"aperture",   0.4, 1.00, 0.56, "none",  1.02, 1.14, False), # ALL IN ONE -> TUBEAPI.IO
+        (11.765,13.472, "three_qc",     0.0, 1.15, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: Curved filmstrip through optical VIDEO ANALYSIS laser!
+        (13.472,19.728, "three_hub",    0.0, 1.02, 1.00, "none",  1.00, 1.00, True),  # REAL 3D: API KEY slams dock -> 6 orbital model nodes spin cleanly (real-time, NOT slow-mo!)
+        (19.728,TOTAL_DUR,"aperture",   0.2, 1.25, 0.56, "none",  1.02, 1.12, False), # ALL IN ONE -> TUBEAPI.IO (snappy on-beat step-cuts, ZERO slow-mo!)
     ]
 
     used_keys = [s[2] for s in visual_slots if s[2] != "stomp_grid"]
@@ -337,7 +330,7 @@ def main() -> None:
         "m_layers":   make_giant_word(["4 LAYERS"], 178, y_bias=-355),
         "m_voices":   make_giant_word(["VOICES"], 184, y_bias=-355),
         "m_songs":    make_giant_word(["SONGS"], 184, y_bias=-355),
-        "m_qc":       make_giant_word(["VIDEO QC"], 180, y_bias=-355),
+        "m_qc":       make_giant_word(["VIDEO ANALYSIS"], 144, y_bias=-355),
         "m_oneapi":   make_giant_word(["ONE API"], 180, y_bias=-355),
         "m_onekey":   make_giant_word(["ONE KEY"], 180, y_bias=-355),
         "m_every":    make_giant_word(["EVERY MODEL"], 168, accent_last=True, y_bias=-355),
@@ -346,7 +339,7 @@ def main() -> None:
         "r_nb3":      make_giant_word(["NB 3"], 186, y_bias=-355),
         "r_voices":   make_giant_word(["VOICES"], 180, accent_last=True, y_bias=-355),
         "r_songs":    make_giant_word(["SONGS"], 184, y_bias=-355),
-        "r_qc":       make_giant_word(["VIDEO QC"], 178, accent_last=True, y_bias=-355),
+        "r_qc":       make_giant_word(["VIDEO ANALYSIS"], 142, accent_last=True, y_bias=-355),
         # Center-locked finale brand lock
         "f_all":      make_giant_word(["ALL IN ONE"], 196, accent_last=True),
         "f_cta":      make_giant_word(["TUBEAPI.IO"], 184, sub="ONE KEY  ·  EVERY MODEL"),
@@ -379,9 +372,18 @@ def main() -> None:
             cache[key] = load_clip_frames(CLIP_PATHS[key], src_off, dur * speed + 0.5)
         return cache[key]
 
+    # Ear-verified Gen 12 click-track drum hits (hotncold_clicks_g12.mp3)
+    hotncold_hits = [
+        3.357, 3.791, 4.425, 4.849, 5.233, 5.592, 6.136, 6.710, 7.194, 7.767, 8.341, 8.930, 9.473,
+        10.122, 10.716, 11.180, 11.858, 12.317, 12.676, 13.050, 13.449, 14.183, 14.587, 15.245,
+        15.739, 16.298, 17.176, 17.540, 18.024, 18.568, 19.181, 19.705, 20.389, 20.873, 21.556,
+        22.090, 22.579, 23.142, 23.586,
+    ]
+
     try:
         for f in range(n_frames):
             t = f / float(FPS)
+            hit_sc, hit_tx, hit_ty, hit_fl = discrete_drum_hit(t, hotncold_hits, strength=1.0, scale_amp=0.036, shake_px=6.0, flash_amp=0.09)
             v_idx = len(visual_slots) - 1
             for idx_v, s in enumerate(visual_slots):
                 if s[0] <= t < s[1]:
@@ -393,29 +395,32 @@ def main() -> None:
             u = lt / dur
 
             if src_key == "stomp_grid":
-                # Identify current stomp index for dynamic parallax tick on each sub-beat
                 st_i = int(min(5, lt / 0.36))
                 frame = draw_stomp_plate(st_i, (lt % 0.38) / 0.38)
             else:
-                fl, sfps = get_clip(src_key, src_off, dur, speed)
-                c_idx = min(len(fl) - 1, max(0, int(lt * speed * sfps)))
+                fl, sfps = get_clip(src_key, src_off, dur + 2.5, speed)
                 if is_3d:
-                    # 60fps Three.js scenes already carry silky native 3D camera choreography — ZERO extra scale/warp!
+                    c_idx = min(len(fl) - 1, max(0, int(lt * speed * sfps)))
                     frame = fl[c_idx].copy()
+                    # Crisp subtle onset beat punch on verified drum hits (0.00 between hits!)
+                    if hit_sc > 0.002:
+                        frame = transform_smooth(frame, 1.0 + hit_sc * 0.75, hit_tx * 0.5, hit_ty * 0.5, brightness=min(1.12, hit_fl), contrast=1.02, vignette=0.0)
                 else:
-                    # Strictly monotonic zero-jitter smooth ease curve (ZERO raw-volume oscillation!)
+                    # Konrad's Gen 12 on-beat step-cut (Rule §38) on background B-roll so EVERY audible beat snaps forward!
+                    src_t, step_z, _ = on_beat_step_cut(t, t0, hotncold_hits, base_speed=speed, step_jump_s=0.34, step_scale_bump=0.035)
+                    c_idx = int(src_t * sfps) % len(fl)
                     p = ease_out_expo(u) if (3.40 <= t < 19.70) else u
-                    scale = s_start + (s_end - s_start) * p
-                    tx = ty = 0.0
+                    scale = s_start + (s_end - s_start) * p + step_z + hit_sc
+                    tx, ty = hit_tx * 0.7, hit_ty * 0.7
                     bdir, bpx = "none", 0
                     if whip_dir != "none" and lt < 0.085:
                         wi = 1.0 - ease_out_expo(lt / 0.085)
                         dist = 320.0 * wi
-                        tx = -dist if whip_dir == "right" else (dist if whip_dir == "left" else 0.0)
+                        tx += -dist if whip_dir == "right" else (dist if whip_dir == "left" else 0.0)
                         bdir, bpx = whip_dir, int(wi * 36)
-                    cur_dim = (0.48 + 0.16 * u) if src_key == "aperture" else dim
+                    cur_dim = (0.50 + 0.14 * u) if src_key == "aperture" else dim
                     vig = 0.10 if src_key == "porcelain" else 0.32
-                    frame = transform_smooth(fl[c_idx], scale, tx, ty, brightness=cur_dim, contrast=1.08, vignette=vig)
+                    frame = transform_smooth(fl[c_idx], scale, tx, ty, brightness=min(1.05, cur_dim * hit_fl), contrast=1.08, vignette=vig)
                     if bpx > 3:
                         frame = directional_blur(frame, bdir, bpx)
 

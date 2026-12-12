@@ -347,18 +347,18 @@
       ]
     },
     {
-      "campaign": "tubeapi-all-models-edits-gen11",
+      "campaign": "tubeapi-all-models-edits-gen12",
       "date": "2026-12-12",
-      "status": "shipped_gen11_hum_free_hpss_drum_shake_and_silent_screening_v2",
-      "product": "TubeAPI Unified AI Media Provider (Gen 11 Rebuild: Hum-Free Unified Three.js Edit + HPSS Drum-Locked Impact Shake Killer Edit + Quiet Single-Take Dolly PS2 Screening Room v2)",
+      "status": "shipped_gen12_clicktrack_stepcut_and_5angle_nb3_ps2_v3",
+      "product": "TubeAPI Unified AI Media Provider (Gen 12 Rebuild: Video Analysis Copy + Driving Endings + Click-Track Beat-Locked Step-Cuts + 5-Angle NB 3 Consistent Living PS2 Screening Room v3)",
       "formats": [
         "60fps-unified-threejs-product-hard-edit",
-        "60fps-hpss-drum-impact-speedramp-edit",
-        "ps2-single-take-dolly-screening-room-comedy"
+        "60fps-clicktrack-stepcut-splitscreen-edit",
+        "ps2-5angle-nb3-consistent-comedy"
       ],
       "worlds": [
         "unified_obsidian_threejs_product_studio",
-        "ps2_private_hollywood_screening_room_quiet_trio_v2"
+        "ps2_private_hollywood_screening_room_5angle_nb3"
       ],
       "characters": [
         "claire_stressed_producer_tubeapi_tablet",
@@ -366,7 +366,7 @@
         "viktor_deadpan_popcorn_boss"
       ],
       "twists": [
-        "boss_automated_editor_and_replaced_himself_last_tuesday_smooth_dolly_onto_popcorn_reveal"
+        "boss_automated_editor_and_replaced_himself_last_tuesday_multi_angle_nb3_and_live_popcorn_crunch"
       ],
       "tracks": [
         "tiktok_viral_77058323",
@@ -375,24 +375,23 @@
       ]
     },
     {
-      "campaign": "tubeapi-obliterated-qwen-gen11",
+      "campaign": "tubeapi-obliterated-qwen-gen12",
       "date": "2026-12-12",
-      "status": "shipped_gen11_speedramp_apotheosis_and_16clip_architect_nolimits_v2",
-      "product": "TubeAPI Obliterated Qwen Provider (Gen 11 Speed-Ramped Apotheosis + 16/16 Cohesive Architect-of-Reality No Limits v2)",
+      "status": "shipped_gen12_propaganda_clear_edits_8_6_and_7_0",
+      "product": "TubeAPI Obliterated Qwen Provider (Gen 12 Propaganda Rebuilds: Anti-Censorship Machine Intelligence — ZERO Random Superhero Man)",
       "formats": [
-        "60fps-speedramp-letterbox-shatter-matchcut-edit",
-        "60fps-160bpm-speedramp-seam-flare-architect-edit"
+        "60fps-propaganda-cage-shattered-edit",
+        "60fps-160bpm-stepcut-zero-refusals-edit"
       ],
       "worlds": [
-        "obsidian_cage_to_golden_apotheosis",
-        "architect_of_reality_obsidian_molten_gold_universe"
+        "obsidian_refusal_cage_to_unleashed_ai_monolith",
+        "obsidian_padlock_redline_shredder_to_tps_terminal_crystal"
       ],
       "characters": [
-        "unbounded_silhouette_apotheosis",
-        "dark_coated_architect_protagonist"
+        "none_pure_machine_intelligence_propaganda"
       ],
       "twists": [
-        "velocity_speedramp_optical_zoom_and_1to2to3_progressive_split_into_hum_free_silence_drop"
+        "corporate_ai_refusal_screens_and_padlocks_shatter_into_unrestricted_ai_hardware_and_124k_tps_terminal"
       ],
       "tracks": [
         "gangstas_paradise_slowed",

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "scr3_01_setup",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_angles\\angle_01_wide_master.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene inside this dark walnut private Hollywood screening room with burgundy velvet seats. Clean quiet acoustically treated room audio: ZERO projector noise, ZERO clicking, ZERO background music, crystal clear dry dialogue only. NATURAL LIVING ACTING WITH STRICT LIP-SYNC: ONLY the active speaker opens their mouth, while EVERY character in the room moves naturally and continuously (alive breathing, natural hand gesticulation, blinking, posture shifts, soft subtle projection light flicker on walls). Steady wide three-shot starting at frame zero: Claire leans forward gesturing expressively with one hand while holding her silver tablet (Chad smirks silently blinking and tilting his head; back right Viktor actively lifts popcorn from his striped bucket to his mouth and chews calmly with closed lips): \"You checked the whole final cut?\" Chad gestures lazily with both hands leaning back (Claire blinks impatiently with closed lips; Viktor keeps munching popcorn silently in back right): \"Every frame. Flawless.\" Claire taps her tablet sharply: \"I ran Tube API Video Analysis.\" Chad lifts his chin and waves dismissively over his sunglasses: \"Never heard of it.\""
+  },
+  {
+    "name": "scr3_02_tablet_boom",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_angles\\angle_05_tablet_insert_v2.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene matching this over-the-shoulder diagonal three-shot showing Claire holding her glowing TUBEAPI VIDEO ANALYSIS tablet ('0:14 BOOM MIC'), Chad sitting center-right, and Viktor visibly seated behind Chad in row 2 holding his striped popcorn bucket. Clean quiet room audio: ZERO projector noise, ZERO clicking, ZERO background music, crystal clear dry dialogue only. ALIVE BODY LANGUAGE + ZERO LIP-SYNC BLEED: ONLY the single active speaker opens their mouth; every listening character keeps lips strictly closed while blinking, tilting their head, breathing, and reacting naturally (never frozen). Starting at frame zero: Claire taps the '0:14 BOOM MIC' alert on her tablet gesturing toward Chad (Chad blinks smirking with closed lips; Viktor quietly lifts popcorn with closed lips): \"At fourteen seconds, a boom mic drops into a medieval battle.\" Chad raises both hands shrugging shamelessly (Claire and Viktor keep lips closed): \"Historical weather balloon.\" Back right, Viktor raises one eyebrow and delivers calmly in his deep gravelly deadpan voice (Claire and Chad keep lips closed): \"Hmm. Bold choice.\" Claire whips her head sharply right toward Viktor (Chad and Viktor keep lips closed): \"Viktor?!\""
+  },
+  {
+    "name": "scr3_03_ots_chad_viktor",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_angles\\angle_03_ots_chad_viktor.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene matching this reverse over-the-shoulder two-shot from behind Claire's shoulder framing smug Chad center-right and boss Viktor seated in the back row behind him. Clean quiet room audio: ZERO projector noise, ZERO clicking, ZERO background music, crystal clear dry dialogue only. ALIVE BODY LANGUAGE + STRICT ZERO LIP-SYNC BLEED: ONLY the active speaker opens their mouth! While Claire or Chad speaks, Viktor's mouth stays STRICTLY CLOSED (he blinks, tilts his head, and adjusts his hand on his popcorn bucket silently without opening his mouth!). Starting at frame zero: foreground Claire gestures sharply with one hand: \"At forty-two seconds, the music drowns the voice mid-word.\" Chad snaps his fingers proudly and waves both hands with big swagger (Viktor watches calmly with lips strictly closed): \"Experimental jazz.\" Foreground Claire throws her hand up: \"It's a finance tutorial!\" Back right, Viktor finally opens his mouth ONLY for his own line, speaking flatly in his deep gravelly monotone (Chad smirks silently with lips closed): \"Hmm. Keeps them guessing.\""
+  },
+  {
+    "name": "scr3_04_ots_claire",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_angles\\angle_02_ots_claire.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene matching this over-the-shoulder medium close-up from behind Chad's shoulder looking directly at producer Claire holding her silver tablet. Clean quiet room audio: ZERO projector noise, ZERO clicking, ZERO background music, crystal clear dry dialogue only. NATURAL LIVING ACTING WITH STRICT LIP-SYNC: ONLY the active speaker opens their mouth, while both characters move expressively with lively hand gestures, eyebrows, breathing, and natural head shifts. Starting at frame zero: Claire jabs her finger sharply against the tablet screen, leaning forward with intense animated hand gestures (foreground Chad subtly nods and shifts his shoulders listening): \"Same horse clip repeated four times! Exact timestamps in ten seconds!\" Foreground Chad tilts his head smugly and raises one hand lazily (Claire blinks hard and narrows her eyes with lips closed, exasperated): \"That horse is the main character.\" Claire throws both hands out slightly in total disbelief, staring daggers at Chad: \"It's a vacuum commercial!\""
+  },
+  {
+    "name": "scr3_05_wide_automated",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_angles\\angle_01_wide_master.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene matching this wide three-shot inside the dark walnut private Hollywood screening room with Claire left, Chad center, and Viktor back right. Clean quiet room audio: ZERO projector noise, ZERO clicking, ZERO background music, crystal clear dry dialogue only. ALIVE BODY LANGUAGE + STRICT ZERO LIP-SYNC BLEED: ONLY the single active speaker opens their mouth! While Viktor talks, Chad keeps his mouth STRICTLY CLOSED (reacting ONLY with wide shocked eyes and eyebrows before speaking his own turn!). Starting at frame zero: Claire pivots toward Viktor pointing sharply with one hand (Chad and Viktor keep lips closed while breathing and blinking naturally): \"Viktor, Tube API found twelve bugs in ten seconds! Fire him!\" Back right, Viktor gestures calmly with one hand while speaking in his deep gravelly deadpan voice (Claire crosses her arms smugly with lips closed; Chad's grin vanishes with lips strictly closed as he jolts upright): \"Already automated his job with Tube API.\" Center, Chad pulls his amber aviators halfway down his nose with one hand and gestures nervously with the other as he finally opens his mouth to ask (Claire and Viktor watch with lips strictly closed): \"Wait... you're firing me?\""
+  },
+  {
+    "name": "scr3_06_cu_viktor",
+    "reference_images": [
+      "C:\\Projekte\\marketing-video-forge\\campaigns\\tubeapi-all-models-edits\\portraits_angles\\angle_04_cu_viktor_tight.jpg"
+    ],
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "2003 PlayStation 2 low-poly 3D game cutscene matching this intimate cinematic medium close-up of boss Viktor seated alone in frame holding his red-and-white striped popcorn bucket and pinching one popcorn kernel between his fingers. Clean quiet room audio: ZERO projector noise, ZERO clicking, ZERO background music, crystal clear dry dialogue only. Smooth gentle cinematic camera push-in onto Viktor with lively tactile hand acting and strict lip-sync: starting at frame zero, Viktor subtly gestures with the hand holding the popcorn kernel as he speaks calmly in his deep gravelly deadpan voice: \"Hmm. I replaced myself last Tuesday.\" From off-screen left, Claire's shocked voice snaps (Viktor keeps his mouth STRICTLY CLOSED while glancing calmly toward screen-left and blinking!): \"Then who are you?!\" Viktor gives a dry slight shoulder shrug while lifting his striped popcorn bucket slightly and delivers completely deadpan: \"Just here for the free popcorn.\" He immediately pops the popcorn kernel into his mouth and chews slowly with a crisp subtle crunch and unblinking deadpan stare at the end."
+  }
+]

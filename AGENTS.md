@@ -3,8 +3,8 @@
 This repository is a **self-improving marketing video engine**. Every feedback cycle makes the next campaign measurably sharper, cleaner, and permanently immune to previous failure modes.
 
 ## Mandatory Startup Checklist (Before Designing or Rendering Anything)
-1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–35).
-2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–11.
+1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–42).
+2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–12.
 3. **Check `assets/music/music_catalog.json`** before sourcing or generating music:
    - **ALL PlayStation 2 / Vice City / Crime-Comedy Dramas:** Use `assets/music/ps2_drama_still_love_you_slowed.wav` (steady non-pumping underscore `-19 to -20 dB` under dialogue, muted 100% during live music product demos).
    - **Sleek Tech / 3D Product Launches:** `assets/music/sleek_modern_apple_pulse_104bpm.wav` or `assets/music/seedance_sleek_minimal_108bpm.wav` (minimalist modern electronic underscore, zero clunky piano, wide open midrange for voiceover).
@@ -22,7 +22,14 @@ This repository is a **self-improving marketing video engine**. Every feedback c
     - NEVER synthesize constant-pitch `35–90 Hz` sine drones in silence (`[SYNTH_HUM_BAN]`); close hard edits cleanly on the mastered track's natural decay/fade-out.
     - NEVER prompt noisy projector rolling/clicking inside PS2 dialogue (`[PS2_NOISY_PROP_BAN]`), NEVER erase background characters across wide plates (track/dolly the camera smoothly instead!), and ALWAYS enforce strict closed-mouth discipline on non-speaking characters + audit lip-sync.
     - Replace sluggish slow-mo clip chains with true **velocity speed ramping (`5.5x IN -> 0.30x PEAK BRAKE -> 6.0x OUT` + 3-tap shutter blur)**, **±5ms HPSS drum-locked cuts + discrete 105ms on-beat impact shake** (zero continuous volume jitter!), **cohesive single-universe visuals**, **multi-layer screen/add energy compositing**, and **whip-pan / zoom-through / 1-beat split transitions**.
-14. **Mandatory Goal-Aware Live Gemini Multi-Iteration Video QC (Rules 25 & 35):** Run `python tools/gemini_video_qc.py <final.mp4> --type <hard_edit|launch_video|ps2_comedy> --brief-file <brief.txt> --goal-file <goal.txt>` (60fps proxy for `hard_edit`, `high` ingest) on EVERY final MP4, fix every genuine defect it flags, and re-run until clean before showing Konrad.
+14. **Gen 12 Real Click-Track Beat Lock, On-Beat Step-Cuts, Surgical Ramps, Living Multi-Angle NB 3 Cinematography & Propaganda Clarity (Rules 36–42, Gen 12):**
+    - **NEVER** blindly use `librosa.beat.beat_track()` evenly spaced tempo estimates — always extract TRUE audible drum transients with **`tools/beat_grid.py`**, generate the **click-track audition MP3**, and verify every beat BY EAR before rendering!
+    - **ZERO awkward dead-silence endings (`[DEAD_SILENCE_OUTRO_BAN]`), ZERO slow-mo drags, and plain human copy (`VIDEO ANALYSIS`, NEVER `VIDEO QC` — `[JARGON_VIDEO_QC_BAN]`)!**
+    - Use Konrad's **on-beat temporal step-cut (`on_beat_step_cut()`)** whenever a shot spans multiple beats so EVERY audible beat visibly snaps forward — zero missed beats!
+    - Default AI B-roll to **snappy real-time speed** (`NOT slow motion`) and NEVER apply blanket robotic speed-ramp curves (`[ROBOTIC_SPEEDRAMP_BAN]`); use surgical seam bridges (`tasteful_bridge_ramp()`) ONLY where earned!
+    - **Multi-Angle Reference-Locked Cinematography (`tools/nb3_multi_angle.py`):** Lock 1 Master Wide Plate -> call TubeAPI NB 3 (`image-3`, up to 14 refs) to render 4-5 exact same-room camera angles obeying the 180-degree rule -> visually verify side-by-side -> animate with **ALIVE non-speaker silent movement** (NEVER write `motionless/completely still`, `[FROZEN_ACTOR_BAN]`!).
+    - **Propaganda Clarity (Rule §42):** An edit works like visual propaganda — instant 0.5-second emotional comprehension directly tied to the actual product promise. ZERO random cryptic trenchcoat superhero protagonists!
+15. **Mandatory Goal-Aware Live Gemini Multi-Iteration Video QC (Rules 25, 35 & 42):** Run `python tools/gemini_video_qc.py <final.mp4> --type <hard_edit|launch_video|ps2_comedy> --brief-file <brief.txt> --goal-file <goal.txt>` (60fps proxy for `hard_edit`, `high` ingest) on EVERY final MP4, fix every genuine defect it flags, and re-run until clean before showing Konrad.
 15. **Run `python tools/taste_gate.py`** on job manifests, scripts, 3D layer folders, and final MP4s BEFORE delivering.
 14. **Mandatory Human-Sensory Verification:**
     - Visually inspect full-res key frames + 16/24-frame QC contact sheets via `read_file` (especially maximum 3D parallax pan angles to verify zero occlusion holes).
