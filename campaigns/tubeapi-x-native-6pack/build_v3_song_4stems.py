@@ -1,4 +1,4 @@
-"""Build V3 v7: Song Gen Live 4-Stem DAW — 100% Unbroken Clean Downbeat Song (5.42->17.22s), Aligned /v1/music/jobs/{id}/stems Route, 320ms Vocal Reverb Tail, 2.2s Animated JSON Highlight & 2.5s CTA (16.5s, 60fps)."""
+"""Build V3 v8: Song Gen Live 4-Stem DAW — 280-Bin Transient-Accurate Waveforms + Tighter Solos (Earlier Full Drop at 7.30s) + Honest 'ISOLATED LEAD VOCAL' + 4.2s Latency Proof + Tactile JSON Clicks + Smooth Reverb Tail (16.5s, 60fps)."""
 from __future__ import annotations
 
 import json
@@ -40,14 +40,13 @@ def smooth_gate(n_tot: int, windows: list[tuple[float, float]], xf_s: float = 0.
     return g
 
 
-def synth_vocal_reverb_tail(src_seg: np.ndarray, tail_s: float = 0.42) -> np.ndarray:
-    """Gentle stereo studio plate/delay decay ringing over the 11.80s JSON transition."""
+def synth_vocal_reverb_tail(src_seg: np.ndarray, tail_s: float = 0.52) -> np.ndarray:
     n_tail = int(round(tail_s * SR))
     out = np.zeros((n_tail, 2), dtype=np.float64)
-    src = src_seg[-int(round(0.18 * SR)) :]
+    src = src_seg[-int(round(0.20 * SR)) :]
     t_arr = np.arange(n_tail, dtype=np.float64) / float(SR)
-    env = np.exp(-t_arr / 0.13) * 0.30
-    for d_ms, g in [(18, 0.55), (46, 0.40), (82, 0.28), (125, 0.18)]:
+    env = np.exp(-t_arr / 0.16) * 0.32
+    for d_ms, g in [(18, 0.55), (46, 0.42), (82, 0.30), (130, 0.20)]:
         d = int(round(d_ms * SR / 1000.0))
         m = min(len(src), n_tail - d)
         if m > 0:
@@ -56,14 +55,14 @@ def synth_vocal_reverb_tail(src_seg: np.ndarray, tail_s: float = 0.42) -> np.nda
 
 
 def main() -> None:
-    # 100% UNBROKEN real generated song slice: 5.42 -> 17.22s = 11.80s (ZERO internal audio splice!)
-    # 0.00 -> 1.55s (5.42->6.97s): FULL MIX starts cleanly on downbeat "Watch the skylight glow!"
-    # 1.55 -> 3.85s (6.97->9.27s): SOLO VOCALS.WAV ("Turn the volume high!")
-    # 3.85 -> 5.75s (9.27->11.17s): SOLO BASS + SYNTHS (lush harmonic groove)
-    # 5.75 -> 8.15s (11.17->13.57s): SOLO DRUMS.WAV (booming 4-on-the-floor buildup)
-    # 8.15 -> 11.80s (13.57->17.22s): FULL MIX DROP ("Every beat is ours tonight!" finishes cleanly at 11.62s + reverb tail!)
-    # 11.80 -> 14.00s (2.20s): Live JSON REST payload with animated line highlight sweep
-    # 14.00 -> 16.50s (2.50s): Crisp Brand Lock CTA over warm low-pass synth chord ring-out!
+    # 100% UNBROKEN real song 5.42 -> 17.22s = 11.80s, tightened solo pacing so FULL MIX DROP hits 0.85s earlier at 7.30s!
+    # 0.00 -> 1.55s: FULL MIX ("Watch the skylight glow!")
+    # 1.55 -> 3.65s (2.10s): SOLO VOCALS.WAV ("Turn the volume high!")
+    # 3.65 -> 5.45s (1.80s): SOLO BASS + SYNTHS (lush harmonic groove)
+    # 5.45 -> 7.30s (1.85s): SOLO DRUMS.WAV (tight punchy transient kit!)
+    # 7.30 -> 11.80s: FULL MIX DROP ("...the signal, every beat is ours tonight!" + ZIP export at 10.30s)
+    # 11.80 -> 14.00s: Live JSON REST payload w/ tactile keystroke click on every highlighted line!
+    # 14.00 -> 16.50s: Crisp Brand Lock CTA w/ extended warm low-pass chord tail fading smoothly to 16.50s!
     dur_s = 16.50
     song_dur = 11.80
     s0 = int(round(5.42 * SR))
@@ -81,54 +80,79 @@ def main() -> None:
         stems[k] = seg
 
     gates = {
-        "vocals": smooth_gate(n_song, [(0.00, 3.85), (8.15, song_dur)]),
-        "drums":  smooth_gate(n_song, [(0.00, 1.55), (5.75, song_dur)]),
-        "bass":   smooth_gate(n_song, [(0.00, 1.55), (3.85, 5.75), (8.15, song_dur)]),
-        "other":  smooth_gate(n_song, [(0.00, 1.55), (3.85, 5.75), (8.15, song_dur)]),
+        "vocals": smooth_gate(n_song, [(0.00, 3.80), (7.35, song_dur)], xf_s=0.042),
+        "drums":  smooth_gate(n_song, [(0.00, 0.90), (5.65, song_dur)], xf_s=0.040),
+        "bass":   smooth_gate(n_song, [(0.00, 0.90), (3.78, 5.65), (7.35, song_dur)], xf_s=0.040),
+        "other":  smooth_gate(n_song, [(0.00, 0.90), (4.35, 5.65), (7.35, song_dur)], xf_s=0.042),
     }
     solo_boost = {
-        "vocals": 1.0 + 0.42 * smooth_gate(n_song, [(1.55, 3.85)]),
-        "drums":  1.0 + 0.52 * smooth_gate(n_song, [(5.75, 8.15)]),
-        "bass":   1.0 + 0.28 * smooth_gate(n_song, [(3.85, 5.75)]),
-        "other":  1.0 + 0.28 * smooth_gate(n_song, [(3.85, 5.75)]),
+        "vocals": 1.0 + 0.42 * smooth_gate(n_song, [(0.90, 3.80)], xf_s=0.042),
+        "drums":  1.0 + 0.52 * smooth_gate(n_song, [(5.65, 7.35)], xf_s=0.040),
+        "bass":   1.0 + 0.36 * smooth_gate(n_song, [(3.78, 4.35)], xf_s=0.040) + 0.28 * smooth_gate(n_song, [(4.35, 5.65)], xf_s=0.040),
+        "other":  1.0 + 0.28 * smooth_gate(n_song, [(4.35, 5.65)], xf_s=0.042),
     }
 
     mix = np.zeros((n_tot, 2), dtype=np.float64)
     for k in ("vocals", "drums", "bass", "other"):
         mix[:n_song] += stems[k] * (gates[k] * solo_boost[k])[:, None]
 
-    # Studio plate reverb overhang on final "tonight!" vocal across the 11.80s JSON cut
-    v_tail = synth_vocal_reverb_tail(stems["vocals"], tail_s=0.42)
+    # Natural reverb tail right when vocal solo hands off to bass at 3.80s (zero hard vocal chop!)
+    v_mid_tail = synth_vocal_reverb_tail(stems["vocals"][: int(round(3.80 * SR))], tail_s=0.32)
+    vm0 = int(round(3.76 * SR))
+    mix[vm0 : vm0 + min(len(v_mid_tail), n_tot - vm0)] += v_mid_tail[: min(len(v_mid_tail), n_tot - vm0)] * 0.72
+
+    v_tail = synth_vocal_reverb_tail(stems["vocals"], tail_s=0.52)
     t_i0 = n_song - int(round(0.06 * SR))
     mix[t_i0 : t_i0 + min(len(v_tail), n_tot - t_i0)] += v_tail[: min(len(v_tail), n_tot - t_i0)]
 
-    # Warm low-pass filtered bass + synth harmonic chord ring-out across JSON card + CTA (11.45 -> 16.50s)!
+    # Warm extended harmonic chord tail fading smoothly across 11.45 -> 16.50s (ZERO abrupt cut!)
     outro_i0 = int(round(11.45 * SR))
     outro_len = n_tot - outro_i0
     o_s0 = int(round(7.10 * SR))
     outro_raw = read_stereo_f64(STEMS_DIR / "bass.wav")[o_s0 : o_s0 + outro_len] + read_stereo_f64(STEMS_DIR / "other.wav")[o_s0 : o_s0 + outro_len]
-    sos_lp = butter(3, 1800.0, btype="lowpass", fs=SR, output="sos")
-    outro_warm = apply_raised_cosine_fades(level_rms(sosfiltfilt(sos_lp, outro_raw, axis=0), target_dbfs=-16.0), fade_in_s=0.35, fade_out_s=1.30)
+    sos_lp = butter(3, 1850.0, btype="lowpass", fs=SR, output="sos")
+    outro_warm = apply_raised_cosine_fades(level_rms(sosfiltfilt(sos_lp, outro_raw, axis=0), target_dbfs=-15.8), fade_in_s=0.35, fade_out_s=1.80)
     xf = int(round(0.35 * SR))
     mix[n_song - xf : n_song] *= np.linspace(1.0, 0.0, xf)[:, None]
     mix[outro_i0 : outro_i0 + outro_len] += outro_warm
 
-    mix = apply_raised_cosine_fades(np.tanh(level_rms(mix, target_dbfs=-14.4) / 0.38) * 0.38, fade_in_s=0.025, fade_out_s=0.45)
-    for ct, fq in [(1.55, 1550.0), (3.85, 1550.0), (4.10, 1620.0), (5.75, 1550.0), (8.15, 1550.0), (10.50, 1740.0), (11.80, 1320.0), (14.00, 1200.0)]:
-        tk = synth_ui_tick(freq_hz=fq, dur_s=0.022, gain=0.058)
+    mix = apply_raised_cosine_fades(np.tanh(level_rms(mix, target_dbfs=-14.4) / 0.38) * 0.38, fade_in_s=0.025, fade_out_s=0.65)
+    # Crisp audible tactile micro-clicks on every DAW solo click + JSON highlight sweep + CTA lock!
+    clicks = [
+        (0.90, 1550.0), (3.78, 1550.0), (4.35, 1660.0), (5.65, 1550.0), (7.35, 1550.0), (9.95, 1740.0),
+        (11.30, 1320.0), (11.80, 1760.0), (12.30, 1820.0), (12.80, 1780.0), (13.30, 1860.0),
+        (14.00, 1200.0), (15.10, 1660.0),
+    ]
+    for ct, fq in clicks:
+        tk = synth_ui_tick(freq_hz=fq, dur_s=0.024, gain=0.088)
         i0 = int(round(ct * SR))
-        mix[i0 : i0 + len(tk)] += tk
+        if i0 + len(tk) <= n_tot:
+            mix[i0 : i0 + len(tk)] += tk
 
+    # High-resolution 280-bin peak-transient waveforms so EVERY vocal breath & kick/snare hit matches audio 1:1!
     n_frames = int(round(dur_s * FPS))
     hop = SR / float(FPS)
-    n_bars = 148
+    n_bars = 280
     bar_hop = n_song / float(n_bars)
     env_data, bars_data = {}, {}
     for k in ("vocals", "drums", "bass", "other"):
         arr = stems[k]
-        pk = float(np.percentile(np.abs(arr), 99.5)) or 1.0
-        env_data[k] = [round(min(1.0, float(np.sqrt(np.mean(arr[int(round(f * hop)) : min(n_song, int(round((f + 1) * hop)))] ** 2))) / (pk * 0.55)), 4) if int(round(f * hop)) < n_song else 0.08 for f in range(n_frames)]
-        bars_data[k] = [round(min(1.0, float(np.sqrt(np.mean(arr[int(round(b * bar_hop)) : min(n_song, int(round((b + 1) * bar_hop)))] ** 2))) / (pk * 0.52)), 4) for b in range(n_bars)]
+        mono = np.mean(np.abs(arr), axis=1)
+        pk = float(np.percentile(mono, 99.6)) or 1.0
+        env_data[k] = [
+            round(min(1.0, float(np.percentile(mono[int(round(f * hop)) : min(n_song, int(round((f + 1) * hop)))], 92)) / (pk * 0.92)), 4)
+            if int(round(f * hop)) < n_song
+            else 0.04
+            for f in range(n_frames)
+        ]
+        # True high-contrast transient shaping (exp 1.35 reveals genuine breath valleys & drum transient spikes!)
+        b_vals = []
+        for b in range(n_bars):
+            sl = mono[int(round(b * bar_hop)) : min(n_song, int(round((b + 1) * bar_hop)))]
+            v = float(np.percentile(sl, 95)) / pk if len(sl) else 0.0
+            v_shaped = min(1.0, max(0.02, v ** 1.35))
+            b_vals.append(round(v_shaped, 4))
+        bars_data[k] = b_vals
 
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     (WORK_DIR / "v3_stems_data.json").write_text(json.dumps({"env": env_data, "bars": bars_data}), encoding="utf-8")

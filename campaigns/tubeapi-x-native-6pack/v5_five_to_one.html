@@ -58,10 +58,10 @@
       border: 1px solid rgba(147,194,166,0.36); padding: 4px 12px; border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
-    .sdk-code { flex: 1; padding: 24px 22px; font-family: 'JetBrains Mono', monospace; font-size: 20px; line-height: 1.66; color: #A6B2C0; }
-    .cl { padding: 8px 14px; border-radius: 8px; white-space: pre; opacity: 0.42; transition: opacity 0.12s; }
-    .cl.base-line { opacity: 0.85; }
-    .cl.on { opacity: 1.0; background: rgba(143,170,199,0.22); border-left: 4px solid var(--good-dark); color: #FFFFFF; }
+    .sdk-code { flex: 1; padding: 20px 20px; font-family: 'JetBrains Mono', monospace; font-size: 22px; line-height: 1.56; color: #B8C4D2; }
+    .cl { padding: 8px 14px; border-radius: 8px; white-space: pre; opacity: 0.58; transition: opacity 0.12s; }
+    .cl.base-line { opacity: 0.90; }
+    .cl.on { opacity: 1.0; font-size: 24px; font-weight: 700; background: rgba(143,170,199,0.24); border-left: 4px solid var(--good-dark); color: #FFFFFF; }
     .cl .g { color: var(--good-dark); }
     .cl .b { color: var(--ac-dark); }
     .sdk-foot {
@@ -179,22 +179,22 @@
     <div class="a2-grid">
       <div class="sdk-box">
         <div class="sdk-head">
-          <span>pipeline.py · Bearer $TUBEAPI_KEY</span>
+          <span>pipeline.http · Bearer $TUBEAPI_KEY</span>
           <span class="sdk-status" id="sdkStatus">200 OK · 1.4s</span>
         </div>
         <div class="sdk-code">
           <div class="cl base-line"><span class="b">BASE</span> = <span class="g">"https://tubeapi.io/v1"</span></div>
           <div class="cl base-line"> </div>
           <div class="cl" id="cl0"><span class="b"># 1. Nano Banana 3 → 4 RGBA PNGs</span>
-POST /images/layers  {<span class="g">"model"</span>: <span class="g">"nano-banana-3"</span>}</div>
+POST /images/layers {<span class="g">"model"</span>:<span class="g">"nano-banana-3"</span>}</div>
           <div class="cl" id="cl1"><span class="b"># 2. Seedance 2.5 / Veo 3.1 video</span>
-POST /video/generations  {<span class="g">"model"</span>: <span class="g">"seedance-2.5"</span>}</div>
+POST /video/gen {<span class="g">"model"</span>:<span class="g">"seedance-2.5"</span>}</div>
           <div class="cl" id="cl2"><span class="b"># 3. Free unlimited acting voices</span>
-POST /tts/jobs       {<span class="g">"tags"</span>: [<span class="g">"[whisper]"</span>, <span class="g">"[laugh]"</span>]}</div>
+POST /tts/jobs {<span class="g">"tags"</span>:[<span class="g">"[whisper]"</span>]}</div>
           <div class="cl" id="cl3"><span class="b"># 4. Full song + 4 isolated WAV stems</span>
 POST /music/jobs/{id}/stems</div>
           <div class="cl" id="cl4"><span class="b"># 5. Frame-by-frame Video Analysis</span>
-POST /video-qc/chats {<span class="g">"model"</span>: <span class="g">"qc-deep"</span>}</div>
+POST /video-qc/chats {<span class="g">"model"</span>:<span class="g">"qc-deep"</span>}</div>
         </div>
         <div class="sdk-foot">
           <span><span class="exec-dot" id="execDot"></span><span id="sdkExecMsg">POST /v1/images/layers → 4 RGBA PNGs</span></span>
@@ -213,7 +213,7 @@ POST /video-qc/chats {<span class="g">"model"</span>: <span class="g">"qc-deep"<
             </div>
             <div class="l3d-tag" id="l3dTag">LIVE 4-LAYER RGBA PNG SEPARATION · 5376×3024</div>
           </div>
-          <img class="prev-img" id="img1" src="/assets/preview_astro.jpg" />
+          <img class="prev-img" id="img1" src="/assets/preview_astro.jpg" loading="eager" decoding="sync" />
           <div class="vid-live-pill" id="vidLivePill">GENERATING SEEDANCE 2.5...</div>
           <canvas class="prev-canvas" id="canv2" width="960" height="720"></canvas>
           <canvas class="prev-canvas" id="canv3" width="960" height="720"></canvas>
@@ -285,7 +285,7 @@ POST /video-qc/chats {<span class="g">"model"</span>: <span class="g">"qc-deep"<
       ["Nano Banana 3 · 4K + 4 RGBA Layers", "POST /v1/images/layers · 14 aspect ratios · 14-ref edit", "4 TRANSPARENT PNGS", "POST /v1/images/layers → 4 RGBA PNGs", "200 OK · 1.4s"],
       ["Seedance 2.5 & Veo 3.1", "POST /v1/video/generations · cinema video + native audio", "25% LOWER ENTERPRISE", "POST /v1/video/generations → 1080p MP4", "200 OK · 1.8s"],
       ["Studio Voices · Close-Mic Whisper", "POST /v1/tts/jobs · raw unedited endpoint output playing now", "$0.00 FREE UNLIMITED", "POST /v1/tts/jobs → 48kHz WAV + SRT", "200 OK · 0.6s"],
-      ["Full Song + Real Isolated WAV Stems", "POST /v1/music/jobs/{id}/stems · live vocal & drum solos", "4 ISOLATED STEMS", "POST /v1/music/jobs/stems → 4 WAVs", "200 OK · 2.1s"],
+      ["Full Song + Real Isolated WAV Stems", "POST /v1/music/jobs/{id}/stems · live vocal & drum solos", "4 ISOLATED STEMS", "POST /v1/music/jobs/{id}/stems → 4 WAVs", "200 OK · 2.1s"],
       ["Multimodal Video Analysis", "POST /v1/video-qc/chats · catches bugs in 8.4 seconds", "8.4s FULL AUDIT", "POST /v1/video-qc/chats → JSON Audit", "200 OK · 8.4s"],
     ];
 
@@ -346,20 +346,23 @@ POST /video-qc/chats {<span class="g">"model"</span>: <span class="g">"qc-deep"<
       ctx.fillStyle = "#18202A"; ctx.fillRect(60, 92, 840, 8);
       ctx.fillStyle = "#93C2A6"; ctx.fillRect(60, 92, 840 * prog, 8);
       const rows = [
-        ["00:02.1", "DUPLICATE CLIP", "Matches 00:00.6 (98.4% identical B-roll)", "#E06C6C"],
-        ["00:06.4", "AUDIO MASKING", "Music spikes +4.8 dB over vocal syllable", "#E0A458"],
-        ["00:11.8", "FROZEN STALL", "Background animation clamped for 1.8s", "#E06C6C"],
-        ["9.2/10",  "READY TO SHIP", "0 repeat clips · -14.0 LUFS verified", "#93C2A6"],
+        ["00:02.1", "DUPLICATE CLIP", "98.4% match swapped with unique shot", "#E06C6C", "FIXED"],
+        ["00:05.4", "AUDIO MASKING", "Bed auto-ducked -20.0 dB under voice", "#E0A458", "FIXED"],
+        ["00:08.9", "FROZEN STALL", "108 stalled frames trimmed · 60fps", "#E06C6C", "FIXED"],
+        ["9.2/10",  "READY TO SHIP", "All 3 issues resolved · -14.0 LUFS", "#93C2A6", "9.2/10"],
       ];
-      rows.forEach(([ts, tag, desc, col], idx) => {
+      const allResolved = subT >= 0.88;
+      rows.forEach(([ts, tag, desc, col, fixedLbl], idx) => {
         const y = 128 + idx * 136;
-        const enter = easeOutCubic((subT - idx * 0.28) / 0.22);
-        const on = subT >= idx * 0.28;
+        const enter = easeOutCubic((subT - idx * 0.24) / 0.20);
+        const on = subT >= idx * 0.24;
+        const resolved = idx < 3 && allResolved;
+        const activeCol = resolved ? "#93C2A6" : col;
         ctx.globalAlpha = on ? (0.35 + 0.65 * enter) : 0.16;
-        const dx = on ? (1 - enter) * 28 : 28;
-        ctx.fillStyle = "#12161E"; ctx.strokeStyle = on ? col : "rgba(255,255,255,0.10)"; ctx.lineWidth = 2;
+        const dx = on ? (1 - enter) * 26 : 26;
+        ctx.fillStyle = resolved ? "#101B16" : "#12161E"; ctx.strokeStyle = on ? activeCol : "rgba(255,255,255,0.10)"; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.roundRect(60 + dx, y, 840, 110, 14); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = col; ctx.font = "700 24px 'JetBrains Mono'"; ctx.fillText(ts, 88 + dx, y + 64);
+        ctx.fillStyle = activeCol; ctx.font = "700 24px 'JetBrains Mono'"; ctx.fillText(resolved ? fixedLbl : ts, 88 + dx, y + 64);
         ctx.fillStyle = "#FFFFFF"; ctx.font = "800 26px 'Inter'"; ctx.fillText(tag, 240 + dx, y + 50);
         ctx.fillStyle = "#C2CCD8"; ctx.font = "600 20px 'Inter'"; ctx.fillText(desc, 240 + dx, y + 86);
         ctx.globalAlpha = 1.0;
@@ -391,49 +394,53 @@ POST /video-qc/chats {<span class="g">"model"</span>: <span class="g">"qc-deep"<
           execDot.style.opacity = String(0.55 + 0.45 * Math.sin(t * 14.0));
           const [ti, su, ba, msg, lat] = METAS[step];
           sdkExecMsg.textContent = msg;
-          sdkStatus.textContent = subT < 0.28 ? "RUNNING..." : lat;
-          sdkLatency.textContent = subT < 0.28 ? `EXEC · ${(subT * 1000).toFixed(0)}ms` : lat;
+          sdkStatus.textContent = subT < 0.28 ? "202 · RUNNING" : lat;
+          sdkLatency.textContent = subT < 0.28 ? "202 · RUNNING" : lat;
 
           if (step === 0) {
-            const sep = 0.28 + 0.72 * easeOutCubic(subT / 0.65);
-            l3dStack.style.transform = `rotateY(${-38 * sep + Math.sin(subT * 2.0) * 6}deg) rotateX(${12 * sep}deg) scale(${0.94 - 0.14 * sep})`;
-            [-235, -78, 78, 235].forEach((zv, i) => {
-              lps[i].style.transform = `translateZ(${zv * sep}px) translateX(${[-86, -28, 28, 86][i] * sep}px)`;
+            // Non-stop continuous 3D parallax separation & orbital drift all the way to 2.15s!
+            const sep = 0.25 + 0.50 * easeOutCubic(subT / 0.65) + 0.25 * clamp(subT / 2.15);
+            l3dStack.style.transform = `rotateY(${-28 * sep - subT * 8.5}deg) rotateX(${10 * sep + Math.sin(subT * 2.2) * 3}deg) scale(${0.96 - 0.14 * sep + subT * 0.025})`;
+            [-245, -82, 82, 245].forEach((zv, i) => {
+              lps[i].style.transform = `translateZ(${zv * sep}px) translateX(${[-90, -30, 30, 90][i] * sep}px)`;
             });
           } else if (step === 1) {
-            img1.style.transform = `scale(${1.03 + subT * 0.065}) translateX(${-subT * 14}px)`;
-            vidLivePill.textContent = subT < 0.40 ? "GENERATING SEEDANCE 2.5..." : "SEEDANCE 2.5 · 200 OK · 1080p LIVE";
+            img1.style.transform = `scale(${1.03 + subT * 0.07}) translateX(${-subT * 16}px)`;
+            vidLivePill.textContent = subT < 0.15 ? "GENERATING SEEDANCE 2.5..." : "SEEDANCE 2.5 · 1080P STREAM · 24FPS";
           } else if (step === 2) drawVoiceCanvas(ctx2, Math.floor(t * 60));
           else if (step === 3) drawStemsCanvas(ctx3, subT, Math.floor(t * 60));
           else if (step === 4) drawQcCanvas(ctx4, subT);
           pmTitle.textContent = ti; pmSub.textContent = su; pmBadge.textContent = ba;
         } else if (t < 14.80) {
-          // Generous 2.40s mobile-readable Economics hold
+          // Comfortable 2.40s staggered Economics read (-25% -> $0.00 -> 99.7%)
           const lt = t - 12.40;
           act2.style.opacity = "0"; act3.style.opacity = "1"; act4.style.opacity = "0";
           ecs.forEach((el, i) => {
             const u = easeOutCubic((lt - i * 0.14) / 0.22);
             el.style.opacity = String(u);
-            el.style.transform = `translateY(${(1 - u) * 22}px)`;
+            el.style.transform = `translateY(${(1 - u) * 22}px) scale(${1.0 + (lt > 0.7 ? 0.008 * Math.sin((lt - 0.7) * 3.5 + i) : 0)})`;
           });
         } else {
-          // Generous 2.40s CTA End Card + cursor click micro-interaction at 15.85s!
+          // Snappy 1.90s CTA End Card + cursor click completing into interactive GET API KEY state!
           const lt = t - 14.80;
           act2.style.opacity = "0"; act3.style.opacity = "0"; act4.style.opacity = "1";
-          const u = easeOutCubic(lt / 0.18);
-          act4.style.transform = `scale(${0.985 + 0.015 * u})`;
-          const moveU = easeOutCubic((lt - 0.30) / 0.65);
+          act4.style.transform = "none";
+          const moveU = easeOutCubic((lt - 0.18) / 0.54);
           const cx = 1320 - moveU * 270, cy = 830 - moveU * 155;
-          const clicking = Math.abs(lt - 1.05) < 0.09;
-          const clicked = lt >= 1.05;
-          cursorSvg.style.opacity = lt >= 0.25 ? "1" : "0";
+          const clicking = Math.abs(lt - 0.80) < 0.09;
+          const clicked = lt >= 0.80;
+          cursorSvg.style.opacity = lt >= 0.15 ? "1" : "0";
           cursorSvg.style.transform = `translate(${cx}px, ${cy}px) scale(${clicking ? 0.84 : 1.0})`;
           urlBtn.classList.toggle("clicked", clicked);
-          urlBtn.style.transform = `scale(${clicking ? 0.95 : 1.0})`;
+          urlBtn.textContent = clicked ? "tubeapi.io  ·  GET API KEY ✓" : "tubeapi.io  →";
+          urlBtn.style.transform = `scale(${clicking ? 0.94 : (clicked ? 1.0 + 0.015 * Math.sin((lt - 0.85) * 5.0) : 1.0)})`;
         }
       };
-      window.__setTime(0.0);
-      window.__READY = true;
+      const allImgs = Array.from(document.querySelectorAll("img"));
+      Promise.all(allImgs.map(im => im.decode ? im.decode().catch(() => {}) : Promise.resolve())).then(() => {
+        window.__setTime(0.0);
+        window.__READY = true;
+      });
     });
   </script>
 </body>

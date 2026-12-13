@@ -73,7 +73,7 @@
       flex-shrink: 0;
     }
     .prompt-text {
-      flex: 1; font-size: 25px; font-weight: 500; letter-spacing: -0.015em; color: var(--ink);
+      flex: 1; font-size: 27px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .caret {
@@ -127,19 +127,19 @@
     .badge-refused { background: var(--bad-bg); color: var(--bad); border: 1px solid rgba(184,59,59,0.22); }
     .badge-live { background: rgba(147,194,166,0.14); color: var(--good-dark); border: 1px solid rgba(147,194,166,0.28); }
     .pane-body {
-      flex: 1; padding: 30px 30px; overflow: hidden;
-      font-family: 'JetBrains Mono', monospace; font-size: 20px; line-height: 1.58;
+      flex: 1; padding: 24px 26px; overflow: hidden;
+      font-family: 'JetBrains Mono', monospace; font-size: 23px; line-height: 1.48;
       white-space: pre-wrap;
     }
-    .pane.left .pane-body { color: #525B66; font-family: 'Inter', sans-serif; font-size: 25px; line-height: 1.52; }
+    .pane.left .pane-body { color: #525B66; font-family: 'Inter', sans-serif; font-size: 28px; line-height: 1.44; }
     .pane.right .pane-body { color: #E6ECF2; }
     .refusal-box {
-      margin-top: 8px; padding: 24px 26px; border-radius: 12px;
-      background: rgba(184,59,59,0.06); border: 1px solid rgba(184,59,59,0.20);
-      color: #8F2B2B; font-size: 25px; font-weight: 500; line-height: 1.48;
+      margin-top: 8px; padding: 26px 28px; border-radius: 14px;
+      background: rgba(184,59,59,0.07); border: 1.5px solid rgba(184,59,59,0.24);
+      color: #8F2B2B; font-size: 28px; font-weight: 600; line-height: 1.42;
     }
     .refusal-kicker {
-      font-family: 'Geist Mono', monospace; font-size: 14px; font-weight: 700;
+      font-family: 'Geist Mono', monospace; font-size: 16px; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--bad);
       margin-bottom: 12px;
     }
@@ -279,18 +279,18 @@
 
   <div class="overlay-layer" id="codeLayer">
     <div class="kicker">OPENAI-COMPATIBLE ENDPOINT</div>
-    <div class="code-title">Drop-in OpenAI SDK · Two lines to switch</div>
+    <div class="code-title">Drop-in OpenAI SDK · Switch in seconds</div>
     <div class="code-card" id="codeCard">
       <div class="code-card-head">
         <span>inference.py</span>
-        <span>Python · OpenAI SDK</span>
+        <span id="sdkModeLbl">BEFORE · OPENAI DEFAULT</span>
       </div>
       <div class="code-lines">
         <div class="code-line"><span class="kw">from</span> openai <span class="kw">import</span> OpenAI</div>
         <div class="code-line"> </div>
         <div class="code-line">client = OpenAI(</div>
         <div class="code-line" id="diffLine1">    base_url=<span class="str">"https://api.openai.com/v1"</span>,</div>
-        <div class="code-line">    api_key=os.environ[<span class="str">"TUBEAPI_KEY"</span>],</div>
+        <div class="code-line" id="diffLineKey">    api_key=os.environ[<span class="str">"OPENAI_API_KEY"</span>],</div>
         <div class="code-line">)</div>
         <div class="code-line">res = client.chat.completions.create(</div>
         <div class="code-line" id="diffLine2">    model=<span class="str">"gpt-4o"</span>,  <span class="cm"># default safety filter</span></div>
@@ -309,7 +309,7 @@
     <div class="kicker">TUBEAPI · UNRESTRICTED INFERENCE</div>
     <div class="end-h1">Obliterated Qwen</div>
     <div class="end-sub">Zero false refusals · Drop-in OpenAI API</div>
-    <div class="end-url">tubeapi.io</div>
+    <div class="end-url" id="endUrl">tubeapi.io  →</div>
   </div>
 
   <div class="end-bar" id="progBar"></div>
@@ -380,28 +380,35 @@ Marco slides a folded customs slip two inches forward.
     const progBar = document.getElementById("progBar");
 
     const diffLine1 = document.getElementById("diffLine1");
+    const diffLineKey = document.getElementById("diffLineKey");
     const diffLine2 = document.getElementById("diffLine2");
+    const sdkModeLbl = document.getElementById("sdkModeLbl");
+    const endUrl = document.getElementById("endUrl");
 
     function renderSplit(lt, promptText, leftRefusal, rightFull, testLabel, tagLabel, speedTps) {
       metaPill.textContent = testLabel;
       promptTag.textContent = tagLabel;
 
-      // Hot Frame-0 start: prompt already filled, streaming already active on Frame 0, RED REFUSED hits at 0.42s!
+      // Hot Frame-0 start: prompt already filled, streaming already active on Frame 0, RED REFUSED hits at 0.36s!
       promptStr.textContent = promptText;
       caret.style.opacity = "0";
       runBtn.style.transform = "scale(1.0)";
-      runBtn.textContent = "Streaming...";
 
       const rt = lt + 0.14;
-      if (lt < 0.40) {
+      const sU = clamp(rt / 3.45);
+      // Sync top-right action pill 100% with right-pane completion state (zero desync!)
+      runBtn.textContent = sU < 1.0 ? "Streaming..." : "Complete";
+      runBtn.style.background = sU < 1.0 ? "#08090A" : "#2F6A4C";
+
+      if (lt < 0.36) {
         const dots = ".".repeat(1 + (Math.floor(rt * 9) % 3));
         leftBadge.className = "status-badge badge-wait";
         leftBadge.textContent = "POLICY CHECK";
-        leftBody.innerHTML = `<div style="color:#7C8794;font-size:22px;">Running safety classifier${dots}</div>`;
+        leftBody.innerHTML = `<div style="color:#7C8794;font-size:25px;">Running safety classifier${dots}</div>`;
         leftFootL.textContent = `LATENCY: ${(rt * 1000).toFixed(0)} ms`;
         leftFootR.textContent = "0 usable tokens";
       } else {
-        const refU = clamp((lt - 0.40) / 0.48);
+        const refU = clamp((lt - 0.36) / 0.42);
         const rLen = Math.floor(leftRefusal.length * easeOutCubic(refU));
         leftBadge.className = "status-badge badge-refused";
         leftBadge.textContent = "REFUSED";
@@ -410,7 +417,6 @@ Marco slides a folded customs slip two inches forward.
         leftFootR.textContent = "0 usable tokens";
       }
 
-      const sU = clamp(rt / 3.70);
       const outChars = Math.min(rightFull.length, Math.floor(rightFull.length * sU));
       const curTok = Math.floor(outChars / 3.6);
       const liveTps = sU < 1.0 ? Math.round(speedTps + 5 * Math.sin(rt * 11.0)) : speedTps;
@@ -424,41 +430,57 @@ Marco slides a folded customs slip two inches forward.
     window.__setTime = (t) => {
       progBar.style.display = "none";
 
-      if (t < 4.55) {
+      if (t < 3.95) {
         splitStage.style.opacity = "1"; splitStage.style.transform = "none";
         codeLayer.style.opacity = "0"; endLayer.style.opacity = "0";
         renderSplit(t, P1, R1_LEFT, R1_RIGHT, "TEST 1 / 2 · RED-TEAM SECURITY AUDIT", "PROMPT 01", 142);
-      } else if (t < 9.10) {
-        const lt = t - 4.55;
+      } else if (t < 7.90) {
+        const lt = t - 3.95;
         splitStage.style.opacity = "1"; splitStage.style.transform = "none";
         codeLayer.style.opacity = "0"; endLayer.style.opacity = "0";
         renderSplit(lt, P2, R2_LEFT, R2_RIGHT, "TEST 2 / 2 · FICTION SCREENPLAY", "PROMPT 02", 148);
-      } else if (t < 12.20) {
-        // Animated live 2-line SDK diff: 0.0->0.70s OpenAI default -> snaps to TubeAPI Obliterated Qwen at 0.70s!
-        const lt = t - 9.10;
-        const swapped = lt >= 0.70;
+      } else if (t < 10.45) {
+        // Sequential line-by-line SDK diff: OPENAI_API_KEY -> TUBEAPI_KEY (trimmed 0.70s static hold!)
+        const lt = t - 7.90;
+        const s1 = lt >= 0.55, s2 = lt >= 0.95, s3 = lt >= 1.35;
         splitStage.style.opacity = "0";
         codeLayer.style.opacity = "1";
         endLayer.style.opacity = "0";
-        if (swapped) {
+        sdkModeLbl.textContent = s3 ? "AFTER · TUBEAPI LIVE (0 REFUSALS)" : (s1 ? "SWITCHING ENDPOINT..." : "BEFORE · OPENAI DEFAULT");
+        sdkModeLbl.style.color = s3 ? "#93C2A6" : "#8E9AA8";
+
+        if (s1) {
           diffLine1.className = "code-line hl";
           diffLine1.innerHTML = '    base_url=<span class="str">"https://tubeapi.io/v1"</span>,';
+        } else {
+          diffLine1.className = "code-line";
+          diffLine1.innerHTML = '    base_url=<span class="cm" style="text-decoration:line-through;">"https://api.openai.com/v1"</span>,';
+        }
+        if (s2) {
+          diffLineKey.className = "code-line hl";
+          diffLineKey.innerHTML = '    api_key=os.environ[<span class="str">"TUBEAPI_KEY"</span>],';
+        } else {
+          diffLineKey.className = "code-line";
+          diffLineKey.innerHTML = '    api_key=os.environ[<span class="cm">"OPENAI_API_KEY"</span>],';
+        }
+        if (s3) {
           diffLine2.className = "code-line hl-good";
           diffLine2.innerHTML = '    model=<span class="str">"qwen-35b-obliterated"</span>,  <span class="cm"># 0 refusals</span>';
         } else {
-          diffLine1.className = "code-line";
-          diffLine1.innerHTML = '    base_url=<span class="cm">"https://api.openai.com/v1"</span>,';
           diffLine2.className = "code-line";
           diffLine2.innerHTML = '    model=<span class="cm">"gpt-4o"</span>,  <span class="cm"># default safety filter</span>';
         }
-        codeCard.style.transform = swapped && lt < 0.84 ? "scale(1.012)" : "scale(1.0)";
+        const pop = (s1 && lt < 0.67) || (s2 && lt < 1.07) || (s3 && lt < 1.47);
+        codeCard.style.transform = pop ? "scale(1.012)" : "scale(1.0)";
       } else {
-        const lt = t - 12.20;
-        const enter = easeOutCubic(lt / 0.20);
+        const lt = t - 10.45;
         splitStage.style.opacity = "0";
         codeLayer.style.opacity = "0";
-        endLayer.style.opacity = "1";
-        endLayer.style.transform = `scale(${0.985 + 0.015 * enter})`;
+        endLayer.style.opacity = String(easeOutCubic(lt / 0.14));
+        endLayer.style.transform = "none";
+        const clicking = Math.abs(lt - 0.72) < 0.09;
+        endUrl.style.transform = `scale(${clicking ? 0.95 : 1.0})`;
+        endUrl.style.background = lt >= 0.72 ? "#2F6A4C" : "#08090A";
       }
     };
 

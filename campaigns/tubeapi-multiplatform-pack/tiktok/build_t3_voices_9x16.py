@@ -1,4 +1,4 @@
-"""Build T3: TikTok/Reels/Shorts 9:16 (1080x1920) — Pure Acting Voice Proof ([laugh], sliced [whisper], [storyteller], $0.00 Free, 60fps)."""
+"""Build T3 v3: TikTok/Reels/Shorts 9:16 — 3-Way Acting Escalation ([laugh] -> Clean [whisper] -> Electric [excited]), Inline JSON Tag, $49.50 vs $0.00 Mobile Anchor, Clean Breath Tails (60fps)."""
 from __future__ import annotations
 
 import json
@@ -37,15 +37,11 @@ def trim_silence(arr: np.ndarray, pad_head_s: float = 0.03, pad_tail_s: float = 
     return arr[i0:i1].copy(), i0 / float(SR)
 
 
-def synth_resolve_chord(dur_s: float = 1.45, gain: float = 0.085) -> np.ndarray:
+def synth_resolve_chord(dur_s: float = 1.50, gain: float = 0.085) -> np.ndarray:
     n = int(round(dur_s * SR))
     t = np.arange(n, dtype=np.float64) / float(SR)
     env = (1.0 - np.exp(-t / 0.018)) * np.exp(-t / 0.62)
-    sig = (
-        np.sin(2.0 * np.pi * 220.0 * t) * 0.45
-        + np.sin(2.0 * np.pi * 329.63 * t) * 0.30
-        + np.sin(2.0 * np.pi * 440.0 * t) * 0.25
-    ) * env * gain
+    sig = (np.sin(2.0 * np.pi * 220.0 * t) * 0.45 + np.sin(2.0 * np.pi * 329.63 * t) * 0.30 + np.sin(2.0 * np.pi * 440.0 * t) * 0.25) * env * gain
     return np.stack([sig, sig], axis=-1)
 
 
@@ -58,6 +54,10 @@ def clean_words(fn: str, words: list[dict]) -> list[dict]:
             out.append({"w": "invoice.", "t0": w["t0"], "t1": words[i + 1]["t1"]})
             i += 2
             continue
+        if fn == "v04_hook.wav" and w["w"] == "5" and i + 1 < len(words) and words[i + 1]["w"].startswith("-"):
+            out.append({"w": "5-second", "t0": w["t0"], "t1": words[i + 1]["t1"]})
+            i += 2
+            continue
         out.append(w)
         i += 1
     if out and out[0]["w"]:
@@ -66,10 +66,11 @@ def clean_words(fn: str, words: list[dict]) -> list[dict]:
 
 
 def main() -> None:
+    # Port V4 v10's 8.6+ -> 9.5 winning order: Frame-0 close-mic ASMR [whisper] -> tight [laugh] -> [energetic] + crisp UI clicks!
     specs = [
-        ("v02_laugh.wav",       "[laugh]",       "Yeah, that's AI. No studio booth, no voice actor invoice.", 0.0, None),
-        ("v01_whisper.wav",     "[whisper]",     "Listen to how close this sounds.",                           2.18, 4.35),
-        ("v03_documentary.wav", "[storyteller]", "In the winter of 1998, 40 channels vanished overnight.",     0.0, 3.98),
+        ("v01_whisper.wav", "[whisper]",   "Listen to how close this sounds.",                                           2.38, 4.38, 0.36),
+        ("v02_laugh.wav",   "[laugh]",     "Yeah, that's AI. No studio booth, no voice actor invoice.",                  0.18, None, 0.16),
+        ("v04_hook.wav",    "[energetic]", "Need a 5-second YouTube hook that punches straight through the feed? Done.", 0.0,  4.12, 0.55),
     ]
     model = WhisperModel("base", device="cpu", compute_type="int8")
     sos_hp = butter(2, 75.0, btype="highpass", fs=SR, output="sos")
@@ -78,15 +79,13 @@ def main() -> None:
     segs: list[tuple[float, np.ndarray]] = []
     cur_t = 0.06
 
-    for fn, tag, full_txt, sl0, sl1 in specs:
+    for fn, tag, full_txt, sl0, sl1, gap_after in specs:
         p = VOICE_DIR / fn
-        raw_full = read_stereo_f64(p)
-        raw_full = sosfiltfilt(sos_hp, raw_full, axis=0)
+        raw_full = sosfiltfilt(sos_hp, read_stereo_f64(p), axis=0)
         sliced = raw_full[int(round(sl0 * SR)) : (len(raw_full) if sl1 is None else min(len(raw_full), int(round(sl1 * SR))))].copy()
         trimmed, off_rel = trim_silence(sliced, pad_head_s=0.03, pad_tail_s=0.06)
         total_off_s = sl0 + off_rel
-        trimmed = level_rms(trimmed, target_dbfs=-14.4)
-        trimmed = apply_raised_cosine_fades(trimmed, fade_in_s=0.015, fade_out_s=0.030)
+        trimmed = apply_raised_cosine_fades(level_rms(trimmed, target_dbfs=-14.4), fade_in_s=0.015, fade_out_s=0.035)
         dur = len(trimmed) / float(SR)
 
         wsegs, _ = model.transcribe(str(p), word_timestamps=True)
@@ -95,7 +94,7 @@ def main() -> None:
             for w in s.words:
                 if w.end <= total_off_s + 0.02:
                     continue
-                if sl1 is not None and w.start >= sl1 - 0.05:
+                if sl1 is not None and w.start >= sl1 - 0.06:
                     continue
                 wt0 = max(0.0, round(w.start - total_off_s, 3))
                 wt1 = max(wt0 + 0.05, round(w.end - total_off_s, 3))
@@ -104,10 +103,10 @@ def main() -> None:
         words = clean_words(fn, raw_words)
         clips_meta.append({"file": fn, "tag": tag, "full_text": full_txt, "t0": round(cur_t, 3), "dur": round(dur, 3), "words": words})
         segs.append((cur_t, trimmed))
-        cur_t += dur + 0.36
+        cur_t += dur + gap_after
 
-    endcard_t = round(cur_t + 0.06, 2)
-    total_dur = round(endcard_t + 1.65, 2)
+    endcard_t = round(cur_t, 2)
+    total_dur = round(endcard_t + 2.20, 2)
     n_tot = int(round(total_dur * SR))
     mix = np.zeros((n_tot, 2), dtype=np.float64)
 
@@ -115,16 +114,16 @@ def main() -> None:
         i0 = int(round(t0 * SR))
         mix[i0 : i0 + min(len(arr), n_tot - i0)] += arr[: min(len(arr), n_tot - i0)]
         if idx > 0:
-            tk = synth_ui_tick(freq_hz=1380.0, dur_s=0.020, gain=0.045)
-            ti = max(0, i0 - int(0.09 * SR))
+            tk = synth_ui_tick(freq_hz=1520.0 + idx * 120.0, dur_s=0.024, gain=0.095)
+            ti = max(0, i0 - int(0.11 * SR))
             mix[ti : ti + len(tk)] += tk
 
     ec_i0 = int(round(endcard_t * SR))
     tk_end = synth_ui_tick(freq_hz=1240.0, dur_s=0.024, gain=0.065)
     mix[ec_i0 : ec_i0 + len(tk_end)] += tk_end
-    ch = synth_resolve_chord(dur_s=min(1.55, total_dur - endcard_t - 0.04), gain=0.085)
+    ch = synth_resolve_chord(dur_s=min(1.65, total_dur - endcard_t - 0.04), gain=0.085)
     mix[ec_i0 : ec_i0 + len(ch)] += ch
-    mix = np.tanh(mix / 0.48) * 0.48
+    mix = np.tanh(mix / 0.38) * 0.38
 
     n_frames = int(round(total_dur * FPS))
     hop = SR / float(FPS)

@@ -65,18 +65,29 @@
     .comp-top { display: flex; justify-content: space-between; align-items: center; }
     .comp-tl {
       background: rgba(10,13,18,0.92); border: 1.5px solid rgba(255,255,255,0.16);
-      border-radius: 16px; padding: 18px 26px; display: flex; flex-direction: column; gap: 10px;
+      border-radius: 16px; padding: 16px 24px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: center;
     }
+    .comp-left { display: flex; flex-direction: column; gap: 8px; }
     .comp-tl-head {
       display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace;
-      font-size: 17px; font-weight: 700; color: #B4C2D2; font-variant-numeric: tabular-nums;
+      font-size: 16px; font-weight: 700; color: #B4C2D2; font-variant-numeric: tabular-nums;
     }
-    .comp-tracks { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 6px 0; }
-    .ct-row { display: grid; grid-template-columns: 270px 1fr; align-items: center; gap: 16px; }
-    .ct-lbl { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #E8F0F8; }
-    .ct-bar-bg { height: 22px; background: #141922; border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); position: relative; }
-    .ct-bar-fill { height: 100%; background: rgba(147,194,166,0.34); border-right: 2px solid #93C2A6; }
-    #compPlayhead { position: absolute; top: 0; bottom: 0; left: 286px; width: 3px; background: #FFFFFF; box-shadow: 0 0 12px rgba(255,255,255,0.8); }
+    .comp-tracks { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 4px 0; }
+    .ct-row { display: grid; grid-template-columns: 245px 86px 1fr; align-items: center; gap: 12px; }
+    .ct-lbl { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: #E8F0F8; }
+    .ct-z { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: #93C2A6; text-align: right; font-variant-numeric: tabular-nums; }
+    .ct-lane { height: 20px; background: #141922; border-radius: 5px; border: 1px solid rgba(255,255,255,0.08); position: relative; }
+    .ct-kf {
+      position: absolute; top: 50%; width: 10px; height: 10px; background: #93C2A6;
+      transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 8px rgba(147,194,166,0.7);
+    }
+    .ct-conn { position: absolute; top: 50%; height: 2px; background: rgba(147,194,166,0.55); transform: translateY(-50%); }
+    #compPlayhead { position: absolute; top: 0; bottom: 0; left: 355px; width: 2.5px; background: #FFFFFF; box-shadow: 0 0 12px rgba(255,255,255,0.85); }
+    .comp-curve-box {
+      background: #0D1117; border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 10px 14px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .comp-curve-lbl { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: #8FAAC7; display: flex; justify-content: space-between; }
 
     /* Animated 4-Panel Alpha-Wipe RGBA PNG Inspector */
     #inspectorLayer {
@@ -237,23 +248,36 @@
     <div id="zipToast">Downloaded normandy_4layers.zip (18.4 MB)  ·  READY FOR COMPOSITING</div>
   </div>
 
-  <!-- Live 3D Compositor Parallax Fly-Through HUD (9.40 -> 13.00s) -->
+  <!-- Live 3D Compositor Parallax Fly-Through HUD with Real Bezier Easing Graph + Diamond Keyframes (7.60 -> 11.40s) -->
   <div id="compHud">
     <div class="comp-top">
       <div class="pill-dark pill-good">LIVE 3D COMPOSITOR · 4 RGBA LAYERS ANIMATED</div>
       <div class="pill-dark" id="compCamReadout">3D CAMERA DOLLY · Z: +4.60 → +2.10</div>
     </div>
     <div class="comp-tl">
-      <div class="comp-tl-head">
-        <span>AFTER EFFECTS / THREE.JS COMPOSITOR TIMELINE · 60 FPS</span>
-        <span id="compTc" style="color:#93C2A6;">KEYFRAME PARALLAX · 00:00.00</span>
+      <div class="comp-left">
+        <div class="comp-tl-head">
+          <span>3D LAYER KEYFRAME TIMELINE · RGBA PNGs</span>
+          <span id="compTc" style="color:#93C2A6;">KEYFRAME PARALLAX · 00:00.00</span>
+        </div>
+        <div class="comp-tracks">
+          <div class="ct-row"><div class="ct-lbl">04 · layer_03_soldier.png</div><div class="ct-z" id="ctz3">Z +1.45</div><div class="ct-lane"><div class="ct-conn" style="left:8%;width:84%;"></div><div class="ct-kf" style="left:8%;"></div><div class="ct-kf" style="left:52%;"></div><div class="ct-kf" style="left:92%;"></div></div></div>
+          <div class="ct-row"><div class="ct-lbl">03 · layer_02_planes.png</div><div class="ct-z" id="ctz2">Z +0.45</div><div class="ct-lane"><div class="ct-conn" style="left:4%;width:92%;"></div><div class="ct-kf" style="left:4%;"></div><div class="ct-kf" style="left:46%;"></div><div class="ct-kf" style="left:96%;"></div></div></div>
+          <div class="ct-row"><div class="ct-lbl">02 · layer_01_beach.png</div><div class="ct-z" id="ctz1">Z -0.85</div><div class="ct-lane"><div class="ct-conn" style="left:12%;width:78%;"></div><div class="ct-kf" style="left:12%;"></div><div class="ct-kf" style="left:90%;"></div></div></div>
+          <div class="ct-row"><div class="ct-lbl">01 · layer_00_sky.png</div><div class="ct-z" id="ctz0">Z -2.20</div><div class="ct-lane"><div class="ct-conn" style="left:6%;width:88%;"></div><div class="ct-kf" style="left:6%;"></div><div class="ct-kf" style="left:94%;"></div></div></div>
+          <div id="compPlayhead"></div>
+        </div>
       </div>
-      <div class="comp-tracks">
-        <div class="ct-row"><div class="ct-lbl">04 · layer_03_soldier.png</div><div class="ct-bar-bg"><div class="ct-bar-fill" id="cb3" style="width:10%;"></div></div></div>
-        <div class="ct-row"><div class="ct-lbl">03 · layer_02_planes.png</div><div class="ct-bar-bg"><div class="ct-bar-fill" id="cb2" style="width:10%;"></div></div></div>
-        <div class="ct-row"><div class="ct-lbl">02 · layer_01_beach.png</div><div class="ct-bar-bg"><div class="ct-bar-fill" id="cb1" style="width:10%;"></div></div></div>
-        <div class="ct-row"><div class="ct-lbl">01 · layer_00_sky.png</div><div class="ct-bar-bg"><div class="ct-bar-fill" id="cb0" style="width:10%;"></div></div></div>
-        <div id="compPlayhead"></div>
+      <div class="comp-curve-box">
+        <div class="comp-curve-lbl"><span>CAMERA Z-DOLLY · CUBIC BEZIER GRAPH</span><span style="color:#93C2A6;" id="curvePct">0%</span></div>
+        <svg viewBox="0 0 420 110" width="100%" height="104">
+          <line x1="0" y1="28" x2="420" y2="28" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="0" y1="56" x2="420" y2="56" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="0" y1="84" x2="420" y2="84" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <path d="M 16 94 C 130 94, 240 16, 404 16" fill="none" stroke="#8FAAC7" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.45"/>
+          <path id="bezierActive" d="M 16 94 C 130 94, 240 16, 404 16" fill="none" stroke="#93C2A6" stroke-width="3.5"/>
+          <circle id="bezierDot" cx="16" cy="94" r="6" fill="#FFFFFF" stroke="#93C2A6" stroke-width="3"/>
+        </svg>
       </div>
     </div>
   </div>
@@ -315,129 +339,134 @@
     const apiLayer = document.getElementById("apiLayer"), ars = [0,1,2,3,4].map(i => document.getElementById("ar"+i));
     const zipToast = document.getElementById("zipToast"), endLayer = document.getElementById("endLayer"), urlBtn = document.getElementById("urlBtn");
     const compHud = document.getElementById("compHud"), compCamReadout = document.getElementById("compCamReadout"), compTc = document.getElementById("compTc"), compPlayhead = document.getElementById("compPlayhead");
-    const cbs = [0,1,2,3].map(i => document.getElementById("cb"+i));
+    const bezierDot = document.getElementById("bezierDot"), curvePct = document.getElementById("curvePct");
+    const ctzs = [0,1,2,3].map(i => document.getElementById("ctz"+i));
     const lcs = [0,1,2,3].map(i => document.getElementById("lc"+i));
     const cursorSvg = document.getElementById("cursorSvg");
 
     window.__setTime = (t) => {
-      inspectorLayer.style.opacity = "0"; apiLayer.style.opacity = "0"; compHud.style.opacity = "0"; endLayer.style.opacity = "0";
+      inspectorLayer.style.opacity = "0"; apiLayer.style.opacity = "0"; apiLayer.style.transform = "scale(1)"; compHud.style.opacity = "0"; endLayer.style.opacity = "0";
       cursorSvg.style.opacity = "0";
 
-      if (t < 3.40) {
-        // ZERO static stall: continuous 3D Z-push + orbital sweep ALL THE WAY from 0.00 -> 3.40s!
+      if (t < 3.10) {
+        // Capped 42° yaw angle so translucent RGBA planes stay crisp & NEVER turn edge-on!
         hudTop.style.opacity = "1"; hudBottom.style.opacity = "1";
-        if (t < 0.45) {
-          const u = t / 0.45; grid.visible = false; layerCallouts.style.opacity = "0";
+        if (t < 0.42) {
+          const u = t / 0.42; grid.visible = false; layerCallouts.style.opacity = "0";
           topLeftPill.textContent = "nano-banana-3 · 1 prompt → 4 RGBA PNGs";
           for (let i = 0; i < 4; i++) { planes[i].grp.position.set(0, 0, baseZ[i] * 2.2); planes[i].mat.opacity = 1.0; planes[i].edge.material.opacity = 0; }
-          const ang = -0.05 + u * 0.14;
-          cam.position.set(Math.sin(ang) * (4.65 - u * 0.25), 0.04, Math.cos(ang) * (4.65 - u * 0.25)); cam.lookAt(0, 0, 0);
+          const ang = -0.04 + u * 0.14;
+          cam.position.set(Math.sin(ang) * (4.65 - u * 0.20), 0.04, Math.cos(ang) * (4.65 - u * 0.20)); cam.lookAt(0, 0, 0);
         } else {
-          const lt = t - 0.45, sep = easeOutCubic(lt / 0.55); grid.visible = true;
+          const lt = t - 0.42, sep = easeOutCubic(lt / 0.52); grid.visible = true;
           topLeftPill.textContent = "nano-banana-3 · splitting into 4 RGBA PNGs";
-          let activeIdx = lt >= 0.55 ? (3 - Math.min(3, Math.floor((lt - 0.55) / 0.55))) : -1;
+          let activeIdx = lt >= 0.52 ? (3 - Math.min(3, Math.floor((lt - 0.52) / 0.53))) : -1;
           for (let i = 0; i < 4; i++) {
             const isHi = (i === activeIdx);
             lcs[i].classList.toggle("hi", isHi);
-            planes[i].mat.opacity = (activeIdx === -1 || isHi) ? 1.0 : 0.16;
-            planes[i].grp.position.set(-1.10 * sep, 0.06 + (isHi ? 0.30 : 0.0), baseZ[i] * 2.2 + (explodeZ[i] - baseZ[i] * 2.2) * sep);
+            planes[i].mat.opacity = (activeIdx === -1 || isHi) ? 1.0 : 0.42;
+            planes[i].grp.position.set(-1.55 * sep, 0.06 + (isHi ? 0.28 : 0.0), baseZ[i] * 2.2 + (explodeZ[i] - baseZ[i] * 2.2) * sep);
             planes[i].edge.material.color.setHex(isHi ? 0x93c2a6 : 0x8ea8c2);
-            planes[i].edge.material.opacity = (isHi ? 1.0 : 0.35) * sep;
+            planes[i].edge.material.opacity = (isHi ? 1.0 : 0.38) * sep;
           }
-          // Non-stop continuous orbital rotation + forward Z-drift right up to 3.40s!
-          const orb = 0.09 + easeOutCubic(lt / 0.75) * 0.52 + lt * 0.28;
-          const dist = 4.40 + easeOutCubic(lt / 0.65) * 3.85 - lt * 0.55;
-          cam.position.set(Math.sin(orb) * dist - 0.55 * sep, 0.44 * sep + Math.sin(lt * 2.1) * 0.18, Math.cos(orb) * dist);
+          // Smooth capped orbit (max 42° = 0.73 rad!) + steady forward Z-push right up to 3.10s!
+          const orb = Math.min(0.73, 0.10 + easeOutCubic(lt / 0.85) * 0.44 + lt * 0.075);
+          const dist = 4.45 + easeOutCubic(lt / 0.65) * 3.60 - lt * 0.48;
+          cam.position.set(Math.sin(orb) * dist - 0.55 * sep, 0.40 * sep + Math.sin(lt * 2.2) * 0.15, Math.cos(orb) * dist);
           cam.lookAt(-0.48 * sep, 0.04, 0);
-          const cU = easeOutCubic((lt - 0.12) / 0.24);
+          const cU = easeOutCubic((lt - 0.10) / 0.22);
           layerCallouts.style.opacity = String(cU);
           layerCallouts.style.transform = `translateY(-50%) translateX(${(1 - cU) * 26}px)`;
         }
         renderer.render(scene, cam);
-      } else if (t < 6.80) {
-        // 3.40 -> 6.80s: Animated Alpha-Wipe + Continuous Zoom + Interactive Cursor Inspect (ZERO static stall!)
-        const lt = t - 3.40;
+      } else if (t < 4.50) {
+        // Ultra-snappy 1.40s Alpha-Wipe Inspector (cut 0.90s dead hover — goes straight to JSON once wipe finishes!)
+        const lt = t - 3.10;
         inspectorLayer.style.opacity = "1"; hudTop.style.opacity = "0"; hudBottom.style.opacity = "0"; layerCallouts.style.opacity = "0";
-        const hoverIdx = lt < 1.65 ? (3 - Math.min(3, Math.floor(lt / 0.42))) : (3 - Math.min(3, Math.floor((lt - 1.65) / 0.58)));
+        const hoverIdx = 3 - Math.min(3, Math.floor(lt / 0.35));
         for (let i = 0; i < 4; i++) {
           const order = 3 - i;
-          const enter = easeOutCubic((lt - order * 0.08) / 0.20);
+          const enter = easeOutCubic((lt - order * 0.05) / 0.14);
           acs[i].style.opacity = String(enter);
-          acs[i].style.transform = `translateY(${(1 - enter) * 18}px)`;
+          acs[i].style.transform = `translateY(${(1 - enter) * 16}px)`;
           acs[i].classList.toggle("hi", i === hoverIdx);
-          // Smooth sliding alpha wipe curtain (0 -> 100% over 1.35s) + continuous slow micro-zoom!
-          const wipe = easeOutCubic((lt - 0.12 - order * 0.14) / 0.95);
+          const wipe = 0.30 + 0.70 * easeOutCubic((lt - order * 0.06) / 0.65);
           ais[i].style.clipPath = `inset(0 ${Math.max(0, (1 - wipe) * 100).toFixed(1)}% 0 0)`;
-          ais[i].style.transform = `scale(${1.00 + lt * 0.022 + (i === hoverIdx ? 0.025 : 0.0)})`;
+          ais[i].style.transform = `scale(${1.00 + lt * 0.036 + (i === hoverIdx ? 0.025 : 0.0)})`;
           wls[i].style.left = `${(wipe * 100).toFixed(1)}%`;
           wls[i].style.opacity = (wipe > 0.02 && wipe < 0.98) ? "1" : "0";
           ats[i].textContent = i === hoverIdx ? "ALPHA VERIFIED · INSPECTING" : ["ALPHA · HORIZON SKY", "ALPHA · COASTLINE", "ALPHA · MIDGROUND", "ALPHA · FOREGROUND"][i];
-          const su = easeOutCubic((lt - 0.35 - i * 0.09) / 0.20);
+          const su = easeOutCubic((lt - 0.16 - i * 0.06) / 0.16);
           sps[i].style.opacity = String(su);
-          sps[i].style.transform = `translateY(${(1 - su) * 14}px)`;
+          sps[i].style.transform = `translateY(${(1 - su) * 12}px)`;
         }
-        // Floating cursor inspecting all 4 cards once alpha wipes complete!
-        if (lt >= 1.50) {
-          cursorSvg.style.opacity = "1";
-          const cpts = [[1.50, 520, 320], [1.75, 520, 320], [2.30, 1400, 320], [2.85, 520, 680], [3.40, 1400, 680]];
-          let cx = 520, cy = 320;
-          for (let k = 0; k < cpts.length - 1; k++) {
-            const [t0, x0, y0] = cpts[k], [t1, x1, y1] = cpts[k + 1];
-            if (lt >= t0 && lt <= t1) {
-              const u = easeOutCubic((lt - t0) / Math.max(0.01, t1 - t0));
-              cx = x0 + (x1 - x0) * u; cy = y0 + (y1 - y0) * u; break;
-            }
-          }
-          cursorSvg.style.transform = `translate(${cx}px, ${cy}px)`;
-        }
-      } else if (t < 9.40) {
-        // 6.80 -> 9.40s: Tight 2.60s JSON Stream + Razor-Sharp normandy_4layers.zip Toast (ZERO 2s dead hold!)
-        const lt = t - 6.80;
+      } else if (t < 6.10) {
+        // Snappy 1.60s JSON Stream + 380ms visible scale-zoom bridge straight into the 3D Compositor!
+        const lt = t - 4.50;
         apiLayer.style.opacity = "1"; hudTop.style.opacity = "0"; hudBottom.style.opacity = "0"; layerCallouts.style.opacity = "0";
-        const rowTimes = [0.15, 0.40, 0.65, 0.90, 1.20];
+        const rowTimes = [0.10, 0.26, 0.42, 0.58, 0.76];
         ars.forEach((r, i) => {
           r.classList.toggle("on", lt >= rowTimes[i]);
-          r.classList.toggle("hl", (i === 4 && lt >= 1.20) || (lt >= rowTimes[i] && lt < (rowTimes[i+1] || 99)));
+          r.classList.toggle("hl", (i === 4 && lt >= 0.76) || (lt >= rowTimes[i] && lt < (rowTimes[i+1] || 99)));
         });
-        const zU = easeOutCubic((lt - 1.65) / 0.22);
+        const zU = easeOutCubic((lt - 0.92) / 0.16);
         zipToast.style.opacity = String(zU);
         zipToast.style.transform = `translateY(${(1 - zU) * 14}px)`;
-      } else if (t < 13.00) {
-        // 9.40 -> 13.00s: LIVE 3.6s 3D COMPOSITOR PARALLAX FLY-THROUGH (Fulfills "Drop straight into your compositor"!)
-        const lt = t - 9.40, u = clamp(lt / 3.60);
+        if (lt >= 1.22) {
+          const bu = easeOutCubic((lt - 1.22) / 0.38);
+          apiLayer.style.transform = `scale(${1.0 + bu * 0.32})`;
+          apiLayer.style.opacity = String(1.0 - bu);
+          grid.visible = false;
+          const compZ = [-2.20, -0.85, 0.45, 1.45], compScale = [1.48, 1.26, 1.09, 0.98];
+          for (let i = 0; i < 4; i++) {
+            planes[i].mat.opacity = 1.0; planes[i].edge.material.opacity = 0.0;
+            planes[i].grp.position.set(i === 2 ? -0.24 : 0.0, 0.14, compZ[i]);
+            planes[i].grp.scale.set(compScale[i], compScale[i], 1.0);
+          }
+          cam.position.set(-0.14, 0.18, 4.75 - bu * 0.20); cam.lookAt(-0.12, 0.10, -0.8);
+          renderer.render(scene, cam);
+          for (let i = 0; i < 4; i++) planes[i].grp.scale.set(1, 1, 1);
+        }
+      } else if (t < 10.50) {
+        // 6.10 -> 10.50s: 4.40s LIVE 3D COMPOSITOR PARALLAX FLY-THROUGH with live animated Z telemetry per layer!
+        const lt = t - 6.10, u = clamp(lt / 4.40);
+        const ez = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
         hudTop.style.opacity = "0"; hudBottom.style.opacity = "0"; layerCallouts.style.opacity = "0";
         compHud.style.opacity = "1"; grid.visible = false;
-        // Real 2.5D Normandy parallax spacing (depth-stacked full-screen scene with sweeping camera push + truck!)
-        const compZ = [-2.20, -0.85, 0.45, 1.45];
-        const compScale = [1.46, 1.24, 1.08, 0.96];
+        const compZ = [-2.20 - ez * 0.35, -0.85 - ez * 0.18, 0.45 + ez * 0.28, 1.45 + ez * 0.46];
+        const compScale = [1.48, 1.26, 1.09, 0.98];
         for (let i = 0; i < 4; i++) {
-          planes[i].mat.opacity = 1.0;
-          planes[i].edge.material.opacity = 0.0;
-          // Subtle independent parallax motion (Spitfires gliding left-to-right across sky!)
-          const planeDrift = i === 2 ? (-0.28 + u * 0.56) : 0.0;
+          planes[i].mat.opacity = 1.0; planes[i].edge.material.opacity = 0.0;
+          const planeDrift = i === 2 ? (-0.24 + ez * 0.58) : (i === 3 ? (0.14 + ez * 0.18) : 0.0);
           planes[i].grp.position.set(planeDrift, 0.14, compZ[i]);
           planes[i].grp.scale.set(compScale[i], compScale[i], 1.0);
+          ctzs[i].textContent = `Z ${compZ[i] >= 0 ? "+" : ""}${compZ[i].toFixed(2)}`;
         }
-        const camZ = 4.60 - u * 1.45;
-        const camX = -0.38 + u * 0.78;
-        const camY = 0.22 - u * 0.08;
+        const camZ = 4.55 - ez * 1.15;
+        const camX = -0.14 + ez * 0.42;
+        const camY = 0.18 - ez * 0.05;
         cam.position.set(camX, camY, camZ);
-        cam.lookAt(0.05 * u, 0.10, -0.8);
+        cam.lookAt(-0.12 + 0.18 * ez, 0.10, -0.8);
         compCamReadout.textContent = `3D CAMERA DOLLY · Z: +${camZ.toFixed(2)} · X: ${(camX >= 0 ? "+" : "")}${camX.toFixed(2)}`;
         compTc.textContent = `KEYFRAME PARALLAX · 00:0${lt.toFixed(2)}`;
-        compPlayhead.style.left = `${286 + u * 1470}px`;
-        cbs.forEach((b, i) => { b.style.width = `${Math.round(14 + u * 86)}%`; });
+        compPlayhead.style.left = `${355 + u * 620}px`;
+        curvePct.textContent = `${Math.round(ez * 100)}%`;
+        // Position live white dot along cubic Bezier curve (16,94) -> (404,16)
+        const bx = 16 + u * 388;
+        const by = 94 - ez * 78;
+        bezierDot.setAttribute("cx", bx.toFixed(1));
+        bezierDot.setAttribute("cy", by.toFixed(1));
         renderer.render(scene, cam);
-        // Reset scale cleanly if ever scrubbed backward
         for (let i = 0; i < 4; i++) planes[i].grp.scale.set(1, 1, 1);
       } else {
-        // 13.00 -> 15.60s: 2.60s Generous Crisp End Card CTA
-        const lt = t - 13.00;
+        // 10.50 -> 12.00s: Tight Kinetic 1.50s CTA End Card + Early Green Hover!
+        const lt = t - 10.50;
         hudTop.style.opacity = "0"; hudBottom.style.opacity = "0"; layerCallouts.style.opacity = "0";
         endLayer.style.opacity = "1";
-        const u = easeOutCubic(lt / 0.20);
-        endLayer.style.transform = `scale(${0.985 + 0.015 * u})`;
-        urlBtn.style.transform = `scale(${1.0 + 0.022 * Math.sin(lt * 4.8)})`;
+        endLayer.style.transform = "none";
+        const clicking = Math.abs(lt - 0.55) < 0.09;
+        urlBtn.style.background = lt >= 0.55 ? "#93C2A6" : "#FFFFFF";
+        urlBtn.style.transform = `scale(${clicking ? 0.94 : (lt >= 0.64 ? 1.0 + 0.016 * Math.sin((lt - 0.64) * 5.0) : 1.0)})`;
       }
     };
 

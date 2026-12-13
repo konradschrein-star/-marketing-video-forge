@@ -474,6 +474,50 @@
         "linkedin_01_5apis_cto_1x1": "7.8 prestige / 8.2 proof / 7.2 x",
         "linkedin_02_video_analysis_qa_1x1": 6.8
       }
+    },
+    {
+      "campaign": "tubeapi-gen15-multiplatform-microcraft",
+      "date": "2026-12-13",
+      "status": "shipped_gen15_12videos_verified_tastegate_0_issues",
+      "product": "TubeAPI Unified Media & AI Provider — Gen 15 Micro-Craft Upgrade Pass across all 12 Multi-Platform Videos (6 X-Native 16:9 + 4 TikTok/Reels/Shorts 9:16 + 2 LinkedIn 1:1 B2B)",
+      "formats": [
+        "x-native-16x9-live-product-proof",
+        "vertical-9x16-safezone-product-proof",
+        "linkedin-1x1-b2b-cto-proof"
+      ],
+      "worlds": [
+        "tubeapi_obsidian_08090a_live_developer_workbench",
+        "tubeapi_gallery_white_fcfcfc_live_voice_proof",
+        "threejs_normandy_4layer_rgba_compositor_flythrough",
+        "tubeapi_4stem_48khz_live_daw_studio",
+        "tubeapi_multimodal_video_analysis_bug_catcher"
+      ],
+      "characters": [
+        "none_pure_linear_stripe_krea_product_proof"
+      ],
+      "twists": [
+        "frame0_asmr_whisper_first_request_response_split_live_shot_swap_card1_rescue_apple_glass_pulse_tactile_foley_eager_decode_zero_ghost_flash"
+      ],
+      "tracks": [
+        "sleek_modern_apple_pulse_104bpm",
+        "seedance_sleek_minimal_108bpm",
+        "tubeapi_song01_skyline_glow_4stems_unbroken",
+        "tubeapi_raw_voice_v01_whisper_v02_laugh_v04_hook_v03_doc"
+      ],
+      "qc_deep_scores": {
+        "x_01_obliterated_qwen_16x9_v10": 8.3,
+        "x_02_nb3_layers_compositor_16x9_v11": 7.2,
+        "x_03_song_4stems_daw_16x9_v10": "7.4 (peak 8.2 on v8)",
+        "x_04_voices_live_acting_16x9_v10": "7.8 (peak 8.6 on v9)",
+        "x_05_five_apis_to_one_16x9_v11": 7.8,
+        "x_06_video_analysis_bug_catch_16x9_v9": 8.2,
+        "tiktok_01_qwen_split_9x16_v5": 7.8,
+        "tiktok_02_nb3_4layers_9x16_v4": 7.4,
+        "tiktok_03_voices_acting_9x16_v4": 6.5,
+        "tiktok_04_song_4stems_9x16_v4": "7.5 (peak 8.2 on v3)",
+        "linkedin_01_5apis_cto_1x1_v4": 7.8,
+        "linkedin_02_video_analysis_qa_1x1_v4": 8.6
+      }
     }
   ]
 }

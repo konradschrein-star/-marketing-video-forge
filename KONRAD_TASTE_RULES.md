@@ -276,3 +276,21 @@
   - **TikTok / Reels / Shorts (`9:16` 1080×1920, 60fps):** Vertical-native stacked choreography respecting platform UI safe zones (top `>= 180px`, bottom `>= 360px`, right `>= 120px` clear of like/comment/share buttons) audited with `--type vertical_proof`.
   - **LinkedIn (`1:1` 1080×1080, 60fps + 5-Slide Editorial Carousel PDF `1080×1350`):** B2B CTO/agency unit-economics and reliability framing audited with `--type linkedin_proof`, plus visual `read_file` inspection of every carousel slide before PDF compilation so zero headlines orphan or code lines clip at the right edge.
   - **Paired Authentic Operator Copy:** Every video, carousel, and 4K static infographic ships with ready-to-publish copy strictly in Konrad's direct operator voice (zero AI hype clichés, zero emojis, zero em/en dashes).
+
+---
+
+## 50. 9/10+ Launch-Film Micro-Craft: Sensory-First Ordering, Zero Developer Tells, Studio Soundscapes & Eager Decode (Gen 15)
+- **LEAD FRAME 0 WITH THE SINGLE STRONGEST SENSORY PROOF:** Order voice/audio/UI showcases by immediate sensory punch, not chronological explanation (e.g., Frame-0 close-mic ASMR `[whisper]` pushed V4 to `8.6/10`; `0.20s` instant duplicate split + `1.55s` live shot-swap rescue pushed L2 from `6.8 -> 8.6/10`; `0.90s` first DAW solo hooks muted scrollers inside the 0.8s window).
+- **ZERO DEVELOPER / BENCHMARK "BS DETECTOR" TELLS:**
+  - Never put server response fields (`"cost_usd": 0.00`, `"quota_remaining": "unlimited"`) inside a `POST` request body — split dark terminal cards cleanly into **`REQUEST · POST /v1/...`** and **`RESPONSE · 200 OK`**.
+  - Match tab filenames and syntax (`pipeline.http` for raw `POST` endpoints, never `pipeline.py` containing raw HTTP verbs), match JSON keys to live features (`"word_timestamps": true` for karaoke rather than `"srt"`), keep every `FIXED` badge visually earned on screen with updated resolution copy, and sync top action pills (`Streaming... -> Complete`) 100% with underlying terminal states.
+  - Never claim implausible diffusion latency (`0.15s TTFT` on 1080p video) — state honest verifiable telemetry (`1080P STREAM · 24FPS`).
+  - Keep vertical `9:16` 4K RGBA inspectors in **true `16:9` stacked rows** (`object-fit: contain`) whenever the hero subject (e.g., cliffside soldier) sits near the frame edge so zero crops amputate the subject or contradict `5376 × 3024`.
+- **STUDIO LINEAR/APPLE SOUNDSCAPES OVER GENERIC LOUNGE BEATS:**
+  - Replace mid-tempo funky/vocal-chopped lounge tracks with clean studio glass pulse (`assets/music/sleek_modern_apple_pulse_104bpm.wav`) layered with **tactile mechanical product foley** (muted `175 -> 64 Hz` low-end error thuds on `REFUSED`, subtle token-stream micro-ticks, rising mechanical switch clicks on SDK diff lines, and warm harmonic resolve chords).
+  - Never hard-drop background beds to dead digital silence before intimate whispers (`4.25s` inter-clip dropout) — use a smooth `180ms` low-pass cushion (`340 Hz`, `-12 dB`) and pull isolated singing vocal stems `-3 to -5 dB` (`-21 to -23.8 dBFS`) with `40–85ms` crossfades + `240–280ms` studio room tails so whisper-to-vocals has zero ear-splitting volume jump.
+  - Always audit `start_s` RMS profiles across the full video runtime so neither intro (`0..2s`) nor outro (`11..14s`) hits a quiet music breakdown or abrupt cutoff.
+- **ZERO GHOST FLASH FRAMES & CHROMIUM EAGER IMAGE DECODE:**
+  - When cutting between stacked full-screen layers (`mainStage` -> `diffLayer` -> `endLayer`), explicitly hide every lower layer (`opacity = "0"`) the instant the next act starts so a brief fade-in never exposes an earlier scene underneath for 1–2 frames (`0:09.20` ghost flash bug).
+  - Under parallel headless Chromium renders, `opacity: 0` images can be lazy-decoded and render black when first revealed. Always add `loading="eager" decoding="sync"` AND await `Promise.all(imgs.map(i => i.decode()))` before setting `window.__READY = true`.
+  - Compute cursor/touch-ripple targets dynamically via `el.getBoundingClientRect()` (never brittle hardcoded pixel guesses) so clicks and rings land dead-center on every pill/button across aspect ratios.

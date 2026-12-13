@@ -2,15 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>TubeAPI TikTok 9:16 — Nano Banana 3: 4 Real 3D RGBA Layers + Alpha Checkerboard</title>
+  <title>TubeAPI TikTok 9:16 — Nano Banana 3 (v3 Frame-0 3D Split + Alpha Wipe + Live 3D Compositor Push-In)</title>
   <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
   <style>
-    :root {
-      --bg-dark: #08090A;
-      --ink: #F5F7FA;
-      --ac-dark: #8FAAC7;
-      --good-dark: #93C2A6;
-    }
+    :root { --bg-dark: #08090A; --ink: #F5F7FA; --ac-dark: #8FAAC7; --good-dark: #93C2A6; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1080px; height: 1920px; overflow: hidden;
@@ -21,91 +16,98 @@
     #gl { position: fixed; inset: 0; width: 1080px; height: 1920px; display: block; }
 
     .hud-top {
-      position: fixed; top: 196px; left: 48px; right: 48px;
-      display: flex; flex-direction: column; gap: 14px; align-items: flex-start;
-      pointer-events: none; z-index: 4;
+      position: fixed; top: 196px; left: 46px; right: 46px;
+      display: flex; flex-direction: column; gap: 14px; align-items: flex-start; pointer-events: none; z-index: 4;
     }
     .pill-row { display: flex; gap: 12px; flex-wrap: wrap; }
     .pill-dark {
-      font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800;
+      font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
       color: #F5F7FA; background: rgba(8,9,10,0.86); border: 1.5px solid rgba(255,255,255,0.20);
       padding: 10px 20px; border-radius: 999px;
     }
     .pill-good { color: var(--good-dark); border-color: rgba(147,194,166,0.45); }
-    .ht-title { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.06; color: #FFFFFF; text-shadow: 0 8px 32px rgba(0,0,0,0.75); }
-    .ht-sub { font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 700; color: #C8D4E2; }
+    .ht-title { font-size: 58px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; color: #FFFFFF; text-shadow: 0 8px 32px rgba(0,0,0,0.75); }
+    .ht-sub { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #C8D4E2; }
 
     #layerStack {
-      position: fixed; left: 48px; right: 112px; bottom: 336px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      opacity: 0; pointer-events: none; z-index: 5;
+      position: fixed; left: 46px; right: 112px; bottom: 332px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; pointer-events: none; z-index: 5;
     }
     .l-chip {
       padding: 16px 18px; border-radius: 14px;
       background: rgba(14,18,24,0.92); border: 1.5px solid rgba(255,255,255,0.16);
       display: flex; flex-direction: column; gap: 4px;
     }
-    .l-chip.hi { border-color: var(--good-dark); background: rgba(147,194,166,0.20); }
-    .l-name { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; color: #FFFFFF; }
-    .l-role { font-size: 16px; color: #C2CCD8; }
+    .l-chip.hi { border-color: var(--good-dark); background: rgba(147,194,166,0.22); }
+    .l-name { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; color: #FFFFFF; }
+    .l-role { font-size: 17px; color: #C2CCD8; }
 
-    /* Real 4-Panel Alpha-Checkerboard RGBA PNG Inspector (ZERO fake crop!) */
+    /* Animated 2.1s Alpha-Wipe 2x2 Inspector */
     #inspectorLayer {
       position: fixed; inset: 0; background: var(--bg-dark); color: #F5F7FA;
-      padding: 196px 46px 326px 46px;
-      display: flex; flex-direction: column; gap: 18px;
-      opacity: 0; pointer-events: none; z-index: 6;
+      padding: 196px 44px 326px 44px;
+      display: flex; flex-direction: column; gap: 18px; opacity: 0; pointer-events: none; z-index: 6;
     }
     .st-head { display: flex; flex-direction: column; gap: 10px; }
-    .st-brand { font-size: 38px; font-weight: 800; letter-spacing: -0.035em; }
+    .st-brand { font-size: 42px; font-weight: 800; letter-spacing: -0.035em; }
     .st-ep {
-      align-self: flex-start; font-family: 'Geist Mono', monospace; font-size: 18px; font-weight: 800;
+      align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700;
       color: var(--good-dark); background: rgba(147,194,166,0.14); border: 1.5px solid rgba(147,194,166,0.36);
       padding: 8px 18px; border-radius: 999px;
     }
-    .alpha-stack { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; min-height: 0; }
-    .alpha-card { border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.16); overflow: hidden; display: flex; flex-direction: column; background: #0E1218; }
-    .alpha-card.hi { border-color: var(--good-dark); box-shadow: 0 0 0 2px rgba(147,194,166,0.35); }
+    /* 4 wide 16:9 stacked cards showing the TRUE 5376x3024 frame (including foreground soldier!) */
+    .alpha-stack { flex: 1; display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); gap: 12px; min-height: 0; }
+    .alpha-card { border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.16); overflow: hidden; display: grid; grid-template-columns: 1.78fr 1fr; background: #0E1218; opacity: 0; }
+    .alpha-card.hi { border-color: var(--good-dark); box-shadow: 0 0 0 3px rgba(147,194,166,0.38); }
     .alpha-view {
-      flex: 1; position: relative; overflow: hidden;
+      position: relative; overflow: hidden;
       background-color: #141820;
-      background-image:
-        linear-gradient(45deg, #1E242F 25%, transparent 25%),
-        linear-gradient(-45deg, #1E242F 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #1E242F 75%),
-        linear-gradient(-45deg, transparent 75%, #1E242F 75%);
-      background-size: 24px 24px;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0px;
+      background-image: linear-gradient(45deg, #212834 25%, transparent 25%), linear-gradient(-45deg, #212834 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #212834 75%), linear-gradient(-45deg, transparent 75%, #212834 75%);
+      background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
     }
-    .alpha-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .alpha-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .wipe-line { position: absolute; top: 0; bottom: 0; width: 3px; background: #93C2A6; box-shadow: 0 0 14px rgba(147,194,166,0.9); left: 0%; z-index: 3; }
     .alpha-bar {
-      padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.10);
-      font-family: 'Geist Mono', monospace; font-size: 16px; font-weight: 800; color: #E8F0F8;
-      display: flex; justify-content: space-between;
+      padding: 16px 18px; border-left: 1px solid rgba(255,255,255,0.10);
+      font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #E8F0F8;
+      display: flex; flex-direction: column; justify-content: center; gap: 8px;
     }
 
+    /* Aligned nano-banana-3 Mobile-Large JSON Card */
     #apiLayer {
       position: fixed; inset: 0; background: var(--bg-dark); color: #F5F7FA;
-      padding: 220px 46px 340px 46px;
-      display: flex; flex-direction: column; justify-content: center; gap: 24px;
-      opacity: 0; pointer-events: none; z-index: 8;
+      padding: 210px 40px 326px 40px;
+      display: flex; flex-direction: column; justify-content: center; gap: 22px; opacity: 0; pointer-events: none; z-index: 8;
     }
-    .api-k { font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 800; letter-spacing: 0.08em; color: var(--good-dark); text-align: center; }
-    .api-h { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; text-align: center; line-height: 1.08; }
+    .api-k { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.08em; color: var(--good-dark); text-align: center; }
+    .api-h { font-size: 58px; font-weight: 800; letter-spacing: -0.04em; text-align: center; line-height: 1.06; }
     .api-term { background: #0E1218; border: 1.5px solid rgba(255,255,255,0.14); border-radius: 20px; overflow: hidden; }
     .at-head {
       padding: 18px 24px; border-bottom: 1px solid rgba(255,255,255,0.10);
-      display: flex; justify-content: space-between;
-      font-family: 'Geist Mono', monospace; font-size: 17px; font-weight: 800; color: #A6B2C0;
+      display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #A6B2C0;
     }
-    .at-code { padding: 26px 24px; font-family: 'JetBrains Mono', monospace; font-size: 21px; line-height: 1.66; color: #DCE5F0; white-space: pre-wrap; }
-    .at-row { opacity: 0.24; display: block; }
+    .at-code { padding: 24px 22px; font-family: 'JetBrains Mono', monospace; font-size: 24px; line-height: 1.62; color: #DCE5F0; white-space: pre-wrap; }
+    .at-code .k { color: var(--ac-dark); }
+    .at-code .s { color: var(--good-dark); }
+    .at-row { opacity: 0; display: block; }
     .at-row.on { opacity: 1; }
     #zipToast {
       background: #131D24; border: 2px solid var(--good-dark); border-radius: 14px;
-      padding: 15px 22px; text-align: center;
-      font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 800; color: #E8F7EE; opacity: 0;
+      padding: 16px 22px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; color: #E8F7EE; opacity: 0;
     }
+
+    /* Live 3D Compositor Parallax HUD (7.40 -> 10.60s) */
+    #compHud {
+      position: fixed; inset: 0; padding: 196px 46px 330px 46px;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; z-index: 7; opacity: 0;
+    }
+    .comp-tl {
+      background: rgba(10,13,18,0.92); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 16px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .comp-tl-head { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #C2CCD8; font-variant-numeric: tabular-nums; }
+    .comp-prog-bg { height: 10px; background: #171D26; border-radius: 999px; overflow: hidden; }
+    #compProg { height: 100%; width: 0%; background: var(--good-dark); border-radius: 999px; }
 
     #endLayer {
       position: fixed; inset: 0; background: var(--bg-dark); color: #FFFFFF;
@@ -113,12 +115,12 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       opacity: 0; pointer-events: none; z-index: 10;
     }
-    .el-k { font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 800; letter-spacing: 0.10em; color: var(--good-dark); margin-bottom: 18px; }
-    .el-h1 { font-size: 82px; font-weight: 800; letter-spacing: -0.045em; text-align: center; line-height: 1.05; }
-    .el-sub { font-size: 30px; font-weight: 500; color: #A6B2C0; margin-top: 22px; text-align: center; }
+    .el-k { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; letter-spacing: 0.10em; color: var(--good-dark); margin-bottom: 18px; }
+    .el-h1 { font-size: 86px; font-weight: 800; letter-spacing: -0.045em; text-align: center; line-height: 1.04; }
+    .el-sub { font-size: 32px; font-weight: 500; color: #A6B2C0; margin-top: 22px; text-align: center; }
     .el-url {
-      margin-top: 42px; font-family: 'Geist Mono', monospace; font-size: 36px; font-weight: 800;
-      background: #FFFFFF; color: #08090A; padding: 20px 52px; border-radius: 16px;
+      margin-top: 42px; font-family: 'JetBrains Mono', monospace; font-size: 38px; font-weight: 700;
+      background: #FFFFFF; color: #08090A; padding: 20px 54px; border-radius: 16px;
     }
   </style>
 </head>
@@ -132,7 +134,7 @@
   </div>
 
   <div id="layerStack">
-    <div class="l-chip" id="lc3"><div class="l-name">03_soldier.png</div><div class="l-role">Foreground cliff</div></div>
+    <div class="l-chip" id="lc3"><div class="l-name">03_foreground.png</div><div class="l-role">Soldier + cliff</div></div>
     <div class="l-chip" id="lc2"><div class="l-name">02_planes.png</div><div class="l-role">Midground Spitfires</div></div>
     <div class="l-chip" id="lc1"><div class="l-name">01_beach.png</div><div class="l-role">Coastline + ships</div></div>
     <div class="l-chip" id="lc0"><div class="l-name">00_sky.png</div><div class="l-role">Horizon + sky</div></div>
@@ -144,38 +146,46 @@
       <div class="st-ep">5376 × 3024 Native 4K · 14 Aspect Ratios</div>
     </div>
     <div class="alpha-stack">
-      <div class="alpha-card" id="ac3"><div class="alpha-view"><img src="/assets6/ww2_layers/layer_03.png" /></div><div class="alpha-bar"><span>03_soldier.png</span><span style="color:#93C2A6;">RGBA</span></div></div>
-      <div class="alpha-card" id="ac2"><div class="alpha-view"><img src="/assets6/ww2_layers/layer_02.png" /></div><div class="alpha-bar"><span>02_planes.png</span><span style="color:#93C2A6;">RGBA</span></div></div>
-      <div class="alpha-card" id="ac1"><div class="alpha-view"><img src="/assets6/ww2_layers/layer_01.png" /></div><div class="alpha-bar"><span>01_beach.png</span><span style="color:#93C2A6;">RGBA</span></div></div>
-      <div class="alpha-card" id="ac0"><div class="alpha-view"><img src="/assets6/ww2_layers/layer_00.png" /></div><div class="alpha-bar"><span>00_sky.png</span><span style="color:#93C2A6;">RGBA</span></div></div>
+      <div class="alpha-card" id="ac3"><div class="alpha-view"><img id="ai3" src="/assets6/ww2_layers/layer_03.png" /><div class="wipe-line" id="wl3"></div></div><div class="alpha-bar"><span>03_foreground.png</span><span style="color:#93C2A6;font-size:16px;">16:9 RGBA · ALPHA</span></div></div>
+      <div class="alpha-card" id="ac2"><div class="alpha-view"><img id="ai2" src="/assets6/ww2_layers/layer_02.png" /><div class="wipe-line" id="wl2"></div></div><div class="alpha-bar"><span>02_planes.png</span><span style="color:#93C2A6;font-size:16px;">16:9 RGBA · ALPHA</span></div></div>
+      <div class="alpha-card" id="ac1"><div class="alpha-view"><img id="ai1" src="/assets6/ww2_layers/layer_01.png" /><div class="wipe-line" id="wl1"></div></div><div class="alpha-bar"><span>01_beach.png</span><span style="color:#93C2A6;font-size:16px;">16:9 RGBA · ALPHA</span></div></div>
+      <div class="alpha-card" id="ac0"><div class="alpha-view"><img id="ai0" src="/assets6/ww2_layers/layer_00.png" /><div class="wipe-line" id="wl0"></div></div><div class="alpha-bar"><span>00_sky.png</span><span style="color:#93C2A6;font-size:16px;">16:9 RGBA · ALPHA</span></div></div>
     </div>
   </div>
 
   <div id="apiLayer">
-    <div class="api-k">ONE API CALL · DIRECT TRANSPARENT PNGS</div>
+    <div class="api-k">ONE API CALL · VALID JSON</div>
     <div class="api-h">Drop straight into<br/>After Effects or 3D</div>
     <div class="api-term">
-      <div class="at-head"><span>POST /v1/images/layers</span><span style="color:#93C2A6;">200 OK · 99.7%</span></div>
+      <div class="at-head"><span>POST /v1/images/layers</span><span style="color:#93C2A6;">200 OK · 1.4s</span></div>
       <div class="at-code">{
-  "model": "image-3",
-  "resolution": "5376x3024",
-  "layers": [
-<span class="at-row" id="ar0">    "cdn.tubeapi.io/00_sky.png",</span>
-<span class="at-row" id="ar1">    "cdn.tubeapi.io/01_beach.png",</span>
-<span class="at-row" id="ar2">    "cdn.tubeapi.io/02_planes.png",</span>
-<span class="at-row" id="ar3">    "cdn.tubeapi.io/03_soldier.png"</span>
-  ],
-<span class="at-row" id="ar4">  "zip_url": "cdn.tubeapi.io/4layers.zip"</span>
+  <span class="k">"model"</span>: <span class="s">"nano-banana-3"</span>,
+  <span class="k">"resolution"</span>: <span class="s">"5376x3024"</span>,
+  <span class="k">"layers"</span>: <span style="color:#FFFFFF;font-weight:800;">[</span>
+<span class="at-row" id="ar0">    <span class="s">"cdn.tubeapi.io/00_sky.png"</span>,</span>
+<span class="at-row" id="ar1">    <span class="s">"cdn.tubeapi.io/01_beach.png"</span>,</span>
+<span class="at-row" id="ar2">    <span class="s">"cdn.tubeapi.io/02_planes.png"</span>,</span>
+<span class="at-row" id="ar3">    <span class="s">"cdn.tubeapi.io/03_foreground.png"</span></span>
+  <span style="color:#FFFFFF;font-weight:800;">]</span>,
+<span class="at-row" id="ar4">  <span class="k">"zip_url"</span>: <span class="s">"cdn.tubeapi.io/4layers.zip"</span></span>
 }</div>
     </div>
-    <div id="zipToast">normandy_4layers.zip (18.4 MB) · READY</div>
+    <div id="zipToast">Downloaded normandy_4layers.zip (18.4 MB) · READY</div>
+  </div>
+
+  <div id="compHud">
+    <div class="pill-row"><div class="pill-dark pill-good">LIVE 3D COMPOSITOR · 4 RGBA LAYERS</div></div>
+    <div class="comp-tl">
+      <div class="comp-tl-head"><span id="compReadout">3D CAMERA DOLLY · Z +4.40</span><span id="compPct" style="color:#93C2A6;">0%</span></div>
+      <div class="comp-prog-bg"><div id="compProg"></div></div>
+    </div>
   </div>
 
   <div id="endLayer">
     <div class="el-k">NANO BANANA 3 · LIVE NOW</div>
     <div class="el-h1">One prompt<br/>4K + 4 layers</div>
     <div class="el-sub">14 ratios · 14-ref editing · 99.7% uptime</div>
-    <div class="el-url">tubeapi.io  -&gt;</div>
+    <div class="el-url" id="endUrl">tubeapi.io  →</div>
   </div>
 
   <script type="importmap">
@@ -209,52 +219,89 @@
       const grp = new THREE.Group();
       const mat = new THREE.MeshBasicMaterial({ map: layers[i], transparent: true, alphaTest: 0.02, opacity: 1.0, side: THREE.DoubleSide });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.30 * scales[i], 2.42 * scales[i]), mat);
-      const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(4.30 * scales[i], 2.42 * scales[i])), new THREE.LineBasicMaterial({ color: 0x9ab2ca, transparent: true, opacity: 0.0 }));
+      const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(4.30 * scales[i], 2.42 * scales[i])), new THREE.LineBasicMaterial({ color: 0x9ab2ca, transparent: true, opacity: 0.4 }));
       grp.add(mesh, edge); scene.add(grp); planes.push({ grp, mat, edge });
     }
 
     const hudTop = document.getElementById("hudTop"), layerStack = document.getElementById("layerStack");
     const lcs = [0,1,2,3].map(i => document.getElementById("lc"+i));
     const inspectorLayer = document.getElementById("inspectorLayer"), acs = [0,1,2,3].map(i => document.getElementById("ac"+i));
+    const ais = [0,1,2,3].map(i => document.getElementById("ai"+i)), wls = [0,1,2,3].map(i => document.getElementById("wl"+i));
     const apiLayer = document.getElementById("apiLayer"), ars = [0,1,2,3,4].map(i => document.getElementById("ar"+i)), zipToast = document.getElementById("zipToast");
-    const endLayer = document.getElementById("endLayer");
+    const compHud = document.getElementById("compHud"), compReadout = document.getElementById("compReadout"), compPct = document.getElementById("compPct"), compProg = document.getElementById("compProg");
+    const endLayer = document.getElementById("endLayer"), endUrl = document.getElementById("endUrl");
 
     window.__setTime = (t) => {
-      inspectorLayer.style.opacity = "0"; apiLayer.style.opacity = "0"; endLayer.style.opacity = "0";
-      if (t < 4.15) {
-        hudTop.style.opacity = "1";
-        if (t < 0.50) {
-          const u = t / 0.50; grid.visible = false; layerStack.style.opacity = "0";
-          for (let i = 0; i < 4; i++) { planes[i].grp.position.set(0, 0.15, baseZ[i] * 2.0); planes[i].mat.opacity = 1.0; planes[i].edge.material.opacity = 0; }
-          cam.position.set(Math.sin(-0.04 + u * 0.08) * 6.8, 0.15, Math.cos(-0.04 + u * 0.08) * 6.8); cam.lookAt(0, 0.15, 0);
-        } else {
-          const lt = t - 0.50, sep = easeOutCubic(lt / 0.65); grid.visible = true;
-          let activeIdx = lt >= 0.70 ? (3 - Math.min(3, Math.floor((lt - 0.70) / 0.65))) : -1;
-          for (let i = 0; i < 4; i++) {
-            const isHi = (i === activeIdx);
-            lcs[i].classList.toggle("hi", isHi);
-            planes[i].mat.opacity = (activeIdx === -1 || isHi) ? 1.0 : 0.18;
-            planes[i].grp.position.set(0, 0.15 + (isHi ? 0.24 : 0), baseZ[i] * 2.0 + (explodeZ[i] - baseZ[i] * 2.0) * sep);
-            planes[i].edge.material.color.setHex(isHi ? 0x93c2a6 : 0x8ea8c2);
-            planes[i].edge.material.opacity = (isHi ? 1.0 : 0.35) * sep;
-          }
-          const orb = 0.04 + easeOutCubic(lt / 0.95) * 0.62 + lt * 0.16;
-          const dist = 6.8 + easeOutCubic(lt / 0.85) * 3.1 - lt * 0.18;
-          cam.position.set(Math.sin(orb) * dist, 0.72 * sep + Math.sin(lt * 1.4) * 0.14, Math.cos(orb) * dist); cam.lookAt(0, 0.05, 0);
-          layerStack.style.opacity = String(easeOutCubic((lt - 0.25) / 0.32));
+      inspectorLayer.style.opacity = "0"; apiLayer.style.opacity = "0"; apiLayer.style.transform = "scale(1)"; compHud.style.opacity = "0"; endLayer.style.opacity = "0";
+      if (t < 3.10) {
+        // Frame 0 ALREADY fanned out in 3D space (sep >= 0.55 on Frame 0! Zero flat Midjourney opener!)
+        hudTop.style.opacity = "1"; layerStack.style.opacity = "1"; grid.visible = true;
+        const sep = 0.55 + 0.45 * easeOutCubic(t / 0.50);
+        let activeIdx = t >= 0.55 ? (3 - Math.min(3, Math.floor((t - 0.55) / 0.62))) : -1;
+        for (let i = 0; i < 4; i++) {
+          const isHi = (i === activeIdx);
+          lcs[i].classList.toggle("hi", isHi);
+          planes[i].mat.opacity = (activeIdx === -1 || isHi) ? 1.0 : 0.22;
+          planes[i].grp.position.set(0, 0.12 + (isHi ? 0.24 : 0), baseZ[i] * 2.0 + (explodeZ[i] - baseZ[i] * 2.0) * sep);
+          planes[i].edge.material.color.setHex(isHi ? 0x93c2a6 : 0x8ea8c2);
+          planes[i].edge.material.opacity = (isHi ? 1.0 : 0.42) * sep;
         }
+        // Capped 40° orbit + continuous steady Z-push right up to 3.10s
+        const orb = Math.min(0.70, 0.34 + easeOutCubic(t / 1.2) * 0.24 + t * 0.05);
+        const dist = 8.8 - t * 0.45;
+        cam.position.set(Math.sin(orb) * dist, 0.65 + Math.sin(t * 1.8) * 0.14, Math.cos(orb) * dist);
+        cam.lookAt(0, 0.05, 0);
         renderer.render(scene, cam);
-      } else if (t < 8.55) {
-        const lt = t - 4.15; inspectorLayer.style.opacity = "1"; hudTop.style.opacity = "0"; layerStack.style.opacity = "0";
-        const act = 3 - Math.min(3, Math.floor(lt / 1.10));
-        acs.forEach((el, i) => el.classList.toggle("hi", i === act));
-      } else if (t < 11.00) {
-        const lt = t - 8.55; apiLayer.style.opacity = "1"; hudTop.style.opacity = "0"; layerStack.style.opacity = "0";
-        ars.forEach((el, i) => el.classList.toggle("on", lt >= i * 0.20));
-        zipToast.style.opacity = lt >= 1.20 ? String(easeOutCubic((lt - 1.20) / 0.20)) : "0";
+      } else if (t < 4.35) {
+        // Ultra-snappy 1.25s 16:9 stacked alpha-wipe (zero 1s dead static freeze!)
+        const lt = t - 3.10; inspectorLayer.style.opacity = "1"; hudTop.style.opacity = "0"; layerStack.style.opacity = "0";
+        const act = 3 - Math.min(3, Math.floor(lt / 0.31));
+        for (let i = 0; i < 4; i++) {
+          const order = 3 - i;
+          const enter = easeOutCubic((lt - order * 0.05) / 0.14);
+          acs[i].style.opacity = String(enter);
+          acs[i].style.transform = `translateY(${(1 - enter) * 14}px)`;
+          acs[i].classList.toggle("hi", i === act);
+          const wipe = 0.25 + 0.75 * easeOutCubic((lt - order * 0.08) / 0.65);
+          ais[i].style.clipPath = `inset(0 ${Math.max(0, (1 - wipe) * 100).toFixed(1)}% 0 0)`;
+          wls[i].style.left = `${(wipe * 100).toFixed(1)}%`;
+          wls[i].style.opacity = (wipe > 0.02 && wipe < 0.98) ? "1" : "0";
+        }
+      } else if (t < 6.20) {
+        // Crisp 1.85s JSON stream + snappy 180ms whip scale into 3D Compositor (no mushy ghost overlap!)
+        const lt = t - 4.35; apiLayer.style.opacity = "1"; hudTop.style.opacity = "0"; layerStack.style.opacity = "0";
+        ars.forEach((el, i) => el.classList.toggle("on", lt >= 0.12 + i * 0.18));
+        zipToast.style.opacity = lt >= 1.05 ? String(easeOutCubic((lt - 1.05) / 0.18)) : "0";
+        if (lt >= 1.67) {
+          const bu = easeOutCubic((lt - 1.67) / 0.18);
+          apiLayer.style.transform = `scale(${1.0 + bu * 0.18})`;
+          apiLayer.style.opacity = String(1.0 - bu);
+        }
+      } else if (t < 9.60) {
+        // 3.40s LIVE 3D COMPOSITOR PARALLAX FLY-THROUGH (hits 100% cleanly at 9.25s!)
+        const lt = t - 6.20, u = clamp(lt / 3.05);
+        const ez = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        hudTop.style.opacity = "0"; layerStack.style.opacity = "0"; compHud.style.opacity = "1"; grid.visible = false;
+        const compZ = [-2.00, -0.75, 0.45, 1.35], compS = [2.25, 1.95, 1.72, 1.56];
+        for (let i = 0; i < 4; i++) {
+          planes[i].mat.opacity = 1.0; planes[i].edge.material.opacity = 0.0;
+          planes[i].grp.position.set(i === 2 ? (-0.25 + ez * 0.55) : 0.0, 0.0, compZ[i]);
+          planes[i].grp.scale.set(compS[i], compS[i], 1.0);
+        }
+        const camZ = 4.65 - ez * 1.45, camX = -0.35 + ez * 0.72;
+        cam.position.set(camX, 0.05, camZ); cam.lookAt(0.05 * ez, 0.0, -0.8);
+        compReadout.textContent = `3D CAMERA DOLLY · Z +${camZ.toFixed(2)}`;
+        compPct.textContent = `${Math.round(ez * 100)}%`;
+        compProg.style.width = `${Math.round(ez * 100)}%`;
+        renderer.render(scene, cam);
+        for (let i = 0; i < 4; i++) planes[i].grp.scale.set(1, 1, 1);
       } else {
-        const u = easeOutCubic((t - 11.00) / 0.20); hudTop.style.opacity = "0"; layerStack.style.opacity = "0";
-        endLayer.style.opacity = "1"; endLayer.style.transform = `scale(${0.985 + 0.015 * u})`;
+        const lt = t - 9.60, u = easeOutCubic(lt / 0.22);
+        hudTop.style.opacity = "0"; layerStack.style.opacity = "0";
+        endLayer.style.opacity = String(u); endLayer.style.transform = `scale(${0.97 + 0.03 * u})`;
+        const clicking = Math.abs(lt - 0.75) < 0.09;
+        endUrl.style.background = lt >= 0.75 ? "#93C2A6" : "#FFFFFF";
+        endUrl.style.transform = `scale(${clicking ? 0.94 : (lt >= 0.85 ? 1.0 + 0.018 * Math.sin((lt - 0.85) * 5.0) : 1.0)})`;
       }
     };
     window.__setTime(0.0); window.__READY = true;

@@ -70,10 +70,11 @@ def main() -> None:
     # 1. [laugh]   v02_laugh.wav -> conversational chuckle ("Yeah, that's AI. No studio booth, no voice actor invoice.")
     # 2. [whisper] v01_whisper.wav (2.18..4.35s) -> intimate ASMR ("Listen to how close this sounds.") + 0.48s breath tail!
     # 3. [excited] v04_hook.wav (0.0..4.15s) -> electric high-energy ("Need a 5-second YouTube hook that punches straight through the feed? Done.")
+    # Lead Frame 0 with our strongest spine-tingling close-mic ASMR [whisper] -> [laugh] -> [excited] + generous 0.65s $49.50 hold!
     specs = [
-        ("v02_laugh.wav",   "[laugh]",   "Yeah, that's AI. No studio booth, no voice actor invoice.",                       0.0,  None, 0.38),
-        ("v01_whisper.wav", "[whisper]", "Listen to how close this sounds.",                                                 2.38, 4.38, 0.48),
-        ("v04_hook.wav",    "[excited]", "Need a 5-second YouTube hook that punches straight through the feed? Done.",       0.0,  4.12, 0.42),
+        ("v01_whisper.wav", "[whisper]", "Listen to how close this sounds.",                                                 2.38, 4.38, 0.44),
+        ("v02_laugh.wav",   "[laugh]",   "Yeah, that's AI. No studio booth, no voice actor invoice.",                       0.0,  None, 0.16),
+        ("v04_hook.wav",    "[excited]", "Need a 5-second YouTube hook that punches straight through the feed? Done.",       0.0,  4.12, 0.65),
     ]
     model = WhisperModel("base", device="cpu", compute_type="int8")
     sos_hp = butter(2, 75.0, btype="highpass", fs=SR, output="sos")
@@ -109,7 +110,7 @@ def main() -> None:
         cur_t += dur + gap_after
 
     endcard_t = round(cur_t, 2)
-    total_dur = round(endcard_t + 1.85, 2)
+    total_dur = round(endcard_t + 2.25, 2)
     n_tot = int(round(total_dur * SR))
     mix = np.zeros((n_tot, 2), dtype=np.float64)
 

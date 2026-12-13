@@ -3,8 +3,8 @@
 This repository is a **self-improving marketing video engine**. Every feedback cycle makes the next campaign measurably sharper, cleaner, and permanently immune to previous failure modes.
 
 ## Mandatory Startup Checklist (Before Designing or Rendering Anything)
-1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–49).
-2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–14.
+1. **Read `KONRAD_TASTE_RULES.md`** (every single rule, especially Sections 11–50).
+2. **Read `EVOLUTION_LOG.md`** to see what succeeded vs what was explicitly rejected across Generations 1–15.
 3. **Check `assets/music/music_catalog.json`** before sourcing or generating music:
    - **ALL PlayStation 2 / Vice City / Crime-Comedy Dramas:** Use `assets/music/ps2_drama_still_love_you_slowed.wav` (steady non-pumping underscore `-19 to -20 dB` under dialogue, muted 100% during live music product demos).
    - **Sleek Tech / 3D Product Launches:** `assets/music/sleek_modern_apple_pulse_104bpm.wav` or `assets/music/seedance_sleek_minimal_108bpm.wav` (minimalist modern electronic underscore, zero clunky piano, wide open midrange for voiceover).
@@ -38,7 +38,10 @@ This repository is a **self-improving marketing video engine**. Every feedback c
     - **Product Proof Over Hype-Bro Slop:** For developer/API/creator SaaS products, ship Linear/Stripe/Krea-caliber Frame-0 concrete product proofs (real UI, live endpoints, real audio/3D/code proof, mathematically valid cost math, strict valid JSON, Unicode `→`, `JetBrains Mono` for dense filenames) audited under ruthless `--type x_native_proof` (`16:9`), `--type vertical_proof` (`9:16`), or `--type linkedin_proof` (`1:1`).
     - **Aspect-Preserving QC Proxies & Sequential VPS1 Calls:** `tools/gemini_video_qc.py` preserves exact source aspect ratio (`1280x720`, `720x1280`, `720x720`, `setsar=1`). Always run live `qc-deep` audits sequentially (1–2 streams max) to avoid transient VPS1 503s.
     - **Multi-Platform Native Packs:** Purpose-build `16:9` (X), `9:16` (TikTok/Reels/Shorts with platform UI safe zones), `1:1` (LinkedIn B2B + 5-slide `1080×1350` editorial carousel PDF), 4K static infographics, and paired authentic Konrad-voice copy — visually inspecting every static slide and MP4 sheet via `read_file`.
-17. **Run `python tools/taste_gate.py`** on job manifests, scripts, 3D layer folders, and final MP4s (`--no-repeat-broll`) BEFORE delivering.
+17. **Gen 15 9/10+ Launch-Film Micro-Craft Standard (Rule 50, Gen 15):**
+    - **Sensory-First Frame-0 Order & Zero Developer Tells:** Lead with the single strongest sensory proof (ASMR `[whisper]` first, `0.20s` duplicate split + live shot-swap rescue, `0.90s` first DAW solo). Split terminal API blocks into separate `REQUEST` + `RESPONSE 200 OK` panels, match file extensions to syntax (`pipeline.http`), keep every `FIXED` badge visually proven on screen, and use true `16:9` stacked cards on vertical `9:16` RGBA inspectors so edge subjects are never cropped.
+    - **Studio Soundscapes, Smooth Low-Pass Cushions & Eager Chromium Decode:** Prefer clean studio glass pulse (`sleek_modern_apple_pulse_104bpm.wav`) + tactile UI foley (error thuds, token ticks, mechanical switch locks) over generic vocal-chopped lounge loops; keep a `340 Hz` low-pass cushion under whispers (zero dead-air drops) and level-match vocal stems (`-21..-23.8 dBFS`). Always await `img.decode()` before `window.__READY = true`, hide lower layers explicitly on scene cuts (zero ghost flash frames), and target cursors/touch rings via `getBoundingClientRect()`.
+18. **Run `python tools/taste_gate.py`** on job manifests, scripts, 3D layer folders, and final MP4s (`--no-repeat-broll`) BEFORE delivering.
 17. **Mandatory Human-Sensory Verification:**
     - Visually inspect full-res key frames + 16/20-frame QC contact sheets via `read_file` (especially maximum 3D parallax pan angles and splice frames).
     - Directly audition final muxed MP3 audio via `read_file` — listen specifically for zero music pumping, zero phantom looped foley, and clean musical endings; NEVER trust LUFS numbers alone.

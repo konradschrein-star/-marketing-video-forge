@@ -1,4 +1,4 @@
-"""Build V2 v7: Nano Banana 3 — 3.4s Continuous 3D Orbit + Animated 2x2 Alpha Inspector w/ Cursor Hover + Razor-Sharp JetBrains Mono JSON + 3.6s Live 3D Compositor Parallax Fly-Through + Surgical Foley (15.6s, 60fps WebGL)."""
+"""Build V2 v11: Nano Banana 3 — Real Studio Apple/Linear Minimal Pulse (sleek_modern_apple_pulse_104bpm.wav) + Precision Tactile UI Foley + Cut 0.9s Dead Hover + Live Animated Z-Depth HUD + Tight 12.0s Loop (60fps WebGL)."""
 from __future__ import annotations
 
 import sys
@@ -18,64 +18,74 @@ from render_common import (  # noqa: E402
 )
 
 
-def synth_sub_resolve(dur_s: float = 1.60, gain: float = 0.09) -> np.ndarray:
+def synth_confirm_chime(dur_s: float = 1.45, gain: float = 0.095) -> np.ndarray:
     n = int(round(dur_s * SR))
     t = np.arange(n, dtype=np.float64) / float(SR)
-    env = (1.0 - np.exp(-t / 0.02)) * np.exp(-t / 0.65)
-    sig = (np.sin(2.0 * np.pi * 110.0 * t) * 0.50 + np.sin(2.0 * np.pi * 220.0 * t) * 0.30 + np.sin(2.0 * np.pi * 329.63 * t) * 0.20) * env * gain
+    env = (1.0 - np.exp(-t / 0.015)) * np.exp(-t / 0.58)
+    sig = (
+        np.sin(2.0 * np.pi * 220.0 * t) * 0.42
+        + np.sin(2.0 * np.pi * 329.63 * t) * 0.30
+        + np.sin(2.0 * np.pi * 440.0 * t) * 0.20
+        + np.sin(2.0 * np.pi * 659.25 * t) * 0.08
+    ) * env * gain
     return np.stack([sig, sig], axis=-1)
 
 
 def main() -> None:
-    dur_s = 15.60
-    # 0.00 -> 3.40s: Continuous 3D RGBA explosion + solo sweep + non-stop Z-push & orbit
-    # 3.40 -> 6.80s: 2x2 Alpha-Wipe Inspector + interactive cursor hovering across all 4 cards (ZERO static stall!)
-    # 6.80 -> 9.40s: Valid application/json stream (JetBrains Mono, razor-sharp normandy_4layers.zip) + 0.85s hold
-    # 9.40 -> 13.00s: LIVE 3D Compositor Parallax Fly-Through (real Three.js 4-layer camera dolly + compositor timeline!)
-    # 13.00 -> 15.60s: Crisp End Card CTA (2.60s hold!) with sub-resolve + 0.85s clean tail decay!
+    dur_s = 12.00
+    # Real studio-mastered Apple/Linear glass pulse track + precision UI foley synced 1:1 to every visual keyframe!
     clicks = [
-        (0.45, 1180.0),  # 3D Z-split trigger
-        (1.00, 1420.0),  # Solo Layer 3
-        (1.55, 1480.0),  # Solo Layer 2
-        (2.10, 1540.0),  # Solo Layer 1
-        (2.65, 1600.0),  # Solo Layer 0
-        (3.40, 1320.0),  # 2x2 Alpha-Wipe entry shutter
-        (3.75, 1440.0),  # Alpha wipe sweep
-        (5.15, 1520.0),  # Cursor inspect card 1
-        (5.75, 1580.0),  # Cursor inspect card 2
-        (6.30, 1640.0),  # Cursor inspect card 3
-        (6.95, 1780.0),  # JSON keystroke stream
-        (7.20, 1840.0),
-        (7.45, 1760.0),
-        (7.70, 1880.0),
-        (8.00, 1820.0),
-        (8.45, 1680.0),  # Downloaded normandy_4layers.zip confirmation!
-        (9.40, 1240.0),  # Drop straight into 3D Compositor fly-through!
-        (13.00, 1400.0), # Brand CTA lock!
+        (0.42, 1180.0),
+        (0.95, 1420.0),
+        (1.48, 1520.0),
+        (2.01, 1620.0),
+        (2.54, 1720.0),
+        (3.10, 1340.0),
+        (3.45, 1480.0),
+        (3.80, 1580.0),
+        (4.15, 1680.0),
+        (4.50, 1280.0),
+        (4.60, 1780.0),
+        (4.76, 1840.0),
+        (4.92, 1760.0),
+        (5.08, 1880.0),
+        (5.26, 1940.0),
+        (5.42, 1660.0),  # normandy_4layers.zip toast!
+        (6.10, 1240.0),  # 3D Compositor fly-through engage!
+        (10.50, 1380.0), # End card lock
+        (11.05, 1760.0), # Green tubeapi.io CTA hover!
     ]
     mix = build_minimal_bed(
-        track_wav=MUSIC_DIR / "seedance_sleek_minimal_108bpm.wav",
+        track_wav=MUSIC_DIR / "sleek_modern_apple_pulse_104bpm.wav",
         dur_s=dur_s,
-        start_s=2.0,
-        fade_in_s=0.06,
-        fade_out_s=0.95,
+        start_s=0.0,
+        target_dbfs=-16.4,
+        fade_in_s=0.04,
+        fade_out_s=0.45,
         clicks_s=clicks,
-        whooshes_s=[0.45, 3.38, 6.78, 9.38, 12.98],
+        whooshes_s=[0.42, 3.08, 5.72, 10.46],
     )
-    # Extra crisp tactile air-whoosh on 3D explosion & compositor fly-through + warm sub-resolve on CTA!
     n_tot = len(mix)
-    for wt, g in [(0.45, 0.11), (9.38, 0.12)]:
-        wh = synth_soft_whoosh(dur_s=0.42, gain=g)
+
+    # Extra crisp glass whoosh emphasis on 3D explosion (0.42s) & zoom bridge (5.72s)
+    for wt, g in [(0.42, 0.08), (5.72, 0.11)]:
+        wh = synth_soft_whoosh(dur_s=0.36, gain=g)
         i0 = int(round(wt * SR))
         mix[i0 : i0 + min(len(wh), n_tot - i0)] += wh[: min(len(wh), n_tot - i0)]
-    res = synth_sub_resolve(dur_s=2.20, gain=0.10)
-    r0 = int(round(13.00 * SR))
-    mix[r0 : r0 + min(len(res), n_tot - r0)] += res[: min(len(res), n_tot - r0)]
-    tk_zip = synth_ui_tick(freq_hz=1720.0, dur_s=0.028, gain=0.075)
-    z0 = int(round(8.45 * SR))
-    mix[z0 : z0 + len(tk_zip)] += tk_zip
 
-    mix = apply_raised_cosine_fades(np.tanh(mix / 0.36) * 0.36, fade_in_s=0.03, fade_out_s=0.85)
+    # Tactile keystroke emphasis on the JSON payload lines & CTA click
+    for ct, fq in [(4.60, 1780.0), (4.76, 1840.0), (4.92, 1760.0), (5.08, 1880.0), (5.26, 1940.0), (5.42, 1660.0), (11.05, 1760.0)]:
+        tk = synth_ui_tick(freq_hz=fq, dur_s=0.022, gain=0.072)
+        i0 = int(round(ct * SR))
+        if i0 + len(tk) <= n_tot:
+            mix[i0 : i0 + len(tk)] += tk
+
+    # Warm crystalline harmonic resolve chord under CTA end card
+    ch = synth_confirm_chime(dur_s=min(1.48, dur_s - 10.50), gain=0.092)
+    c0 = int(round(10.50 * SR))
+    mix[c0 : c0 + min(len(ch), n_tot - c0)] += ch[: min(len(ch), n_tot - c0)]
+
+    mix = apply_raised_cosine_fades(np.tanh(mix / 0.38) * 0.38, fade_in_s=0.02, fade_out_s=0.42)
 
     render_html_video(
         html_rel="v2_nb3_layers_3d.html",

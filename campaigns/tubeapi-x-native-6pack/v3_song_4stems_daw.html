@@ -43,17 +43,29 @@
     }
     .pb-txt { flex: 1; font-size: 24px; font-weight: 600; letter-spacing: -0.015em; color: #F0F4F8; }
     .pb-dl {
-      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;
-      padding: 11px 22px; border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700;
+      padding: 11px 20px; border-radius: 10px;
       background: #1A2029; border: 1.5px solid rgba(255,255,255,0.18); color: #DDE5EE; white-space: nowrap;
     }
     .pb-dl.lit { background: var(--good); color: #08090A; border-color: var(--good); }
+    .pb-lat {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700;
+      color: var(--good); background: rgba(147,194,166,0.12); border: 1px solid rgba(147,194,166,0.34);
+      padding: 10px 16px; border-radius: 10px; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
 
     .tracks { flex: 1; display: flex; flex-direction: column; gap: 16px; position: relative; min-height: 0; }
     .track {
       flex: 1; background: var(--surface); border: 1.5px solid var(--ln); border-radius: 16px;
-      display: grid; grid-template-columns: 340px 1fr; overflow: hidden;
+      display: grid; grid-template-columns: 340px 1fr 94px; overflow: hidden;
     }
+    .t-db {
+      border-left: 1px solid var(--ln); background: #0D1016;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: #9AA8B8;
+    }
+    .t-db-bar { width: 14px; height: 84px; background: #171D26; border-radius: 999px; overflow: hidden; display: flex; align-items: flex-end; }
+    .t-db-fill { width: 100%; height: 20%; border-radius: 999px; }
     .track.dim { opacity: 0.22; }
     .track.soloed { border-color: var(--good); background: #131A22; }
     .t-ctrl { padding: 20px 26px; border-right: 1px solid var(--ln); display: flex; flex-direction: column; justify-content: space-between; }
@@ -129,17 +141,18 @@
     </div>
 
     <div class="prompt-bar">
-      <!-- 100% aligned with JSON payload route! -->
+      <!-- 100% aligned with JSON payload route + generation latency proof! -->
       <div class="pb-ep">POST /v1/music/jobs/{id}/stems</div>
       <div class="pb-txt">"Studio pop-rock chorus, 128 BPM, soaring male lead vocal"</div>
+      <div class="pb-lat">4.2s · 48kHz WAV</div>
       <div class="pb-dl" id="dlBtn">4 WAV Stems Ready</div>
     </div>
 
     <div class="tracks">
-      <div class="track" id="tr0"><div class="t-ctrl"><div class="t-head"><div><div class="t-name" style="color:#FFFFFF;">01 · VOCALS.WAV</div><div class="t-role">Isolated lead vocal stem</div></div><div class="solo-btn">S</div></div><div class="t-meter"><div class="t-meter-fill" id="mf0" style="background:#FFFFFF;"></div></div></div><div class="t-wave"><canvas id="cv0" width="1444" height="175"></canvas></div></div>
-      <div class="track" id="tr1"><div class="t-ctrl"><div class="t-head"><div><div class="t-name" style="color:#93C2A6;">02 · DRUMS.WAV</div><div class="t-role">Kick, snare &amp; cymbal kit</div></div><div class="solo-btn">S</div></div><div class="t-meter"><div class="t-meter-fill" id="mf1" style="background:#93C2A6;"></div></div></div><div class="t-wave"><canvas id="cv1" width="1444" height="175"></canvas></div></div>
-      <div class="track" id="tr2"><div class="t-ctrl"><div class="t-head"><div><div class="t-name" style="color:#8FAAC7;">03 · BASS.WAV</div><div class="t-role">Sub &amp; low-end groove</div></div><div class="solo-btn">S</div></div><div class="t-meter"><div class="t-meter-fill" id="mf2" style="background:#8FAAC7;"></div></div></div><div class="t-wave"><canvas id="cv2" width="1444" height="175"></canvas></div></div>
-      <div class="track" id="tr3"><div class="t-ctrl"><div class="t-head"><div><div class="t-name" style="color:#CFD8E2;">04 · SYNTHS.WAV</div><div class="t-role">Chords, guitars &amp; harmonic bed</div></div><div class="solo-btn">S</div></div><div class="t-meter"><div class="t-meter-fill" id="mf3" style="background:#CFD8E2;"></div></div></div><div class="t-wave"><canvas id="cv3" width="1444" height="175"></canvas></div></div>
+      <div class="track" id="tr0"><div class="t-ctrl"><div class="t-head"><div><div class="t-name" style="color:#FFFFFF;">01 · VOCALS.WAV</div><div class="t-role">Isolated lead vocal stem</div></div><div class="solo-btn">S</div></div><div class="t-meter"><div class="t-meter-fill" id="mf0" style="background:#FFFFFF;"></div></div></div><div class="t-wave"><canvas id="cv0" width="1350" height="175"></canvas></div><div class="t-db"><div class="t-db-bar"><div class="t-db-fill" id="db0" style="background:#FFFFFF;"></div></div><span id="dbl0">-4.2</span></div></div>
+      <div class="track" id="tr1"><div class="t-ctrl"><div class="t-head"><div><div class="t-name" style="color:#93C2A6;">02 · DRUMS.WAV</div><div class="t-role">Kick, snare &amp; cymbal kit</div></div><div class="solo-btn">S</div></div><div class="t-meter"><div class="t-meter-fill" id="mf1" style="background:#93C2A6;"></div></div></div><div class="t-wave"><canvas id="cv1" width="1350" height="175"></canvas></div><div class="t-db"><div class="t-db-bar"><div class="t-db-fill" id="db1" style="background:#93C2A6;"></div></div><span id="dbl1">-5.1</span></div></div>
+      <div class="track" id="tr2"><div class="t-ctrl"><div class="t-head"><div><div class="t-name" style="color:#8FAAC7;">03 · BASS.WAV</div><div class="t-role">Sub &amp; low-end groove</div></div><div class="solo-btn">S</div></div><div class="t-meter"><div class="t-meter-fill" id="mf2" style="background:#8FAAC7;"></div></div></div><div class="t-wave"><canvas id="cv2" width="1350" height="175"></canvas></div><div class="t-db"><div class="t-db-bar"><div class="t-db-fill" id="db2" style="background:#8FAAC7;"></div></div><span id="dbl2">-6.4</span></div></div>
+      <div class="track" id="tr3"><div class="t-ctrl"><div class="t-head"><div><div class="t-name" style="color:#CFD8E2;">04 · SYNTHS.WAV</div><div class="t-role">Chords, guitars &amp; harmonic bed</div></div><div class="solo-btn">S</div></div><div class="t-meter"><div class="t-meter-fill" id="mf3" style="background:#CFD8E2;"></div></div></div><div class="t-wave"><canvas id="cv3" width="1350" height="175"></canvas></div><div class="t-db"><div class="t-db-bar"><div class="t-db-fill" id="db3" style="background:#CFD8E2;"></div></div><span id="dbl3">-5.8</span></div></div>
       <div id="playhead"></div>
     </div>
 
@@ -153,8 +166,9 @@
     <div class="api-k">PROGRAMMATIC REST API · DIRECT 48 kHz WAV URLS</div>
     <div class="api-h">Every stem returned in one JSON payload</div>
     <div class="api-term">
-      <div class="at-head"><span>POST https://tubeapi.io/v1/music/jobs/{id}/stems</span><span style="color:#93C2A6;font-weight:700;">200 OK · 48 kHz WAV</span></div>
+      <div class="at-head"><span>POST https://tubeapi.io/v1/music/jobs/{id}/stems</span><span style="color:#93C2A6;font-weight:700;">200 OK · 4.2s · 48 kHz WAV</span></div>
       <div class="at-code">{
+  <span class="k">"duration_sec"</span>: 11.8,  <span class="k">"generation_ms"</span>: 4180,
 <span class="j-line" id="jl0">  <span class="k">"vocals_url"</span>: <span class="s">"https://cdn.tubeapi.io/stems/128bpm_vocals.wav"</span>,</span>
 <span class="j-line" id="jl1">  <span class="k">"drums_url"</span>:  <span class="s">"https://cdn.tubeapi.io/stems/128bpm_drums.wav"</span>,</span>
 <span class="j-line" id="jl2">  <span class="k">"bass_url"</span>:   <span class="s">"https://cdn.tubeapi.io/stems/128bpm_bass.wav"</span>,</span>
@@ -183,6 +197,7 @@
     const daw = document.getElementById("daw"), apiLayer = document.getElementById("apiLayer"), endLayer = document.getElementById("endLayer");
     const urlBtn = document.getElementById("urlBtn");
     const trs = [0,1,2,3].map(i => document.getElementById("tr"+i)), mfs = [0,1,2,3].map(i => document.getElementById("mf"+i));
+    const dbs = [0,1,2,3].map(i => document.getElementById("db"+i)), dbls = [0,1,2,3].map(i => document.getElementById("dbl"+i));
     const jls = [0,1,2,3,4].map(i => document.getElementById("jl"+i));
     const ctxs = [0,1,2,3].map(i => document.getElementById("cv"+i).getContext("2d"));
     const cols = ["#FFFFFF", "#93C2A6", "#8FAAC7", "#CFD8E2"], keys = ["vocals", "drums", "bass", "other"];
@@ -192,7 +207,7 @@
 
     function drawStaticWaves(progFrac, activeMask, genReveal = 1.0) {
       if (!DATA) return;
-      const W = 1444, H = 175, N = DATA.bars.vocals.length;
+      const W = 1350, H = 175, N = DATA.bars.vocals.length;
       const bw = W / N, px = progFrac * W, visN = Math.floor(N * clamp(genReveal));
       for (let s = 0; s < 4; s++) {
         const ctx = ctxs[s];
@@ -200,9 +215,10 @@
         ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fillRect(0, H / 2, W, 1);
         const arr = DATA.bars[keys[s]], isAct = activeMask[s];
         for (let i = 0; i < visN; i++) {
-          const x = i * bw + 1.5, bh = Math.max(6, arr[i] * (H * 0.80));
-          ctx.fillStyle = (x <= px && isAct) ? cols[s] : (isAct ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.08)");
-          ctx.fillRect(x, (H - bh) / 2, Math.max(2, bw - 3.0), bh);
+          const x = i * bw + 0.8, bh = Math.max(3, arr[i] * (H * 0.86));
+          const nearPlayhead = isAct && Math.abs(x - px) < 16;
+          ctx.fillStyle = nearPlayhead ? "#FFFFFF" : ((x <= px && isAct) ? cols[s] : (isAct ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.07)"));
+          ctx.fillRect(x, (H - bh) / 2, Math.max(1.8, bw - 1.6), bh);
         }
       }
     }
@@ -210,12 +226,12 @@
     function updateCursor(t) {
       const pts = [
         [0.00, 740, 420],
-        [1.50, 352, 262], [1.90, 352, 262],   // Click Track 0 S (Vocals)
-        [3.80, 352, 636], [3.92, 352, 636],   // Click Track 2 S (Bass)
-        [4.08, 352, 822], [4.45, 352, 822],   // Click Track 3 S (Synths)
-        [5.70, 352, 448], [6.10, 352, 448],   // Click Track 1 S (Drums)
-        [8.10, 352, 448], [8.50, 352, 448],   // Unmute All 4 Stems
-        [10.46, 1814, 168], [11.80, 1814, 168], // Offset bottom-right of Download button
+        [0.86, 352, 262], [1.20, 352, 262],   // Click Track 0 S (Vocals @ 0.90s -> inside 0.9s muted window!)
+        [3.74, 352, 636], [4.18, 352, 636],   // Click Track 2 S (Bass solo clearly visible 3.78 -> 4.35s!)
+        [4.31, 352, 822], [4.75, 352, 822],   // Shift-Click Track 3 S (Synths added @ 4.35s -> 1:1 mouse physics!)
+        [5.60, 352, 448], [6.00, 352, 448],   // Click Track 1 S (Drums @ 5.65s)
+        [7.30, 352, 448], [7.70, 352, 448],   // Unmute All 4 Stems -> Full Drop @ 7.35s!
+        [9.92, 1814, 168], [11.30, 1814, 168],
       ];
       let x = 740, y = 420;
       for (let i = 0; i < pts.length - 1; i++) {
@@ -225,29 +241,38 @@
           x = x0 + (x1 - x0) * u; y = y0 + (y1 - y0) * u; break;
         }
       }
-      const clicking = [1.55, 3.85, 4.10, 5.75, 8.15, 10.50].some(ct => Math.abs(t - ct) < 0.08);
-      cursorSvg.style.opacity = t < 11.65 ? "1" : "0";
+      const clicking = [0.90, 3.78, 4.35, 5.65, 7.35, 9.95].some(ct => Math.abs(t - ct) < 0.08);
+      cursorSvg.style.opacity = t < 11.20 ? "1" : "0";
       cursorSvg.style.transform = `translate(${x}px, ${y}px) scale(${clicking ? 0.84 : 1.0})`;
     }
 
     fetch("/work/v3_stems_data.json").then(r => r.json()).then(d => {
       DATA = d;
       window.__setTime = (t) => {
-        const songDur = 11.80;
+        const songDur = 11.30; // Trim 0.5s dead hover -> gives JSON card generous 2.70s breathing room!
         if (t >= 14.00) {
           const lt = t - 14.00, u = easeOutCubic(lt / 0.20);
           daw.style.opacity = "0"; apiLayer.style.opacity = "0"; cursorSvg.style.opacity = "0";
           endLayer.style.opacity = "1"; endLayer.style.transform = `scale(${0.985 + 0.015 * u})`;
-          urlBtn.style.transform = `scale(${1.0 + 0.022 * Math.sin(lt * 4.8)})`;
+          const clicking = Math.abs(lt - 1.10) < 0.09;
+          urlBtn.style.background = lt >= 1.10 ? "#93C2A6" : "#FFFFFF";
+          urlBtn.style.transform = `scale(${clicking ? 0.95 : 1.0})`;
           return;
         }
         if (t >= songDur) {
-          // 2.20s JSON payload with live syntax highlight sweeping down all 5 stem URLs!
           const lt = t - songDur, u = easeOutCubic(lt / 0.20);
           daw.style.opacity = String(1 - u); daw.style.transform = `scale(${1 - 0.03 * u})`;
-          apiLayer.style.opacity = String(u); endLayer.style.opacity = "0"; cursorSvg.style.opacity = "0";
-          const hiIdx = Math.min(4, Math.floor(lt / 0.42));
+          apiLayer.style.opacity = String(u); endLayer.style.opacity = "0";
+          const hiIdx = Math.min(4, Math.floor(lt / 0.50));
           jls.forEach((el, i) => el.classList.toggle("hl", i === hiIdx));
+          // Keep interactive cursor hovering down each JSON URL row (1:1 visual interaction continuity!)
+          const rCur = jls[hiIdx].getBoundingClientRect();
+          const rPrev = jls[Math.max(0, hiIdx - 1)].getBoundingClientRect();
+          const stepU = easeOutCubic((lt - hiIdx * 0.50) / 0.22);
+          const cy = (hiIdx === 0 ? rCur.top + rCur.height * 0.55 : rPrev.top + rPrev.height * 0.55 + (rCur.top - rPrev.top) * stepU);
+          const cx = rCur.left + rCur.width * 0.62;
+          cursorSvg.style.opacity = String(u);
+          cursorSvg.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) scale(${Math.abs(lt - hiIdx * 0.50) < 0.08 ? 0.88 : 1.0})`;
           return;
         }
         daw.style.opacity = "1"; daw.style.transform = "scale(1)"; apiLayer.style.opacity = "0"; endLayer.style.opacity = "0";
@@ -255,19 +280,19 @@
 
         let mask = [true, true, true, true], soloMask = [false, false, false, false];
         let label = "FULL MIX · ALL 4 STEMS", st = "ALL 4 STEMS  ·  FULL MIX (48 kHz WAV)";
-        const exported = t >= 10.52;
-        if (t < 1.55) {
+        const exported = t >= 9.98;
+        if (t < 0.90) {
           mask = [true, true, true, true];
-        } else if (t < 3.85) {
+        } else if (t < 3.78) {
           mask = [true, false, false, false]; soloMask = [true, false, false, false];
-          label = "SOLO · VOCALS.WAV"; st = "SOLO · 01 VOCALS.WAV  ·  DRY LEAD ISOLATION";
-        } else if (t < 4.10) {
+          label = "SOLO · VOCALS.WAV"; st = "SOLO · 01 VOCALS.WAV  ·  ISOLATED LEAD VOCAL";
+        } else if (t < 4.35) {
           mask = [false, false, true, false]; soloMask = [false, false, true, false];
-          label = "SOLO · BASS.WAV"; st = "SOLO · 03 BASS.WAV";
-        } else if (t < 5.75) {
+          label = "SOLO · BASS.WAV"; st = "SOLO · 03 BASS.WAV  ·  SUB & LOW-END GROOVE";
+        } else if (t < 5.65) {
           mask = [false, false, true, true]; soloMask = [false, false, true, true];
           label = "SOLO · BASS + SYNTHS"; st = "SOLO · 03 BASS.WAV + 04 SYNTHS.WAV  ·  HARMONIC BED";
-        } else if (t < 8.15) {
+        } else if (t < 7.35) {
           mask = [false, true, false, false]; soloMask = [false, true, false, false];
           label = "SOLO · DRUMS.WAV"; st = "SOLO · 02 DRUMS.WAV  ·  ISOLATED STUDIO KIT";
         } else {
@@ -279,18 +304,21 @@
         modeBadge.textContent = label;
         modeBadge.classList.toggle("exported", exported);
         statusLive.textContent = st;
-        dlBtn.classList.toggle("lit", t >= 8.15);
-        dlBtn.textContent = exported ? "ZIP Downloaded" : (t >= 8.15 ? "Download 4 WAV Stems" : "4 WAV Stems Ready");
+        dlBtn.classList.toggle("lit", t >= 7.30);
+        dlBtn.textContent = exported ? "ZIP Downloaded" : (t >= 7.30 ? "Download 4 WAV Stems" : "4 WAV Stems Ready");
 
         const frac = clamp(t / songDur);
-        playhead.style.left = `${340 + frac * 1444}px`;
+        playhead.style.left = `${340 + frac * 1350}px`;
         tcOut.textContent = `00:${t.toFixed(2).padStart(5, "0")} / 00:${songDur.toFixed(2)}  ·  48 kHz WAV  ·  100% COMMERCIAL RIGHTS`;
 
         const fIdx = Math.min(DATA.env.vocals.length - 1, Math.floor(t * 60));
         for (let s = 0; s < 4; s++) {
+          const lv = mask[s] ? clamp(DATA.env[keys[s]][fIdx] * 1.15) : 0.02;
           trs[s].classList.toggle("dim", !mask[s]);
           trs[s].classList.toggle("soloed", soloMask[s]);
-          mfs[s].style.width = `${Math.round(clamp((mask[s] ? DATA.env[keys[s]][fIdx] : 0.04) * 1.15) * 100)}%`;
+          mfs[s].style.width = `${Math.round(lv * 100)}%`;
+          dbs[s].style.height = `${Math.round(lv * 100)}%`;
+          dbls[s].textContent = mask[s] ? `${(20 * Math.log10(Math.max(0.02, lv))).toFixed(1)}` : "-∞";
         }
         drawStaticWaves(frac, mask, easeOutCubic(t / 0.25));
       };

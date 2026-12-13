@@ -62,13 +62,19 @@
     .alert-good { background: rgba(47,106,76,0.96); color: #FFFFFF; border: 1px solid rgba(147,194,166,0.5); }
 
     #proofCard {
-      align-self: flex-start; background: rgba(10,12,16,0.94); border: 1.5px solid rgba(255,255,255,0.20);
-      border-radius: 14px; padding: 18px 22px; max-width: 700px; opacity: 0;
+      align-self: flex-start; background: rgba(10,12,16,0.95); border: 1.5px solid rgba(255,255,255,0.22);
+      border-radius: 16px; padding: 18px 24px; width: 780px; opacity: 0;
     }
-    .pc-k { font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 10px; }
-    .pc-txt { font-size: 21px; font-weight: 700; line-height: 1.4; color: #F5F7FA; }
-    .pc-sub { font-family: 'Geist Mono', monospace; font-size: 15px; color: #A6B2C0; margin-top: 5px; }
-    #audioProofCanvas { display: none; border-radius: 8px; }
+    .pc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .pc-k { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; }
+    .pc-db {
+      font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums;
+      padding: 6px 16px; border-radius: 8px; background: rgba(224,108,108,0.22); color: #FF9494; border: 1.5px solid #E06C6C;
+    }
+    .pc-db.ok { background: rgba(147,194,166,0.22); color: #93C2A6; border-color: #93C2A6; }
+    .pc-txt { font-size: 22px; font-weight: 700; line-height: 1.4; color: #F5F7FA; }
+    .pc-sub { font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #A6B2C0; margin-top: 5px; }
+    #audioProofCanvas { display: none; border-radius: 10px; width: 100%; }
 
     .timeline {
       height: 146px; background: var(--panel); border: 1.5px solid var(--ln);
@@ -182,8 +188,11 @@
               <div class="alert-pill alert-bad" id="alertPill">DUPLICATE CLIP</div>
             </div>
             <div id="proofCard">
-              <div class="pc-k" id="pcK" style="color:#E06C6C;">EXACT TIMESTAMP PROOF</div>
-              <canvas id="audioProofCanvas" width="620" height="126"></canvas>
+              <div class="pc-head">
+                <div class="pc-k" id="pcK" style="color:#E06C6C;">EXACT TIMESTAMP PROOF</div>
+                <div class="pc-db" id="pcDb">+5.4 dB MASKING</div>
+              </div>
+              <canvas id="audioProofCanvas" width="730" height="152"></canvas>
               <div id="pcStallRow" style="display:none;">
                 <div class="pc-txt" id="stallTxt">Frame delta = 0.00 · STALLED 0.0s</div>
                 <div class="pc-sub">Background frozen silently from 00:19.6 to 00:21.4</div>
@@ -233,7 +242,7 @@
         <div class="bug-card" id="b3">
           <div class="bc-top"><span class="bc-ts" id="b3ts">00:19.6</span><span class="bc-tag">MOTION STALL</span></div>
           <div class="bc-h">Frozen background frame</div>
-          <div class="bc-p">Background frozen on final frame for 1.8s while overlay text swaps.</div>
+          <div class="bc-p" id="b3p">Background frozen on final frame for 1.8s while overlay text swaps.</div>
         </div>
       </div>
     </div>
@@ -254,12 +263,13 @@
     const vps = [0,1,2,3,4].map(i => document.getElementById("vp"+i));
     const tcBox = document.getElementById("tcBox"), alertPill = document.getElementById("alertPill");
     const scanTimer = document.getElementById("scanTimer"), proofCard = document.getElementById("proofCard");
-    const pcK = document.getElementById("pcK"), audioCanvas = document.getElementById("audioProofCanvas");
+    const pcK = document.getElementById("pcK"), pcDb = document.getElementById("pcDb"), audioCanvas = document.getElementById("audioProofCanvas");
     const actx = audioCanvas.getContext("2d"), pcStallRow = document.getElementById("pcStallRow");
     const playhead = document.getElementById("playhead");
     const pins = [1,2,3].map(i => document.getElementById("pin"+i));
     const bugs = [1,2,3].map(i => document.getElementById("b"+i));
     const bts = [1,2,3].map(i => document.getElementById("b"+i+"ts"));
+    const b3p = document.getElementById("b3p");
     const emptyHint = document.getElementById("emptyHint");
     const insScore = document.getElementById("insScore"), tlStatus = document.getElementById("tlStatus");
     const endLayer = document.getElementById("endLayer"), urlBtn = document.getElementById("urlBtn");
@@ -268,18 +278,18 @@
     const scanL = document.getElementById("scanL"), scanR = document.getElementById("scanR"), stallTxt = document.getElementById("stallTxt");
 
     function drawAudioCollision(t, fixedMode) {
-      const w = 620, h = 126;
+      const w = 730, h = 152;
       actx.fillStyle = "#080A0E"; actx.fillRect(0, 0, w, h);
-      for (let i = 0; i < 62; i++) {
-        const x = 10 + i * 9.8;
-        const speech = 22 + 34 * Math.abs(Math.sin(i * 0.42 + t * 5.5));
-        const spike = fixedMode ? (9 + 6 * Math.abs(Math.cos(i * 0.5 - t * 4.0))) : ((i >= 18 && i <= 44) ? 68 + 26 * Math.abs(Math.cos(i * 0.5 - t * 8.0)) : 22);
-        actx.fillStyle = fixedMode ? "#93C2A6" : "#8FAAC7"; actx.fillRect(x, h - 18 - speech, 4, speech);
-        actx.fillStyle = fixedMode ? "#38414E" : ((i >= 18 && i <= 44) ? "#E06C6C" : "#38414E");
-        actx.fillRect(x + 4, h - 18 - spike, 4, spike);
+      for (let i = 0; i < 64; i++) {
+        const x = 12 + i * 11.1;
+        const speech = 30 + 44 * Math.abs(Math.sin(i * 0.42 + t * 5.5));
+        const spike = fixedMode ? (10 + 6 * Math.abs(Math.cos(i * 0.5 - t * 4.0))) : ((i >= 16 && i <= 46) ? 84 + 34 * Math.abs(Math.cos(i * 0.5 - t * 8.0)) : 28);
+        actx.fillStyle = fixedMode ? "#93C2A6" : "#8FAAC7"; actx.fillRect(x, h - 18 - speech, 4.5, speech);
+        actx.fillStyle = fixedMode ? "#38414E" : ((i >= 16 && i <= 46) ? "#E06C6C" : "#38414E");
+        actx.fillRect(x + 4.8, h - 18 - spike, 4.5, spike);
       }
-      actx.fillStyle = fixedMode ? "#93C2A6" : "#E06C6C"; actx.font = "800 15px 'Geist Mono'";
-      actx.fillText(fixedMode ? "FIXED: MUSIC AUTO-DUCKED -20 dB · DIALOGUE CLEAR" : "MASKING: MUSIC +5.4 dB OVER NARRATION AT 00:14.2", 14, 22);
+      actx.fillStyle = fixedMode ? "#93C2A6" : "#FF9494"; actx.font = "700 17px 'JetBrains Mono'";
+      actx.fillText(fixedMode ? "DIALOGUE CLEAR · BED AUTO-DUCKED -20.0 dB" : "AUDIO COLLISION · MUSIC +5.4 dB OVER VOICE", 14, 24);
     }
 
     function showVp(idx, scale, tx = 0) {
@@ -298,115 +308,122 @@
     }
 
     window.__setTime = (t) => {
-      // Generous 2.65s unified #08090A endcard (11.75 -> 14.40s)
-      if (t >= 11.70) {
-        const u = easeOutCubic((t - 11.70) / 0.22);
+      // Snappy 2.35s unified #08090A endcard (10.95 -> 13.30s) — ZERO pre-CTA lull!
+      if (t >= 10.90) {
+        const lt = t - 10.90;
+        const u = easeOutCubic(lt / 0.20);
         app.style.opacity = String(1 - u);
         app.style.transform = `scale(${1 - 0.03 * u})`;
         endLayer.style.opacity = String(u);
         endLayer.style.transform = `scale(${0.97 + 0.03 * u})`;
-        urlBtn.style.transform = `scale(${1.0 + 0.022 * Math.sin((t - 11.70) * 4.5)})`;
-        if (t >= 11.92) return;
+        const clicking = Math.abs(lt - 1.05) < 0.09;
+        urlBtn.style.background = lt >= 1.05 ? "#93C2A6" : "#FFFFFF";
+        urlBtn.style.transform = `scale(${clicking ? 0.95 : 1.0})`;
+        if (t >= 11.12) return;
       } else {
         app.style.opacity = "1"; app.style.transform = "scale(1)"; endLayer.style.opacity = "0";
       }
       dupSplit.style.opacity = "0";
 
-      const scanSec = Math.min(8.4, t * 8.4);
+      const scanSec = Math.min(8.4, t * 14.0);
       scanTimer.textContent = scanSec < 8.4 ? `ANALYZING · ${scanSec.toFixed(1)}s` : "AUDIT COMPLETE · 8.4s";
-      emptyHint.style.opacity = t < 0.55 ? "1" : "0";
+      emptyHint.style.opacity = t < 0.20 ? "1" : "0";
+      b3p.textContent = "Background frozen on final frame for 1.8s while overlay text swaps.";
 
-      if (t < 0.55) {
-        // Ultra-fast 0.55s scan so DUPLICATE CLIP snaps in inside 0.8s scroll threshold!
-        playhead.style.left = `${(t / 0.55) * 29}%`;
-        tcBox.textContent = `00:0${(t * 10.0).toFixed(1)}`;
-        showVp(t < 0.28 ? 0 : 1, 1.02 + t * 0.08, -t * 24);
+      if (t < 0.20) {
+        playhead.style.left = `${(t / 0.20) * 29}%`;
+        tcBox.textContent = `00:0${(t * 24.0).toFixed(1)}`;
+        showVp(1, 1.02 + t * 0.15, -t * 30);
         alertPill.style.opacity = "0"; proofCard.style.opacity = "0";
         pins.forEach(x => { x.style.opacity = "0"; x.classList.remove("ok"); });
-        revealBug(bugs[0], t, 0.55, ""); revealBug(bugs[1], t, 2.55, ""); revealBug(bugs[2], t, 7.05, "");
+        revealBug(bugs[0], t, 0.20, ""); revealBug(bugs[1], t, 2.15, ""); revealBug(bugs[2], t, 6.95, "");
         insScore.className = "ins-score scan"; insScore.textContent = "SCANNING";
         tlStatus.textContent = "INSPECTING VIDEO + AUDIO STREAM...";
-      } else if (t < 2.55) {
-        const lt = t - 0.55;
-        playhead.style.left = `${29 + (lt / 2.0) * 6}%`;
+      } else if (t < 2.15) {
+        const lt = t - 0.20;
+        playhead.style.left = `${29 + (lt / 1.95) * 6}%`;
         tcBox.textContent = "00:07.4";
         showVp(1, 1.04 + lt * 0.03);
         dupSplit.style.opacity = "1";
         dupL.style.transform = `scale(${1.02 + lt * 0.055})`; dupR.style.transform = `scale(${1.02 + lt * 0.055})`;
         const sy = (lt * 64) % 100; scanL.style.top = `${sy}%`; scanR.style.top = `${sy}%`;
-        // Instant 98.4% IDENTICAL on Frame 1 of detection — 100% telemetry sync with right-hand card!
         dupMatchPill.textContent = "MATCH: 98.4% IDENTICAL";
         alertPill.className = "alert-pill alert-bad"; alertPill.textContent = "00:07.4 · DUPLICATE CLIP"; alertPill.style.opacity = "1";
         proofCard.style.opacity = "0";
         pins[0].style.opacity = "1"; pins[0].classList.remove("ok");
         pins[1].style.opacity = "0"; pins[1].classList.remove("ok");
         pins[2].style.opacity = "0"; pins[2].classList.remove("ok");
-        revealBug(bugs[0], t, 0.55, "active"); revealBug(bugs[1], t, 2.55, ""); revealBug(bugs[2], t, 7.05, "");
+        revealBug(bugs[0], t, 0.20, "active"); revealBug(bugs[1], t, 2.15, ""); revealBug(bugs[2], t, 6.95, "");
         bts[0].textContent = "00:07.4";
         insScore.className = "ins-score"; insScore.textContent = "6.2 / 10";
         tlStatus.textContent = "FLAG 1 / 3 · DUPLICATE SHOT AT 00:07.4";
-      } else if (t < 7.05) {
-        const lt = t - 2.55, isFixed = t >= 4.90;
-        playhead.style.left = `${35 + easeOutCubic(lt / 0.30) * 24 + (lt / 4.50) * 4}%`;
+      } else if (t < 6.95) {
+        // Extra +0.30s breathing room after "overnight." finishes at 6.17s!
+        const lt = t - 2.15, isFixed = t >= 4.50;
+        playhead.style.left = `${35 + easeOutCubic(lt / 0.28) * 24 + (lt / 4.80) * 4}%`;
         tcBox.textContent = "00:14.2";
         showVp(2, 1.02 + lt * 0.025, -lt * 9);
         alertPill.className = isFixed ? "alert-pill alert-good" : "alert-pill alert-bad";
-        alertPill.textContent = isFixed ? "00:14.2 · AUTO-DUCKED -20 dB" : "00:14.2 · AUDIO MASKING"; alertPill.style.opacity = "1";
+        alertPill.textContent = isFixed ? "00:14.2 · AUTO-DUCKED -20.0 dB" : "00:14.2 · AUDIO MASKING"; alertPill.style.opacity = "1";
         proofCard.style.opacity = "1";
         pcK.style.color = isFixed ? "#93C2A6" : "#E0A458";
-        pcK.textContent = isFixed ? "LIVE AUDIO RESCUE · DUCKED -20 dB" : "LIVE AUDIO · MUSIC MASKING NARRATION";
+        pcK.textContent = isFixed ? "LIVE AUDIO RESCUE · FIXED" : "LIVE AUDIO · MUSIC MASKING VOICE";
+        pcDb.style.display = "block";
+        pcDb.className = isFixed ? "pc-db ok" : "pc-db";
+        pcDb.textContent = isFixed ? "-20.0 dB DUCKED" : "+5.4 dB MASKING";
         audioCanvas.style.display = "block"; pcStallRow.style.display = "none";
         drawAudioCollision(t, isFixed);
         pins[0].style.opacity = "1"; pins[0].classList.remove("ok");
         pins[1].style.opacity = "1"; pins[1].classList.toggle("ok", isFixed);
         pins[2].style.opacity = "0"; pins[2].classList.remove("ok");
-        // Card #2 flips green FIXED at 4.90s when auto-duck engages!
-        revealBug(bugs[0], t, 0.55, "done");
-        revealBug(bugs[1], t, 2.55, isFixed ? "fixed" : "active");
-        revealBug(bugs[2], t, 7.05, "");
+        revealBug(bugs[0], t, 0.20, "done");
+        revealBug(bugs[1], t, 2.15, isFixed ? "fixed" : "active");
+        revealBug(bugs[2], t, 6.95, "");
         bts[0].textContent = "00:07.4";
         bts[1].textContent = isFixed ? "FIXED" : "00:14.2";
         insScore.className = "ins-score"; insScore.textContent = isFixed ? "7.1 / 10" : "5.8 / 10";
-        tlStatus.textContent = isFixed ? "FLAG 2 RESOLVED · MUSIC AUTO-DUCKED -20 dB" : "FLAG 2 / 3 · AUDIO COLLISION AT 00:14.2";
-      } else if (t < 9.55) {
-        const lt = t - 7.05;
-        const scrubOut = lt >= 2.25 ? easeOutCubic((lt - 2.25) / 0.25) * 4 : 0;
+        tlStatus.textContent = isFixed ? "FLAG 2 RESOLVED · MUSIC AUTO-DUCKED -20.0 dB" : "FLAG 2 / 3 · AUDIO COLLISION AT 00:14.2";
+      } else if (t < 9.35) {
+        const lt = t - 6.95;
+        const scrubOut = lt >= 2.15 ? easeOutCubic((lt - 2.15) / 0.25) * 4 : 0;
         playhead.style.left = `${63 + easeOutCubic(lt / 0.28) * 18 + scrubOut}%`;
-        const froze = lt >= 0.90;
-        const motionT = Math.min(0.90, lt);
+        const froze = lt >= 0.85;
+        const motionT = Math.min(0.85, lt);
         showVp(3, 1.02 + motionT * 0.17, -motionT * 96);
-        tcBox.textContent = froze ? `00:${(19.6 + Math.min(1.8, (lt - 0.90) * 1.15)).toFixed(1)}` : "00:18.8";
+        // Exact 1.8s (108 frames) math reaching 1.8s cleanly BEFORE 9.35s!
+        const frozenSec = Math.max(0, Math.min(1.8, (lt - 0.85) * 1.28));
+        tcBox.textContent = froze ? `00:${(19.6 + frozenSec).toFixed(1)}` : "00:18.8";
         alertPill.className = "alert-pill alert-bad";
         alertPill.textContent = froze ? "00:19.6 · FROZEN STALL DETECTED" : "PLAYING → APPROACHING STALL"; alertPill.style.opacity = "1";
         proofCard.style.opacity = froze ? "1" : "0";
         pcK.style.color = "#E06C6C"; pcK.textContent = "BACKGROUND FREEZE DETECTED";
+        pcDb.style.display = "none";
         audioCanvas.style.display = "none"; pcStallRow.style.display = "block";
-        const frozenSec = Math.max(0, Math.min(1.8, (lt - 0.90) * 1.15));
         stallTxt.textContent = `Frame delta = 0.00  ·  STALLED ${frozenSec.toFixed(1)}s (${Math.round(frozenSec * 60)} frames)`;
         pins[0].style.opacity = "1"; pins[0].classList.remove("ok");
-        pins[1].style.opacity = "1"; pins[1].classList.add("ok"); // Card #2 & Pin #2 STAY FIXED!
+        pins[1].style.opacity = "1"; pins[1].classList.add("ok");
         pins[2].style.opacity = "1"; pins[2].classList.remove("ok");
-        revealBug(bugs[0], t, 0.55, "done");
-        revealBug(bugs[1], t, 2.55, "fixed"); // NEVER reverts to red!
-        revealBug(bugs[2], t, 7.05, "active");
+        revealBug(bugs[0], t, 0.20, "done");
+        revealBug(bugs[1], t, 2.15, "fixed");
+        revealBug(bugs[2], t, 6.95, "active");
         bts[0].textContent = "00:07.4";
         bts[1].textContent = "FIXED";
         bts[2].textContent = "00:19.6";
         insScore.className = "ins-score"; insScore.textContent = "6.4 / 10";
         tlStatus.textContent = "FLAG 3 / 3 · FROZEN BACKGROUND AT 00:19.6";
       } else {
-        // Clean staggered sequential resolution: Card #2 already FIXED -> Card #1 fixes at +0.10s -> Card #3 fixes at +0.40s!
-        const lt = t - 9.55;
-        playhead.style.left = `${85 + easeOutCubic(lt / 1.6) * 13}%`;
-        tcBox.textContent = `00:${(21.8 + Math.min(2.2, lt * 1.2)).toFixed(1)}`;
-        showVp(4, 1.02 + lt * 0.05, 0);
+        const lt = t - 9.35;
+        playhead.style.left = `${85 + easeOutCubic(lt / 1.45) * 13}%`;
+        tcBox.textContent = `00:${(21.8 + Math.min(2.2, lt * 1.4)).toFixed(1)}`;
+        showVp(4, 1.02 + lt * 0.06, 0);
         const f1 = lt >= 0.10, f3 = lt >= 0.40;
-        revealBug(bugs[0], t, 0.55, f1 ? "fixed" : "done");
-        revealBug(bugs[1], t, 2.55, "fixed"); // Already FIXED!
-        revealBug(bugs[2], t, 7.05, f3 ? "fixed" : "active");
+        revealBug(bugs[0], t, 0.20, f1 ? "fixed" : "done");
+        revealBug(bugs[1], t, 2.15, "fixed");
+        revealBug(bugs[2], t, 6.95, f3 ? "fixed" : "active");
         bts[0].textContent = f1 ? "FIXED" : "00:07.4";
         bts[1].textContent = "FIXED";
         bts[2].textContent = f3 ? "FIXED" : "00:19.6";
+        if (f3) b3p.textContent = "60fps motion restored · 0 stalled frames verified.";
         pins[0].style.opacity = "1"; pins[0].classList.toggle("ok", f1);
         pins[1].style.opacity = "1"; pins[1].classList.add("ok");
         pins[2].style.opacity = "1"; pins[2].classList.toggle("ok", f3);
