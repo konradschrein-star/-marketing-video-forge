@@ -89,3 +89,27 @@ Every other YouTube uploader on the market is a toy.
 One of those hands isn't real, and you cannot tell which. Built for our own empire, dropping tonight for $0 at schreinercontentsystems.com
 
 *(Attach `07b` on X, `07` on Shorts/Reels/TikTok)*
+
+---
+
+## Teaser 8 - 60fps Peak 1:1 Hybrid (Macro Hands + Minimal UI, Pure Palantir) (`08_peak_hybrid_uploader_va_1x1.mp4`)
+
+**Post:**
+We're doing it tonight.
+
+Real hand kinematics, real backspaces, real YouTube Studio uploads, zero monthly rent.
+
+Free edition drops tonight at schreinercontentsystems.com
+
+*(Attach `08_peak_hybrid_uploader_va_1x1.mp4`)*
+
+---
+
+## Teaser 9 - 60fps Peak 1:1 Hybrid ("Best Ever Built", Pure Money Track) (`09_peak_hybrid_best_in_world_1x1.mp4`)
+
+**Post:**
+Bots score 19. Ours scores 94.
+
+Full YouTube Studio control (monetization, end screens, Private drafts) + SCS ChannelVault Beta. Dropping tonight for $0 at schreinercontentsystems.com
+
+*(Attach `09_peak_hybrid_best_in_world_1x1.mp4`)*

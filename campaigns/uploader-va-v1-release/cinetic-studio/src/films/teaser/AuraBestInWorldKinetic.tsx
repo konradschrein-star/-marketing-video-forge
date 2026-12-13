@@ -3,7 +3,7 @@
 // Zero nerdy port repetition — pure undisputed #1 dominance, side-by-side "One of these hands isn't real" 2D canvas proof!
 import React, { useLayoutEffect, useRef } from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { clamp, Cues, ease, fonts, Music, settle, type Cue } from '../../kit';
+import { clamp, ease, fonts, Music, settle } from '../../kit';
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -22,18 +22,7 @@ const DARK_ACCENT = '#7A94B0';
 const DARK_OK = '#76BE8A';
 const DARK_ERR = '#E07A7A';
 
-export const auraBestDuration = 960; // 16.0s @ 60fps
-
-const CUES: Cue[] = [
-  { at: 4, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 0.92, rate: 0.96 },
-  { at: 108, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.95, rate: 1.0 },
-  { at: 216, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 1.0, rate: 1.04 },
-  { at: 330, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.94, rate: 1.02 },
-  { at: 456, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 0.96, rate: 1.0 },
-  { at: 576, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.94, rate: 1.06 },
-  { at: 684, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 0.98, rate: 0.98 },
-  { at: 780, src: 'sfx/ui_tap.wav', leadMs: 90, volume: 0.92, rate: 1.0 },
-];
+export const auraBestDuration = 960; // 16.0s @ 60fps (pure mastered track, ZERO synthetic SFX!)
 
 const gpu = (s: number, ty = 0): React.CSSProperties => ({
   transform: `translate3d(0px, ${ty.toFixed(3)}px, 0.01px) scale3d(${s.toFixed(5)}, ${s.toFixed(5)}, 1)`,
@@ -372,11 +361,10 @@ const AuraBestBase: React.FC = () => {
         startFrom={0}
         enterAt={0}
         endAt={auraBestDuration - 14}
-        volume={0.58}
+        volume={0.86}
         fadeIn={4}
         fadeOut={38}
       />
-      <Cues cues={CUES} />
       {renderAct()}
     </AbsoluteFill>
   );

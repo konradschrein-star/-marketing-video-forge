@@ -330,3 +330,8 @@
 ### 50. REAL RECOGNIZABLE PLATFORM UI OVER ABSTRACT GENERIC MOCKUPS
 - When showing an autonomous YouTube upload, **build unmistakable real YouTube Studio UI** (iconic red YouTube play icon + `Studio` chrome, the 4-step modal stepper `Details · Video elements · Checks · Visibility`, real right-side preview card with `Video link: https://youtu.be/...`, `Filename`, `Checks complete. No issues found.`, iconic blue `NEXT` / `SCHEDULE` button) paired with a crisp Uploader VA local status pill — NEVER an unfamiliar minimalist card that confuses viewers about *what* platform is being automated.
 
+### 51. ZERO WEIRD / RANDOM SFX LAYERED ON TOP OF MASTERED MUSIC TRACKS
+- **NEVER** layer loud synthetic or `earshot` UI thumps/taps/swishes/clicks (`<Cues>`) on top of full mastered vocal/hip-hop/electronic songs or hype beats (`palantir`, `money_reason_we_exist`, `aura_meme_drop_bed`, `beating_break`, `deep_urban`). Full mastered music already has its own tight transients and mix; clanking/popping SFX over it sounds jarring and ruins the flow.
+- Keep music-driven teasers, kinetic edits, and viral zoom-outs **100% pure mastered music** (plus untouched natural hook audio on cold opens). Only use ultra-subtle recorded UI foley on minimal quiet ambient product walkthroughs — and ALWAYS ear-audition the final mixed MP3 before shipping.
+
+

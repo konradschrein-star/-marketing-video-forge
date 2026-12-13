@@ -18,6 +18,12 @@ import {
   AuraBest1x1Film,
   auraBestDuration,
 } from './films/teaser/AuraBestInWorldKinetic';
+import {
+  PeakHybridPalantirFilm,
+  PeakHybridMoneyFilm,
+  peakPalantirDuration,
+  peakMoneyDuration,
+} from './films/teaser/PeakHybrid1x1';
 import { ReelType, reelTypeDuration } from './films/library/ReelType';
 import { ReelTurns, reelTurnsDuration } from './films/library/ReelTurns';
 import { ReelFx, reelFxDuration } from './films/library/ReelFx';
@@ -37,6 +43,8 @@ export const FILMS: Record<string, { component: React.FC; duration: number; fps:
   'tonight-kinetic-1x1': { component: TonightKinetic1x1Film, duration: tonightKineticDuration, fps: 60, width: 1080, height: 1080 },
   'aura-best-9x16': { component: AuraBest9x16Film, duration: auraBestDuration, fps: 60, width: 1080, height: 1920 },
   'aura-best-1x1': { component: AuraBest1x1Film, duration: auraBestDuration, fps: 60, width: 1080, height: 1080 },
+  'peak-hybrid-palantir': { component: PeakHybridPalantirFilm, duration: peakPalantirDuration, fps: 60, width: 1080, height: 1080 },
+  'peak-hybrid-money': { component: PeakHybridMoneyFilm, duration: peakMoneyDuration, fps: 60, width: 1080, height: 1080 },
   'library-type': { component: ReelType, duration: reelTypeDuration, fps: 30 },
   'library-turns': { component: ReelTurns, duration: reelTurnsDuration, fps: 30 },
   'library-fx': { component: ReelFx, duration: reelFxDuration, fps: 30 },

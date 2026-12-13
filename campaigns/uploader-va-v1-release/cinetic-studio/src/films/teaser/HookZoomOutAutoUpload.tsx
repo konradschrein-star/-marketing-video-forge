@@ -8,7 +8,7 @@
 //     iconic Next -> Schedule button) + crisp mobile-readable Uploader VA local status bar.
 import React, { useLayoutEffect, useRef } from 'react';
 import { AbsoluteFill, Img, Loop, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
-import { clamp, Cues, ease, fonts, Music, settle, softShadow, type Cue } from '../../kit';
+import { clamp, ease, fonts, Music, softShadow } from '../../kit';
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -301,23 +301,7 @@ const HookZoomOutFilm: React.FC<{ cfg: HookZoomConfig }> = ({ cfg }) => {
   const lockF = Math.max(0, f - LOCKUP_START);
   const lockScale = lerp(0.985, 1.032, clamp(lockF / LOCKUP_LEN, 0, 1));
 
-  // Earshot tactile mechanical SFX cues @ 60fps
-  const cues: Cue[] = [
-    { at: Z0, src: 'sfx/ui_swish.wav', leadMs: 25, volume: 0.92, rate: 1.02 },
-    { at: Z0 + 60, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.96, rate: 1.0 },
-    { at: Z0 + 70, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 0.96 },
-    { at: Z0 + 84, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.04 },
-    { at: Z0 + 98, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 0.98 },
-    { at: Z0 + 112, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.06 },
-    { at: Z0 + 126, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.0 },
-    { at: Z0 + 140, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.03 },
-    { at: Z0 + 206, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.98, rate: 0.98 },
-    { at: Z0 + 252, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.98, rate: 1.04 },
-    { at: Z0 + 300, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 1.0, rate: 1.02 },
-    { at: LOCKUP_START - 8, src: 'sfx/ui_tap.wav', leadMs: 90, volume: 0.9, rate: 1.0 },
-  ];
-
-  // Raw viral audio plays loud through splash, fades cleanly over 26 frames @ 60fps (stays muted on loop #2!)
+  // Raw viral audio plays loud through splash, fades cleanly over 26 frames @ 60fps straight into clean music (ZERO weird SFX!)
   const curVideoVol = f <= Z0 + 4 ? 0.96 : f >= Z0 + 32 ? 0 : 0.96 * (1 - (f - (Z0 + 4)) / 28);
 
   const steps = ['Details', 'Video elements', 'Checks', 'Visibility'];
@@ -329,11 +313,10 @@ const HookZoomOutFilm: React.FC<{ cfg: HookZoomConfig }> = ({ cfg }) => {
         startFrom={cfg.musicStartFrom}
         enterAt={Z0}
         endAt={TOTAL - 16}
-        volume={0.36}
+        volume={0.76}
         fadeIn={14}
         fadeOut={42}
       />
-      <Cues cues={cues} />
 
       {/* LAYER 1: UNMISTAKABLE REAL YOUTUBE STUDIO BROWSER & UPLOAD MODAL */}
       <AbsoluteFill

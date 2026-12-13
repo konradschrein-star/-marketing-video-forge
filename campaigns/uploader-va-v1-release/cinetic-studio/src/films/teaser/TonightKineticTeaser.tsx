@@ -2,7 +2,7 @@
 // Rule §49 compliant: 60fps, GPU translate3d(..., 0.01px) scale3d(...) + willChange: 'transform', 2D <canvas> curve drawing (ZERO SVG MSAA stepping!).
 import React, { useLayoutEffect, useRef } from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { clamp, Cues, ease, fonts, Music, settle, type Cue } from '../../kit';
+import { clamp, ease, fonts, Music, settle } from '../../kit';
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -21,21 +21,7 @@ const DARK_ACCENT = '#7A94B0';
 const DARK_OK = '#76BE8A';
 const DARK_ERR = '#E07A7A';
 
-export const tonightKineticDuration = 900; // 15.0s @ 60fps, locked to palantir_it_begins_edit.mp3 (drop @ f=128)
-
-const CUES: Cue[] = [
-  { at: 4, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 0.9, rate: 0.98 },
-  { at: 64, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 0.95, rate: 1.04 },
-  { at: 128, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 1.0, rate: 1.0 },
-  { at: 192, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.92, rate: 1.0 },
-  { at: 264, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 0.96, rate: 1.05 },
-  { at: 340, src: 'sfx/ui_tick.wav', leadMs: 0, volume: 0.88, rate: 0.98 },
-  { at: 368, src: 'sfx/ui_tick.wav', leadMs: 0, volume: 0.88, rate: 1.04 },
-  { at: 396, src: 'sfx/ui_tick.wav', leadMs: 0, volume: 0.88, rate: 1.1 },
-  { at: 432, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.96, rate: 0.96 },
-  { at: 524, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 0.95, rate: 1.02 },
-  { at: 708, src: 'sfx/ui_tap.wav', leadMs: 90, volume: 0.9, rate: 1.0 },
-];
+export const tonightKineticDuration = 900; // 15.0s @ 60fps, locked to palantir_it_begins_edit.mp3 (pure mastered track, ZERO synthetic SFX!)
 
 // 2D Canvas curve comparison (zero SVG Skia MSAA stepping!)
 const KinematicsCanvas: React.FC<{ width: number; height: number; progress: number; kind: 'bot' | 'human' }> = ({
@@ -405,11 +391,10 @@ const TonightKineticBase: React.FC = () => {
         startFrom={0}
         enterAt={0}
         endAt={tonightKineticDuration - 12}
-        volume={0.56}
+        volume={0.86}
         fadeIn={4}
         fadeOut={36}
       />
-      <Cues cues={CUES} />
       {renderBeat()}
     </AbsoluteFill>
   );

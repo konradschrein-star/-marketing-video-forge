@@ -121,6 +121,12 @@ def check_script(path: Path) -> list[str]:
                 f"to integer pixels every frame causing visible jitter! Keep fixed box size and animate GPU `transform: translate3d(x, y, 0.01px) scale3d(sx, sy, 1)` "
                 f"with `willChange: 'transform'` (KONRAD_TASTE_RULES §49)"
             )
+        # Rule 51 (Gen 18): Hard ban on layering synthetic/earshot <Cues> SFX over full mastered hype/vocal songs!
+        if ("<Cues" in txt) and re.search(r"(palantir_it_begins|money_reason_we_exist|aura_meme_drop|eczodia|gymtok|beating_break)", txt, re.I):
+            errs.append(
+                f"[SFX_OVER_SONG_BAN] {path.name} layers `<Cues>` UI sound effects over a full mastered song/beat — "
+                f"clanking thumps/clicks ruin mastered music! Keep music-driven teasers pure mastered track only (KONRAD_TASTE_RULES §51)"
+            )
     return errs
 
 

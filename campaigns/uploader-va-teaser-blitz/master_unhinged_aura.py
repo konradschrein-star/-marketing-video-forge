@@ -51,7 +51,7 @@ DROP_DURATIONS = [1.500, 2.125, 1.750, 1.208, 1.625, 1.084, 1.416, 2.042, 2.458]
 # 7 punchy luxury cut durations for the "Money is the anthem" track (~13.8s post-drop)
 MONEY_DURATIONS = [1.80, 1.95, 1.85, 1.90, 1.95, 2.05, 2.30]
 
-ENDCARD_DUR_S = 2.00
+ENDCARD_DUR_S = 1.35
 
 
 def clip_path(name: str) -> Path:
@@ -434,14 +434,10 @@ def render_aura_cut(
     post_bed = bed_raw[drop_idx_bed:]
     post_bed = vml.level_rms(post_bed, target_dbfs=-11.5)
     need = tot_n - drop_idx_out
-    if len(post_bed) < need and len(post_bed) > SR:
-        tail_loop = post_bed[-int(0.85 * SR) :].copy()
-        xf = int(0.12 * SR)
-        t_fade = np.linspace(0.0, 1.0, xf)[:, None]
-        post_bed = np.concatenate([post_bed[:-xf], post_bed[-xf:] * (1.0 - t_fade) + tail_loop[:xf] * t_fade, tail_loop[xf:]], axis=0)
+    # Pure untouched natural music fade-out (NEVER loop vocal phrases at the end!)
     avail = min(len(post_bed), need)
     if avail > 0:
-        mix[drop_idx_out : drop_idx_out + avail] = vml.apply_raised_cosine_fades(post_bed[:avail], fade_in_s=0.008, fade_out_s=0.550)
+        mix[drop_idx_out : drop_idx_out + avail] = vml.apply_raised_cosine_fades(post_bed[:avail], fade_in_s=0.008, fade_out_s=0.380)
 
     n_h = min(len(hk_aud), drop_idx_out)
     mix[:n_h] = hk_aud[:n_h]
