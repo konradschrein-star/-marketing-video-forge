@@ -1,0 +1,174 @@
+{
+  "version": "1.0",
+  "description": "Tracks used hero visuals, 3D layers, voices, stems, and music beds so central pieces are never lazily repeated across standalone launches (reusable only for deliberate series / seas of content).",
+  "updated_at": "2026-12-13T14:46:56.495633+00:00",
+  "assets": [
+    {
+      "asset_id": "normandy_ww2_4layers_rgba",
+      "paths": [
+        "campaigns/nb3-studio-launch/layers_ww2",
+        "campaigns/nb3-studio-launch/nb3_assets"
+      ],
+      "kind": "3d_layer_set",
+      "role": "central",
+      "status": "USED_CENTRAL_OVERUSED",
+      "usage_count": 4,
+      "used_in": [
+        "nb3-studio-launch",
+        "tubeapi-all-models-edits",
+        "gen14-x-6pack (deleted)",
+        "gen14-multiplatform (deleted)"
+      ],
+      "reuse_policy": "do_not_reuse_as_hero",
+      "note": "WWII Normandy soldier/Spitfires/beach/sky 4-layer RGBA set. Already heavily used across multiple videos; do NOT reuse as a central hero again. Generate a brand-new subject."
+    },
+    {
+      "asset_id": "nb3_museum_rome_noir_worlds",
+      "paths": [
+        "campaigns/nb3-studio-launch"
+      ],
+      "kind": "3d_layer_set",
+      "role": "central",
+      "status": "USED_CENTRAL",
+      "usage_count": 1,
+      "used_in": [
+        "nb3-studio-launch"
+      ],
+      "reuse_policy": "series_or_sea_of_content_only",
+      "note": "Museum gallery / Ancient Rome / 1970s Noir bridge 2.5D parallax worlds."
+    },
+    {
+      "asset_id": "song01_skyline_glow_4stems",
+      "paths": [
+        "campaigns/tubeapi-song-gen/audio/chorus_stems/htdemucs/song01_chorus_20s"
+      ],
+      "kind": "song_stems",
+      "role": "central",
+      "status": "USED_CENTRAL_OVERUSED",
+      "usage_count": 4,
+      "used_in": [
+        "tubeapi-song-gen",
+        "tubeapi-all-models-edits",
+        "gen14-x-6pack (deleted)",
+        "gen14-multiplatform (deleted)"
+      ],
+      "reuse_policy": "do_not_reuse_as_hero",
+      "note": "Pop-rock chorus ('Watch the skylight glow'). Already overused across multiple demos; generate a fresh track (e.g. modern instrumental / hip-hop / electronic) for any new song demo."
+    },
+    {
+      "asset_id": "voice_v01_whisper_v02_laugh_v03_doc_v04_hook",
+      "paths": [
+        "campaigns/tubeapi-voice-free/voices"
+      ],
+      "kind": "voice_demo_clips",
+      "role": "central",
+      "status": "USED_CENTRAL_OVERUSED",
+      "usage_count": 3,
+      "used_in": [
+        "tubeapi-voice-free",
+        "gen14-x-6pack (deleted)",
+        "gen14-multiplatform (deleted)"
+      ],
+      "reuse_policy": "do_not_reuse_as_hero",
+      "note": "'Listen to how close this sounds' / 'Yeah that's AI' / 'In the winter of 1998' / 'Need a 5-second YouTube hook'. Already overused; generate fresh voice takes for new ads."
+    },
+    {
+      "asset_id": "seedance_whale_volcano_rover_astronaut_clips",
+      "paths": [
+        "campaigns/tubeapi-seedance-launch"
+      ],
+      "kind": "video_broll_pool",
+      "role": "central",
+      "status": "USED_CENTRAL_OVERUSED",
+      "usage_count": 3,
+      "used_in": [
+        "tubeapi-seedance-launch",
+        "gen14-x-6pack (deleted)",
+        "gen14-multiplatform (deleted)"
+      ],
+      "reuse_policy": "series_or_sea_of_content_only",
+      "note": "Blue whale, Icelandic waterfall/volcano, desert rover, floating astronaut visor. Already used across Seedance launch + deleted Gen 14/15; do NOT recycle as main hero visuals."
+    },
+    {
+      "asset_id": "qwen_architect_machine_intelligence_clips",
+      "paths": [
+        "campaigns/tubeapi-obliterated-qwen"
+      ],
+      "kind": "video_broll_pool",
+      "role": "central",
+      "status": "USED_CENTRAL",
+      "usage_count": 1,
+      "used_in": [
+        "tubeapi-obliterated-qwen"
+      ],
+      "reuse_policy": "series_or_sea_of_content_only",
+      "note": "22 real-time anti-censorship / switches / vault / machine-intelligence clips."
+    },
+    {
+      "asset_id": "ps2_drama_still_love_you_slowed",
+      "paths": [
+        "assets/music/ps2_drama_still_love_you_slowed.wav"
+      ],
+      "kind": "music_bed",
+      "role": "music_bed",
+      "status": "USED_SERIES_SIGNATURE",
+      "usage_count": 4,
+      "used_in": [
+        "ps2-yacht-dmca-heist",
+        "tubeapi-seedance-launch",
+        "tubeapi-all-models-edits",
+        "ps2-billionaire-dramas"
+      ],
+      "reuse_policy": "reusable_for_ps2_series",
+      "note": "Konrad-approved recurring signature underscore for PlayStation 2 drama series."
+    },
+    {
+      "asset_id": "s3lf_d3struct1on_instrumental",
+      "paths": [
+        "assets/music/s3lf_d3struct1on_instrumental.wav"
+      ],
+      "kind": "music_bed",
+      "role": "music_bed",
+      "status": "USED_CENTRAL",
+      "usage_count": 1,
+      "used_in": [
+        "qwen-35b-colab"
+      ],
+      "reuse_policy": "series_or_sea_of_content_only",
+      "note": "180 BPM hard-edit track used on Qwen4-35B Colab edit."
+    },
+    {
+      "asset_id": "seedance_sleek_minimal_108bpm",
+      "paths": [
+        "assets/music/seedance_sleek_minimal_108bpm.wav"
+      ],
+      "kind": "music_bed",
+      "role": "music_bed",
+      "status": "USED_OVERUSED_LOUNGE",
+      "usage_count": 5,
+      "used_in": [
+        "tubeapi-seedance-launch",
+        "gen14-x-6pack (deleted)",
+        "gen14-multiplatform (deleted)"
+      ],
+      "reuse_policy": "avoid_generic_lounge",
+      "note": "Mid-tempo minimal synth loop with vocal chop at 0:01 & quiet tail; overused and called out as generic lounge music. Use fresh launch music instead."
+    },
+    {
+      "asset_id": "sleek_modern_apple_pulse_104bpm",
+      "paths": [
+        "assets/music/sleek_modern_apple_pulse_104bpm.wav"
+      ],
+      "kind": "music_bed",
+      "role": "music_bed",
+      "status": "USED_SUPPORTING",
+      "usage_count": 2,
+      "used_in": [
+        "nb3-studio-launch",
+        "gen15 (deleted)"
+      ],
+      "reuse_policy": "series_or_sea_of_content_only",
+      "note": "Clean 104 BPM glass pulse bed. Already used; source fresh launch music for new flagship campaigns."
+    }
+  ]
+}

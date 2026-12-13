@@ -287,19 +287,28 @@
   - **ONE CLEAR FOCUS ON SCREEN AT A TIME:** Follow `hyperframes/references/types/launch.md` and `hyperframes-creative/references/video-composition.md`: real product UI only (never invented dashboards), zoomed 1.6–2x onto the ONE thing changing (`>= 26px` at 1080p, 64–120px headlines), real brand logo/colors/style, real launch music (never generic lounge/funky loops), and clear narration/context whenever the visuals aren't self-explanatory.
   - **NO RISKY/FAKE CREDIBILITY TRIGGERS:** Never use phishing scripts in ads (instant X ad ban), never advertise consumer-pool wrapper tells (`Multi-account failover`, `99.7%` uptime), never invent fake competitor pricing math, and never mix contradictory endpoints or numbers.
 
-## 52. Unbiased Cold-Viewer Footage Review — Never Poison the Judge (Gen 16)
-- **NEVER FEED LEADING SELF-PRAISING RUBRICS INTO `gemini_video_qc.py`:** Passing a custom rubric that praises our own template (like the deleted `x_native_proof` rubric that rewarded `#08090A` monochrome dashboards) creates a sycophantic echo chamber that scores 1/10 garbage as `8.3/10`.
-- **MANDATORY COLD-VIEWER AUDIT (`--type cold_social_judge`):** Every video MUST pass an **unbiased, simple cold-viewer prompt** in `tools/gemini_video_qc.py` (*"Look through this promotional launch/advertising video for X/TikTok/LinkedIn. Go deep: what is bad, confusing, unreadable on a 6-inch phone, fake, ugly, or cringe, and how would it perform realistically?"*) with ZERO leading `--goal` flattery.
+## 52. LOCKED IN: Zero-Poisoning Simple Realistic Judge (Gen 17 — SUPERSEDES Gen 16 `cold_social_judge` & Gen 14 `--type`)
+- **NEVER POISON THE JUDGE IN ANY WAY:** Do NOT add prescriptive rubrics, hard score caps, aesthetic requirements, checklists, or leading `--goal` flattery to `tools/gemini_video_qc.py`. Even a "harsh rubric" poisons the judge's reasoning.
+- **SIMPLE CONTEXT ONLY:** Let the judge know ONLY the neutral context (`--purpose`, `--audience`, `--platform`, plus optional neutral `--facts`) and ask plainly for:
+  1. An in-depth analysis
+  2. Fair criticism
+  3. Big flaws and short/small flaws (with timestamps where helpful)
+  4. Who this actually feels like it is for, which platform it actually fits, and what its purpose actually comes across as
+  5. A realistic assessment of how this would perform ("Be plain, honest, and realistic.")
+- Deleted `tools/gemini_review.py` and all poisoned rubrics (`x_native_proof`, `vertical_proof`, `linkedin_proof`, `cold_social_judge` score caps).
 
-## 53. Strict Zero Cross-Campaign Asset Recycling (Gen 16)
-- **NEVER REUSE OLD CAMPAIGN MEDIA ACROSS NEW CAMPAIGNS:** Do NOT keep recycling the Normandy war photo (`ww2_layers`), whale, waterfall, rover, astronaut, `song01_chorus_20s`, or `v01_whisper.wav` across new videos just because they are already sitting on disk.
-- Every new campaign MUST generate or capture **100% fresh, one-of-one visual and audio assets** tailored specifically to that video's concept and story.
+## 53. Asset Usage Marking & Anti-Repetition Policy (`tools/asset_tracker.py`, Gen 17)
+- **MARK EVERY USED ASSET:** Log hero visuals, 3D layer sets, voice demos, song stems, and music beds in `assets/asset_usage_ledger.json` via `python tools/asset_tracker.py mark` / `status` / `check`.
+- **INTENTIONAL SERIES REUSE IS OK; LAZY HERO REPETITION IS BANNED:**
+  - Assets *can* be reused intentionally for an explicit series, sea-of-content batch, or signature series underscore (`--allow-series-reuse`, e.g., `ps2_drama_still_love_you_slowed` for PS2 episodes).
+  - A single central hero centerpiece (e.g., `normandy_ww2_4layers_rgba`, `song01_skyline_glow_4stems`, `voice_v01_whisper...`, `seedance_whale_volcano_rover_astronaut_clips`) MUST NOT be recycled over and over across standalone launches — viewers read repeated hero assets as lazy and cheapening to the brand.
 
-## 54. Mandatory Use of Installed Launch-Video & Motion Skills (Gen 16)
-- **USE THE PROVIDED SKILLS BEFORE WRITING CODE:** Never hand-roll a homemade Playwright screenshot dashboard loop when real launch-video skills exist in the environment.
-- Before designing or building ANY new launch video, promo, explainer, or social clip, MUST read and follow:
-  - `hyperframes` (`SKILL.md` + `references/types/launch.md` / `vertical.md` / `3d.md`)
-  - `hyperframes-creative` (`references/house-style.md`, `references/video-composition.md`, `references/story-spine.md`)
-  - `hyperframes-animation` & `hyperframes-registry` (~450 ready-made motion blocks/components via `npx hyperframes catalog`)
-  - `media-use` / `style-sampling` / `reverse-any-video` (when sampling a proven viral style)
-  - Or our proven beat-locked kinetic hard-edit engine (`tools/beat_grid.py --demucs` + 60fps sub-pixel edits) when Konrad explicitly wants a hard edit!
+## 54. Full Production Skill Stack Beyond HyperFrames (Gen 17)
+- **USE REAL PRODUCTION TOOLS BEFORE WRITING CODE:** Never improvise bare Playwright dashboard loops or synthetic sine-wave clicks when purpose-built skills exist in the environment.
+- Choose the right installed tool for the job:
+  - **`cinetic`** (`Leonxlnx/cinetic`): Remotion 4 cinematic launch-film skill (`BRIEF.md`, `BEATS.md`, `T` timeline, `frames.mjs sheet/still/joins/motion/check`, continuous worlds, carried joins, 84–240px phone-readable type, real product UI).
+  - **`earshot` / `real-sound`** (`Leonxlnx/earshot`, `earshot 1.0.0` invoked via `python -m earshot`): 252+ recorded-in-code SFX designs and 99 cookbook recipes (`make`, `--set ui|film`, `build`) replacing flat synthetic beeps.
+  - **`unlazy`** (`Leonxlnx/unlazy`): Anti-laziness Depth Tree decomposition and `GATES.md` completion ledgers (`gate-check.mjs`) so every requirement and detail is finished and verified rather than phoned in.
+  - **`shadcn`**: Clean, real UI primitives whenever building real interactive components.
+  - **`hyperframes`** (`hyperframes` + `references/types/launch.md`, `hyperframes-creative`, `hyperframes-animation`, `hyperframes-registry` ~450 ready-made blocks, `media-use`, `style-sampling`, `reverse-any-video`).
+  - **Beat-Locked Kinetic Edit Engine** (`tools/beat_grid.py --demucs` + 60fps sub-pixel edits) for hard music-driven social edits.

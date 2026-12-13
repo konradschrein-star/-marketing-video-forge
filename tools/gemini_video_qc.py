@@ -1,13 +1,16 @@
-"""Live Native Gemini Creative-Director QC Critic (`tools/gemini_video_qc.py`) via TubeAPI `POST /v1/video-qc/chats`.
+"""Unbiased, Realistic Native Gemini Video Reviewer (`tools/gemini_video_qc.py`) via TubeAPI `POST /v1/video-qc/chats`.
 
-Uses Konrad's live `qc-deep` multimodal Gemini reviewer with `ingest_quality="high"` and `auto_detect_cuts=True`,
-sending ruthless, anti-sycophancy, iconic-taste-calibrated prompts tailored by format (`hard_edit`, `launch_video`,
-`ps2_comedy`) so every ad is judged not as "passes a generic checklist" but as whether it actually stops a jaded
-founder mid-scroll on X/TikTok, feels 1-of-1 creative and iconic, has zero repeated B-roll, zero clipped/rushed word
-endings, seamless diegetic storytelling, verified pricing consistency, and real viral shareability.
+LOCKED-IN ANTI-POISONING DESIGN (Gen 17):
+- Zero prescriptive rubrics, zero hard score caps, zero leading `--goal` flattery.
+- Only gives the judge three neutral facts: Purpose, Who it is for, and Which platform it is for.
+- Asks strictly for: in-depth analysis, fair criticism, big and small flaws, and a realistic performance verdict.
+- Preserves exact source aspect ratio in proxy upload (16:9 -> 1280x720, 9:16 -> 720x1280, 1:1 -> 720x720).
 
 Usage:
-  python tools/gemini_video_qc.py path/to/video.mp4 --type hard_edit --brief "Seedance launch..."
+  python tools/gemini_video_qc.py path/to/video.mp4 \
+    --purpose "Promotional launch video for TubeAPI" \
+    --audience "AI builders, indie hackers, and video creators" \
+    --platform "X (Twitter)"
 """
 from __future__ import annotations
 
@@ -16,101 +19,26 @@ import base64
 import json
 import os
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
 VPS_HOST = os.environ.get("TUBEAPI_QC_SSH_HOST", "").strip()
 
-FORMAT_RUBRICS: dict[str, str] = {
-    "hard_edit": (
-        "FORMAT: High-impact 60fps beat-locked launch hard edit for X/Twitter.\n"
-        "What makes a 9-10/10 iconic hard edit (NOT generic montage slop):\n"
-        "- PROPAGANDA CLARITY (INSTANT 0.5s COMPREHENSION): An edit works like visual propaganda — viewers MUST feel the exact product message effortlessly without decoding cryptic arthouse metaphors or asking 'who is this random superhero/trenchcoat man and what does he have to do with this AI product?!' INSTANT CRITICAL FAIL (<= 4.5/10) if random unrelated protagonists or disconnected stock clips replace intuitive product propaganda!\n"
-        "- TRUE CLICK-TRACK BEAT LOCK (ZERO OFF-BEAT PULSING OR MISSED BEATS): Every audible kick/snare beat must feel alive (clip cut OR crisp on-beat temporal step-cut forward inside the clip). INSTANT CRITICAL FAIL (<= 4.5/10) if screen pulses/flashes fire when NO drum hits (phantom half-beat pulses!) OR if visual pulses/cuts miss the audible beat!\n"
-        "- NATURAL REAL-TIME MOTION + SURGICAL SPEED RAMPS (ZERO ROBOTIC RUBBER-BANDING OR SLOW-MO DRAG): B-roll should feel snappy and real-time unless ONE specific hero impact earns slow-mo. Flag robotic blanket speed-ramp curves applied mindlessly to every clip OR sluggish slow-mo endings as CRITICAL!\n"
-        "- ZERO AWKWARD DEAD-SILENCE ENDINGS & ZERO SYNTHETIC HUMS: INSTANT CRITICAL FAIL if the closing 1-2.5s drops into weird awkward dead silence OR plays an ugly low synthetic 45-60 Hz hum. Music must drive cleanly through the CTA and resolve naturally!\n"
-        "- 1-3 GIANT WORDS MAX PER CUT & PLAIN HUMAN COPY: Use 'VIDEO ANALYSIS' (NEVER opaque jargon 'VIDEO QC'!). Zero spec walls, zero contradictory hooks, zero purple boilerplate, zero trailing heading dots.\n"
-        "- 1 CUT = 1 UNIQUE SHOT: Zero repeated B-roll clips anywhere. Clean mastered audio (no noisy SFX over vocals)."
-    ),
-    "launch_video": (
-        "FORMAT: Clean, persuasive flagship product launch film for X/Twitter & landing page.\n"
-        "What makes a 9-10/10 iconic launch film (Stripe / Linear / Apple caliber — NOT forgettable SaaS template slop):\n"
-        "- Frame 0 opens with immediate visual awe (no blank grid or sluggish intro).\n"
-        "- Dead-simple, non-nerdy storytelling: a smart non-engineer grasps the exact offer, price gap, and why it matters in 3 seconds.\n"
-        "- ZERO repeated B-roll shots across hero, feature previews, and closer.\n"
-        "- Restrained architectural taste (no traffic-light red/green charts, no purple neon gradients, strong typography & breathing room).\n"
-        "- Natural, confident human voiceover with NO awkward robotic gasps, weird pitch-shifts, or clipped/rushed post-sentence cuts (<0.30s pause).\n"
-        "- Music stays smoothly and steadily tucked under voice (~19-20 dB down) across short inter-sentence pauses (ZERO aggressive sidechain pumping or loud volume surges between lines!) and swells smoothly ONLY during sustained non-dialogue windows or the closing end card.\n"
-        "- Sharp, emotionally compelling ending teaser that makes viewers want to apply immediately before the next drop."
-    ),
-    "cold_social_judge": (
-        "FORMAT: Unbiased cold-viewer reality check for a real promotional / launch / advertising video on X (Twitter), TikTok, Reels, or LinkedIn.\n"
-        "ZERO LEADING BIAS — DO NOT FLATTER EFFORT OR TECHNICAL NEATNESS.\n"
-        "Judge brutally from TWO perspectives simultaneously:\n"
-        "1. AVERAGE IMPATIENT VIEWER ON A 6-INCH PHONE (60-IQ scroll test, zero prior context, often muted at first): Do they understand WTF this is in 1 second, feel genuine emotion / WOW, and actually want to watch? Or are they hit with confusing nerd jargon ('RGBA', 'POST /v1/...', 'Multi-account failover'), walls of unreadable 8-10px dashboard text, sterile dark/white boxes with no voiceover/context, boring lounge music, or zero story?\n"
-        "2. CYNICAL X / TIKTOK CRITIC WHO PAUSES FRAMES TO DUNK ON FAKES: Are there fabricated/broken mock dashboards, invented UI buttons, invalid JSON/code syntax, contradictory numbers/timestamps on the same screen, bogus competitor pricing math, grey-market wrapper tells ('99.7% uptime', 'multi-account failover'), recycled stock clips, or ad-policy bans (e.g., phishing scripts)?\n"
-        "HARD SCORE CAPS (MANDATORY):\n"
-        "- 1-3 / 10: Invented sterile Figma/HTML dashboard mockup masquerading as a launch video, unreadable wall of tiny text on a 6-inch phone, confusing zero-context UI cards with no story/wow, broken mock data/JSON, or generic elevator/lounge music.\n"
-        "- 4-5 / 10: Technically neat but boring, overly complex, dead on mute, or feels like an enterprise explainer nobody shares.\n"
-        "- 6-7 / 10: Understandable and visually decent, real hook, minor clarity/pacing/audio flaws.\n"
-        "- 8-10 / 10: Genuine launch-film or viral-edit caliber (Apple / Krea / Fal / iconic edit) — instant 0.5s comprehension even for a non-expert, unmistakable WOW on a 6-inch phone, real product/output proof, authentic launch music & pacing, zero fake mock tells.\n"
-        "Answer directly and go deep: (1) What is bad, ugly, confusing, or fake? (2) How would this ACTUALLY perform realistically on X/TikTok/LinkedIn? (3) Exact frame-by-frame autopsy of every flaw."
-    ),
-    "ps2_comedy": (
-        "FORMAT: Stylized early-2000s PlayStation 2 / retro console cutscene narrative comedy commercial.\n"
-        "What makes a 9-10/10 iconic PS2 ad (bookmark-and-DM-a-friend viral — NOT repetitive cringe AI skit):\n"
-        "- STORY PROGRESSION & CRYSTAL-CLEAR PRODUCT COMPREHENSION: Must feel like an actual escalating 3-beat comedic story with rapid back-and-forth character ping-pong and a sharp reversal twist (NOT 4 isolated solo monologues). Ask brutally: Would a total stranger who has NEVER heard of this product immediately understand what it does, why they need it, and laugh?\n"
-        "- GENUINE ORIGINALITY & CHARACTER CHARISMA: Fresh unexpected setting, vivid distinct cast personalities, actual comedic timing and punchline twist (zero tired penthouse-desk mafia boss cliché or stiff corporate office actors).\n"
-        "- 100% DIEGETIC WORLD IMMERSION: Any numbers/prices/proof live PHYSICALLY inside the world (e.g. a wall chalkboard pointed at by a character, CRT screen, receipt) — NEVER smash-cut into a sterile flat dark-mode HTML bar-chart slide mid-story.\n"
-        "- NATURAL ACTING RHYTHM & SEAMLESS AMBIENCE CROSSFADES: Every spoken word finishes cleanly with a natural reaction/foley beat, WITHOUT stacking sluggish 0.8s+ blank AI gaps before the next actor responds. Background rain/room ambience MUST crossfade smoothly across cuts (ZERO silence audio dropouts where ambient sound suddenly stops and restarts between shots!). Flag ANY cut within <0.25s of a spoken syllable, ANY sluggish stalled acting gap, OR ANY inter-clip ambience dropout as CRITICAL.\n"
-        "- RAW EXPRESSIVE ACTING, ALIVE NON-SPEAKERS, MULTI-ANGLE CINEMATOGRAPHY & ZERO LIP-SYNC BLEED: Authentic expressive gesticulation from the speaker AND natural living silent movement from non-speakers & background (blinking, glancing, eating popcorn, shifting posture — NEVER frozen like a static JPEG photograph!). Cinematic multi-angle coverage (shot/reverse-shot/OTS/close-ups/inserts keeping 100% room & cast consistency — NEVER a boring 50-second single static webcam angle!). INSTANT CRITICAL FAIL (<= 4.5/10) if: (1) noisy mechanical/projector clicking overshadows dialogue, (2) a NON-SPEAKING character moves their mouth while another talks, (3) non-speaking characters or hands look frozen stiff like a static still image, (4) a background character vanishes/reappears inconsistently, OR (5) the entire film sits on one static unchanging camera perspective!\n"
-        "- CHALKBOARD / PROP LEGIBILITY & SUBTITLES: Zero typos, warped digits, garbled chalk text, or yellow/trailing-dot subtitles. Pure white thick-outlined crisp captions only."
-    ),
-}
+REALISTIC_JUDGE_PROMPT = """Context:
+- Intended purpose: {purpose}
+- Intended audience: {audience}
+- Intended platform: {platform}{facts_block}
 
-BASE_DIRECTOR_PROMPT = """You are a strict, objective executive creative director (Wieden+Kennedy / Ramp / A24 standard) AND a skeptical X/Twitter founder who scrolls past 99% of AI marketing videos in under 0.8 seconds.
-Audit BOTH the actual video stream AND the actual audio stream frame-by-frame across the ENTIRE timeline.
+Watch the entire video and listen to the full audio carefully.
+Give:
+- An in-depth analysis
+- Fair criticism
+- Big flaws and short/small flaws (include timestamps where helpful)
+- Who this actually feels like it is for, which platform it actually fits, and what its purpose actually comes across as
+- A realistic assessment of how this would perform
 
-{format_rubric}
-
-CAMPAIGN BRIEF & GROUND-TRUTH FACTS (verify every spoken/written number against this!):
-{brief}
-
-EXPLICIT EMOTIONAL & CREATIVE GOAL (judge ruthlessly whether this video ACTUALLY achieves this feeling — does it have genuine LIFE, EMOTION, and IMPACT, or does it feel lifeless, off-beat, slow, random, or low-effort?):
-{goal}
-
-ANTI-SYCOPHANCY SCORING SCALE (strictly NO grade inflation — technical polish WITHOUT real marketing value is MAX 4.5/10!):
-- 1-4: Hurts the brand or unshippable (crypto-promo explosions, generic AI B-roll without real product proof, CapCut gym-edit vibe for a dev API, forced multi-format comedy skit that feels AI-written, broken audio, garbled AI text, or boring ad energy).
-- 5-6: Technically clean but forgettable — gets 15 likes on X and 0 signups.
-- 7: Credible and solid, shows the product clearly, minor pacing/contrast/copy polish needed.
-- 8: High-prestige, genuinely impressive on X — makes the brand look elite, earns real bookmarks and clicks.
-- 9-10: Iconic Linear / Krea / Groq / Ramp caliber — stops cold scrollers in 0.5s, sparks 'holy shit I need this', drives real customers.
-
-Do NOT flatter effort. Actively hunt for:
-1. Exact second a viewer would get bored, cringe, feel "this is generic AI marketing", or scroll away.
-2. ANY repeated/recycled B-roll clip or nearly identical shot (give exact MM:SS.s timestamps).
-3. ANY clipped word, truncated final consonant, odd mispronunciation, awkward gasp, or cut happening too soon (<0.25s) with no natural breathing pause after a sentence ends (give exact MM:SS.s timestamps).
-4. ANY jarring world break (like an HTML slide cut into a story ad) or warped/misspelled text/digits on props or graphics.
-5. ANY pricing/claim contradiction between voiceover, captions, chalkboard/charts, and the campaign brief above.
-6. Music-vs-voice collisions, AGGRESSIVE SIDECHAIN PUMPING where background music noticeably spikes/surges louder during brief 0.3-1.5s pauses or breaths between spoken sentences, INTER-CLIP AUDIO/AMBIENCE DROPOUTS where background rain or room tone abruptly drops to silence between cuts or shifts loudness jarringly between shots (flag exact MM:SS.s timestamps as CRITICAL!), harsh transitions, sluggish awkward acting pauses, music sounding annoying/too loud, or off-beat cuts.
-7. Originality verdict: honestly answer "Does this feel iconic and one-of-one, or generic?" and if below 8.5, state the EXACT highest-leverage creative change to make it iconic.
-
-Keep your answer crisp, structured, and highly specific with exact MM:SS.s timestamps, per-axis scores (1-10) for:
-- brand_prestige_and_positioning
-- concrete_product_proof
-- x_native_virality_and_conversion
-- scroll_stop_hook
-- craft_and_audio_polish
-- editorial_rhythm_and_pauses
-- world_immersion
-- voice_acting_and_audio_mix
-- copy_clarity_and_zero_slop
-- visual_polish_and_legibility
-- pricing_accuracy
-- ending_teaser_and_shareability
-Then output OVERALL: X.X/10 and VERDICT: PASS or REVISE, followed by numbered CRITICAL_FIXES (if any) and OPTIONAL_POLISH."""
+Be plain, honest, and realistic."""
 
 REMOTE_CHAT_PY = r"""
 import base64, glob, json, sys, time, urllib.error, urllib.request
@@ -142,7 +70,7 @@ req_in = json.loads(sys.stdin.buffer.read().decode("utf-8"))
 video_bytes = base64.b64decode(req_in["video_b64"])
 fname = req_in.get("filename", "qc_target.mp4")
 tok, gw = get_tok(), get_gw()
-hdrs = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json", "User-Agent": "TubeAPI-Forge-DirectorQC/3.0"}
+hdrs = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json", "User-Agent": "TubeAPI-Forge-Judge/4.0"}
 
 # 1. Presigned upload
 pr = urllib.request.Request(
@@ -167,7 +95,7 @@ if "/v1/storage/upload/" in put_url:
 with urllib.request.urlopen(urllib.request.Request(put_url, data=video_bytes, headers=put_hdrs, method="PUT"), timeout=90) as presp:
     presp.read()
 
-# 2. Submit ruthless native Gemini review via POST /v1/video-qc/chats
+# 2. Submit unbiased review via POST /v1/video-qc/chats
 body = {
     "prompt": req_in["prompt"][:3980],
     "attachments": [{"upload_id": upload_id, "label": fname}],
@@ -188,7 +116,7 @@ for _attempt in range(6):
         err_body = e.read().decode("utf-8", "replace")
         if e.code in (429, 502, 503, 504) and _attempt < 5:
             wait_s = min(35, 10 + _attempt * 6)
-            sys.stderr.write(f"[DIRECTOR_QC] HTTP {e.code} busy (attempt {_attempt + 1}/6); retrying in {wait_s}s...\n")
+            sys.stderr.write(f"[JUDGE] HTTP {e.code} busy (attempt {_attempt + 1}/6); retrying in {wait_s}s...\n")
             sys.stderr.flush()
             time.sleep(wait_s)
             continue
@@ -218,7 +146,7 @@ print(json.dumps(res))
 
 
 def build_proxy_mp4(src: Path, dst: Path, fps: int = 30) -> None:
-    # Preserve exact source aspect ratio (16:9 -> 1280x720, 9:16 -> 720x1280, 1:1 -> 720x720) — NEVER squash vertical/square videos!
+    """Preserve exact source aspect ratio (16:9 -> 1280x720, 9:16 -> 720x1280, 1:1 -> 720x720)."""
     vf = (
         f"scale='if(gt(iw,ih),min(1280,iw),if(lt(iw,ih),min(720,iw),min(720,iw)))':"
         f"'if(gt(iw,ih),-2,if(lt(iw,ih),-2,min(720,ih)))':flags=lanczos,setsar=1,fps={fps}"
@@ -264,40 +192,30 @@ def extract_review_text(data: dict[str, Any]) -> str:
     return json.dumps(data, indent=2)[:5000]
 
 
-def run_director_qc(
+def run_judge(
     video_path: Path,
-    video_type: str,
-    brief: str,
+    purpose: str,
+    audience: str,
+    platform: str,
+    facts: str = "",
     model: str = "qc-deep",
     ingest: str = "high",
-    goal: str = "",
+    fps: int = 30,
 ) -> dict[str, Any]:
     if not VPS_HOST:
         raise RuntimeError("Set TUBEAPI_QC_SSH_HOST env var (SSH alias or host running TubeAPI /v1/video-qc/chats).")
-    rubric = FORMAT_RUBRICS.get(video_type, FORMAT_RUBRICS["cold_social_judge"])
-    if video_type == "cold_social_judge":
-        # Zero-leading unbiased cold-viewer prompt (never poison the judge with self-praising --goal text!)
-        prompt = (
-            "Look through this promotional launch / advertising video for social media (X, TikTok, Reels, LinkedIn). "
-            "Judge it ruthlessly and go deep: what is bad, confusing, unreadable on a 6-inch phone, ugly, fake, or cringe, "
-            "and how would it perform realistically?\n\n"
-            f"{rubric}\n\n"
-            "Output a ruthless frame-by-frame autopsy with exact MM:SS.s timestamps, realistic performance verdict, "
-            "OVERALL: X.X/10 (NO grade inflation), VERDICT: PASS or REVISE, and numbered CRITICAL_FIXES."
-        )
-    else:
-        goal_txt = goal.strip() or "Feel genuinely alive, instantly understandable to an average viewer on a 6-inch phone, emotionally captivating, and impossible to scroll past."
-        prompt = BASE_DIRECTOR_PROMPT.format(
-            format_rubric=rubric,
-            brief=brief or "Promotional launch video.",
-            goal=goal_txt,
-        )
+    facts_block = f"\n- Reference facts (if mentioned): {facts.strip()}" if facts.strip() else ""
+    prompt = REALISTIC_JUDGE_PROMPT.format(
+        purpose=purpose.strip() or "Promotional / launch video",
+        audience=audience.strip() or "General tech, creator, and builder audience scrolling on mobile",
+        platform=platform.strip() or "X (Twitter)",
+        facts_block=facts_block,
+    )
     with tempfile.TemporaryDirectory() as td:
-        proxy = Path(td) / f"{video_path.stem}_720p.mp4"
-        proxy_fps = 60 if video_type == "hard_edit" else 30
-        build_proxy_mp4(video_path, proxy, fps=proxy_fps)
+        proxy = Path(td) / f"{video_path.stem}_proxy.mp4"
+        build_proxy_mp4(video_path, proxy, fps=fps)
         raw_bytes = proxy.read_bytes()
-    print(f"[DIRECTOR_QC] Uploading {video_path.name} ({len(raw_bytes)/1e6:.2f} MB proxy) -> /v1/video-qc/chats ({model}, {ingest})...", flush=True)
+    print(f"[JUDGE] Uploading {video_path.name} ({len(raw_bytes)/1e6:.2f} MB proxy, {fps}fps) -> /v1/video-qc/chats ({model}, {ingest})...", flush=True)
     payload = json.dumps({
         "filename": video_path.name,
         "video_b64": base64.b64encode(raw_bytes).decode("ascii"),
@@ -314,33 +232,42 @@ def run_director_qc(
         timeout=420,
     )
     if res.returncode != 0:
-        raise RuntimeError(f"Director QC failed (rc={res.returncode}): {res.stderr.decode('utf-8','replace')[-900:]}")
+        raise RuntimeError(f"Judge failed (rc={res.returncode}): {res.stderr.decode('utf-8','replace')[-900:]}")
     data = json.loads(res.stdout.decode("utf-8", "replace"))
     qa_dir = video_path.parent.parent / "qa"
     qa_dir.mkdir(parents=True, exist_ok=True)
-    out_json = qa_dir / f"{video_path.stem}_director_qc.json"
-    out_md = qa_dir / f"{video_path.stem}_director_qc.md"
+    out_json = qa_dir / f"{video_path.stem}_judge.json"
+    out_md = qa_dir / f"{video_path.stem}_judge.md"
     out_json.write_text(json.dumps(data, indent=2), encoding="utf-8")
     review_txt = extract_review_text(data)
     out_md.write_text(review_txt + "\n", encoding="utf-8")
-    print(f"\n================ GEMINI DIRECTOR QC: {video_path.name} ================\n{review_txt}\n========================================================================\n", flush=True)
+    print(f"\n================ REALISTIC JUDGE: {video_path.name} ================\n{review_txt}\n=====================================================================\n", flush=True)
     return data
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Ruthless viral-director native Gemini video QC via TubeAPI /v1/video-qc/chats")
+    ap = argparse.ArgumentParser(description="Simple, unbiased, realistic native Gemini video judge via TubeAPI /v1/video-qc/chats")
     ap.add_argument("video", type=Path)
-    ap.add_argument("--type", choices=("cold_social_judge", "hard_edit", "launch_video", "ps2_comedy"), default="cold_social_judge")
-    ap.add_argument("--brief", default="")
-    ap.add_argument("--brief-file", type=Path, default=None, help="Read campaign brief UTF-8 text from file (avoids shell quote splitting)")
-    ap.add_argument("--goal", default="", help="Explicit emotional/creative goal the video must achieve")
-    ap.add_argument("--goal-file", type=Path, default=None, help="Read explicit creative goal UTF-8 text from file")
+    ap.add_argument("--purpose", default="Promotional launch / advertising video", help="What is the purpose of this video?")
+    ap.add_argument("--audience", default="Creators, developers, and general social media scrollers", help="Who is this video for?")
+    ap.add_argument("--platform", default="X (Twitter)", help="Which platform is this video for?")
+    ap.add_argument("--facts", default="", help="Optional neutral product facts to verify if mentioned (never leading goals)")
+    ap.add_argument("--facts-file", type=Path, default=None, help="Optional UTF-8 file of neutral product facts")
+    ap.add_argument("--fps", type=int, choices=(30, 60), default=30, help="Proxy framerate (use 60 for fast-cut edits)")
     ap.add_argument("--model", choices=("qc-fast", "qc-standard", "qc-deep", "qc-max"), default="qc-deep")
     ap.add_argument("--ingest", choices=("auto", "low", "medium", "high", "original"), default="high")
     args = ap.parse_args()
-    brief_text = args.brief_file.read_text(encoding="utf-8").strip() if args.brief_file else args.brief
-    goal_text = args.goal_file.read_text(encoding="utf-8").strip() if args.goal_file else args.goal
-    run_director_qc(args.video, args.type, brief_text, args.model, args.ingest, goal=goal_text)
+    facts_text = args.facts_file.read_text(encoding="utf-8").strip() if args.facts_file else args.facts
+    run_judge(
+        video_path=args.video,
+        purpose=args.purpose,
+        audience=args.audience,
+        platform=args.platform,
+        facts=facts_text,
+        model=args.model,
+        ingest=args.ingest,
+        fps=args.fps,
+    )
 
 
 if __name__ == "__main__":
