@@ -1,0 +1,58 @@
+[
+  {
+    "name": "he01_red_laser_trap",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "Snappy real-time cinematography, NOT slow motion, Centered 16:9 widescreen (key subject dead-center for 1:1 framing) dark architectural studio. A rigid sterile robotic metallic finger tapping a glowing red glass grid in mechanical straight lines, sudden crimson warning alarm reflection sweeping across dark obsidian glass panels. Crisp high-contrast lighting, 50mm lens, rapid camera push-in, zero text, zero music."
+  },
+  {
+    "name": "he02_server_ports_lock",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "Snappy real-time cinematography, NOT slow motion, Centered 16:9 widescreen (key subject dead-center for 1:1 framing) macro hardware shot. Four heavy anodized black industrial server toggle switches snapping firmly shut one after another in rapid succession, red status LEDs cutting instantly to cool slate-white steel reflections. Crisp tungsten and cool studio rim light, zero text, zero music."
+  },
+  {
+    "name": "he03_human_hand_mouse",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "Snappy real-time cinematography, NOT slow motion, Centered 16:9 widescreen (key subject dead-center for 1:1 framing) overhead close-up on a minimal matte dark desk. A real human hand gripping a matte charcoal wireless mouse and sweeping it in one fluid confident curved arc across a textured desk mat, crisp side key light highlighting skin texture and subtle wrist motion. Clean architectural aesthetic, zero text, zero music."
+  },
+  {
+    "name": "he04_optical_sensor_curve",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "Snappy real-time cinematography, NOT slow motion, Centered 16:9 widescreen (key subject dead-center for 1:1 framing) macro studio cinematography. Underneath a transparent crystal prism on black slate, a crisp single silver-blue beam of light bends smoothly from a stiff straight line into a fluid organic curve sweeping across dark glass. Clean Linear/Apple commercial lighting, zero neon purple, zero text, zero music."
+  },
+  {
+    "name": "he05_mechanical_typing",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "Snappy real-time cinematography, NOT slow motion, Centered 16:9 widescreen (key subject dead-center for 1:1 framing) low-angle close-up. Real human fingers typing swiftly and effortlessly on a matte aluminum custom mechanical keyboard on a clean dark desk, rapid keystrokes, subtle monitor glow reflecting off brushed steel key edges. Crisp commercial depth of field, zero text, zero music."
+  },
+  {
+    "name": "he06_mini_pc_fleet",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "Snappy real-time cinematography, NOT slow motion, Centered 16:9 widescreen (key subject dead-center for 1:1 framing) sleek commercial tracking shot. A clean minimalist row of six brushed aluminum Mini PCs neatly racked on a dark walnut and matte steel studio shelf, soft green operational indicator dots pulsing steadily one by one in calm synchronization. Architectural lighting, zero purple/neon, zero text, zero music."
+  },
+  {
+    "name": "he07_studio_glass_render",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "Snappy real-time cinematography, NOT slow motion, Centered 16:9 widescreen (key subject dead-center for 1:1 framing) editorial workspace shot. A creator sitting back relaxed in a sunlit minimalist studio with arms behind head, watching a clean dual-monitor workstation silently handle uploads on its own, warm daylight cutting across clean white and graphite surfaces. Crisp cinema camera whip-pan, zero text, zero music."
+  },
+  {
+    "name": "he08_vault_door_seal",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "prompt": "Snappy real-time cinematography, NOT slow motion, Centered 16:9 widescreen (key subject dead-center for 1:1 framing) macro industrial design shot. A heavy precision-machined brushed steel vault lock dial rotating swiftly into alignment and clicking solidly into locked position with crisp specular highlights on matte black titanium. Ultra-clean Apple/Braun hardware aesthetic, zero text, zero music."
+  }
+]

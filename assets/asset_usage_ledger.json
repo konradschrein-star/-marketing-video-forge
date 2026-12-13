@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "description": "Tracks used hero visuals, 3D layers, voices, stems, and music beds so central pieces are never lazily repeated across standalone launches (reusable only for deliberate series / seas of content).",
-  "updated_at": "2026-12-13T14:46:56.495633+00:00",
+  "updated_at": "2026-12-13T17:29:13.303110+00:00",
   "assets": [
     {
       "asset_id": "normandy_ww2_4layers_rgba",
@@ -169,6 +169,81 @@
       ],
       "reuse_policy": "series_or_sea_of_content_only",
       "note": "Clean 104 BPM glass pulse bed. Already used; source fresh launch music for new flagship campaigns."
+    },
+    {
+      "asset_id": "uploader_va_v1_mixkit_deep_urban_124",
+      "paths": [
+        "campaigns/uploader-va-v1-release/music/mixkit_deep_urban_623.mp3"
+      ],
+      "kind": "music_bed",
+      "role": "music_bed",
+      "status": "USED_MUSIC_BED",
+      "usage_count": 1,
+      "used_in": [
+        "uploader-va-v1-release"
+      ],
+      "reuse_policy": "reusable_with_variety",
+      "note": "124 BPM Mixkit Deep Urban score used on Uploader VA v1.0 flagship cinetic launch film"
+    },
+    {
+      "asset_id": "uploader_va_v1_mixkit_beating_break_130",
+      "paths": [
+        "campaigns/uploader-va-v1-release/music/mixkit_beating_break_174.mp3"
+      ],
+      "kind": "music_bed",
+      "role": "music_bed",
+      "status": "USED_MUSIC_BED",
+      "usage_count": 1,
+      "used_in": [
+        "uploader-va-v1-release"
+      ],
+      "reuse_policy": "reusable_with_variety",
+      "note": "130 BPM Mixkit Beating Break score used on Uploader VA v1.0 4:5 mobile hook"
+    },
+    {
+      "asset_id": "uploader_va_v1_eczodia_ov3rdrive_44s",
+      "paths": [
+        "music_vault/tracks/eczodia_ov3rdrive_techno.mp3"
+      ],
+      "kind": "music_bed",
+      "role": "music_bed",
+      "status": "USED_MUSIC_BED",
+      "usage_count": 1,
+      "used_in": [
+        "uploader-va-v1-release"
+      ],
+      "reuse_policy": "reusable_with_variety",
+      "note": "160.4 BPM Eczodia OV3RDRIVE 44s-62s drop used on Uploader VA v1.0 hard edit"
+    },
+    {
+      "asset_id": "uploader_va_v1_hard_edit_8clips",
+      "paths": [
+        "campaigns/uploader-va-v1-release/clips_hard_edit"
+      ],
+      "kind": "video_broll_pool",
+      "role": "central",
+      "status": "USED_CENTRAL",
+      "usage_count": 1,
+      "used_in": [
+        "uploader-va-v1-release"
+      ],
+      "reuse_policy": "series_or_sea_of_content_only",
+      "note": "8 fresh 16:9->1:1 macro hardware/hand/vault Omni 1.2 Flash clips created for Uploader VA v1.0 hard edit"
+    },
+    {
+      "asset_id": "uploader_va_v1_ps2_airport_customs_cast",
+      "paths": [
+        "campaigns/uploader-va-v1-release/ps2_plates"
+      ],
+      "kind": "ps2_world_cast",
+      "role": "central",
+      "status": "USED_CENTRAL",
+      "usage_count": 1,
+      "used_in": [
+        "uploader-va-v1-release"
+      ],
+      "reuse_policy": "series_or_sea_of_content_only",
+      "note": "Original PS2 Airport Customs booth + Officer Novak, Toby, Supervisor Svetlana + CRT X-Ray screens"
     }
   ]
 }

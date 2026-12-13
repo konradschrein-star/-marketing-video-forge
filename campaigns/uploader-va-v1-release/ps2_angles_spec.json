@@ -1,0 +1,33 @@
+[
+  {
+    "name": "01_customs_master_wide",
+    "copy_from": "C:/Users/konra/.gemini/antigravity-cli/brain/0a4d3e88-b5d0-4fe4-af6c-150032dc5bb3/customs_master_wide_1797181611955.jpg"
+  },
+  {
+    "name": "02_customs_novak_toby_ots",
+    "copy_from": "C:/Users/konra/.gemini/antigravity-cli/brain/0a4d3e88-b5d0-4fe4-af6c-150032dc5bb3/customs_novak_toby_ots_1797181673006.jpg"
+  },
+  {
+    "name": "03_customs_xray_bot_flagged",
+    "copy_from": "C:/Users/konra/.gemini/antigravity-cli/brain/0a4d3e88-b5d0-4fe4-af6c-150032dc5bb3/customs_xray_monitor_diegetic_1797181653240.jpg"
+  },
+  {
+    "name": "04_customs_svetlana_hero",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "refs": [
+      "C:/Users/konra/.gemini/antigravity-cli/brain/0a4d3e88-b5d0-4fe4-af6c-150032dc5bb3/customs_master_wide_1797181611955.jpg"
+    ],
+    "prompt": "Keep the EXACT same late-night Early-2000s PlayStation 2 3D CGI airport customs room, cool fluorescent lighting, glass booth, stainless counter, beige CRT monitor, and EXACT same characters and wardrobes from the reference image. Reposition camera to a crisp medium close-up facing Supervisor Svetlana (tall sharp-featured woman in charcoal blazer, slicked bun, gold lanyard) as she leans beside the glowing green beige CRT monitor, tapping the top of the monitor with one hand while holding her heavy wooden rubber stamp raised in the other hand, icy deadpan expression. Officer Novak (dark mustache, navy uniform) stands slightly behind her left shoulder looking impressed. Maintain 100% consistent PS2 3D CGI aesthetic, 1:1 square frame, zero text overlays, zero watermarks."
+  },
+  {
+    "name": "05_customs_xray_uploader_va",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "refs": [
+      "C:/Users/konra/.gemini/antigravity-cli/brain/0a4d3e88-b5d0-4fe4-af6c-150032dc5bb3/customs_xray_monitor_diegetic_1797181653240.jpg",
+      "C:/Users/konra/.gemini/antigravity-cli/brain/0a4d3e88-b5d0-4fe4-af6c-150032dc5bb3/customs_master_wide_1797181611955.jpg"
+    ],
+    "prompt": "Keep the EXACT same retro beige CRT monitor on the stainless steel customs desk inside the exact same PS2 airport customs booth from reference image 1. Replace ONLY the glowing phosphor-green graphics on the CRT screen so it now shows a smooth glowing green curved biological human trajectory line arching cleanly into a target ring, with crisp legible glowing green CRT terminal text reading 'UPLOADER VA' on top and 'ZERO CDP - FREE' underneath. Supervisor Svetlana's bare hand (charcoal blazer cuff visible) taps the right bezel of the monitor. Same exact lighting, camera angle, and PS2 CGI aesthetic, 1:1 square frame."
+  }
+]

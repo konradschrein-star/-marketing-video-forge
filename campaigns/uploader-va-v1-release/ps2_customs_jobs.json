@@ -1,0 +1,62 @@
+[
+  {
+    "name": "c01_scan_case",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "reference_images": [
+      "campaigns/uploader-va-v1-release/ps2_plates/01_customs_master_wide.jpg"
+    ],
+    "prompt": "Early-2000s PlayStation 2 3D CGI cutscene in the exact late-night airport customs booth from the reference image, keeping all three characters centered in the middle square safe area. Starting immediately from frame zero, ONLY Officer Novak (mustachioed officer in navy uniform) speaks in a gruff skeptical middle-aged voice while leaning forward toward the open silver mini-PC suitcase: 'Hold it, kid. Why is there a suitcase full of mini-PCs on my belt?' While Novak speaks, Toby shifts nervously blinking and swallowing with his mouth tightly shut, and Supervisor Svetlana subtly adjusts her folded arms and blinks coolly with her mouth firmly closed. Quiet empty late-night terminal room acoustics, ZERO background music, ZERO loud machinery buzz, ZERO text captions."
+  },
+  {
+    "name": "c02_toby_brags",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "reference_images": [
+      "campaigns/uploader-va-v1-release/ps2_plates/02_customs_novak_toby_ots.jpg"
+    ],
+    "prompt": "Early-2000s PlayStation 2 3D CGI cutscene over Officer Novak's shoulder facing sweating Toby behind his open silver mini-PC case from the reference image. Starting immediately from frame zero, ONLY Toby speaks in a fast anxious young tech-bro voice while gesturing proudly over his mini-PCs: 'Relax, officer! That's my YouTube upload bot farm. Twenty channels on autopilot!' Officer Novak in the foreground shifts his posture slightly and listens with his mouth completely closed. Quiet late-night terminal acoustics, ZERO background music, ZERO text captions."
+  },
+  {
+    "name": "c03_xray_bust",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "reference_images": [
+      "campaigns/uploader-va-v1-release/ps2_plates/03_customs_xray_bot_flagged.jpg"
+    ],
+    "prompt": "Early-2000s PlayStation 2 3D CGI tight shot of the glowing phosphor-green CRT baggage monitor from the reference image reading 'PORT 9222 OPEN' and 'BOT FLAGGED' above the green wireframe pelican case. Keep the screen text crisp and legible while Officer Novak's dark-gloved hand taps the right bezel twice firmly as the camera pushes slightly closer. Starting immediately from frame zero, Officer Novak's gruff skeptical voice speaks off-camera: 'Port 9222 wide open. Straight-line cursor. You're getting flagged before you even board.' Quiet late-night terminal acoustics, subtle crisp plastic bezel tap, ZERO background music, ZERO text captions."
+  },
+  {
+    "name": "c04_toby_panics",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "reference_images": [
+      "campaigns/uploader-va-v1-release/ps2_plates/02_customs_novak_toby_ots.jpg"
+    ],
+    "prompt": "Early-2000s PlayStation 2 3D CGI over-the-shoulder shot of Toby clutching the aluminum rim of his open mini-PC case in pure wide-eyed panic from the reference image. Starting immediately from frame zero, ONLY Toby speaks in a shocked, panicked young voice leaning forward across the stainless counter: 'Wait, how does airport security know about browser debug ports?!' Officer Novak turns his head calmly toward the right with his mouth completely shut. Quiet late-night terminal acoustics, ZERO background music, ZERO text captions."
+  },
+  {
+    "name": "c05_svetlana_flex",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "reference_images": [
+      "campaigns/uploader-va-v1-release/ps2_plates/04_customs_svetlana_hero.jpg"
+    ],
+    "prompt": "Early-2000s PlayStation 2 3D CGI medium close-up of Supervisor Svetlana beside the glowing beige CRT monitor holding her heavy wooden customs stamp from the reference image, with Officer Novak standing impressed behind her left shoulder. Starting immediately from frame zero, ONLY Supervisor Svetlana speaks in a cool, icy, effortlessly smug deadpan female voice while tapping the top of the monitor calmly: 'Because I run forty channels on Uploader VA. Zero CDP. Moves like real hands.' Behind her, Officer Novak gives one subtle approving nod and blinks naturally with his mouth completely closed. Quiet late-night terminal acoustics, ZERO background music, ZERO text captions."
+  },
+  {
+    "name": "c06_xray_proof_cta",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "reference_images": [
+      "campaigns/uploader-va-v1-release/ps2_plates/05_customs_xray_uploader_va.jpg"
+    ],
+    "prompt": "Early-2000s PlayStation 2 3D CGI tight close-up of the beige CRT monitor from the reference image displaying 'UPLOADER VA', the smooth glowing green curved arrow arcing into the target ring, and 'ZERO CDP - FREE'. Keep the glowing green screen text sharp and readable as Supervisor Svetlana's bare finger taps the right bezel smoothly while the camera pushes in slightly. Starting immediately from frame zero, Supervisor Svetlana's cool deadpan female voice speaks clearly off-camera: 'Free drop today. Share this post, paste it on Schreiner Content Systems, verify in Discord!' Followed by a crisp single heavy rubber-stamp thump on the counter. Quiet late-night terminal acoustics, ZERO background music, ZERO text captions."
+  }
+]

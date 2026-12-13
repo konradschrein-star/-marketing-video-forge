@@ -1,0 +1,12 @@
+[
+  {
+    "name": "c06_xray_proof_cta",
+    "model": "omni-1.2-flash",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "reference_images": [
+      "campaigns/uploader-va-v1-release/ps2_plates/04_customs_svetlana_hero.jpg"
+    ],
+    "prompt": "Early-2000s PlayStation 2 3D CGI medium close-up of Supervisor Svetlana beside the beige CRT monitor holding her heavy wooden rubber stamp from the reference image, with Officer Novak standing impressed behind her left shoulder with his mouth closed. Starting immediately from frame zero, ONLY Supervisor Svetlana speaks in a cool, icy, effortlessly deadpan female voice while tapping her wooden stamp neatly onto the desk at the end: 'And it is free today. Go try Uploader VA yourself and clear my counter. Next!' Officer Novak nods subtly with his mouth completely closed. Quiet room acoustics, ZERO background music, ZERO text captions."
+  }
+]
