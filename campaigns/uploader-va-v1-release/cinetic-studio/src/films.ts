@@ -2,6 +2,17 @@
 import type React from 'react';
 import { Film, duration } from './films/main/Film';
 import { MobileFilm, mobileDuration } from './films/mobile/MobileFilm';
+import {
+  HookRopeZoomOutFilm,
+  HookDonkeyZoomOutFilm,
+  ropeZoomDuration,
+  donkeyZoomDuration,
+} from './films/teaser/HookZoomOutAutoUpload';
+import {
+  TonightKinetic9x16Film,
+  TonightKinetic1x1Film,
+  tonightKineticDuration,
+} from './films/teaser/TonightKineticTeaser';
 import { ReelType, reelTypeDuration } from './films/library/ReelType';
 import { ReelTurns, reelTurnsDuration } from './films/library/ReelTurns';
 import { ReelFx, reelFxDuration } from './films/library/ReelFx';
@@ -15,6 +26,10 @@ import { ReelDesigns, reelDesignsDuration } from './films/library/ReelDesigns';
 export const FILMS: Record<string, { component: React.FC; duration: number; fps: number; width?: number; height?: number }> = {
   main: { component: Film, duration, fps: 30, width: 1920, height: 1080 },
   mobile: { component: MobileFilm, duration: mobileDuration, fps: 30, width: 1080, height: 1350 },
+  'rope-zoomout': { component: HookRopeZoomOutFilm, duration: ropeZoomDuration, fps: 30, width: 1080, height: 1350 },
+  'donkey-zoomout': { component: HookDonkeyZoomOutFilm, duration: donkeyZoomDuration, fps: 30, width: 1080, height: 1350 },
+  'tonight-kinetic-9x16': { component: TonightKinetic9x16Film, duration: tonightKineticDuration, fps: 30, width: 1080, height: 1920 },
+  'tonight-kinetic-1x1': { component: TonightKinetic1x1Film, duration: tonightKineticDuration, fps: 30, width: 1080, height: 1080 },
   'library-type': { component: ReelType, duration: reelTypeDuration, fps: 30 },
   'library-turns': { component: ReelTurns, duration: reelTurnsDuration, fps: 30 },
   'library-fx': { component: ReelFx, duration: reelFxDuration, fps: 30 },

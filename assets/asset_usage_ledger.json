@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "description": "Tracks used hero visuals, 3D layers, voices, stems, and music beds so central pieces are never lazily repeated across standalone launches (reusable only for deliberate series / seas of content).",
-  "updated_at": "2026-12-13T17:29:13.303110+00:00",
+  "updated_at": "2026-12-13T17:52:39.563682+00:00",
   "assets": [
     {
       "asset_id": "normandy_ww2_4layers_rgba",
@@ -244,6 +244,21 @@
       ],
       "reuse_policy": "series_or_sea_of_content_only",
       "note": "Original PS2 Airport Customs booth + Officer Novak, Toby, Supervisor Svetlana + CRT X-Ray screens"
+    },
+    {
+      "asset_id": "uploader_va_mascot_aura_vol2_10clips",
+      "paths": [
+        "campaigns/uploader-va-teaser-blitz/clips_mascot"
+      ],
+      "kind": "video_broll_pool",
+      "role": "central",
+      "status": "USED_CENTRAL",
+      "usage_count": 1,
+      "used_in": [
+        "uploader-va-teaser-blitz"
+      ],
+      "reuse_policy": "series_or_sea_of_content_only",
+      "note": "10 fresh Slate-Suit Founder Mascot Aura Vol. 2 clips (Swiss vault opener, yacht PORT 9222 shred, Alpine heli, jet tarmac, 12 Mini PC wall, palace lobby laptop overhead press, coastal tunnel hypercar, supersonic climb, titanium PORT 9222 CLOSED case, DROPPING TONIGHT balcony)"
     }
   ]
 }

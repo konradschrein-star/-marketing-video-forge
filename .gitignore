@@ -20,6 +20,7 @@ music_vault/demucs_cache/
 *.jpeg
 *.png
 !brands/**/*.svg
+!brands/scs/mascot_executive_ref.jpg
 !components/everestchris/shared/logos/*.svg
 campaigns/**/out*/
 campaigns/**/qa*/
