@@ -107,6 +107,20 @@ def check_script(path: Path) -> list[str]:
                 f"[MODULO_WRAP_GLITCH_BAN] {path.name} wraps clip frames with `% len(fl)` — "
                 f"causes jarring reset back to frame 0 mid-shot! Ensure clip duration fits and use explicit `splice_clip_time()` (KONRAD_TASTE_RULES §45)"
             )
+    # Rule 49 (Gen 18): Hard ban on Skia 4-level MSAA vector zoom stepping (`svgOrigin`) & integer-snapping CSS layout zooms in Chromium/Remotion/HyperFrames!
+    if path.suffix.lower() in {".tsx", ".ts", ".jsx", ".js", ".html"}:
+        if re.search(r"\bsvgOrigin\b", txt):
+            errs.append(
+                f"[SKIA_SVG_ORIGIN_BAN] {path.name} uses `svgOrigin` — Chromium Skia rasterizes SVG vector zooms in 4-level MSAA "
+                f"25% coverage steps (frozen 3-5 frames, then 0.25px snap!). Move zoom to GPU-composited HTML wrapper "
+                f"(`willChange: 'transform'`, `translate3d(..., 0.01px) scale3d(...)`) or 2D `<canvas>` / WebGL (KONRAD_TASTE_RULES §49)"
+            )
+        if re.search(r"\b(?:width|height)\s*:\s*(?:vidW|vidH|lerp\(|mix\(|interpolate\()", txt):
+            errs.append(
+                f"[LAYOUT_ZOOM_JITTER_BAN] {path.name} animates CSS layout `width`/`height` during zoom — Chromium rounds layout boxes "
+                f"to integer pixels every frame causing visible jitter! Keep fixed box size and animate GPU `transform: translate3d(x, y, 0.01px) scale3d(sx, sy, 1)` "
+                f"with `willChange: 'transform'` (KONRAD_TASTE_RULES §49)"
+            )
     return errs
 
 

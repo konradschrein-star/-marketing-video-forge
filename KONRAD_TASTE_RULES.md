@@ -312,3 +312,21 @@
   - **`shadcn`**: Clean, real UI primitives whenever building real interactive components.
   - **`hyperframes`** (`hyperframes` + `references/types/launch.md`, `hyperframes-creative`, `hyperframes-animation`, `hyperframes-registry` ~450 ready-made blocks, `media-use`, `style-sampling`, `reverse-any-video`).
   - **Beat-Locked Kinetic Edit Engine** (`tools/beat_grid.py --demucs` + 60fps sub-pixel edits) for hard music-driven social edits.
+
+---
+
+## Generation 18 Upgrades (Zero-Jitter GPU Zooms + Real Product UI Authenticity)
+
+### 49. HARD BAN ON SKIA 4-LEVEL MSAA VECTOR ZOOM STEPPING & CSS LAYOUT ZOOMS
+- **Root Cause (Verified in Headless Chromium / Remotion / HyperFrames):**
+  1. Slow zooms on SVG `<g>` elements (`svgOrigin` or `<svg>` scaling) trigger Skia's 4-level MSAA quantization (25% coverage steps: `13 -> 61 -> 108 -> 155 -> 202`), leaving vector edges frozen for 3–5 frames then jumping `0.25px` all at once.
+  2. Animating CSS layout properties (`left`, `top`, `width`, `height`) for video/card zooms forces integer-pixel layout rounding on every frame, causing blocky/jittery zoom motion.
+- **Mandatory Mechanical Fix (Enforced in `tools/taste_gate.py --script`):**
+  - **NEVER** use `svgOrigin` or animate `left`/`top`/`width`/`height` for camera zoom/pan.
+  - Keep zooming containers at fixed pixel dimensions and animate **ONLY** GPU-composited `transform: translate3d(Xpx, Ypx, 0.01px) scale3d(SX, SY, 1)` with `transformOrigin: '0 0'`, `willChange: 'transform'`, and `backfaceVisibility: 'hidden'` (plus `force3D: true, z: 0.01` in GSAP).
+  - Render animated cursor curves, trails, and vector graphs on a **2D `<canvas>`** (at `2x` DPR or native `60fps`) or WebGL layer instead of animating raw `<svg>` elements.
+  - Render UI/zoom-out launch teasers at **60fps** (`--crf=15`) so camera pull-backs and cursor motion read razor-smooth.
+
+### 50. REAL RECOGNIZABLE PLATFORM UI OVER ABSTRACT GENERIC MOCKUPS
+- When showing an autonomous YouTube upload, **build unmistakable real YouTube Studio UI** (iconic red YouTube play icon + `Studio` chrome, the 4-step modal stepper `Details · Video elements · Checks · Visibility`, real right-side preview card with `Video link: https://youtu.be/...`, `Filename`, `Checks complete. No issues found.`, iconic blue `NEXT` / `SCHEDULE` button) paired with a crisp Uploader VA local status pill — NEVER an unfamiliar minimalist card that confuses viewers about *what* platform is being automated.
+

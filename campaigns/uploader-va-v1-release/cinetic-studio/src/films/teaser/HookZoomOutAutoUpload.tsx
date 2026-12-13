@@ -1,84 +1,86 @@
-// Uploader VA Teaser Blitz — Viral Funny Hook -> Smooth Zoom-Out into Autonomous YouTube Studio Upload
-// Supports both Rope Swing (`rope-zoomout`, 17.5s) and Donkey Bridge (`donkey-zoomout`, 15.1s) in 4:5 (1080x1350, 30fps).
-import React from 'react';
+// Uploader VA Teaser Blitz — 60fps Zero-Jitter GPU Zoom-Out into REAL YouTube Studio Autonomous Upload
+// Built to Rule §49-50:
+//   - 60fps pure GPU compositing: `transform: translate3d(x, y, 0.01px) scale3d(s, s, 1)` + `willChange: 'transform'`
+//     (ZERO CSS layout width/height zoom animation, ZERO Skia 4-level MSAA SVG stepping!)
+//   - 2D `<canvas>` layer for the biological Sigma-Lognormal cursor velocity trail.
+//   - Pixel-authentic YouTube Studio Upload modal (`studio.youtube.com`, red YouTube Studio mark, 4-step stepper
+//     Details -> Video elements -> Checks -> Visibility, real video preview card with youtu.be link & HD check footer,
+//     iconic Next -> Schedule button) + crisp mobile-readable Uploader VA local status bar.
+import React, { useLayoutEffect, useRef } from 'react';
 import { AbsoluteFill, Img, Loop, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
-import {
-  clamp,
-  Cues,
-  ease,
-  fonts,
-  Music,
-  settle,
-  softShadow,
-  type Cue,
-} from '../../kit';
+import { clamp, Cues, ease, fonts, Music, settle, softShadow, type Cue } from '../../kit';
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-const LIGHT_BG = '#FCFCFC';
-const LIGHT_CARD = '#FFFFFF';
-const LIGHT_S1 = '#F4F4F5';
-const LIGHT_INK = '#0A0A0B';
-const LIGHT_MUTED = '#5A5A62';
-const LIGHT_LINE = 'rgba(0,0,0,0.09)';
-const LIGHT_ACCENT = '#4F6782';
-const LIGHT_OK = '#1E653A';
-const LIGHT_OK_SOFT = 'rgba(30,101,58,0.12)';
+// Authentic YouTube Studio light-mode + SCS Obsidian tokens (zero purple/indigo!)
+const YT_RED = '#FF0000';
+const YT_BLUE = '#065FD4';
+const YT_BG = '#F9F9F9';
+const YT_CARD = '#FFFFFF';
+const YT_BORDER = '#E0E0E0';
+const YT_INK = '#0F0F0F';
+const YT_MUTED = '#606060';
+const YT_SUBTLE = '#F2F2F2';
 
-const DARK_BG = '#08090A';
-const DARK_INK = '#F7F7F8';
-const DARK_ACCENT = '#7A94B0';
-const DARK_OK = '#76BE8A';
+const SCS_DARK = '#08090A';
+const SCS_INK = '#F7F7F8';
+const SCS_ACCENT = '#7A94B0';
+const SCS_OK = '#1E653A';
+const SCS_OK_BRIGHT = '#76BE8A';
 
 export interface HookZoomConfig {
   videoSrc: string;
   loopFrames: number;
   musicSrc: string;
   musicStartFrom: number;
-  zoomStartF: number;      // exact splash impact frame!
+  zoomStartF: number; // exact splash impact frame @ 60fps!
   fileName: string;
+  videoUrl: string;
   typedTitle: string;
+  typedDesc: string;
   durationBadge: string;
   endHeadline1: string;
   endHeadline2: string;
-  channelNames: [string, string, string, string];
 }
 
+// 1.18x sped-up, 1080x1920 Lanczos-sharpened 60fps hooks -> razor-snappy payoff!
 export const ROPE_CFG: HookZoomConfig = {
-  videoSrc: 'teaser_blitz/rope_zoom_hook.mp4',
-  loopFrames: 236, // 7.87s clean loop inside YouTube Studio preview (never hits EOF black!)
+  videoSrc: 'teaser_blitz/rope_zoom_hook_60.mp4',
+  loopFrames: 400, // ~6.67s clean loop inside YouTube Studio preview
   musicSrc: 'music/beating_break_130.mp3',
   musicStartFrom: 45.21,
-  zoomStartF: 224, // 7.47s: exact splash impact after "ONE!" -> swing -> CRACK -> scream -> SPLASH!
+  zoomStartF: 378, // 6.30s @ 60fps: exact splash after "ONE!" -> swing -> CRACK -> SPLASH!
   fileName: 'rope_swing_viral.mp4',
+  videoUrl: 'https://youtu.be/x9K4mPqR8vQ',
   typedTitle: 'Wait for the mango branch',
+  typedDesc: 'Scheduled hands-free by Uploader VA',
   durationBadge: '0:09',
   endHeadline1: 'Even this uploads',
   endHeadline2: 'while you sleep',
-  channelNames: ['ViralClips Daily', 'ChaosShorts HQ', 'FailVault 03', 'ShortsEngine 04'],
 };
 
 export const DONKEY_CFG: HookZoomConfig = {
-  videoSrc: 'teaser_blitz/donkey_zoom_hook.mp4',
-  loopFrames: 256, // 8.53s clean loop inside YouTube Studio preview (never hits EOF black!)
+  videoSrc: 'teaser_blitz/donkey_zoom_hook_60.mp4',
+  loopFrames: 440, // ~7.33s clean loop inside YouTube Studio preview
   musicSrc: 'music/deep_urban_124.mp3',
   musicStartFrom: 7.78,
-  zoomStartF: 154, // 5.13s: exact muddy splash after creak -> SNAP -> bridge collapse -> SPLASH!
+  zoomStartF: 252, // 4.20s @ 60fps: exact splash after creak -> SNAP -> bridge collapse!
   fileName: 'bridge_collapse_clip.mp4',
+  videoUrl: 'https://youtu.be/m2R8vLqT4nA',
   typedTitle: 'Bridge lasted 4 seconds',
+  typedDesc: 'Scheduled hands-free by Uploader VA',
   durationBadge: '0:14',
   endHeadline1: 'Stop babysitting',
   endHeadline2: 'YouTube Studio',
-  channelNames: ['AnimalFails TV', 'DailyReels 02', 'ShortsFleet 03', 'AutoChannel 04'],
 };
 
-const STUDIO_LEN = 212; // ~7.07s autonomous upload + fleet proof
-const LOCKUP_LEN = 96;  // 3.20s clean "Dropping tonight" CTA
+const STUDIO_LEN = 384; // 6.40s @ 60fps: snappy Details -> typing -> Next -> Visibility Private -> Schedule!
+const LOCKUP_LEN = 186; // 3.10s @ 60fps: crisp Dropping tonight CTA
 
 export const ropeZoomDuration = ROPE_CFG.zoomStartF + STUDIO_LEN + LOCKUP_LEN;
 export const donkeyZoomDuration = DONKEY_CFG.zoomStartF + STUDIO_LEN + LOCKUP_LEN;
 
-// Biological Sigma-Lognormal-inspired curved pointer path (never straight line!)
+// Biological Sigma-Lognormal curved pointer path (never robotic straight line!)
 function humanPoint(
   ax: number,
   ay: number,
@@ -88,7 +90,6 @@ function humanPoint(
   arcOffset: number,
 ): { x: number; y: number } {
   const t = clamp(tRaw, 0, 1);
-  // Bell-shaped velocity curve + gentle natural perpendicular arc + micro-overshoot settle
   const s = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   const dx = bx - ax;
   const dy = by - ay;
@@ -96,537 +97,777 @@ function humanPoint(
   const nx = -dy / len;
   const ny = dx / len;
   const arc = Math.sin(Math.PI * s) * arcOffset;
-  const micro = Math.sin(s * Math.PI * 3.0) * 3.2 * Math.sin(Math.PI * s);
+  const micro = Math.sin(s * Math.PI * 3.0) * 3.0 * Math.sin(Math.PI * s);
   return {
     x: ax + dx * s + nx * (arc + micro),
     y: ay + dy * s + ny * (arc + micro),
   };
 }
 
-const Pointer: React.FC<{ x: number; y: number; press?: boolean; scale?: number }> = ({
-  x,
-  y,
-  press = false,
-  scale = 1.25,
-}) => (
-  <svg
-    width={44}
-    height={52}
-    viewBox="0 0 28 34"
-    style={{
-      position: 'absolute',
-      left: x - 3,
-      top: y - 3,
-      transform: `scale(${scale * (press ? 0.86 : 1)})`,
-      transformOrigin: '3px 3px',
-      filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.28))',
-      pointerEvents: 'none',
-    }}
-  >
-    <path
-      d="M3 2.5 L3 27.5 L9.8 21.4 L14.5 30.8 L18.2 29.0 L13.4 19.6 L22.2 19.6 Z"
-      fill="#0A0A0B"
-      stroke="#FFFFFF"
-      strokeWidth="2.1"
-      strokeLinejoin="round"
+// 2D Canvas layer for zero-jitter subpixel cursor trail + crisp cursor (ZERO Skia SVG MSAA stepping!)
+const CursorCanvas: React.FC<{
+  points: Array<{ x: number; y: number }>;
+  cx: number;
+  cy: number;
+  press: boolean;
+  visible: boolean;
+}> = ({ points, cx, cy, press, visible }) => {
+  const ref = useRef<HTMLCanvasElement | null>(null);
+
+  useLayoutEffect(() => {
+    const cv = ref.current;
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, 1080, 1350);
+    if (!visible) return;
+
+    // Subtle biological trajectory ribbon (tapered opacity + width)
+    if (points.length > 2) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (let i = 1; i < points.length; i++) {
+        const frac = i / points.length;
+        ctx.beginPath();
+        ctx.moveTo(points[i - 1].x, points[i - 1].y);
+        ctx.lineTo(points[i].x, points[i].y);
+        ctx.strokeStyle = `rgba(6, 95, 212, ${(frac * 0.42).toFixed(3)})`;
+        ctx.lineWidth = 2 + frac * 3.5;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Crisp native OS pointer rendered directly on 2D canvas
+    ctx.save();
+    ctx.translate(cx, cy);
+    const sc = press ? 1.28 : 1.46;
+    ctx.scale(sc, sc);
+    ctx.shadowColor = 'rgba(0,0,0,0.28)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 25);
+    ctx.lineTo(6.8, 18.9);
+    ctx.lineTo(11.5, 28.3);
+    ctx.lineTo(15.2, 26.5);
+    ctx.lineTo(10.4, 17.1);
+    ctx.lineTo(19.2, 17.1);
+    ctx.closePath();
+    ctx.fillStyle = '#0A0A0B';
+    ctx.fill();
+    ctx.lineWidth = 2.0;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.stroke();
+    ctx.restore();
+  }, [points, cx, cy, press, visible]);
+
+  return (
+    <canvas
+      ref={ref}
+      width={1080}
+      height={1350}
+      style={{
+        position: 'absolute',
+        inset: 0,
+        pointerEvents: 'none',
+        willChange: 'transform',
+        transform: 'translate3d(0px, 0px, 0.01px)',
+      }}
     />
-  </svg>
+  );
+};
+
+// Authentic YouTube Studio play badge (fixed static icon, never zoomed on SVG!)
+const YouTubeStudioBadge: React.FC = () => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+    <div
+      style={{
+        width: 44,
+        height: 31,
+        borderRadius: 9,
+        backgroundColor: YT_RED,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        style={{
+          width: 0,
+          height: 0,
+          borderTop: '7px solid transparent',
+          borderBottom: '7px solid transparent',
+          borderLeft: '12px solid #FFFFFF',
+          marginLeft: 3,
+        }}
+      />
+    </div>
+    <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: '-0.03em', color: YT_INK }}>Studio</span>
+  </div>
 );
 
 const HookZoomOutFilm: React.FC<{ cfg: HookZoomConfig }> = ({ cfg }) => {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame(); // 60fps frame index!
   const Z0 = cfg.zoomStartF;
   const LOCKUP_START = Z0 + STUDIO_LEN;
   const TOTAL = LOCKUP_START + LOCKUP_LEN;
 
-  // Smooth pull-back progress: 0 = full screen 1080x1350 viral hook, 1 = docked inside YouTube Studio preview
-  const zoomP = ease.expoOut(clamp((f - Z0) / 28, 0, 1));
-  const studioF = f - Z0; // local frame inside autonomous upload studio phase
+  // Silky 60fps GPU camera pull-back (52 frames = 0.87s expoOut)
+  const zoomP = ease.expoOut(clamp((f - Z0) / 52, 0, 1));
+  const sf = f - Z0; // local 60fps frame inside Real YouTube Studio phase
 
-  // Target video preview box inside YouTube Studio card (1080x1350 canvas)
-  const PREVIEW_X = 636;
-  const PREVIEW_Y = 304;
-  const PREVIEW_W = 352;
-  const PREVIEW_H = 224;
+  // UNIFORM GPU SCALE into the right-hand YouTube Studio preview box!
+  // Fixed 1080x1350 video container -> scale 1.0 -> 0.3185 (= 344x430px pixel-flush inside Studio preview card!)
+  const PREVIEW_SCALE = 0.3185;
+  const PREVIEW_X = 662;
+  const PREVIEW_Y = 364;
 
-  const vidX = lerp(0, PREVIEW_X, zoomP);
-  const vidY = lerp(0, PREVIEW_Y, zoomP);
-  const vidW = lerp(1080, PREVIEW_W, zoomP);
-  const vidH = lerp(1350, PREVIEW_H, zoomP);
-  const vidR = lerp(0, 14, zoomP);
+  const vidScale = lerp(1.0, PREVIEW_SCALE, zoomP);
+  const vidTx = lerp(0, PREVIEW_X, zoomP);
+  const vidTy = lerp(0, PREVIEW_Y, zoomP);
+  // Subtle GPU-composited border-radius illusion via clipPath inset with rounded corners (zero layout reflow!)
+  const clipR = lerp(0, 36, zoomP); // scaled by 0.312 -> crisp 11px visual radius when docked!
 
-  // Subtle camera breath once docked
-  const uiDriftY = zoomP > 0.1 ? Math.sin(f * 0.09) * 3.0 : 0;
-
-  // Autonomous typing, visibility click, schedule click, and multi-channel fleet queue
-  const typeStart = 30;
-  const typeDur = 46;
+  // Real YouTube Studio live state progression (60fps frame markers)
+  // 0..52: Zoom-out lands inside YouTube Studio "Upload videos" (Step 1: Details)
+  // 52..156: Biological OS cursor clicks Title input & types video title
+  // 156..218: Cursor glides down-right & clicks iconic YouTube "NEXT" button -> switches modal to Step 4: Visibility!
+  // 218..288: Cursor selects "Private" radio (safe default!) -> clicks "SCHEDULE" (blue -> green Scheduled · Private!)
+  // 288..384: Studio shows verified Private scheduled receipt + Uploader VA bar confirms 4 channels queued & Port 9222 closed!
+  const typeStart = 64;
+  const typeDur = 84;
   const typedCount =
-    studioF < typeStart
-      ? 0
-      : Math.min(cfg.typedTitle.length, Math.floor(((studioF - typeStart) / typeDur) * cfg.typedTitle.length));
+    sf < typeStart ? 0 : Math.min(cfg.typedTitle.length, Math.floor(((sf - typeStart) / typeDur) * cfg.typedTitle.length));
   const typedText = cfg.typedTitle.slice(0, typedCount);
 
-  const uploadPct = clamp(Math.round(lerp(16, 100, ease.out(clamp((studioF - 14) / 74, 0, 1)))), 0, 100);
-  const privateClicked = studioF >= 102;
-  const scheduleClicked = studioF >= 138;
-  const fleetReveal = settle(studioF - 122, 24);
+  const onVisibilityStep = sf >= 214;
+  const privateSelected = sf >= 256;
+  const scheduledDone = sf >= 304;
+  const uploadPct = clamp(Math.round(lerp(24, 100, ease.out(clamp((sf - 18) / 115, 0, 1)))), 0, 100);
+  const activeStepperIdx = onVisibilityStep ? 3 : sf >= 145 ? 2 : 0;
 
-  // Biological curved cursor trajectory inside YouTube Studio card
-  let cx = 1040;
-  let cy = 620;
-  let cPress = false;
-  const trailPts: Array<{ x: number; y: number }> = [];
-
-  const evalCursor = (sf: number): { x: number; y: number; press: boolean } => {
-    if (sf < 18) return { x: 1050, y: 650, press: false };
-    if (sf < 36) {
-      // Glide to Title box
-      const p = humanPoint(1040, 620, 310, 412, (sf - 18) / 14, -46);
-      return { ...p, press: sf >= 31 && sf <= 35 };
+  // Biological OS cursor coordinates (60fps)
+  const evalCursor = (k: number): { x: number; y: number; press: boolean } => {
+    if (k < 34) return { x: 1055, y: 780, press: false };
+    if (k < 68) {
+      // Glide into Title input box
+      const p = humanPoint(1055, 780, 300, 488, (k - 34) / 28, -56);
+      return { ...p, press: k >= 60 && k <= 67 };
     }
-    if (sf < 80) {
-      // Subtle human idle drift near title edge while typing
-      return { x: 310 + Math.sin(sf * 0.14) * 5, y: 412 + Math.cos(sf * 0.11) * 3, press: false };
+    if (k < 156) {
+      return { x: 300 + Math.sin(k * 0.08) * 4, y: 488 + Math.cos(k * 0.06) * 2.5, press: false };
     }
-    if (sf < 110) {
-      // Sweep cleanly down to "Private (Safe default)" radio pill
-      const p = humanPoint(310, 412, 236, 616, (sf - 80) / 20, 44);
-      return { ...p, press: sf >= 101 && sf <= 105 };
+    if (k < 218) {
+      // Sweep cleanly down-right to YouTube Studio "NEXT" button (bottom right of modal)
+      const p = humanPoint(300, 488, 932, 1004, (k - 156) / 48, 62);
+      return { ...p, press: k >= 206 && k <= 215 };
     }
-    if (sf < 148) {
-      // Sweep right-down to "Schedule 18:00" primary CTA button
-      const p = humanPoint(236, 616, 868, 706, (sf - 110) / 26, -54);
-      return { ...p, press: sf >= 137 && sf <= 142 };
+    if (k < 262) {
+      // Sweep up-left to "Private" radio option inside Visibility card
+      const p = humanPoint(932, 1004, 240, 560, (k - 218) / 36, -64);
+      return { ...p, press: k >= 252 && k <= 260 };
     }
-    // Rest cleanly near Scheduled badge with gentle alive drift
+    if (k < 312) {
+      // Sweep down-right back to iconic YouTube "SCHEDULE" button
+      const p = humanPoint(240, 560, 916, 1004, (k - 262) / 38, 52);
+      return { ...p, press: k >= 300 && k <= 309 };
+    }
     return {
-      x: 868 + Math.sin((sf - 148) * 0.12) * 8,
-      y: 706 + Math.cos((sf - 148) * 0.1) * 5,
+      x: 916 + Math.sin((k - 312) * 0.07) * 6,
+      y: 1004 + Math.cos((k - 312) * 0.06) * 4,
       press: false,
     };
   };
 
-  if (studioF >= 18) {
-    const cur = evalCursor(studioF);
+  let cx = 1055;
+  let cy = 780;
+  let cPress = false;
+  const trailPts: Array<{ x: number; y: number }> = [];
+  if (sf >= 34 && sf < STUDIO_LEN - 12) {
+    const cur = evalCursor(sf);
     cx = cur.x;
     cy = cur.y;
     cPress = cur.press;
-    // Build subtle biological trail of last 28 frames
-    for (let k = Math.max(18, studioF - 28); k <= studioF; k += 2) {
+    for (let k = Math.max(34, sf - 44); k <= sf; k += 2) {
       trailPts.push(evalCursor(k));
     }
   }
 
-  // Carried dark wipe into final Teaser Lockup
-  const wipeP = ease.expoOut(clamp((f - (LOCKUP_START - 10)) / 16, 0, 1));
-  const lockF = f - LOCKUP_START;
-  const lockScale = lerp(0.985, 1.035, clamp(Math.max(0, lockF) / LOCKUP_LEN, 0, 1));
+  // Carried dark wipe into final Teaser Lockup (GPU translate3d only — zero clip-path jitter!)
+  const wipeP = ease.expoOut(clamp((f - (LOCKUP_START - 18)) / 28, 0, 1));
+  const lockF = Math.max(0, f - LOCKUP_START);
+  const lockScale = lerp(0.985, 1.032, clamp(lockF / LOCKUP_LEN, 0, 1));
 
-  // Tactile earshot SFX cues timed to zoom-out, click, mechanical typing, and schedule lock
+  // Earshot tactile mechanical SFX cues @ 60fps
   const cues: Cue[] = [
-    { at: Z0, src: 'sfx/ui_swish.wav', leadMs: 30, volume: 0.92, rate: 1.0 },
-    { at: Z0 + 31, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.96, rate: 1.0 },
-    { at: Z0 + 36, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 0.96 },
-    { at: Z0 + 44, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.04 },
-    { at: Z0 + 52, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 0.98 },
-    { at: Z0 + 60, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.06 },
-    { at: Z0 + 68, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.0 },
-    { at: Z0 + 101, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.98, rate: 0.98 },
-    { at: Z0 + 137, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 1.0, rate: 1.02 },
-    { at: Z0 + 150, src: 'sfx/ui_tick.wav', leadMs: 0, volume: 0.88, rate: 1.0 },
-    { at: Z0 + 162, src: 'sfx/ui_tick.wav', leadMs: 0, volume: 0.88, rate: 1.06 },
-    { at: LOCKUP_START - 4, src: 'sfx/ui_tap.wav', leadMs: 90, volume: 0.9, rate: 1.0 },
+    { at: Z0, src: 'sfx/ui_swish.wav', leadMs: 25, volume: 0.92, rate: 1.02 },
+    { at: Z0 + 60, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.96, rate: 1.0 },
+    { at: Z0 + 70, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 0.96 },
+    { at: Z0 + 84, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.04 },
+    { at: Z0 + 98, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 0.98 },
+    { at: Z0 + 112, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.06 },
+    { at: Z0 + 126, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.0 },
+    { at: Z0 + 140, src: 'sfx/ui_key.wav', leadMs: 0, volume: 0.85, rate: 1.03 },
+    { at: Z0 + 206, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.98, rate: 0.98 },
+    { at: Z0 + 252, src: 'sfx/ui_click.wav', leadMs: 10, volume: 0.98, rate: 1.04 },
+    { at: Z0 + 300, src: 'sfx/ui_thump.wav', leadMs: 10, volume: 1.0, rate: 1.02 },
+    { at: LOCKUP_START - 8, src: 'sfx/ui_tap.wav', leadMs: 90, volume: 0.9, rate: 1.0 },
   ];
 
-  // Raw hook audio stays 100% loud through splash, then fades smoothly out across 16 frames (stays silent on loop #2!)
-  const curVideoVol = f <= Z0 + 2 ? 0.96 : f >= Z0 + 18 ? 0 : 0.96 * (1 - (f - (Z0 + 2)) / 16);
+  // Raw viral audio plays loud through splash, fades cleanly over 26 frames @ 60fps (stays muted on loop #2!)
+  const curVideoVol = f <= Z0 + 4 ? 0.96 : f >= Z0 + 32 ? 0 : 0.96 * (1 - (f - (Z0 + 4)) / 28);
+
+  const steps = ['Details', 'Video elements', 'Checks', 'Visibility'];
 
   return (
-    <AbsoluteFill style={{ backgroundColor: LIGHT_BG, fontFamily: fonts.inter, overflow: 'hidden' }}>
-      {/* Clean groove music kicks in right on zoom-out, balanced cleanly under earshot tactile SFX */}
+    <AbsoluteFill style={{ backgroundColor: YT_BG, fontFamily: fonts.inter, overflow: 'hidden' }}>
       <Music
         src={cfg.musicSrc}
         startFrom={cfg.musicStartFrom}
         enterAt={Z0}
-        endAt={TOTAL - 8}
-        volume={0.38}
-        fadeIn={8}
-        fadeOut={24}
+        endAt={TOTAL - 16}
+        volume={0.36}
+        fadeIn={14}
+        fadeOut={42}
       />
       <Cues cues={cues} />
 
-      {/* Layer 1: Clean Gallery-White YouTube Studio + Autonomous Fleet Desktop Canvas (revealed as video zooms out!) */}
+      {/* LAYER 1: UNMISTAKABLE REAL YOUTUBE STUDIO BROWSER & UPLOAD MODAL */}
       <AbsoluteFill
         style={{
-          backgroundColor: LIGHT_BG,
-          opacity: clamp(zoomP * 1.4, 0, 1),
-          transform: `translateY(${uiDriftY}px)`,
+          backgroundColor: '#E9ECEF',
+          opacity: clamp(zoomP * 1.35, 0, 1),
+          willChange: 'transform, opacity',
+          transform: 'translate3d(0px, 0px, 0.01px)',
         }}
       >
-        {/* Subtle technical grid */}
+        {/* Browser Chrome (Chrome Tab + Address Bar showing studio.youtube.com) */}
         <div
           style={{
             position: 'absolute',
-            inset: 0,
-            backgroundImage:
-              'linear-gradient(rgba(10,10,11,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,11,0.03) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-          }}
-        />
-
-        {/* Top Crisp Header — mobile-readable on 6" X feed */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 56,
-            left: 56,
-            right: 56,
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            opacity: settle(studioF - 6, 16),
-            transform: `translateY(${lerp(18, 0, settle(studioF - 6, 16))}px)`,
-          }}
-        >
-          <div>
-            <div
-              style={{
-                fontSize: 22,
-                fontWeight: 700,
-                letterSpacing: '0.09em',
-                textTransform: 'uppercase',
-                color: LIGHT_ACCENT,
-                marginBottom: 8,
-              }}
-            >
-              UPLOADER VA · AUTONOMOUS STUDIO RUN
-            </div>
-            <div style={{ fontSize: 54, fontWeight: 700, letterSpacing: '-0.035em', color: LIGHT_INK, lineHeight: 1.04 }}>
-              Uploaded hands-free
-            </div>
-          </div>
-          <div
-            style={{
-              padding: '12px 18px',
-              borderRadius: 999,
-              backgroundColor: LIGHT_OK_SOFT,
-              border: `1.5px solid ${LIGHT_OK}`,
-              color: LIGHT_OK,
-              fontFamily: fonts.mono,
-              fontSize: 20,
-              fontWeight: 700,
-              letterSpacing: '0.02em',
-              marginTop: 8,
-            }}
-          >
-            PORT 9222: CLOSED
-          </div>
-        </div>
-
-        {/* Main YouTube Studio Upload Dialog Card */}
-        <div
-          style={{
-            position: 'absolute',
-            left: 52,
-            right: 52,
-            top: 214,
-            height: 556,
-            borderRadius: 24,
-            backgroundColor: LIGHT_CARD,
-            border: `1.5px solid ${LIGHT_LINE}`,
-            boxShadow: softShadow(0.11),
+            left: 28,
+            right: 28,
+            top: 34,
+            height: 1020,
+            borderRadius: 22,
+            backgroundColor: YT_BG,
+            border: '1.5px solid rgba(0,0,0,0.14)',
+            boxShadow: softShadow(0.16),
             overflow: 'hidden',
-            transform: `scale(${lerp(0.95, 1, zoomP)})`,
           }}
         >
-          {/* Dialog Top Chrome */}
+          {/* Chrome Address Bar */}
           <div
             style={{
-              height: 68,
-              padding: '0 28px',
-              borderBottom: `1px solid ${LIGHT_LINE}`,
+              height: 58,
+              backgroundColor: '#F1F3F4',
+              borderBottom: `1px solid ${YT_BORDER}`,
+              padding: '0 22px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              backgroundColor: '#FAFAFB',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <div style={{ width: 12, height: 12, borderRadius: 99, backgroundColor: '#D4D4D8' }} />
-                <div style={{ width: 12, height: 12, borderRadius: 99, backgroundColor: '#D4D4D8' }} />
-                <div style={{ width: 12, height: 12, borderRadius: 99, backgroundColor: '#D4D4D8' }} />
-              </div>
-              <span style={{ fontSize: 23, fontWeight: 700, color: LIGHT_INK, marginLeft: 8 }}>YouTube Studio</span>
-              <span style={{ fontSize: 20, color: LIGHT_MUTED, fontFamily: fonts.mono }}>· {cfg.fileName}</span>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <div style={{ width: 14, height: 14, borderRadius: 99, backgroundColor: '#FF5F56' }} />
+              <div style={{ width: 14, height: 14, borderRadius: 99, backgroundColor: '#FFBD2E' }} />
+              <div style={{ width: 14, height: 14, borderRadius: 99, backgroundColor: '#27C93F' }} />
             </div>
             <div
               style={{
-                padding: '6px 14px',
-                borderRadius: 8,
-                backgroundColor: LIGHT_S1,
-                fontFamily: fonts.mono,
-                fontSize: 18,
-                fontWeight: 600,
-                color: LIGHT_ACCENT,
-              }}
-            >
-              REAL OS INPUT
-            </div>
-          </div>
-
-          {/* Left Column: Title + Visibility + Status */}
-          <div style={{ position: 'absolute', left: 30, top: 90, width: 516 }}>
-            <div style={{ fontSize: 18, fontWeight: 700, color: LIGHT_MUTED, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 10 }}>
-              Title (required)
-            </div>
-            <div
-              style={{
-                height: 82,
-                borderRadius: 14,
-                border: `2px solid ${studioF >= 31 && studioF < 82 ? LIGHT_ACCENT : LIGHT_LINE}`,
-                backgroundColor: LIGHT_BG,
-                padding: '0 20px',
-                display: 'flex',
-                alignItems: 'center',
-                fontSize: 28,
-                fontWeight: 600,
-                color: LIGHT_INK,
-              }}
-            >
-              <span>{typedText}</span>
-              {studioF >= 31 && studioF < 86 && Math.floor(f / 7) % 2 === 0 && (
-                <span style={{ display: 'inline-block', width: 3, height: 32, backgroundColor: LIGHT_ACCENT, marginLeft: 3 }} />
-              )}
-            </div>
-
-            {/* Live Upload Progress Bar */}
-            <div style={{ marginTop: 26 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 19, fontWeight: 600, color: LIGHT_MUTED, marginBottom: 8 }}>
-                <span>{uploadPct >= 100 ? 'Checks complete · No issues' : 'Uploading HD stream'}</span>
-                <span style={{ fontFamily: fonts.mono, color: uploadPct >= 100 ? LIGHT_OK : LIGHT_ACCENT, fontVariantNumeric: 'tabular-nums' }}>
-                  {uploadPct}%
-                </span>
-              </div>
-              <div style={{ height: 10, borderRadius: 99, backgroundColor: LIGHT_S1, overflow: 'hidden' }}>
-                <div
-                  style={{
-                    height: '100%',
-                    width: `${uploadPct}%`,
-                    borderRadius: 99,
-                    backgroundColor: uploadPct >= 100 ? LIGHT_OK : LIGHT_ACCENT,
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* Visibility Row */}
-            <div style={{ marginTop: 32 }}>
-              <div style={{ fontSize: 18, fontWeight: 700, color: LIGHT_MUTED, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 12 }}>
-                Visibility · Safe Default
-              </div>
-              <div style={{ display: 'flex', gap: 14 }}>
-                <div
-                  style={{
-                    flex: 1,
-                    height: 66,
-                    borderRadius: 14,
-                    padding: '0 18px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 12,
-                    backgroundColor: privateClicked ? LIGHT_OK_SOFT : LIGHT_S1,
-                    border: `2px solid ${privateClicked ? LIGHT_OK : LIGHT_LINE}`,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 22,
-                      height: 22,
-                      borderRadius: 99,
-                      border: `2.5px solid ${privateClicked ? LIGHT_OK : LIGHT_MUTED}`,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    {privateClicked && <div style={{ width: 10, height: 10, borderRadius: 99, backgroundColor: LIGHT_OK }} />}
-                  </div>
-                  <span style={{ fontSize: 23, fontWeight: 700, color: privateClicked ? LIGHT_OK : LIGHT_INK }}>Private draft</span>
-                </div>
-                <div
-                  style={{
-                    width: 190,
-                    height: 66,
-                    borderRadius: 14,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    backgroundColor: LIGHT_S1,
-                    border: `1.5px solid ${LIGHT_LINE}`,
-                    fontFamily: fonts.mono,
-                    fontSize: 20,
-                    fontWeight: 600,
-                    color: LIGHT_MUTED,
-                  }}
-                >
-                  18:00 UTC
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column Preview Metadata below the docked live video */}
-          <div style={{ position: 'absolute', left: 584, top: 326, width: 352 }}>
-            <div
-              style={{
-                padding: '14px 16px',
-                borderRadius: 14,
-                backgroundColor: LIGHT_S1,
-                border: `1px solid ${LIGHT_LINE}`,
-                fontFamily: fonts.mono,
-                fontSize: 17,
-                color: LIGHT_MUTED,
-                lineHeight: 1.45,
-              }}
-            >
-              <div>video_id: verified</div>
-              <div style={{ color: LIGHT_OK, fontWeight: 700 }}>CDP: 0 · Playwright: 0</div>
-            </div>
-
-            {/* Schedule / Done Primary Button */}
-            <div
-              style={{
-                marginTop: 22,
-                height: 68,
-                borderRadius: 14,
-                backgroundColor: scheduleClicked ? LIGHT_OK : DARK_BG,
-                color: DARK_INK,
+                width: 620,
+                height: 36,
+                borderRadius: 99,
+                backgroundColor: '#FFFFFF',
+                border: '1px solid #DADCE0',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: 24,
-                fontWeight: 700,
-                letterSpacing: '-0.01em',
-                transform: `scale(${studioF >= 137 && studioF <= 142 ? 0.96 : 1})`,
+                gap: 8,
+                fontFamily: fonts.mono,
+                fontSize: 18,
+                color: '#3C4043',
               }}
             >
-              {scheduleClicked ? 'Scheduled · Private' : 'Schedule upload'}
+              <span style={{ color: SCS_OK, fontWeight: 700 }}>HTTPS</span>
+              <span>studio.youtube.com/channel/upload</span>
+            </div>
+            <div style={{ width: 64 }} />
+          </div>
+
+          {/* Authentic YouTube Studio Top App Header */}
+          <div
+            style={{
+              height: 76,
+              backgroundColor: YT_CARD,
+              borderBottom: `1px solid ${YT_BORDER}`,
+              padding: '0 28px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
+          >
+            <YouTubeStudioBadge />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: 99,
+                  backgroundColor: 'rgba(30,101,58,0.11)',
+                  border: `1.5px solid ${SCS_OK}`,
+                  color: SCS_OK,
+                  fontFamily: fonts.mono,
+                  fontSize: 18,
+                  fontWeight: 700,
+                }}
+              >
+                AUTONOMOUS · REAL OS MOUSE
+              </div>
+            </div>
+          </div>
+
+          {/* Real YouTube Studio Upload Dialog Surface */}
+          <div
+            style={{
+              position: 'absolute',
+              left: 20,
+              right: 20,
+              top: 152,
+              bottom: 20,
+              borderRadius: 16,
+              backgroundColor: YT_CARD,
+              border: `1px solid ${YT_BORDER}`,
+              boxShadow: '0 8px 32px rgba(0,0,0,0.08)',
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+            }}
+          >
+            {/* Dialog Header: Live Title + Saved as private badge */}
+            <div
+              style={{
+                height: 68,
+                padding: '0 28px',
+                borderBottom: `1px solid ${YT_BORDER}`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <div style={{ fontSize: 27, fontWeight: 700, color: YT_INK, letterSpacing: '-0.02em' }}>
+                {typedText || cfg.fileName}
+              </div>
+              <div
+                style={{
+                  padding: '6px 14px',
+                  borderRadius: 6,
+                  backgroundColor: scheduledDone ? 'rgba(30,101,58,0.12)' : YT_SUBTLE,
+                  color: scheduledDone ? SCS_OK : YT_MUTED,
+                  fontSize: 18,
+                  fontWeight: 600,
+                }}
+              >
+                {scheduledDone ? 'Scheduled · Private' : 'Saved as private'}
+              </div>
+            </div>
+
+            {/* Iconic 4-Step YouTube Studio Stepper: Details -> Video elements -> Checks -> Visibility */}
+            <div
+              style={{
+                height: 86,
+                padding: '0 44px',
+                borderBottom: `1px solid ${YT_BORDER}`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                position: 'relative',
+              }}
+            >
+              {/* Connecting rail */}
+              <div style={{ position: 'absolute', left: 90, right: 90, top: 34, height: 3, backgroundColor: '#D6D6D6' }} />
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 90,
+                  width: `${(activeStepperIdx / 3) * 760}px`,
+                  top: 34,
+                  height: 3,
+                  backgroundColor: YT_BLUE,
+                }}
+              />
+              {steps.map((label, idx) => {
+                const done = idx < activeStepperIdx || scheduledDone;
+                const active = idx === activeStepperIdx;
+                return (
+                  <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 2, minWidth: 150 }}>
+                    <div
+                      style={{
+                        width: 28,
+                        height: 28,
+                        borderRadius: 99,
+                        backgroundColor: done || active ? YT_BLUE : '#FFFFFF',
+                        border: `3px solid ${done || active ? YT_BLUE : '#CCCCCC'}`,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#FFFFFF',
+                        fontSize: 15,
+                        fontWeight: 800,
+                      }}
+                    >
+                      {done ? '✓' : active ? '' : ''}
+                    </div>
+                    <span
+                      style={{
+                        marginTop: 8,
+                        fontSize: 19,
+                        fontWeight: active ? 700 : 500,
+                        color: active ? YT_BLUE : YT_MUTED,
+                      }}
+                    >
+                      {label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Main 2-Column Studio Body */}
+            <div style={{ flex: 1, position: 'relative', padding: '24px 28px' }}>
+              {/* Left Form Pane (width 566px) */}
+              <div style={{ width: 560 }}>
+                {!onVisibilityStep ? (
+                  <>
+                    <div style={{ fontSize: 30, fontWeight: 700, color: YT_INK, marginBottom: 18 }}>Details</div>
+
+                    {/* Title (required) Box */}
+                    <div
+                      style={{
+                        borderRadius: 10,
+                        border: `2px solid ${sf >= 60 && sf < 156 ? YT_BLUE : '#CCCCCC'}`,
+                        padding: '12px 18px 16px',
+                        backgroundColor: YT_CARD,
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, fontWeight: 600, color: sf >= 60 && sf < 156 ? YT_BLUE : YT_MUTED }}>
+                        <span>Title (required)</span>
+                        <span style={{ fontFamily: fonts.mono }}>{typedText.length}/100</span>
+                      </div>
+                      <div style={{ marginTop: 8, fontSize: 27, fontWeight: 600, color: YT_INK, minHeight: 38, display: 'flex', alignItems: 'center' }}>
+                        <span>{typedText}</span>
+                        {sf >= 60 && sf < 158 && Math.floor(f / 14) % 2 === 0 && (
+                          <span style={{ display: 'inline-block', width: 2.5, height: 30, backgroundColor: YT_BLUE, marginLeft: 3 }} />
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Description Box */}
+                    <div
+                      style={{
+                        marginTop: 18,
+                        borderRadius: 10,
+                        border: '1.5px solid #CCCCCC',
+                        padding: '12px 18px 18px',
+                        backgroundColor: YT_CARD,
+                      }}
+                    >
+                      <div style={{ fontSize: 16, fontWeight: 600, color: YT_MUTED }}>Description</div>
+                      <div style={{ marginTop: 8, fontSize: 21, color: '#333333', lineHeight: 1.38 }}>
+                        {sf >= 120 ? cfg.typedDesc : 'Tell viewers about your video'}
+                      </div>
+                    </div>
+
+                    {/* Audience Radio (Authentic YouTube Studio!) */}
+                    <div style={{ marginTop: 22 }}>
+                      <div style={{ fontSize: 21, fontWeight: 700, color: YT_INK, marginBottom: 10 }}>Audience</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', borderRadius: 10, backgroundColor: YT_SUBTLE }}>
+                        <div
+                          style={{
+                            width: 22,
+                            height: 22,
+                            borderRadius: 99,
+                            border: `2.5px solid ${YT_INK}`,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        >
+                          <div style={{ width: 10, height: 10, borderRadius: 99, backgroundColor: YT_INK }} />
+                        </div>
+                        <span style={{ fontSize: 21, fontWeight: 600, color: YT_INK }}>No, it&apos;s not made for kids</span>
+                      </div>
+                    </div>
+
+                    {/* Monetization & End Screen badges */}
+                    <div style={{ marginTop: 18, display: 'flex', gap: 12 }}>
+                      <div style={{ padding: '8px 14px', borderRadius: 8, backgroundColor: 'rgba(30,101,58,0.1)', color: SCS_OK, fontSize: 17, fontWeight: 700 }}>
+                        Monetization: Ready
+                      </div>
+                      <div style={{ padding: '8px 14px', borderRadius: 8, backgroundColor: YT_SUBTLE, color: YT_MUTED, fontSize: 17, fontWeight: 600 }}>
+                        End screen: Template A
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div style={{ fontSize: 30, fontWeight: 700, color: YT_INK, marginBottom: 18 }}>Visibility</div>
+                    <div style={{ borderRadius: 12, border: `1.5px solid ${YT_BORDER}`, padding: 20 }}>
+                      <div style={{ fontSize: 22, fontWeight: 700, color: YT_INK, marginBottom: 14 }}>Save or publish</div>
+
+                      {/* Private Radio */}
+                      <div
+                        style={{
+                          padding: '16px 18px',
+                          borderRadius: 10,
+                          backgroundColor: privateSelected ? 'rgba(6,95,212,0.08)' : YT_CARD,
+                          border: `2px solid ${privateSelected ? YT_BLUE : YT_BORDER}`,
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: 14,
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: 24,
+                            height: 24,
+                            marginTop: 2,
+                            borderRadius: 99,
+                            border: `2.5px solid ${privateSelected ? YT_BLUE : YT_MUTED}`,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                          }}
+                        >
+                          {privateSelected && <div style={{ width: 12, height: 12, borderRadius: 99, backgroundColor: YT_BLUE }} />}
+                        </div>
+                        <div>
+                          <div style={{ fontSize: 24, fontWeight: 700, color: YT_INK }}>Private (Fail-closed safe default)</div>
+                          <div style={{ fontSize: 18, color: YT_MUTED, marginTop: 4 }}>Only you can watch before scheduled drop</div>
+                        </div>
+                      </div>
+
+                      {/* Schedule Row */}
+                      <div
+                        style={{
+                          marginTop: 14,
+                          padding: '16px 18px',
+                          borderRadius: 10,
+                          backgroundColor: scheduledDone ? 'rgba(30,101,58,0.1)' : YT_SUBTLE,
+                          border: `1.5px solid ${scheduledDone ? SCS_OK : YT_BORDER}`,
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <div>
+                          <div style={{ fontSize: 22, fontWeight: 700, color: scheduledDone ? SCS_OK : YT_INK }}>Schedule publish</div>
+                          <div style={{ fontSize: 18, color: YT_MUTED, marginTop: 2 }}>Dec 13 · 18:00 UTC · Auto-verified</div>
+                        </div>
+                        <span style={{ fontFamily: fonts.mono, fontSize: 18, fontWeight: 700, color: scheduledDone ? SCS_OK : YT_BLUE }}>
+                          {scheduledDone ? 'LOCKED ✓' : 'READY'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Multi-channel queue confirmation pill */}
+                    <div
+                      style={{
+                        marginTop: 20,
+                        padding: '16px 20px',
+                        borderRadius: 12,
+                        backgroundColor: SCS_DARK,
+                        color: SCS_INK,
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <span style={{ fontSize: 20, fontWeight: 700 }}>Local Studio read-back receipt</span>
+                      <span style={{ fontFamily: fonts.mono, fontSize: 18, fontWeight: 700, color: SCS_OK_BRIGHT }}>
+                        {scheduledDone ? 'VERIFIED PRIVATE' : 'CHECKING...'}
+                      </span>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Right Column: Real YouTube Studio Video Preview Metadata Card */}
+              <div
+                style={{
+                  position: 'absolute',
+                  right: 26,
+                  top: 24,
+                  width: 344,
+                  borderRadius: 12,
+                  backgroundColor: YT_SUBTLE,
+                  border: `1px solid ${YT_BORDER}`,
+                  overflow: 'hidden',
+                }}
+              >
+                {/* Exact slot where the GPU-scaled video lands (337x421) */}
+                <div style={{ height: 428, backgroundColor: '#111111' }} />
+                {/* Video link & Filename directly below thumbnail — unmistakable YouTube Studio! */}
+                <div style={{ padding: '14px 16px' }}>
+                  <div style={{ fontSize: 15, color: YT_MUTED, fontWeight: 600 }}>Video link</div>
+                  <div style={{ fontSize: 18, color: YT_BLUE, fontWeight: 600, marginTop: 2, fontFamily: fonts.mono }}>
+                    {cfg.videoUrl}
+                  </div>
+                  <div style={{ fontSize: 15, color: YT_MUTED, fontWeight: 600, marginTop: 10 }}>Filename</div>
+                  <div style={{ fontSize: 18, color: YT_INK, fontWeight: 600, marginTop: 2, fontFamily: fonts.mono }}>
+                    {cfg.fileName}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Iconic YouTube Studio Modal Footer (Checks Complete + NEXT / SCHEDULE button) */}
+            <div
+              style={{
+                height: 82,
+                padding: '0 28px',
+                borderTop: `1px solid ${YT_BORDER}`,
+                backgroundColor: YT_CARD,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <div
+                  style={{
+                    padding: '6px 12px',
+                    borderRadius: 6,
+                    backgroundColor: uploadPct >= 100 ? 'rgba(30,101,58,0.12)' : 'rgba(6,95,212,0.12)',
+                    color: uploadPct >= 100 ? SCS_OK : YT_BLUE,
+                    fontFamily: fonts.mono,
+                    fontSize: 18,
+                    fontWeight: 800,
+                  }}
+                >
+                  {uploadPct >= 100 ? 'HD ✓' : `${uploadPct}%`}
+                </div>
+                <span style={{ fontSize: 21, fontWeight: 600, color: YT_MUTED }}>
+                  {uploadPct >= 100 ? 'Checks complete. No issues found.' : 'Uploading to YouTube Studio...'}
+                </span>
+              </div>
+
+              <div
+                style={{
+                  padding: '14px 34px',
+                  borderRadius: 99,
+                  backgroundColor: scheduledDone ? SCS_OK : YT_INK,
+                  color: '#FFFFFF',
+                  fontSize: 22,
+                  fontWeight: 700,
+                  letterSpacing: '0.01em',
+                  transform: `scale(${(sf >= 206 && sf <= 215) || (sf >= 300 && sf <= 309) ? 0.95 : 1})`,
+                }}
+              >
+                {scheduledDone ? 'Scheduled ✓' : onVisibilityStep ? 'Schedule' : 'Next'}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Multi-Channel Autonomous Queue Stack below Dialog */}
+        {/* Floating Bottom Uploader VA Engine Status Dock (Large & Crystal Clear on 6" Phones!) */}
         <div
           style={{
             position: 'absolute',
-            left: 52,
-            right: 52,
-            top: 804,
-            opacity: fleetReveal,
-            transform: `translateY(${lerp(28, 0, fleetReveal)}px)`,
+            left: 28,
+            right: 28,
+            bottom: 38,
+            height: 224,
+            borderRadius: 24,
+            backgroundColor: SCS_DARK,
+            border: '2px solid rgba(122,148,176,0.38)',
+            padding: '26px 32px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            boxShadow: softShadow(0.26),
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <span style={{ fontSize: 21, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: LIGHT_MUTED }}>
-              LOCAL FLEET QUEUE · ZERO API QUOTA
-            </span>
-            <span style={{ fontFamily: fonts.mono, fontSize: 19, fontWeight: 700, color: LIGHT_ACCENT }}>
-              WIN 11 + MACOS · CHANNELVAULT READY
-            </span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: 14,
+                  backgroundColor: '#14171C',
+                  border: `1.5px solid ${SCS_ACCENT}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Img src={staticFile('scs-icon.svg')} style={{ width: 34, height: 34 }} />
+              </div>
+              <div>
+                <div style={{ fontSize: 30, fontWeight: 800, color: SCS_INK, letterSpacing: '-0.02em' }}>Uploader VA</div>
+                <div style={{ fontSize: 20, color: '#A1A6AE', fontWeight: 500 }}>Driving real Chrome · Zero Playwright</div>
+              </div>
+            </div>
+
+            <div
+              style={{
+                padding: '12px 20px',
+                borderRadius: 99,
+                backgroundColor: 'rgba(118,190,138,0.14)',
+                border: `2px solid ${SCS_OK_BRIGHT}`,
+                color: SCS_OK_BRIGHT,
+                fontFamily: fonts.mono,
+                fontSize: 22,
+                fontWeight: 800,
+              }}
+            >
+              100% AUTONOMOUS
+            </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {cfg.channelNames.map((ch, idx) => {
-              const rowP = settle(studioF - (128 + idx * 10), 16);
-              const done = idx < 3 || studioF >= 178;
-              const pct = done ? 100 : clamp(Math.round(lerp(34, 96, clamp((studioF - 150) / 28, 0, 1))), 34, 99);
-              return (
-                <div
-                  key={ch}
-                  style={{
-                    height: 74,
-                    borderRadius: 16,
-                    padding: '0 22px',
-                    backgroundColor: LIGHT_CARD,
-                    border: `1.5px solid ${done ? 'rgba(30,101,58,0.28)' : LIGHT_LINE}`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    opacity: rowP,
-                    transform: `translateY(${lerp(16, 0, rowP)}px)`,
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                    <div
-                      style={{
-                        width: 12,
-                        height: 12,
-                        borderRadius: 99,
-                        backgroundColor: done ? LIGHT_OK : LIGHT_ACCENT,
-                      }}
-                    />
-                    <span style={{ fontSize: 25, fontWeight: 700, color: LIGHT_INK }}>{ch}</span>
-                  </div>
-                  <div
-                    style={{
-                      padding: '8px 14px',
-                      borderRadius: 10,
-                      backgroundColor: done ? LIGHT_OK_SOFT : LIGHT_S1,
-                      color: done ? LIGHT_OK : LIGHT_ACCENT,
-                      fontFamily: fonts.mono,
-                      fontSize: 18,
-                      fontWeight: 700,
-                      fontVariantNumeric: 'tabular-nums',
-                    }}
-                  >
-                    {done ? 'UPLOADED · PRIVATE' : `UPLOADING ${pct}%`}
-                  </div>
-                </div>
-              );
-            })}
+          <div style={{ display: 'flex', gap: 16 }}>
+            {[
+              ['HUMAN MOTION', '94 / 100 parity'],
+              ['FULL STUDIO', 'Monetization + End Screens'],
+              ['FREE TONIGHT', '$0 forever'],
+            ].map(([k, v]) => (
+              <div
+                key={k}
+                style={{
+                  flex: 1,
+                  padding: '14px 18px',
+                  borderRadius: 14,
+                  backgroundColor: '#13161B',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                }}
+              >
+                <div style={{ fontFamily: fonts.mono, fontSize: 16, fontWeight: 700, color: SCS_ACCENT }}>{k}</div>
+                <div style={{ fontSize: 22, fontWeight: 700, color: SCS_INK, marginTop: 4 }}>{v}</div>
+              </div>
+            ))}
           </div>
         </div>
-
-        {/* Biological Curved Mouse Trail SVG + Live OS Pointer */}
-        {studioF >= 18 && studioF < STUDIO_LEN - 6 && (
-          <>
-            <svg
-              width={1080}
-              height={1350}
-              style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
-            >
-              {trailPts.length > 1 && (
-                <polyline
-                  points={trailPts.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ')}
-                  fill="none"
-                  stroke={LIGHT_ACCENT}
-                  strokeWidth={4}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  opacity={0.45}
-                />
-              )}
-            </svg>
-            <Pointer x={cx} y={cy} press={cPress} />
-          </>
-        )}
       </AbsoluteFill>
 
-      {/* Layer 2: THE ACTUAL VIRAL HOOK VIDEO — Smoothly zooms from 1080x1350 FULLSCREEN right into the YouTube Studio Preview Box! */}
-      {f < LOCKUP_START + 8 && (
+      {/* LAYER 2: THE ACTUAL VIRAL HOOK VIDEO — PURE 60FPS GPU `translate3d + scale3d` (ZERO LAYOUT JITTER!) */}
+      {f < LOCKUP_START + 12 && (
         <div
           style={{
             position: 'absolute',
-            left: vidX,
-            top: vidY + uiDriftY * zoomP,
-            width: vidW,
-            height: vidH,
-            borderRadius: vidR,
+            left: 0,
+            top: 0,
+            width: 1080,
+            height: 1350,
+            transformOrigin: '0 0',
+            transform: `translate3d(${vidTx.toFixed(3)}px, ${vidTy.toFixed(3)}px, 0.01px) scale3d(${vidScale.toFixed(5)}, ${vidScale.toFixed(5)}, 1)`,
+            willChange: 'transform',
+            backfaceVisibility: 'hidden',
+            clipPath: clipR > 0.5 ? `inset(0px round ${clipR.toFixed(1)}px)` : 'none',
             overflow: 'hidden',
-            boxShadow: zoomP > 0.05 ? softShadow(0.24 * zoomP) : 'none',
-            border: zoomP > 0.05 ? `1.5px solid rgba(10,10,11,${0.14 * zoomP})` : 'none',
             backgroundColor: '#000',
           }}
         >
@@ -634,38 +875,58 @@ const HookZoomOutFilm: React.FC<{ cfg: HookZoomConfig }> = ({ cfg }) => {
             <OffthreadVideo
               src={staticFile(cfg.videoSrc)}
               volume={curVideoVol}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              style={{ width: 1080, height: 1350, objectFit: 'cover' }}
             />
           </Loop>
-          {/* Subtle live YouTube duration pill appears once docked */}
-          {zoomP > 0.7 && (
+
+          {/* YouTube Studio video player bottom bar fades in once docked! */}
+          {zoomP > 0.72 && (
             <div
               style={{
                 position: 'absolute',
-                right: 12,
-                bottom: 10,
-                padding: '4px 10px',
-                borderRadius: 6,
-                backgroundColor: 'rgba(8,9,10,0.84)',
-                color: '#FFFFFF',
-                fontFamily: fonts.mono,
-                fontSize: 16,
-                fontWeight: 700,
-                opacity: clamp((zoomP - 0.7) / 0.3, 0, 1),
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 112,
+                background: 'linear-gradient(transparent, rgba(0,0,0,0.85))',
+                padding: '0 34px 26px',
+                display: 'flex',
+                alignItems: 'flex-end',
+                justifyContent: 'space-between',
+                opacity: clamp((zoomP - 0.72) / 0.28, 0, 1),
               }}
             >
-              {cfg.durationBadge}
+              <span style={{ color: '#FFFFFF', fontFamily: fonts.mono, fontSize: 44, fontWeight: 700 }}>
+                ▶ 0:04 / {cfg.durationBadge}
+              </span>
+              <span style={{ color: '#FFFFFF', fontFamily: fonts.mono, fontSize: 40, fontWeight: 700 }}>HD</span>
             </div>
           )}
         </div>
       )}
 
-      {/* Layer 3: Carried Dark Wipe -> Clean SCS Pre-Drop Teaser Lockup ("Dropping tonight") */}
+      {/* LAYER 3: 2D CANVAS BIOLOGICAL CURSOR & TRAIL (ABOVE STUDIO + VIDEO PREVIEW!) */}
+      <CursorCanvas
+        points={trailPts}
+        cx={cx}
+        cy={cy}
+        press={cPress}
+        visible={sf >= 34 && sf < STUDIO_LEN - 12 && wipeP < 0.35}
+      />
+
+      {/* LAYER 4: PURE GPU SLIDE-UP OBSIDIAN TEASER LOCKUP (ZERO CLIP-PATH OR SKIA STEPPING!) */}
       {wipeP > 0 && (
-        <AbsoluteFill
+        <div
           style={{
-            backgroundColor: DARK_BG,
-            clipPath: `inset(${((1 - wipeP) * 100).toFixed(2)}% 0% 0% 0%)`,
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            width: 1080,
+            height: 1350,
+            backgroundColor: SCS_DARK,
+            transform: `translate3d(0px, ${lerp(1350, 0, wipeP).toFixed(2)}px, 0.01px)`,
+            willChange: 'transform',
+            backfaceVisibility: 'hidden',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -679,50 +940,52 @@ const HookZoomOutFilm: React.FC<{ cfg: HookZoomConfig }> = ({ cfg }) => {
               flexDirection: 'column',
               alignItems: 'center',
               textAlign: 'center',
-              transform: `scale(${lockScale})`,
+              transform: `translate3d(0px, 0px, 0.01px) scale3d(${lockScale.toFixed(5)}, ${lockScale.toFixed(5)}, 1)`,
+              willChange: 'transform',
+              backfaceVisibility: 'hidden',
             }}
           >
             <div
               style={{
-                width: 108,
-                height: 108,
-                borderRadius: 26,
+                width: 112,
+                height: 112,
+                borderRadius: 28,
                 backgroundColor: '#121417',
-                border: `2px solid ${DARK_ACCENT}`,
+                border: `2px solid ${SCS_ACCENT}`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: 42,
               }}
             >
-              <Img src={staticFile('scs-icon.svg')} style={{ width: 64, height: 64 }} />
+              <Img src={staticFile('scs-icon.svg')} style={{ width: 66, height: 66 }} />
             </div>
 
             <div
               style={{
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: 700,
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
-                color: DARK_ACCENT,
+                color: SCS_ACCENT,
                 marginBottom: 18,
               }}
             >
-              UPLOADER VA · ZERO CDP
+              THE REAL YOUTUBE UPLOADER
             </div>
 
             <div
               style={{
-                fontSize: 78,
-                fontWeight: 700,
+                fontSize: 80,
+                fontWeight: 800,
                 letterSpacing: '-0.04em',
                 lineHeight: 1.04,
-                color: DARK_INK,
+                color: SCS_INK,
               }}
             >
               {cfg.endHeadline1}
               <br />
-              <span style={{ color: DARK_ACCENT }}>{cfg.endHeadline2}</span>
+              <span style={{ color: SCS_ACCENT }}>{cfg.endHeadline2}</span>
             </div>
 
             <div
@@ -733,27 +996,26 @@ const HookZoomOutFilm: React.FC<{ cfg: HookZoomConfig }> = ({ cfg }) => {
                 color: '#A1A6AE',
               }}
             >
-              Real OS mouse · Port 9222 closed · $0 Free forever
+              Indistinguishable from human hands · $0 Free tonight
             </div>
 
             <div
               style={{
-                marginTop: 44,
-                padding: '20px 38px',
-                borderRadius: 16,
-                backgroundColor: '#14181D',
-                border: `2px solid ${DARK_OK}`,
-                color: DARK_OK,
+                marginTop: 46,
+                padding: '22px 40px',
+                borderRadius: 999,
+                backgroundColor: '#121A16',
+                border: `2.5px solid ${SCS_OK_BRIGHT}`,
+                color: SCS_OK_BRIGHT,
                 fontFamily: fonts.mono,
                 fontSize: 28,
                 fontWeight: 700,
-                letterSpacing: '0.01em',
               }}
             >
               Dropping tonight · schreinercontentsystems.com
             </div>
           </div>
-        </AbsoluteFill>
+        </div>
       )}
     </AbsoluteFill>
   );

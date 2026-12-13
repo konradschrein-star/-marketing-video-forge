@@ -322,7 +322,7 @@ def render_animated_endcard(w: int, h: int, dur_s: float, out_mp4: Path, headlin
         cw, ch = w / z, h / z
         ox, oy = (w - cw) * 0.5, (h - ch) * 0.5
         mat = np.array([[w / cw, 0.0, -ox * (w / cw)], [0.0, h / ch, -oy * (h / ch)]], dtype=np.float32)
-        fr = cv2.warpAffine(arr, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        fr = cv2.warpAffine(arr, mat, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         ff.stdin.write(fr.tobytes())
     ff.stdin.close()
     if ff.wait() != 0:
