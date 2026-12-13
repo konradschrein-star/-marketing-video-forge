@@ -45,33 +45,18 @@ FORMAT_RUBRICS: dict[str, str] = {
         "- Music stays smoothly and steadily tucked under voice (~19-20 dB down) across short inter-sentence pauses (ZERO aggressive sidechain pumping or loud volume surges between lines!) and swells smoothly ONLY during sustained non-dialogue windows or the closing end card.\n"
         "- Sharp, emotionally compelling ending teaser that makes viewers want to apply immediately before the next drop."
     ),
-    "x_native_proof": (
-        "FORMAT: High-prestige X/Twitter native product-proof launch video (15-25s, Linear / Stripe / Krea / Groq / Cursor caliber).\n"
-        "You are judging ACTUAL MARKETING EFFECTIVENESS, BRAND POSITIONING, AND CUSTOMER CONVERSION — NOT merely technical cleanliness!\n"
-        "A video with spotless 60fps motion and clean audio MUST STILL SCORE <= 4.5 / 10 IF IT FEELS LIKE GENERIC AI HYPE SLOP!\n"
-        "MANDATORY CONVERSION & PRESTIGE CRITERIA:\n"
-        "- ZERO HYPE-BRO / CRYPTO-PROMO VIBES (HARD CAP <= 4.5/10): Instant fail if it relies on exploding padlocks, golden lightning, spinning turbines, obsidian monoliths, CapCut pop-song gym edits, or vague abstract B-roll instead of concrete product proof.\n"
-        "- FRAME-0 CONCRETE PRODUCT PROOF (HARD CAP <= 5.5/10 IF MISSING): Within the first 1.5 seconds on muted X autoplay, a smart developer, founder, or creator must SEE real tangible product proof (real side-by-side model output vs refusal, real 3D RGBA layer split, real isolated audio stems with live waveforms, real voice acting tags + $0 cost contrast, real code/price compression, or real timestamped video-bug detection).\n"
-        "- BRAND PRESTIGE (LINEAR / APPLE / KREA STANDARD): Clean monochrome neutral ground (#FCFCFC or #08090A), razor-sharp typography, generous whitespace, hairline borders, zero purple/indigo boilerplate, zero garbled AI text, zero cringe commercial slogans.\n"
-        "- BOOKMARK & SIGNUP TRIGGER: Answer brutally — would a skeptical founder on X actually stop scrolling, bookmark this, and visit tubeapi.io, OR would publishing this cheapen the brand?\n"
-        "- AUDIO & VISUAL CRAFT: Clean non-fatiguing sound design or real isolated product audio (voices/stems), zero awkward dead silence, zero frozen stalls, zero text-to-UI overlaps."
-    ),
-    "vertical_proof": (
-        "FORMAT: High-prestige 9:16 VERTICAL (1080x1920) TikTok / Instagram Reels / YouTube Shorts product-proof video (12-18s, Linear / Krea / Groq caliber).\n"
-        "IMPORTANT: This asset is intentionally 9:16 vertical for mobile feeds with top (~190px) and bottom (~320px) safe-zone clearance for platform overlays (Following/For You tabs, caption, username, sound ticker). Do NOT penalize it for being 9:16 vertical or leaving platform safe-zone margins!\n"
-        "MANDATORY CONVERSION & PRESTIGE CRITERIA:\n"
-        "- ZERO HYPE-BRO / CRYPTO-PROMO VIBES (HARD CAP <= 4.5/10): Concrete product proof only.\n"
-        "- FRAME-0 MOBILE PRODUCT PROOF (HARD CAP <= 5.5/10 IF MISSING): Instant thumb-stopping live visual proof inside 0.8s on a smartphone screen (refusal vs streaming code, 3D RGBA layer split, live voice acting with karaoke pills, or live 4-stem DAW soloing).\n"
-        "- PHONE LEGIBILITY & SAFE ZONES: Large, sharp mobile typography, zero stretched/distorted fonts, zero overlap with platform chrome, monochrome neutral ground (#FCFCFC or #08090A), zero purple boilerplate.\n"
-        "- AUDIO & LOOP CRAFT: Crisp real isolated product audio or tasteful minimal underscore + UI foley, zero abrupt mid-decay cutoffs, tight pacing built for replays."
-    ),
-    "linkedin_proof": (
-        "FORMAT: High-prestige 1:1 SQUARE (1080x1080) LinkedIn B2B CTO / Engineering Lead / Agency Creative Director product-proof video (14-18s, Stripe / Linear / Vercel caliber).\n"
-        "IMPORTANT: This asset is intentionally 1:1 square for LinkedIn desktop & mobile feeds.\n"
-        "MANDATORY CONVERSION & PRESTIGE CRITERIA:\n"
-        "- ZERO HYPE-BRO SLOP (HARD CAP <= 4.5/10): Executive clarity and concrete technical proof only.\n"
-        "- FRAME-0 PRODUCT PROOF: Immediately shows unified production APIs, live endpoints, real outputs (video, 4K RGBA layers, real voice/stem audio, or automated 8.4s video QA catching real defects), and verified B2B economics (-25% enterprise Seedance, $0.00 unlimited voices, 99.7% uptime).\n"
-        "- EXECUTIVE BRAND PRESTIGE: Clean monochrome neutral ground (#08090A or #FCFCFC), crisp tabular metrics, zero garbled text, smooth transitions, zero abrupt audio drops."
+    "cold_social_judge": (
+        "FORMAT: Unbiased cold-viewer reality check for a real promotional / launch / advertising video on X (Twitter), TikTok, Reels, or LinkedIn.\n"
+        "ZERO LEADING BIAS — DO NOT FLATTER EFFORT OR TECHNICAL NEATNESS.\n"
+        "Judge brutally from TWO perspectives simultaneously:\n"
+        "1. AVERAGE IMPATIENT VIEWER ON A 6-INCH PHONE (60-IQ scroll test, zero prior context, often muted at first): Do they understand WTF this is in 1 second, feel genuine emotion / WOW, and actually want to watch? Or are they hit with confusing nerd jargon ('RGBA', 'POST /v1/...', 'Multi-account failover'), walls of unreadable 8-10px dashboard text, sterile dark/white boxes with no voiceover/context, boring lounge music, or zero story?\n"
+        "2. CYNICAL X / TIKTOK CRITIC WHO PAUSES FRAMES TO DUNK ON FAKES: Are there fabricated/broken mock dashboards, invented UI buttons, invalid JSON/code syntax, contradictory numbers/timestamps on the same screen, bogus competitor pricing math, grey-market wrapper tells ('99.7% uptime', 'multi-account failover'), recycled stock clips, or ad-policy bans (e.g., phishing scripts)?\n"
+        "HARD SCORE CAPS (MANDATORY):\n"
+        "- 1-3 / 10: Invented sterile Figma/HTML dashboard mockup masquerading as a launch video, unreadable wall of tiny text on a 6-inch phone, confusing zero-context UI cards with no story/wow, broken mock data/JSON, or generic elevator/lounge music.\n"
+        "- 4-5 / 10: Technically neat but boring, overly complex, dead on mute, or feels like an enterprise explainer nobody shares.\n"
+        "- 6-7 / 10: Understandable and visually decent, real hook, minor clarity/pacing/audio flaws.\n"
+        "- 8-10 / 10: Genuine launch-film or viral-edit caliber (Apple / Krea / Fal / iconic edit) — instant 0.5s comprehension even for a non-expert, unmistakable WOW on a 6-inch phone, real product/output proof, authentic launch music & pacing, zero fake mock tells.\n"
+        "Answer directly and go deep: (1) What is bad, ugly, confusing, or fake? (2) How would this ACTUALLY perform realistically on X/TikTok/LinkedIn? (3) Exact frame-by-frame autopsy of every flaw."
     ),
     "ps2_comedy": (
         "FORMAT: Stylized early-2000s PlayStation 2 / retro console cutscene narrative comedy commercial.\n"
@@ -289,13 +274,24 @@ def run_director_qc(
 ) -> dict[str, Any]:
     if not VPS_HOST:
         raise RuntimeError("Set TUBEAPI_QC_SSH_HOST env var (SSH alias or host running TubeAPI /v1/video-qc/chats).")
-    rubric = FORMAT_RUBRICS.get(video_type, FORMAT_RUBRICS["launch_video"])
-    goal_txt = goal.strip() or "Feel genuinely alive, emotionally captivating, razor-tight on beat, and impossible to scroll past — never lifeless, random, or like chained raw clips."
-    prompt = BASE_DIRECTOR_PROMPT.format(
-        format_rubric=rubric,
-        brief=brief or "High-converting developer & creator launch ad.",
-        goal=goal_txt,
-    )
+    rubric = FORMAT_RUBRICS.get(video_type, FORMAT_RUBRICS["cold_social_judge"])
+    if video_type == "cold_social_judge":
+        # Zero-leading unbiased cold-viewer prompt (never poison the judge with self-praising --goal text!)
+        prompt = (
+            "Look through this promotional launch / advertising video for social media (X, TikTok, Reels, LinkedIn). "
+            "Judge it ruthlessly and go deep: what is bad, confusing, unreadable on a 6-inch phone, ugly, fake, or cringe, "
+            "and how would it perform realistically?\n\n"
+            f"{rubric}\n\n"
+            "Output a ruthless frame-by-frame autopsy with exact MM:SS.s timestamps, realistic performance verdict, "
+            "OVERALL: X.X/10 (NO grade inflation), VERDICT: PASS or REVISE, and numbered CRITICAL_FIXES."
+        )
+    else:
+        goal_txt = goal.strip() or "Feel genuinely alive, instantly understandable to an average viewer on a 6-inch phone, emotionally captivating, and impossible to scroll past."
+        prompt = BASE_DIRECTOR_PROMPT.format(
+            format_rubric=rubric,
+            brief=brief or "Promotional launch video.",
+            goal=goal_txt,
+        )
     with tempfile.TemporaryDirectory() as td:
         proxy = Path(td) / f"{video_path.stem}_720p.mp4"
         proxy_fps = 60 if video_type == "hard_edit" else 30
@@ -334,7 +330,7 @@ def run_director_qc(
 def main() -> None:
     ap = argparse.ArgumentParser(description="Ruthless viral-director native Gemini video QC via TubeAPI /v1/video-qc/chats")
     ap.add_argument("video", type=Path)
-    ap.add_argument("--type", choices=("hard_edit", "launch_video", "ps2_comedy", "x_native_proof", "vertical_proof", "linkedin_proof"), default="x_native_proof")
+    ap.add_argument("--type", choices=("cold_social_judge", "hard_edit", "launch_video", "ps2_comedy"), default="cold_social_judge")
     ap.add_argument("--brief", default="")
     ap.add_argument("--brief-file", type=Path, default=None, help="Read campaign brief UTF-8 text from file (avoids shell quote splitting)")
     ap.add_argument("--goal", default="", help="Explicit emotional/creative goal the video must achieve")

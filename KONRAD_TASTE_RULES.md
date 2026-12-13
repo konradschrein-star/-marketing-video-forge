@@ -279,18 +279,27 @@
 
 ---
 
-## 50. 9/10+ Launch-Film Micro-Craft: Sensory-First Ordering, Zero Developer Tells, Studio Soundscapes & Eager Decode (Gen 15)
-- **LEAD FRAME 0 WITH THE SINGLE STRONGEST SENSORY PROOF:** Order voice/audio/UI showcases by immediate sensory punch, not chronological explanation (e.g., Frame-0 close-mic ASMR `[whisper]` pushed V4 to `8.6/10`; `0.20s` instant duplicate split + `1.55s` live shot-swap rescue pushed L2 from `6.8 -> 8.6/10`; `0.90s` first DAW solo hooks muted scrollers inside the 0.8s window).
-- **ZERO DEVELOPER / BENCHMARK "BS DETECTOR" TELLS:**
-  - Never put server response fields (`"cost_usd": 0.00`, `"quota_remaining": "unlimited"`) inside a `POST` request body — split dark terminal cards cleanly into **`REQUEST · POST /v1/...`** and **`RESPONSE · 200 OK`**.
-  - Match tab filenames and syntax (`pipeline.http` for raw `POST` endpoints, never `pipeline.py` containing raw HTTP verbs), match JSON keys to live features (`"word_timestamps": true` for karaoke rather than `"srt"`), keep every `FIXED` badge visually earned on screen with updated resolution copy, and sync top action pills (`Streaming... -> Complete`) 100% with underlying terminal states.
-  - Never claim implausible diffusion latency (`0.15s TTFT` on 1080p video) — state honest verifiable telemetry (`1080P STREAM · 24FPS`).
-  - Keep vertical `9:16` 4K RGBA inspectors in **true `16:9` stacked rows** (`object-fit: contain`) whenever the hero subject (e.g., cliffside soldier) sits near the frame edge so zero crops amputate the subject or contradict `5376 × 3024`.
-- **STUDIO LINEAR/APPLE SOUNDSCAPES OVER GENERIC LOUNGE BEATS:**
-  - Replace mid-tempo funky/vocal-chopped lounge tracks with clean studio glass pulse (`assets/music/sleek_modern_apple_pulse_104bpm.wav`) layered with **tactile mechanical product foley** (muted `175 -> 64 Hz` low-end error thuds on `REFUSED`, subtle token-stream micro-ticks, rising mechanical switch clicks on SDK diff lines, and warm harmonic resolve chords).
-  - Never hard-drop background beds to dead digital silence before intimate whispers (`4.25s` inter-clip dropout) — use a smooth `180ms` low-pass cushion (`340 Hz`, `-12 dB`) and pull isolated singing vocal stems `-3 to -5 dB` (`-21 to -23.8 dBFS`) with `40–85ms` crossfades + `240–280ms` studio room tails so whisper-to-vocals has zero ear-splitting volume jump.
-  - Always audit `start_s` RMS profiles across the full video runtime so neither intro (`0..2s`) nor outro (`11..14s`) hits a quiet music breakdown or abrupt cutoff.
-- **ZERO GHOST FLASH FRAMES & CHROMIUM EAGER IMAGE DECODE:**
-  - When cutting between stacked full-screen layers (`mainStage` -> `diffLayer` -> `endLayer`), explicitly hide every lower layer (`opacity = "0"`) the instant the next act starts so a brief fade-in never exposes an earlier scene underneath for 1–2 frames (`0:09.20` ghost flash bug).
-  - Under parallel headless Chromium renders, `opacity: 0` images can be lazy-decoded and render black when first revealed. Always add `loading="eager" decoding="sync"` AND await `Promise.all(imgs.map(i => i.decode()))` before setting `window.__READY = true`.
-  - Compute cursor/touch-ripple targets dynamically via `el.getBoundingClientRect()` (never brittle hardcoded pixel guesses) so clicks and rings land dead-center on every pill/button across aspect ratios.
+## 51. The 60-IQ Phone-Scroll Test & Permanent Ban on Invented Dashboard Mockups (Gen 16 — SUPERSEDES §§48–50)
+- **PERMANENTLY BANNED (1/10 GARBAGE):** Never build sterile invented HTML/CSS/Figma-looking desktop dashboard mockups (`POST /v1/...` split panes, 14-badge Bloomberg sidebars, fake tiny waveforms, made-up colored-square logos, tiny 8–10px labels unreadable on a 6-inch phone, generic elevator/lounge synth loops, zero voiceover/context) and call them "launch videos" or "advertising." Gen 14/15 proved that invented dashboards are completely incomprehensible to normal people on a phone, have zero wow effect, and fail both average viewers AND cynical X developers.
+- **DESIGN FOR A 60-IQ SCROLLING HUMAN ON A 6-INCH PHONE:**
+  - Assume the viewer has **zero prior context** and an attention span of **0.8 seconds** on a phone screen.
+  - **ZERO NERD JARGON IN HOOKS OR HEADLINES:** Never drop terms like `RGBA`, `POST /v1/video-qc/chats`, `Multi-account failover`, `99.7% uptime`, or obscure codenames without plain-English visual meaning. Show the *outcome* visually so a 10-year-old instantly feels the WOW!
+  - **ONE CLEAR FOCUS ON SCREEN AT A TIME:** Follow `hyperframes/references/types/launch.md` and `hyperframes-creative/references/video-composition.md`: real product UI only (never invented dashboards), zoomed 1.6–2x onto the ONE thing changing (`>= 26px` at 1080p, 64–120px headlines), real brand logo/colors/style, real launch music (never generic lounge/funky loops), and clear narration/context whenever the visuals aren't self-explanatory.
+  - **NO RISKY/FAKE CREDIBILITY TRIGGERS:** Never use phishing scripts in ads (instant X ad ban), never advertise consumer-pool wrapper tells (`Multi-account failover`, `99.7%` uptime), never invent fake competitor pricing math, and never mix contradictory endpoints or numbers.
+
+## 52. Unbiased Cold-Viewer Footage Review — Never Poison the Judge (Gen 16)
+- **NEVER FEED LEADING SELF-PRAISING RUBRICS INTO `gemini_video_qc.py`:** Passing a custom rubric that praises our own template (like the deleted `x_native_proof` rubric that rewarded `#08090A` monochrome dashboards) creates a sycophantic echo chamber that scores 1/10 garbage as `8.3/10`.
+- **MANDATORY COLD-VIEWER AUDIT (`--type cold_social_judge`):** Every video MUST pass an **unbiased, simple cold-viewer prompt** in `tools/gemini_video_qc.py` (*"Look through this promotional launch/advertising video for X/TikTok/LinkedIn. Go deep: what is bad, confusing, unreadable on a 6-inch phone, fake, ugly, or cringe, and how would it perform realistically?"*) with ZERO leading `--goal` flattery.
+
+## 53. Strict Zero Cross-Campaign Asset Recycling (Gen 16)
+- **NEVER REUSE OLD CAMPAIGN MEDIA ACROSS NEW CAMPAIGNS:** Do NOT keep recycling the Normandy war photo (`ww2_layers`), whale, waterfall, rover, astronaut, `song01_chorus_20s`, or `v01_whisper.wav` across new videos just because they are already sitting on disk.
+- Every new campaign MUST generate or capture **100% fresh, one-of-one visual and audio assets** tailored specifically to that video's concept and story.
+
+## 54. Mandatory Use of Installed Launch-Video & Motion Skills (Gen 16)
+- **USE THE PROVIDED SKILLS BEFORE WRITING CODE:** Never hand-roll a homemade Playwright screenshot dashboard loop when real launch-video skills exist in the environment.
+- Before designing or building ANY new launch video, promo, explainer, or social clip, MUST read and follow:
+  - `hyperframes` (`SKILL.md` + `references/types/launch.md` / `vertical.md` / `3d.md`)
+  - `hyperframes-creative` (`references/house-style.md`, `references/video-composition.md`, `references/story-spine.md`)
+  - `hyperframes-animation` & `hyperframes-registry` (~450 ready-made motion blocks/components via `npx hyperframes catalog`)
+  - `media-use` / `style-sampling` / `reverse-any-video` (when sampling a proven viral style)
+  - Or our proven beat-locked kinetic hard-edit engine (`tools/beat_grid.py --demucs` + 60fps sub-pixel edits) when Konrad explicitly wants a hard edit!
