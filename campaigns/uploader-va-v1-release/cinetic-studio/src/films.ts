@@ -24,6 +24,18 @@ import {
   peakPalantirDuration,
   peakMoneyDuration,
 } from './films/teaser/PeakHybrid1x1';
+import {
+  Uploader3DLaunchCore,
+  uploader3dDuration,
+} from './films/launch3d/Uploader3DLaunch';
+import {
+  Valken3DLaunchCore,
+  valken3dDuration,
+} from './films/launch3d/Valken3DLaunch';
+import {
+  ValkenAuditReelFilm,
+  valkenAuditDuration,
+} from './films/launch3d/ValkenAuditReel';
 import { ReelType, reelTypeDuration } from './films/library/ReelType';
 import { ReelTurns, reelTurnsDuration } from './films/library/ReelTurns';
 import { ReelFx, reelFxDuration } from './films/library/ReelFx';
@@ -45,6 +57,11 @@ export const FILMS: Record<string, { component: React.FC; duration: number; fps:
   'aura-best-1x1': { component: AuraBest1x1Film, duration: auraBestDuration, fps: 60, width: 1080, height: 1080 },
   'peak-hybrid-palantir': { component: PeakHybridPalantirFilm, duration: peakPalantirDuration, fps: 60, width: 1080, height: 1080 },
   'peak-hybrid-money': { component: PeakHybridMoneyFilm, duration: peakMoneyDuration, fps: 60, width: 1080, height: 1080 },
+  'uploader-3d-1x1': { component: Uploader3DLaunchCore, duration: uploader3dDuration, fps: 60, width: 1080, height: 1080 },
+  'uploader-3d-16x9': { component: Uploader3DLaunchCore, duration: uploader3dDuration, fps: 60, width: 1920, height: 1080 },
+  'valken-3d-1x1': { component: Valken3DLaunchCore, duration: valken3dDuration, fps: 60, width: 1080, height: 1080 },
+  'valken-3d-16x9': { component: Valken3DLaunchCore, duration: valken3dDuration, fps: 60, width: 1920, height: 1080 },
+  'valken-audit-4x5': { component: ValkenAuditReelFilm, duration: valkenAuditDuration, fps: 60, width: 1080, height: 1350 },
   'library-type': { component: ReelType, duration: reelTypeDuration, fps: 30 },
   'library-turns': { component: ReelTurns, duration: reelTurnsDuration, fps: 30 },
   'library-fx': { component: ReelFx, duration: reelFxDuration, fps: 30 },

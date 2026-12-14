@@ -1,0 +1,104 @@
+{
+  "mode": "quadrant",
+  "title": "Anti-Detect Browser Landscape",
+  "subtitle": "",
+  "pill": "",
+  "date": "",
+  "footnote": "",
+  "hideTicks": true,
+  "watermark": "schreinercontentsystems.com",
+  "provenance": {
+    "collectedAtUtc": "2026-12-13T12:00:00Z",
+    "notes": "Strategic positioning derived from verified architectural and pricing matrix in docs/research/05-competitor-outperformance-matrix.md. X-axis reflects local sovereignty, self-host/E2EE, and Zero-CDP stealth. Y-axis reflects 100-channel / 10-seat agency scaling economics.",
+    "sourceUrls": [
+      "https://octobrowser.net/pricing/",
+      "https://dolphin-anty.com/pricing/",
+      "https://gologin.com/pricing/",
+      "https://www.adspower.com/pricing",
+      "https://multilogin.com/pricing/",
+      "https://schreinercontentsystems.com"
+    ]
+  },
+  "xAxis": {
+    "title": "Local Sovereignty & Zero-CDP Stealth →",
+    "min": 0,
+    "max": 100,
+    "split": 50,
+    "scale": "linear"
+  },
+  "yAxis": {
+    "title": "Team & Scaling Economics ↑",
+    "min": 0,
+    "max": 100,
+    "split": 50
+  },
+  "quadrantFills": {
+    "topLeft": "rgba(238, 242, 246, 0.50)",
+    "topRight": "rgba(237, 246, 241, 0.68)",
+    "bottomLeft": "rgba(253, 241, 240, 0.50)",
+    "bottomRight": "rgba(244, 245, 247, 0.50)"
+  },
+  "quadrants": {
+    "topLeft": { "label": "Cloud Value", "tone": "brand" },
+    "topRight": { "label": "Sovereign Sweet Spot", "tone": "good" },
+    "bottomLeft": { "label": "Cloud + Seat Tax", "tone": "warn" },
+    "bottomRight": { "label": "High Cost Niche", "tone": "neutral" }
+  },
+  "items": [
+    {
+      "name": "Valken Browser",
+      "meta": "Zero-CDP · E2EE · $0 local",
+      "x": 88,
+      "y": 84,
+      "color": "#2F6A4C",
+      "featured": true,
+      "dx": -236,
+      "dy": -26
+    },
+    {
+      "name": "Multilogin X",
+      "meta": "$40/mo flat · cloud-only",
+      "x": 36,
+      "y": 76,
+      "color": "#4F6782",
+      "dx": -216,
+      "dy": -26
+    },
+    {
+      "name": "AdsPower",
+      "meta": "$81/mo · cloud CDP",
+      "x": 20,
+      "y": 56,
+      "color": "#525866",
+      "dx": 18,
+      "dy": -26
+    },
+    {
+      "name": "GoLogin",
+      "meta": "$179/mo · 1 seat base",
+      "x": 27,
+      "y": 39,
+      "color": "#525866",
+      "dx": 18,
+      "dy": -26
+    },
+    {
+      "name": "Dolphin{anty}",
+      "meta": "$179/mo · port 3001",
+      "x": 15,
+      "y": 25,
+      "color": "#6B7280",
+      "dx": 18,
+      "dy": -26
+    },
+    {
+      "name": "Octo Browser",
+      "meta": "~$4,200/yr · no free tier",
+      "x": 42,
+      "y": 11,
+      "color": "#A8433A",
+      "dx": -248,
+      "dy": -26
+    }
+  ]
+}

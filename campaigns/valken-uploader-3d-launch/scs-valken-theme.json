@@ -1,0 +1,38 @@
+{
+  "name": "scs-valken",
+  "brandName": "Schreiner Content Systems",
+  "description": "Schreiner Content Systems Valken Browser Editorial Light: #FCFCFC gallery ground, #111317 crisp ink, hairline borders, disciplined SCS Slate Blue (#4F6782 / #182433), muted emerald (#2F6A4C), muted crimson (#A8433A). Zero purple, zero neon, zero sister-brand leaks.",
+  "watermark": "schreinercontentsystems.com",
+  "logoMarkSvg": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' shape-rendering='geometricPrecision'><path d='M 7 3.25 H 17 L 20.75 7 V 17 L 17 20.75 H 7 L 3.25 17 V 7 Z' stroke='#FCFCFC' stroke-width='1.75' stroke-linejoin='round'/><path d='M 16.14 8.77 A 5.25 5.25 0 1 0 16.14 15.23' stroke='#FCFCFC' stroke-opacity='0.72' stroke-width='1.75' stroke-linecap='butt'/><path d='M 10.25 8.85 L 16.1 12 L 10.25 12 Z' fill='#7A94B0'/><path d='M 10.25 12 L 16.1 12 L 10.25 15.15 Z' fill='#FCFCFC'/></svg>",
+  "cssVars": {
+    "--bg": "#FCFCFC",
+    "--panel": "#F4F5F7",
+    "--border": "#E4E6EB",
+    "--text": "#111317",
+    "--text-body": "#1C2028",
+    "--text-secondary": "#525866",
+    "--num-color": "#7A8291",
+    "--code-bg": "#ECEFF3",
+    "--slate-main": "#7A94B0",
+    "--slate-ink": "#4F6782",
+    "--slate-darkest": "#182433",
+    "--slate-pale": "#C3D0DE",
+    "--slate-tint": "#EEF2F6",
+    "--good": "#2F6A4C"
+  },
+  "styleOverridesCss": ".corner-ref { display: none !important; } .watermark svg { display: none !important; } .watermark { color: #4F6782 !important; } .logo-box, .brand-icon-pill { background: #182433 !important; } html, body, #canvas { background: var(--bg) !important; } .row:not(.featured) .bar-fill { background: #5A6270 !important; } .row.featured .bar-val-outside { color: #2F6A4C !important; font-size: 17px !important; } .row.featured .human-main { color: #2F6A4C !important; } .quad-stamp.good { background: #EDF6F1 !important; color: #2F6A4C !important; border-color: #B8D9C7 !important; } .quad-stamp.brand { background: #EEF2F6 !important; color: #182433 !important; border-color: #C3D0DE !important; } .quad-stamp.neutral { background: #F4F5F7 !important; color: #525866 !important; border-color: #DCE0E7 !important; } .quad-stamp.warn { background: #FDF1F0 !important; color: #A8433A !important; border-color: #E8C3BF !important; } .hero { min-height: 230px !important; align-items: center !important; margin-bottom: 24px !important; } .hero-visual { width: 224px !important; height: 224px !important; margin-top: 0 !important; align-items: center !important; } .hero-visual img { mix-blend-mode: normal !important; } #card-num { width: auto !important; color: #4F6782 !important; font-family: 'JetBrains Mono', monospace !important; font-weight: 600 !important; letter-spacing: 0.08em !important; }",
+  "three": {
+    "background": "#FCFCFC",
+    "floor": "#F4F5F7",
+    "grid": "#E4E6EB",
+    "pillar": "#CBD2DB",
+    "pillarCap": "#E8ECF1",
+    "pillarFeatured": "#3E5670",
+    "pillarFeaturedCap": "#7A94B0",
+    "plinth": "#E4E6EB",
+    "plinthFeatured": "#C3D0DE",
+    "hemiSky": "#FCFCFC",
+    "hemiGround": "#E4E6EB",
+    "fillLight": "#EEF2F6"
+  }
+}

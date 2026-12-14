@@ -274,6 +274,40 @@
       ],
       "reuse_policy": "series_or_sea_of_content_only",
       "note": "Unhinged #1 Dominance Mascot Aura scenes (rainy cathedral funeral opener, submarine surfing in suit, checkmating 5 robots, white stallion Paris boulevard, Olympic Podium #1, Wall Street paper snowstorm, THE REAL UPLOADER FREE TONIGHT skyscraper)"
+    },
+    {
+      "asset_id": "valken_uploader_3d_launch_music_trio",
+      "paths": [
+        "campaigns/uploader-va-v1-release/cinetic-studio/public/music/minimal_techno_02_128.mp3",
+        "campaigns/uploader-va-v1-release/cinetic-studio/public/music/dub_techno_123.mp3",
+        "campaigns/uploader-va-v1-release/cinetic-studio/public/music/minimal_emotion_128.mp3"
+      ],
+      "kind": "music_bed",
+      "role": "music_bed",
+      "status": "USED_MUSIC_BED",
+      "usage_count": 1,
+      "used_in": [
+        "valken-uploader-3d-launch"
+      ],
+      "reuse_policy": "reusable_with_variety",
+      "note": "Three fresh ear-auditioned Mixkit architectural minimal techno tracks (128 BPM Minimal Techno 02 for Uploader VA 3D, 123 BPM Dub Techno Groove for Valken Browser 3D, 128 BPM Minimal Emotion for Valken 4:5 Audit Reel)"
+    },
+    {
+      "asset_id": "valken_uploader_3d_procedural_worlds",
+      "paths": [
+        "campaigns/uploader-va-v1-release/cinetic-studio/src/films/launch3d/Uploader3DLaunch.tsx",
+        "campaigns/uploader-va-v1-release/cinetic-studio/src/films/launch3d/Valken3DLaunch.tsx",
+        "campaigns/uploader-va-v1-release/cinetic-studio/src/films/launch3d/ValkenAuditReel.tsx"
+      ],
+      "kind": "3d_procedural_world",
+      "role": "central",
+      "status": "USED_CENTRAL",
+      "usage_count": 1,
+      "used_in": [
+        "valken-uploader-3d-launch"
+      ],
+      "reuse_policy": "flagship_original_one_of_one",
+      "note": "Procedural PBR Three.js launch worlds: Uploader VA 'The Kinetic Loom' (Gallery Ceramic -> Obsidian Biological Spline -> 5 Exploded YouTube Studio Slabs -> 12-Node Aluminum Plinth -> Sculpted Anvil) and Valken Browser 'The Vault Aperture' (6 Linked Monoliths Domino -> 8-Blade Leica Shutter -> 3-Layer Rust Cutaway -> 24 Air-Gapped Octagonal Chambers -> Zenith BrandMark)."
     }
   ]
 }

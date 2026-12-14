@@ -1,0 +1,66 @@
+{
+  "mode": "budget",
+  "title": "Annual Agency Browser Cost",
+  "subtitle": "",
+  "calloutPill": "100 channels · 10 seats",
+  "date": "Excl. proxies",
+  "footnote": "",
+  "hideChips": true,
+  "watermark": "schreinercontentsystems.com",
+  "provenance": {
+    "collectedAtUtc": "2026-12-13T12:00:00Z",
+    "notes": "Verified 100-channel / 10-seat agency annual software costs (excl. proxies) from docs/research/05-competitor-outperformance-matrix.md: Octo Browser EUR 329+/mo (~$4,200/yr), Dolphin{anty} $179/mo ($89 base + 9x $10 seats = $2,148/yr), GoLogin $179/mo ($99 base + 8x $10 seats = $2,148/yr), AdsPower $81/mo ($36 base + 9x $5 seats = $972/yr), Multilogin X $40/mo Business 100 ($480/yr), Valken Browser $0/yr local unlimited (numeric anchor 1 renders minimum zero-baseline tick while valueLabel displays exact $0/yr Local).",
+    "sourceUrls": [
+      "https://octobrowser.net/pricing/",
+      "https://dolphin-anty.com/pricing/",
+      "https://gologin.com/pricing/",
+      "https://www.adspower.com/pricing",
+      "https://multilogin.com/pricing/",
+      "https://schreinercontentsystems.com"
+    ]
+  },
+  "items": [
+    {
+      "name": "Octo Browser",
+      "value": 4200,
+      "valueLabel": "~$4,200/yr",
+      "humanTranslation": "EUR 329+/mo",
+      "featured": false
+    },
+    {
+      "name": "Dolphin{anty}",
+      "value": 2148,
+      "valueLabel": "$2,148/yr",
+      "humanTranslation": "$89 + 9 seats",
+      "featured": false
+    },
+    {
+      "name": "GoLogin",
+      "value": 2148,
+      "valueLabel": "$2,148/yr",
+      "humanTranslation": "$99 + 8 seats",
+      "featured": false
+    },
+    {
+      "name": "AdsPower",
+      "value": 972,
+      "valueLabel": "$972/yr",
+      "humanTranslation": "$36 + 9 seats",
+      "featured": false
+    },
+    {
+      "name": "Multilogin X",
+      "value": 480,
+      "valueLabel": "$480/yr",
+      "humanTranslation": "$40/mo flat",
+      "featured": false
+    },
+    {
+      "name": "Valken Browser",
+      "value": 1,
+      "valueLabel": "$0/yr Local",
+      "humanTranslation": "$0 VA seat tax",
+      "featured": true
+    }
+  ]
+}

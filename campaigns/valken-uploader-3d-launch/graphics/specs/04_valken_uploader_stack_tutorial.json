@@ -1,0 +1,58 @@
+{
+  "mode": "tutorial",
+  "kicker": "LOCAL PUBLISHING STACK",
+  "title": "The $0 Local YouTube\nPublishing Stack",
+  "subtitle": "Valken Browser + Uploader VA",
+  "heroImage": "C:\\Projekte\\Anti Detect Browser\\apps\\desktop\\src-tauri\\icons\\512x512.png",
+  "heroHeight": 216,
+  "height": 955,
+  "watermark": "schreinercontentsystems.com",
+  "showCornerRef": false,
+  "provenance": {
+    "collectedAtUtc": "2026-12-13T12:00:00Z",
+    "notes": "Verified architecture workflow for Valken Browser + Uploader VA from .project_state.md and docs/research/05-competitor-outperformance-matrix.md: OS-honest 17-field post-login lock, 16-check pre-launch SanityGate, fail-closed 127.0.0.1 Rust ProxyRelay, X25519 + AES-256-GCM zero-knowledge vault with Argon2id KEK, Zero-CDP native handoff to Uploader VA with human motor kinematics, and Private YouTube Studio draft scheduling at $0/mo local software tax.",
+    "sourceUrls": [
+      "https://schreinercontentsystems.com"
+    ]
+  },
+  "topLeftSteps": [
+    {
+      "num": "01",
+      "text": "Isolate channel profiles in Valken Browser with OS-honest fingerprinting and a `17-field` post-login hardware lock",
+      "aside": "(zero invertible canvas noise)"
+    },
+    {
+      "num": "02",
+      "text": "Pass the `16-check` pre-launch SanityGate and fail-closed `127.0.0.1` Rust ProxyRelay",
+      "aside": "(zero argv proxy creds, zero host-IP fallback)"
+    }
+  ],
+  "topRightSteps": [
+    {
+      "num": "03",
+      "text": "Hand off `Zero-CDP` natively to Uploader VA with human motor kinematics",
+      "aside": "(no remote debugging port or exposed localhost API)"
+    },
+    {
+      "num": "04",
+      "text": "Schedule Private YouTube Studio drafts locally with `$0/mo` software tax",
+      "aside": "(1-click import from AdsPower, Dolphin, GoLogin)"
+    }
+  ],
+  "settingsCard": {
+    "num": "STACK",
+    "title": "Verified Security & Cost Defaults",
+    "items": [
+      { "label": "Zero-CDP native default", "value": "ON", "tone": "on" },
+      { "label": "Remote debugging port", "value": "OFF", "tone": "off" },
+      { "label": "Post-login hardware lock", "value": "17 FIELDS", "tone": "brand" },
+      { "label": "Pre-launch SanityGate", "value": "16 CHECKS", "tone": "on" },
+      { "label": "Fail-closed ProxyRelay", "value": "127.0.0.1", "tone": "brand" },
+      { "label": "Cross-OS / canvas noise", "value": "OFF", "tone": "off" },
+      { "label": "Per-profile E2EE vault", "value": "X25519 + AES", "tone": "brand" },
+      { "label": "YouTube L2 phone quota", "value": "2 / YR CAP", "tone": "brand" },
+      { "label": "Uploader VA kinematics", "value": "HUMAN", "tone": "on" },
+      { "label": "Local software cost", "value": "$0 / MO", "tone": "on" }
+    ]
+  }
+}

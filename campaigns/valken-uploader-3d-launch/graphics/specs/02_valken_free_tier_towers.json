@@ -1,0 +1,54 @@
+{
+  "mode": "towers",
+  "title": "Free-Tier Local Profiles",
+  "subtitle": "Octo Browser has no free tier",
+  "calloutPill": "",
+  "date": "",
+  "footnote": "",
+  "watermark": "schreinercontentsystems.com",
+  "provenance": {
+    "collectedAtUtc": "2026-12-13T12:00:00Z",
+    "notes": "Verified free-tier local profile caps from docs/research/05-competitor-outperformance-matrix.md: Octo Browser 0 (no free tier), AdsPower 2, Dolphin{anty} 3, GoLogin 3, Multilogin X 5, Valken Browser unlimited local profiles ($0 forever). Valken tower height uses value 50 (10x Multilogin X) to show clear proportional progression across 2, 3, 5 while representing unlimited scale visually.",
+    "sourceUrls": [
+      "https://www.adspower.com/pricing",
+      "https://dolphin-anty.com/pricing/",
+      "https://gologin.com/pricing/",
+      "https://multilogin.com/pricing/",
+      "https://octobrowser.net/pricing/",
+      "https://schreinercontentsystems.com"
+    ]
+  },
+  "items": [
+    {
+      "name": "AdsPower",
+      "value": 2,
+      "valueLabel": "2",
+      "featured": false
+    },
+    {
+      "name": "Dolphin{anty}",
+      "value": 3,
+      "valueLabel": "3",
+      "featured": false
+    },
+    {
+      "name": "GoLogin",
+      "value": 3,
+      "valueLabel": "3",
+      "featured": false
+    },
+    {
+      "name": "Multilogin X",
+      "value": 5,
+      "valueLabel": "5",
+      "featured": false
+    },
+    {
+      "name": "Valken Browser",
+      "value": 50,
+      "valueLabel": "Unlimited",
+      "subTag": "$0 forever",
+      "featured": true
+    }
+  ]
+}
